@@ -1,7 +1,6 @@
-import { useEffect, useRef, type UIEvent } from "react";
+import { useCallback, useEffect, useRef, type UIEvent } from "react";
 import LinearMapsLocation from "../../../shared/icons/LinearMapsLocation";
-import { AdCard, type AdCardData  } from "../../advertisements/components/AdCard";
-
+import { AdCard, type AdCardData } from "../../advertisements/components/AdCard";
 import { AdCardSkeleton } from "../../advertisements/components/AdCardSkeleton";
 import { SearchNoResultsRequestCard } from "./SearchNoResultsRequestCard";
 import type { SearchMapListing } from "../searchMapData";
@@ -11,8 +10,12 @@ import { toPersianDigits } from "../../../shared/lib/numberUtils";
 
 type SearchMapListViewProps = {
   hasEmptyResults?: boolean;
+  hasNextPage?: boolean;
+  isFetchNextPageError?: boolean;
+  isFetchingNextPage?: boolean;
   isLoading?: boolean;
   listings: SearchMapListing[];
+  onFetchNextPage?: () => void;
   onMapClick: () => void;
   onRequestSubmit?: (title: string) => void;
 };
@@ -65,12 +68,86 @@ function searchMapListingToAdCardData(listing: SearchMapListing): AdCardData {
 
 export function SearchMapListView({
   hasEmptyResults = false,
+  hasNextPage = false,
+  isFetchNextPageError = false,
+  isFetchingNextPage = false,
   isLoading = false,
   listings,
+  onFetchNextPage,
   onMapClick,
   onRequestSubmit,
 }: SearchMapListViewProps) {
-  const mainRef = useRef<HTMLElement | null>(null);
+  const scrollContainerRef = useRef<HTMLElement | null>(null);
+  const prefetchObserverRef = useRef<IntersectionObserver | null>(null);
+  const bottomObserverRef = useRef<IntersectionObserver | null>(null);
+
+  const prefetchIndex = Math.max(0, listings.length - 10);
+
+  const handleFetchNext = useCallback(() => {
+    if (!hasNextPage || isFetchingNextPage || isFetchNextPageError || !onFetchNextPage) return;
+    onFetchNextPage();
+  }, [hasNextPage, isFetchNextPageError, isFetchingNextPage, onFetchNextPage]);
+
+  const prefetchTriggerRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      prefetchObserverRef.current?.disconnect();
+      prefetchObserverRef.current = null;
+      if (!node || !hasNextPage || isFetchingNextPage || isFetchNextPageError) return;
+
+      if (typeof IntersectionObserver === "undefined") return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (
+            entries[0]?.isIntersecting &&
+            hasNextPage &&
+            !isFetchingNextPage &&
+            !isFetchNextPageError
+          ) {
+            handleFetchNext();
+          }
+        },
+        { root: null, rootMargin: "350px 0px", threshold: 0 },
+      );
+      observer.observe(node);
+      prefetchObserverRef.current = observer;
+    },
+    [handleFetchNext, hasNextPage, isFetchNextPageError, isFetchingNextPage],
+  );
+
+  const bottomSentinelRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      bottomObserverRef.current?.disconnect();
+      bottomObserverRef.current = null;
+      if (!node || !hasNextPage || isFetchingNextPage || isFetchNextPageError) return;
+
+      if (typeof IntersectionObserver === "undefined") return;
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (
+            entries[0]?.isIntersecting &&
+            hasNextPage &&
+            !isFetchingNextPage &&
+            !isFetchNextPageError
+          ) {
+            handleFetchNext();
+          }
+        },
+        { root: null, rootMargin: "400px 0px", threshold: 0 },
+      );
+      observer.observe(node);
+      bottomObserverRef.current = observer;
+    },
+    [handleFetchNext, hasNextPage, isFetchNextPageError, isFetchingNextPage],
+  );
+
+  useEffect(() => {
+    return () => {
+      prefetchObserverRef.current?.disconnect();
+      bottomObserverRef.current?.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     if (isLoading || listings.length === 0) return;
@@ -84,20 +161,20 @@ export function SearchMapListView({
     const targetY = Number(saved);
     if (!Number.isFinite(targetY) || targetY <= 0) return;
 
-    const el = mainRef.current;
+    const el = scrollContainerRef.current;
     if (!el) return;
 
     el.scrollTop = targetY;
 
     const rafId = requestAnimationFrame(() => {
-      if (mainRef.current && mainRef.current.scrollTop !== targetY) {
-        mainRef.current.scrollTop = targetY;
+      if (scrollContainerRef.current && scrollContainerRef.current.scrollTop !== targetY) {
+        scrollContainerRef.current.scrollTop = targetY;
       }
     });
 
     const timerId = setTimeout(() => {
-      if (mainRef.current && mainRef.current.scrollTop !== targetY) {
-        mainRef.current.scrollTop = targetY;
+      if (scrollContainerRef.current && scrollContainerRef.current.scrollTop !== targetY) {
+        scrollContainerRef.current.scrollTop = targetY;
       }
     }, 80);
 
@@ -107,26 +184,35 @@ export function SearchMapListView({
     };
   }, [isLoading, listings.length]);
 
-  const handleScroll = (e: UIEvent<HTMLElement>) => {
-    const top = e.currentTarget.scrollTop;
-    sessionStorage.setItem(`bonga_search_list_scroll_${window.location.search}`, String(top));
-    sessionStorage.setItem("bonga_search_list_scroll", String(top));
-  };
-
   useEffect(() => {
+    const containerEl = scrollContainerRef.current;
     return () => {
-      if (mainRef.current) {
-        const top = mainRef.current.scrollTop;
+      if (containerEl) {
+        const top = containerEl.scrollTop;
         sessionStorage.setItem(`bonga_search_list_scroll_${window.location.search}`, String(top));
         sessionStorage.setItem("bonga_search_list_scroll", String(top));
       }
     };
   }, []);
 
+  const handleScroll = useCallback(
+    (e: UIEvent<HTMLElement>) => {
+      const { scrollTop, scrollHeight, clientHeight } = e.currentTarget;
+      sessionStorage.setItem(`bonga_search_list_scroll_${window.location.search}`, String(scrollTop));
+      sessionStorage.setItem("bonga_search_list_scroll", String(scrollTop));
+
+      if (!hasNextPage || isFetchingNextPage || isFetchNextPageError) return;
+      if (scrollHeight - (scrollTop + clientHeight) <= 600) {
+        handleFetchNext();
+      }
+    },
+    [handleFetchNext, hasNextPage, isFetchNextPageError, isFetchingNextPage],
+  );
+
   return (
     <>
       <main
-        ref={mainRef}
+        ref={scrollContainerRef}
         onScroll={handleScroll}
         className="bg-surface-container absolute inset-0 z-0 flex min-h-0 flex-col overflow-y-auto overscroll-contain pt-[60px] pb-20"
         aria-label="لیست آگهی‌ها"
@@ -147,14 +233,53 @@ export function SearchMapListView({
               <SearchNoResultsRequestCard className="mx-4" onSubmit={onRequestSubmit} />
             </div>
           ) : (
-            listings.map((listing) => (
-              <AdCard
-                className="border-surface-container shrink-0 border-b-[12px] last:border-b-0"
-                key={listing.id}
-                ad={listing.adCard ?? searchMapListingToAdCardData(listing)}
-                to={`/ads/${listing.id}`}
-              />
-            ))
+            <>
+              {listings.map((listing, index) => {
+                const isPrefetchTrigger = hasNextPage && index === prefetchIndex;
+                return (
+                  <div
+                    key={`${listing.id}-${index}`}
+                    ref={isPrefetchTrigger ? prefetchTriggerRef : undefined}
+                    className="border-surface-container shrink-0 border-b-[12px] last:border-b-0"
+                  >
+                    <AdCard
+                      ad={listing.adCard ?? searchMapListingToAdCardData(listing)}
+                      to={`/ads/${listing.id}`}
+                    />
+                  </div>
+                );
+              })}
+              {isFetchingNextPage ? (
+                Array.from({ length: 3 }).map((_, index) => (
+                  <AdCardSkeleton
+                    className="border-surface-container shrink-0 border-b-[12px]"
+                    key={`loading-more-skeleton-${index}`}
+                  />
+                ))
+              ) : null}
+              {isFetchNextPageError && hasNextPage && !isFetchingNextPage ? (
+                <div className="bg-surface-container-lowest flex flex-col items-center justify-center gap-2 px-4 py-4 text-center">
+                  <Typography as="p" variant="body" size="small" className="text-error">
+                    خطا در دریافت آگهی‌های بیشتر
+                  </Typography>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="small"
+                    onClick={() => onFetchNextPage?.()}
+                  >
+                    تلاش مجدد
+                  </Button>
+                </div>
+              ) : null}
+              {hasNextPage && !isFetchNextPageError ? (
+                <div
+                  ref={bottomSentinelRef}
+                  className="h-4 w-full shrink-0"
+                  aria-hidden="true"
+                />
+              ) : null}
+            </>
           )}
         </div>
       </main>

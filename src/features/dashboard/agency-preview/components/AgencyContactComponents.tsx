@@ -1,6 +1,6 @@
 import "leaflet/dist/leaflet.css";
 import { DivIcon } from "leaflet";
-import { MapContainer, Marker, TileLayer } from "react-leaflet";
+import { MapContainer, Marker } from "react-leaflet";
 import { Typography } from "../../../../shared/ui/Typography";
 import { toPersianDigits } from "../profileHelpers";
 
@@ -115,7 +115,6 @@ export function AgencyMiniMap({ lat, lng }: { lat: number; lng: number }) {
       zoom={16}
       zoomControl={false}
     >
-      <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
       <Marker icon={createAgencyContactMapMarkerIcon()} interactive={false} position={[lat, lng]} />
     </MapContainer>
   );

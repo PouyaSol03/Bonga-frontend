@@ -1,6 +1,6 @@
 import "leaflet/dist/leaflet.css";
 import { useEffect } from "react";
-import { MapContainer, Polygon, TileLayer } from "react-leaflet";
+import { MapContainer, Polygon } from "react-leaflet";
 
 import { PageFrame } from "../../../shared/layout/PageFrame";
 import { searchMapTileConfig } from "../../search/searchMapData";
@@ -63,13 +63,6 @@ export function NewAdLocationPage() {
             zoom={state.mapCenter.zoom}
             zoomControl={false}
           >
-            <TileLayer
-              attribution={searchMapTileConfig.attribution}
-              className={searchMapTileConfig.className}
-              maxZoom={searchMapTileConfig.maxZoom}
-              tms={searchMapTileConfig.isTms}
-              url={searchMapTileConfig.urlTemplate}
-            />
             <NewAdLocationMap center={state.mapCenter} onCenterChange={state.updateMapCenter} />
             {state.selectedNeighborhoodGeofence.length >= 3 ? (
               <Polygon

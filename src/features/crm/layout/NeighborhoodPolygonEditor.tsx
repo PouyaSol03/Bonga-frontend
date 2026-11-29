@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Typography } from "../../../shared/ui/Typography";
 import { Button } from "../../../shared/ui/Button";
 import type { LatLngTuple } from "leaflet";
-import { CircleMarker, MapContainer, Polygon, TileLayer, useMapEvents } from "react-leaflet";
+import { CircleMarker, MapContainer, Polygon, useMapEvents } from "react-leaflet";
 import { searchMapTileConfig } from "../../search/searchMapData";
 import { polygonStringToPoints, pointsToPolygonString } from "./mapFormatters";
 import { CRM_BLUE, miniGhostButtonClassName } from "./constants";
@@ -79,14 +79,15 @@ export function NeighborhoodPolygonEditor({
         </div>
       </div>
       <div className="h-[320px] w-full overflow-hidden">
-        <MapContainer center={center} className="h-full w-full" scrollWheelZoom zoom={13}>
-          <TileLayer
-            attribution={searchMapTileConfig.attribution}
-            className={searchMapTileConfig.className}
-            maxZoom={searchMapTileConfig.maxZoom}
-            tms={searchMapTileConfig.isTms}
-            url={searchMapTileConfig.urlTemplate}
-          />
+        <MapContainer
+          attributionControl={false}
+          center={center}
+          className="h-full w-full"
+          maxZoom={searchMapTileConfig.maxZoom}
+          minZoom={searchMapTileConfig.minZoom}
+          scrollWheelZoom
+          zoom={13}
+        >
           <PolygonClickCollector onAdd={(point) => updatePoints([...points, point])} />
           {points.length >= 3 ? (
             <Polygon

@@ -1,7 +1,7 @@
 import "leaflet/dist/leaflet.css";
 import { useMemo } from "react";
 import { DivIcon } from "leaflet";
-import { MapContainer, Marker, TileLayer } from "react-leaflet";
+import { MapContainer, Marker } from "react-leaflet";
 import { searchMapTileConfig } from "../../search/searchMapData";
 
 type AdLocationMapProps = {
@@ -54,17 +54,11 @@ export function AdLocationMap({
         preferCanvas
         scrollWheelZoom={false}
         touchZoom={false}
+        maxZoom={searchMapTileConfig.maxZoom}
+        minZoom={searchMapTileConfig.minZoom}
         zoom={15}
         zoomControl={false}
       >
-        <TileLayer
-          attribution={searchMapTileConfig.attribution}
-          className={searchMapTileConfig.className}
-          maxZoom={searchMapTileConfig.maxZoom}
-          minZoom={searchMapTileConfig.minZoom}
-          tms={searchMapTileConfig.isTms}
-          url={searchMapTileConfig.urlTemplate}
-        />
         <Marker icon={markerIcon} interactive={false} position={[latitude, longitude]} />
       </MapContainer>
     </div>

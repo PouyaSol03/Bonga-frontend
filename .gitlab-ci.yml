@@ -24,7 +24,7 @@ verify:
   tags:
     - exirmain
   script:
-    - npm ci --no-audit --no-fund
+    - NODE_OPTIONS="--dns-result-order=ipv4first" npm ci --no-audit --no-fund --maxsockets 5
     - npm run test:typecheck
     - npm run lint:architecture
     - npm test

@@ -1,11 +1,11 @@
 import type { BrowserLocation } from "../../../shared/lib/browserLocation";
-import type {
-  SearchMapBounds,
-  SearchMapCenter,
-  SearchMapListing,
-  SearchMapListingId,
+import {
+  searchMapTileConfig,
+  type SearchMapBounds,
+  type SearchMapCenter,
+  type SearchMapListing,
+  type SearchMapListingId,
 } from "../searchMapData";
-import { searchMapTileConfig } from "../searchMapData";
 import { emptyListingIds } from "../map/constants";
 import type { useSearchMapGeofence } from "../map/useSearchMapGeofence";
 import { SearchMapListView } from "./SearchMapListView";
@@ -18,6 +18,10 @@ interface SearchMapViewContainerProps {
   isFullListOpen: boolean;
   isGeofenceEditorOpen: boolean;
   isListLoading: boolean;
+  isFetchNextPageError?: boolean;
+  isFetchingNextPage?: boolean;
+  hasNextPage?: boolean;
+  onFetchNextPage?: () => void;
   mapCenter: SearchMapCenter;
   mapCenterSignal: number;
   mapResizeSignal: number;
@@ -39,6 +43,10 @@ export function SearchMapViewContainer({
   isFullListOpen,
   isGeofenceEditorOpen,
   isListLoading,
+  isFetchNextPageError,
+  isFetchingNextPage,
+  hasNextPage,
+  onFetchNextPage,
   mapCenter,
   mapCenterSignal,
   mapResizeSignal,
@@ -55,7 +63,12 @@ export function SearchMapViewContainer({
   if (isFullListOpen) {
     return (
       <SearchMapListView
+        hasEmptyResults={!isListLoading && apiListListings.length === 0}
         isLoading={isListLoading}
+        isFetchNextPageError={isFetchNextPageError}
+        isFetchingNextPage={isFetchingNextPage}
+        hasNextPage={hasNextPage}
+        onFetchNextPage={onFetchNextPage}
         listings={apiListListings}
         onMapClick={onReturnToMapView}
       />

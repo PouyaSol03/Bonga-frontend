@@ -472,9 +472,16 @@ export function AdInformationFields({
         <InputBox
           error={errors.title}
           floatingLabel="عنوان آگهی *"
+          leadingSlot={
+            label ? (
+              <span className="text-on-surface shrink-0 text-sm font-medium whitespace-nowrap">
+                {label} -
+              </span>
+            ) : undefined
+          }
           maxLength={50}
           onChange={(value) => onSetField("title", value.slice(0, 50))}
-          placeholder={`مثال: ${label || "آپارتمان"} ۱۲۰ متری، ۲ خوابه، طبقه اول`}
+          placeholder="عنوان خود را وارد کنید"
           value={values.title}
         />
       </div>

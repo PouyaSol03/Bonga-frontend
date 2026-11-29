@@ -134,6 +134,7 @@ export function InputBox({
   floatingLabel,
   formatNumeric,
   highlightWhenFilled,
+  leadingSlot,
   leftText,
   maxLength,
   numeric,
@@ -147,6 +148,7 @@ export function InputBox({
   floatingLabel?: string;
   formatNumeric?: boolean;
   highlightWhenFilled?: boolean;
+  leadingSlot?: ReactNode;
   leftText?: string;
   maxLength?: number;
   numeric?: boolean;
@@ -178,6 +180,7 @@ export function InputBox({
       formatNumber={Boolean(formatNumeric)}
       inputMode={numeric ? "numeric" : "text"}
       label={resolvedFloatingLabel}
+      leadingSlot={leadingSlot}
       maxLength={maxLength}
       onChange={(event) =>
         onChange(numeric ? normalizeNumberInput(event.target.value) : event.target.value)

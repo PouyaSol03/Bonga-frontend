@@ -67,10 +67,9 @@ export function createFormDataAppenders(
     appendDynamicValue(matchingKey, value);
   };
 
-  const appendDynamicArray = (key: string, value: string[] | string | undefined | null) => {
-    if (!dynamicFieldKeys.has(key) || !value) return;
-    const items = Array.isArray(value) ? value : [value];
-    items
+  const appendDynamicArray = (key: string, value: string[]) => {
+    if (!dynamicFieldKeys.has(key)) return;
+    value
       .map((item) => (typeof item === "string" ? item.trim() : item))
       .filter(Boolean)
       .forEach((item) => {

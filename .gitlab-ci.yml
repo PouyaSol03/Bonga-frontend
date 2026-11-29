@@ -24,7 +24,7 @@ verify:
   tags:
     - exirmain
   script:
-    - npm ci
+    - npm ci --no-audit --no-fund
     - npm run test:typecheck
     - npm run lint:architecture
     - npm test

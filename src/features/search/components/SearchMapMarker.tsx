@@ -33,6 +33,10 @@ const staticDotIcon = new DivIcon({
   iconAnchor: [7, 7],
 });
 
+function stripPriceUnit(value: string) {
+  return value.replace(/\s*(میلیارد|میلیون|تومان)\s*/g, "").trim();
+}
+
 function ListingMapMarker({
   listing,
   latitude,
@@ -45,7 +49,7 @@ function ListingMapMarker({
   const isPrice = isPriceVisible || isSelected;
   const isNew = Boolean(listing.isNew);
   const priceText = listing.priceSecondary
-    ? `${listing.priceValue} - ${listing.priceSecondary}`
+    ? `${stripPriceUnit(listing.priceValue)} - ${stripPriceUnit(listing.priceSecondary)}`
     : listing.priceValue;
   const markerIcon = useMemo(() => {
     return isPrice

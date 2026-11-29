@@ -44,11 +44,20 @@ function ListingMapMarker({
 }: SearchMapListingMarkerProps) {
   const isPrice = isPriceVisible || isSelected;
   const isNew = Boolean(listing.isNew);
+  const priceText = listing.priceSecondary
+    ? `${listing.priceValue} - ${listing.priceSecondary}`
+    : listing.priceValue;
   const markerIcon = useMemo(() => {
     return isPrice
-      ? createSearchPricePillIcon(listing.priceValue, isSelected, isSeen, isNew)
+      ? createSearchPricePillIcon(
+          priceText,
+          isSelected,
+          isSeen,
+          isNew,
+          Boolean(listing.priceSecondary),
+        )
       : createSearchDotIcon(isSelected, isSeen);
-  }, [isNew, isPrice, listing.priceValue, isSelected, isSeen]);
+  }, [isNew, isPrice, isSelected, isSeen, listing.priceSecondary, priceText]);
 
   return (
     <Marker
@@ -129,6 +138,7 @@ export function createSearchPricePillIcon(
   isSelected: boolean,
   isSeen: boolean,
   isNew = false,
+  isDualPrice = false,
 ) {
   const safePriceValue = escapeMarkerText(priceValue);
   const pillClasses = [
@@ -139,6 +149,7 @@ export function createSearchPricePillIcon(
     .filter(Boolean)
     .join(" ");
   const newBadgeHtml = isNew ? '<span class="search-map-marker__new-badge">جدید</span>' : "";
+  const dirAttr = isDualPrice ? ' dir="ltr"' : "";
 
   return new DivIcon({
     className: "search-map-marker-wrapper search-map-marker-wrapper--price",
@@ -146,7 +157,7 @@ export function createSearchPricePillIcon(
       <div class="search-map-price-hit-area">
         <div class="${pillClasses}">
           ${newBadgeHtml}
-          <span>${safePriceValue}</span>
+          <span${dirAttr}>${safePriceValue}</span>
           <span class="search-map-marker__arrow"></span>
         </div>
       </div>

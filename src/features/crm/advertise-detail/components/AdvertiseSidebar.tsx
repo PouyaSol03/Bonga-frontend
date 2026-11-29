@@ -58,11 +58,29 @@ export function AdvertiseSidebar({
   };
   trackCode: string;
 }) {
-  const ownerExactAddress = readText(advertise, [
-    "owner_address",
-    "owner_exact_address",
-    "owner_contact_address",
-  ]);
+  const ownerContactRecord =
+    advertise.owner_contact && typeof advertise.owner_contact === "object"
+      ? (advertise.owner_contact as CrmRecord)
+      : null;
+  const registrantRecord =
+    advertise.registrant && typeof advertise.registrant === "object"
+      ? (advertise.registrant as CrmRecord)
+      : null;
+
+  const resolvedOwnerName =
+    (ownerContactRecord ? readText(ownerContactRecord, ["name"]) : "") || ownerName;
+  const resolvedOwnerPhone =
+    (ownerContactRecord ? readText(ownerContactRecord, ["phone"]) : "") || ownerPhone;
+  const ownerExactAddress =
+    (ownerContactRecord ? readText(ownerContactRecord, ["address"]) : "") ||
+    readText(advertise, [
+      "owner_address",
+      "owner_exact_address",
+      "owner_contact_address",
+    ]);
+
+  const registrantName = registrantRecord ? readText(registrantRecord, ["name"]) : "";
+  const registrantPhone = registrantRecord ? readText(registrantRecord, ["phone"]) : "";
 
   return (
     <aside className="sticky top-0 space-y-4">
@@ -178,23 +196,20 @@ export function AdvertiseSidebar({
         />
       </DetailSection>
 
-      {/* Owner / Client Info */}
-      <DetailSection icon={<LinearOwner className="h-5 w-5" />} title="اطلاعات مالک / مخاطب">
-        <InformationRow
-          icon={<LinearUserAccount className="h-5 w-5" />}
-          label="نام مالک"
-          value={ownerName}
-        />
-        <InformationRow
-          icon={<LinearCall className="h-5 w-5" />}
-          label="شماره تماس"
-          value={ownerPhone}
-        />
-        {ownerExactAddress ? (
+      {/* Registrant / Contact Info */}
+      <DetailSection icon={<LinearUserAccount className="h-5 w-5" />} title="اطلاعات ثبت‌کننده / مخاطب">
+        {registrantName ? (
           <InformationRow
-            icon={<LinearMapsLocation className="h-5 w-5" />}
-            label="آدرس دقیق ملک"
-            value={ownerExactAddress}
+            icon={<LinearUserAccount className="h-5 w-5" />}
+            label="نام ثبت‌کننده"
+            value={registrantName}
+          />
+        ) : null}
+        {registrantPhone ? (
+          <InformationRow
+            icon={<LinearCall className="h-5 w-5" />}
+            label="شماره تماس"
+            value={registrantPhone}
           />
         ) : null}
         <InformationRow
@@ -208,6 +223,33 @@ export function AdvertiseSidebar({
           value={createdAt}
         />
       </DetailSection>
+
+      {/* Owner Info */}
+      {ownerContactRecord && (resolvedOwnerName || resolvedOwnerPhone || ownerExactAddress) ? (
+        <DetailSection icon={<LinearOwner className="h-5 w-5" />} title="اطلاعات مالک">
+          {resolvedOwnerName ? (
+            <InformationRow
+              icon={<LinearUserAccount className="h-5 w-5" />}
+              label="نام مالک"
+              value={resolvedOwnerName}
+            />
+          ) : null}
+          {resolvedOwnerPhone ? (
+            <InformationRow
+              icon={<LinearCall className="h-5 w-5" />}
+              label="شماره تماس"
+              value={resolvedOwnerPhone}
+            />
+          ) : null}
+          {ownerExactAddress ? (
+            <InformationRow
+              icon={<LinearMapsLocation className="h-5 w-5" />}
+              label="آدرس دقیق ملک"
+              value={ownerExactAddress}
+            />
+          ) : null}
+        </DetailSection>
+      ) : null}
 
       {/* Map Location */}
       <DetailSection icon={<LinearGps className="h-5 w-5" />} title="موقعیت جغرافیایی">

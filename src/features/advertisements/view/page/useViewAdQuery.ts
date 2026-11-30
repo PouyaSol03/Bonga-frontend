@@ -35,21 +35,8 @@ export function useViewAdQuery(adId: string | null, isPreview: boolean) {
     activeRole === REAL_ESTATE_MANAGER ||
     activeRole === REAL_ESTATE_CONSULTANT ||
     activeRole === INDEPENDENT_CONSULTANT;
-  const hasOwnerContactFields = Boolean(
-    ad?.owner_contact_phone ||
-      ad?.owner_contact_name ||
-      ad?.owner_contact_address ||
-      ad?.owner_phone ||
-      ad?.owner_name,
-  );
-  const isPersonalPreview =
-    isPreview &&
-    !useAgencyAllocationPreview &&
-    !isConsultantOrManager &&
-    !hasOwnerContactFields &&
-    (String(ad?.publisher_type ?? ad?.owner_type ?? "user").toLowerCase() === "user" ||
-      String(ad?.publisher_type ?? ad?.owner_type ?? "").toLowerCase() === "personal");
-  const showAgencyOwnerContact = isPreview && !useAgencyAllocationPreview && !isPersonalPreview;
+  const isPersonalPreview = isPreview && !useAgencyAllocationPreview && !isConsultantOrManager;
+  const showAgencyOwnerContact = isPreview && !useAgencyAllocationPreview && isConsultantOrManager;
   return {
     ad,
     error,

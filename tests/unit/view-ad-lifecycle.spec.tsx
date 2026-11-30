@@ -125,6 +125,27 @@ describe("view ad route and preview selection", () => {
     expect(current.ad?.id).toBe(14);
     expect(current.isPersonalPreview).toBe(false);
   });
+  it("hides agency owner contact for normal users even when owner fields exist", async () => {
+    mocks.role = "user";
+    mocks.preview.mockReturnValue({
+      data: {
+        id: 14,
+        publisher_type: "user",
+        owner_phone: "09123456789",
+        owner_name: "کاربر تست",
+        owner_contact_phone: "09123456789",
+      },
+    });
+    const current = await query();
+    expect(current.isPersonalPreview).toBe(true);
+    expect(current.showAgencyOwnerContact).toBe(false);
+  });
+  it("shows agency owner contact for consultant or agency manager during non-allocation preview", async () => {
+    mocks.role = "real_estate_consultant";
+    const current = await query();
+    expect(current.isPersonalPreview).toBe(false);
+    expect(current.showAgencyOwnerContact).toBe(true);
+  });
 });
 
 describe("view ad engagement and contact sheets", () => {

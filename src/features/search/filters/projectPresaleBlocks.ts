@@ -12,7 +12,7 @@ import { createRangeBlock } from "./fieldBlocks";
 export function getProjectPresaleBlocks(): FilterBlock[] {
   return [
     {
-      icon: "settings",
+      icon: "projectType",
       id: "projectType",
       kind: "single",
       options: projectTypeOptions,
@@ -28,7 +28,7 @@ export function getProjectPresaleBlocks(): FilterBlock[] {
       title: "سند",
     },
     {
-      icon: "settings",
+      icon: "construction",
       id: "projectStatus",
       kind: "single",
       options: projectStatusOptions,

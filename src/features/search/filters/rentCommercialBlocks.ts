@@ -71,7 +71,7 @@ export function getApprovedRentCommercialFilterBlocks(): FilterBlock[] {
       moreIcon: "down",
     },
     {
-      icon: "settings",
+      icon: "construction",
       id: "currentStatus",
       kind: "single",
       options: approvedBusinessCurrentStatusOptions,

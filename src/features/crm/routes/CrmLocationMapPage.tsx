@@ -1,6 +1,6 @@
 import "leaflet/dist/leaflet.css";
 import { useEffect, useRef, useState } from "react";
-import { MapContainer, TileLayer } from "react-leaflet";
+import { MapContainer } from "react-leaflet";
 import type { CrmRoutePageProps } from "../CrmLayout";
 import { searchMapTileConfig } from "../../search/searchMapData";
 import {
@@ -114,14 +114,15 @@ export function CrmLocationMapPage({ notify, refreshNonce }: CrmRoutePageProps) 
         />
 
         <section className="relative min-h-0 min-w-0 overflow-hidden bg-[#eef1f5]">
-          <MapContainer center={data.cityCenter} className="h-full w-full" scrollWheelZoom zoom={13}>
-            <TileLayer
-              attribution={searchMapTileConfig.attribution}
-              className={searchMapTileConfig.className}
-              maxZoom={searchMapTileConfig.maxZoom}
-              tms={searchMapTileConfig.isTms}
-              url={searchMapTileConfig.urlTemplate}
-            />
+          <MapContainer
+            attributionControl={false}
+            center={data.cityCenter}
+            className="h-full w-full"
+            maxZoom={searchMapTileConfig.maxZoom}
+            minZoom={searchMapTileConfig.minZoom}
+            scrollWheelZoom
+            zoom={13}
+          >
             <MapViewport center={data.cityCenter} points={data.allBoundaryPoints} />
             <MapResizeOnFullscreen fullscreen={isFullscreen} />
             <BoundaryDrawCollector

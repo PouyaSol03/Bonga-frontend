@@ -4,11 +4,11 @@ export function MapPreviewImages({ images, title }: { images: string[]; title: s
   const visibleImages = images.length > 0 ? images : [null];
 
   return (
-    <div className="flex h-[92px] w-full gap-3 overflow-hidden rounded-xl" dir="rtl">
+    <div className="flex h-[80px] w-full gap-3 overflow-hidden rounded-xl" dir="rtl">
       {visibleImages.map((src, index) => (
         <div
           key={src ? `${src}-${index}` : `no-image-${index}`}
-          className="bg-primary-container relative h-[92px] w-[140px] shrink-0 overflow-hidden rounded-xl"
+          className="bg-primary-container relative h-[80px] w-[120px] shrink-0 overflow-hidden rounded-xl"
         >
           <div className="text-outline absolute inset-0 grid place-items-center" aria-hidden="true">
             <LinearImage className="h-8 w-8" />

@@ -28,7 +28,7 @@ export function getApprovedProjectPartnershipFilterBlocks(): FilterBlock[] {
       title: "نوع مشارکت",
     },
     {
-      icon: "settings",
+      icon: "construction",
       id: "currentStatus",
       kind: "single",
       options: partnershipCurrentStatusOptions,
@@ -61,14 +61,14 @@ export function getApprovedProjectPresaleFilterBlocks(): FilterBlock[] {
     createRangeBlock("meterage", "متراژ", "area", "متر مربع", true),
     createRangeBlock("projectPrice", "قیمت متری", "money", "تومان"),
     {
-      icon: "building",
+      icon: "projectType",
       id: "projectType",
       kind: "single",
       options: projectTypeOptions,
       title: "نوع پروژه",
     },
     {
-      icon: "settings",
+      icon: "construction",
       id: "projectStatus",
       kind: "single",
       options: projectStatusOptions,

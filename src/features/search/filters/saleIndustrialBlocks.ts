@@ -68,7 +68,7 @@ export function getApprovedSaleIndustrialFilterBlocks(): FilterBlock[] {
       title: "دسترسی",
     },
     {
-      icon: "settings",
+      icon: "construction",
       id: "currentStatus",
       kind: "single",
       options: approvedBusinessCurrentStatusOptions,

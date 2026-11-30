@@ -215,6 +215,11 @@ function SearchMapListingSliderComponent({
     };
   }, []);
 
+  const selectedIndex =
+    selectedListingId != null
+      ? listings.findIndex((listing) => String(listing.id) === String(selectedListingId))
+      : -1;
+
   return (
     <section
       className={`absolute inset-x-0 bottom-3 z-[500] bg-transparent ${
@@ -225,7 +230,7 @@ function SearchMapListingSliderComponent({
     >
       <div
         ref={scrollRef}
-        className="flex h-[216px] cursor-grab touch-pan-x snap-x snap-mandatory scrollbar-none gap-3 overflow-x-auto overscroll-x-contain bg-transparent py-0 select-none [-ms-overflow-style:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
+        className="flex cursor-grab touch-pan-x snap-x snap-mandatory scrollbar-none gap-3 overflow-x-auto overflow-y-hidden overscroll-x-contain bg-transparent py-0 select-none [-ms-overflow-style:none] active:cursor-grabbing [&::-webkit-scrollbar]:hidden"
         style={{
           paddingInline: `max(8px, calc((100% - ${previewCardWidth}) / 2))`,
           scrollPaddingInline: `max(8px, calc((100% - ${previewCardWidth}) / 2))`,
@@ -236,19 +241,24 @@ function SearchMapListingSliderComponent({
         {...dragScrollHandlers}
         onClickCapture={handleClickCapture}
       >
-        {isLoading
-          ? Array.from({ length: 2 }).map((_, index) => (
-              <AdCardSkeleton key={index} className="mx-0 snap-center" variant="mapPreview" />
-            ))
-          : listings.map((listing) => (
-              <SearchMapPreviewCard
-                key={listing.id}
-                listing={listing}
-                isSelected={
-                  selectedListingId != null && String(listing.id) === String(selectedListingId)
-                }
-              />
-            ))}
+        {!isOpen
+          ? null
+          : isLoading
+            ? Array.from({ length: 2 }).map((_, index) => (
+                <AdCardSkeleton key={index} className="mx-0 snap-center" variant="mapPreview" />
+              ))
+            : listings.map((listing, index) => (
+                <SearchMapPreviewCard
+                  key={listing.id}
+                  listing={listing}
+                  isSelected={
+                    selectedListingId != null && String(listing.id) === String(selectedListingId)
+                  }
+                  shouldLoadImages={
+                    selectedIndex >= 0 ? Math.abs(index - selectedIndex) <= 1 : index <= 1
+                  }
+                />
+              ))}
       </div>
     </section>
   );

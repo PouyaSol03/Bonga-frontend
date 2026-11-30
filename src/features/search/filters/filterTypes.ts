@@ -19,7 +19,9 @@ export type IconName =
   | "typeBuilding"
   | "city02"
   | "houseDimensions"
-  | "star";
+  | "star"
+  | "construction"
+  | "projectType";
 
 export type RangeBlock = {
   id: string;

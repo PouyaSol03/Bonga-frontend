@@ -15,6 +15,7 @@ variables:
   VITE_API_BASE_URL_V2: "https://bonga.exirfirm.com/api/v2"
   VITE_WEBSOCKET_BASE_URL: "https://bonga.exirfirm.com"
   VITE_SITE_URL: "https://bonga.exirfirm.com"
+  VITE_NESHAN_API_KEY: "web.cb8e0adfd5784833b4fd1e791767450c"
   SEO_API_BASE_URL: "https://bonga.exirfirm.com/"
   SEO_SITE_URL: "https://bonga.exirfirm.com/"
 
@@ -103,6 +104,7 @@ build_image:
         --build-arg VITE_API_BASE_URL_V2="$VITE_API_BASE_URL_V2" \
         --build-arg VITE_WEBSOCKET_BASE_URL="$VITE_WEBSOCKET_BASE_URL" \
         --build-arg VITE_SITE_URL="$VITE_SITE_URL" \
+        --build-arg VITE_NESHAN_API_KEY="$VITE_NESHAN_API_KEY" \
         --build-arg SEO_API_BASE_URL="$SEO_API_BASE_URL" \
         --build-arg SEO_SITE_URL="$SEO_SITE_URL" \
         -t "$IMAGE_TAG" \

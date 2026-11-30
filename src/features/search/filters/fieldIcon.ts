@@ -38,9 +38,10 @@ export function getFieldIcon(key: string): IconName {
   )
     return "orientation";
   if (key === "age" || key === "buildingAge") return "year";
+  if (key === "projectType") return "projectType";
+  if (key === "projectStatus" || key === "currentStatus") return "construction";
   if (
     key === "density" ||
-    key === "projectType" ||
     key === "spaceType" ||
     key === "accommodationType" ||
     key === "industrialPropertyType"

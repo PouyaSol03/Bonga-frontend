@@ -23,7 +23,7 @@ function resolveClusterBadgeClass(count: number): string {
 
 function createClusterIcon(count: number): DivIcon {
   const sizeClass = resolveClusterBadgeClass(count);
-  const formattedCount = toPersianNumber(count);
+  const formattedCount = toPersianNumber(count.toLocaleString("en-US"));
 
   return new DivIcon({
     className: "search-map-marker-wrapper search-map-marker-wrapper--cluster",

@@ -60,7 +60,7 @@ export function getApprovedSaleOfficeFilterBlocks(): FilterBlock[] {
       moreIcon: "down",
     },
     {
-      icon: "settings",
+      icon: "construction",
       id: "currentStatus",
       kind: "single",
       options: approvedOfficeCurrentStatusOptions,

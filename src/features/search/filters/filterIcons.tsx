@@ -19,6 +19,8 @@ import LinearAgreement from "../../../shared/icons/LinearAgreement";
 import LinearArrowDown1 from "../../../shared/icons/LinearArrowDown1";
 import LinearArrowLeft1 from "../../../shared/icons/LinearArrowLeft1";
 import LinearCancelCircle from "../../../shared/icons/LinearCancelCircle";
+import LinearConstruction from "../../../shared/icons/LinearConstruction";
+import LinearProjectType from "../../../shared/icons/LinearProjectType";
 
 export function getIcon(icon: IconName) {
   switch (icon) {
@@ -42,6 +44,10 @@ export function getIcon(icon: IconName) {
       return <TemperatureIcon />;
     case "year":
       return <YearIcon />;
+    case "construction":
+      return <LinearConstruction className="h-5 w-5 shrink-0 text-[#494c52]" />;
+    case "projectType":
+      return <LinearProjectType className="h-5 w-5 shrink-0 text-[#494c52]" />;
     case "exchange":
       return <ExchangeIcon />;
     case "agreement":

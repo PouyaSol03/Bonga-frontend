@@ -36,7 +36,7 @@ export function ConsultantProfileHeader({
   const isInactive = !consultant.isActive || consultant.status === "pending";
 
   return (
-    <div className="bg-surface-container-lowest w-full px-4 pt-3 pb-4">
+    <div className="bg-surface w-full px-4 pt-3 pb-4">
       {isInactive && (
         <div className="mb-2 flex justify-end">
           <span className="bg-error/8 text-error inline-flex items-center rounded-lg px-3 py-1 text-xs font-medium">
@@ -67,20 +67,20 @@ export function ConsultantProfileHeader({
                 variant="body"
                 size="medium"
                 weight="regular"
-                className="text-outline"
+                className="text-on-surface-variant-low"
               >
                 {consultant.roleLabel || "مشاور"}
               </Typography>
               {consultant.phone ? (
                 <>
-                  <span className="bg-outline-var h-5 w-px" />
+                  <span className="bg-outline h-5 w-px" />
                   <Typography
                     as="span"
                     dir="ltr"
                     variant="body"
                     size="medium"
                     weight="regular"
-                    className="text-outline [direction:ltr]"
+                    className="text-on-surface-variant-low [direction:ltr]"
                   >
                     {formatPhoneNumber(consultant.phone)}
                   </Typography>
@@ -95,20 +95,20 @@ export function ConsultantProfileHeader({
             type="button"
             aria-label="گزینه‌های مشاور"
             onClick={() => setMenuOpen(!menuOpen)}
-            className="text-on-surface-var top-0 left-0 flex h-10 w-10 items-center justify-center rounded-full"
+            className="text-on-surface-variant top-0 left-0 flex h-10 w-10 items-center justify-center rounded-full"
           >
             <LinearMoreVertical className="h-6 w-6" />
           </button>
 
           {menuOpen && (
-            <div className="border-outline-var/40 bg-surface-container-lowest absolute top-11 left-0 z-30 min-w-[150px] rounded-xl border p-1.5 shadow-lg">
+            <div className="border-outline/40 bg-surface absolute top-11 left-0 z-30 min-w-[150px] rounded-xl border p-1.5 shadow-lg">
               <Link
                 to={`${consultantTeamPaths.edit}/${consultantId}`}
                 state={{ consultant }}
                 className="text-on-surface flex items-center gap-2 rounded-lg px-3 py-2 text-sm"
                 onClick={() => setMenuOpen(false)}
               >
-                <LinearEdit2 className="text-on-surface-var h-4 w-4" />
+                <LinearEdit2 className="text-on-surface-variant h-4 w-4" />
                 <span>ویرایش مشاور</span>
               </Link>
               <Link

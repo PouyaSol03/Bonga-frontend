@@ -43,7 +43,7 @@ export function RejectedByAgencyNotice({
         آژانس انتخابی درخواست واگذاری این آگهی را با دلیل زیر رد کرده است:
       </Typography>
 
-      <div className="bg-surface text-on-surface border-outline-var mt-2 rounded-lg border p-2.5 text-xs font-medium">
+      <div className="bg-surface text-on-surface border-outline mt-2 rounded-lg border p-2.5 text-xs font-medium">
         علت رد: {String(reason)}
       </div>
 
@@ -52,7 +52,7 @@ export function RejectedByAgencyNotice({
         variant="body"
         size="small"
         weight="regular"
-        className="text-on-surface-var m-0 mt-2 text-xs leading-5"
+        className="text-on-surface-variant m-0 mt-2 text-xs leading-5"
       >
         می‌توانید آگهی را به آژانس دیگری واگذار نمایید یا مستقیماً به عنوان آگهی شخصی منتشر کنید.
       </Typography>

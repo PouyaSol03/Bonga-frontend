@@ -61,7 +61,7 @@ export function DashboardPublishedAdsPieCard({
   };
 
   return (
-    <section className="bg-surface-container-lowest w-full p-4 [direction:rtl]">
+    <section className="bg-surface w-full p-4 [direction:rtl]">
       {/* Header */}
       <div className="flex items-center justify-between">
         <Typography
@@ -94,12 +94,12 @@ export function DashboardPublishedAdsPieCard({
           </button>
 
           {isDropdownOpen && (
-            <div className="border-outline-var bg-surface-container-lowest absolute top-full left-0 z-30 mt-1 min-w-[110px] rounded-lg border py-1 shadow-md">
+            <div className="border-outline bg-surface absolute top-full left-0 z-30 mt-1 min-w-[110px] rounded-lg border py-1 shadow-md">
               <button
                 className={`flex w-full cursor-pointer items-center justify-between border-none px-3 py-2 text-right text-xs transition ${
                   effectivePeriod === "month"
                     ? "text-primary bg-primary/5 font-bold"
-                    : "text-on-surface-var bg-transparent"
+                    : "text-on-surface-variant bg-transparent"
                 }`}
                 onClick={() => handleSelectPeriod("month")}
                 type="button"
@@ -111,7 +111,7 @@ export function DashboardPublishedAdsPieCard({
                 className={`flex w-full cursor-pointer items-center justify-between border-none px-3 py-2 text-right text-xs transition ${
                   effectivePeriod === "year"
                     ? "text-primary bg-primary/5 font-bold"
-                    : "text-on-surface-var bg-transparent"
+                    : "text-on-surface-variant bg-transparent"
                 }`}
                 onClick={() => handleSelectPeriod("year")}
                 type="button"
@@ -140,7 +140,7 @@ export function DashboardPublishedAdsPieCard({
           variant="label"
           size="small"
           weight="medium"
-          className="text-on-surface-var text-xs"
+          className="text-on-surface-variant text-xs"
         >
           آگهی ثبت شده
         </Typography>
@@ -198,7 +198,7 @@ export function DashboardPublishedAdsPieCard({
                       variant="label"
                       size="small"
                       weight="medium"
-                      className="text-on-surface-var text-[11px]"
+                      className="text-on-surface-variant text-[11px]"
                     >
                       {item.name}
                     </Typography>

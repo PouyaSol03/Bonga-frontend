@@ -53,7 +53,7 @@ export function AccountSupportChatPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden"
       variant="flush"
     >
       <TopBar
@@ -72,7 +72,7 @@ export function AccountSupportChatPage() {
         titleClassName="text-center text-base font-semibold leading-6"
       />
 
-      <main className="bg-surface-container-lowest flex min-h-0 flex-1 flex-col overflow-y-auto px-4 pt-4 pb-[88px]">
+      <main className="bg-surface flex min-h-0 flex-1 flex-col overflow-y-auto px-4 pt-4 pb-[88px]">
         <WelcomeCard />
 
         <section
@@ -84,7 +84,7 @@ export function AccountSupportChatPage() {
             variant="title"
             size="medium"
             weight="semibold"
-            className="text-on-surface-var m-0 text-right text-base leading-6 font-semibold"
+            className="text-on-surface-variant m-0 text-right text-base leading-6 font-semibold"
             id="recent-support-conversations"
           >
             گفتگوهای اخیر
@@ -96,7 +96,7 @@ export function AccountSupportChatPage() {
               variant="body"
               size="medium"
               weight="regular"
-              className="text-outline py-12 text-center text-sm"
+              className="text-on-surface-variant-low py-12 text-center text-sm"
             >
               در حال دریافت گفتگوها...
             </Typography>
@@ -112,7 +112,7 @@ export function AccountSupportChatPage() {
         </section>
       </main>
 
-      <div className="bg-surface-container-lowest pointer-events-none absolute inset-x-0 bottom-0 px-4 pt-3 pb-3">
+      <div className="bg-surface pointer-events-none absolute inset-x-0 bottom-0 px-4 pt-3 pb-3">
         <Link
           className="bg-primary text-on-primary focus-visible:ring-primary/20 pointer-events-auto flex h-10 w-full items-center justify-center rounded-lg px-4 text-sm leading-5 font-semibold no-underline outline-none focus-visible:ring-3 active:opacity-80"
           to={SUPPORT_NEW_CHAT_PATH}

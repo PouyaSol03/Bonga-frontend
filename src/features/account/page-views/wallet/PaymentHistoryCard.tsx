@@ -10,7 +10,7 @@ import {
 
 export function PaymentHistoryCard({ payment }: { payment: WalletPayment }) {
   return (
-    <article className="border-outline-var bg-surface-container-lowest flex flex-col gap-y-2 border-b p-4 text-right">
+    <article className="border-outline bg-surface flex flex-col gap-y-2 border-b p-4 text-right">
       <PaymentHistoryRow
         label="وضعیت"
         value={readPaymentStatus(payment)}
@@ -18,7 +18,7 @@ export function PaymentHistoryCard({ payment }: { payment: WalletPayment }) {
       />
 
       <PaymentHistoryRow
-        icon={<AdCardTomanIcon className="text-on-surface-var h-6 w-6" />}
+        icon={<AdCardTomanIcon className="text-on-surface-variant h-6 w-6" />}
         label="هزینه"
         value={formatMoney(payment.price ?? 0)}
       />

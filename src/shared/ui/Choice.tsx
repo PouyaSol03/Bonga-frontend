@@ -28,10 +28,10 @@ export function ChoiceIndicator({
         className={cn(
           "grid h-[18px] w-[18px] shrink-0 place-items-center rounded-full border transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] select-none active:scale-[0.94]",
           disabled
-            ? "border-outline-var bg-surface-container"
+            ? "border-outline bg-surface-container"
             : checked
               ? "border-primary bg-primary shadow-[0_0_0_2px_rgba(0,72,196,0.15)]"
-              : "border-outline bg-surface-container-lowest",
+              : "border-outline bg-surface",
           className,
         )}
         {...props}
@@ -66,7 +66,7 @@ export function ChoiceIndicator({
             : "border-outline/50 bg-surface-container text-transparent"
           : checked
             ? "border-primary bg-primary text-on-primary shadow-[0_0_0_2px_rgba(0,72,196,0.15)]"
-            : "border-outline bg-surface-container-lowest text-transparent",
+            : "border-outline bg-surface text-transparent",
         className,
       )}
       {...props}

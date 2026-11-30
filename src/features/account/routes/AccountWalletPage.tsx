@@ -40,7 +40,7 @@ export function AccountWalletPage() {
 
   return (
     <AccountPageShell title="کیف پول">
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-24">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-24">
         {isLoading ? <WalletPageSkeleton /> : null}
 
         {isError ? (
@@ -60,7 +60,7 @@ export function AccountWalletPage() {
                   variant="label"
                   size="small"
                   weight="medium"
-                  className="text-on-surface-var m-0 text-xs leading-5 font-medium"
+                  className="text-on-surface-variant m-0 text-xs leading-5 font-medium"
                 >
                   اعتبار قابل استفاده:
                 </Typography>
@@ -78,7 +78,7 @@ export function AccountWalletPage() {
               </div>
             </div>
 
-            <div className="border-outline-var -mx-3 mt-5 border-t" />
+            <div className="border-outline -mx-3 mt-5 border-t" />
 
             <div className="text-on-surface mt-5 flex items-center gap-2">
               <PlusIcon className="h-5 w-5" />
@@ -119,7 +119,7 @@ export function AccountWalletPage() {
                     variant="body"
                     size="small"
                     weight="regular"
-                    className="text-outline px-4 pt-1 text-xs"
+                    className="text-on-surface-variant-low px-4 pt-1 text-xs"
                   >
                     {formatBigNumber(Number(amount))} تومان
                   </Typography>
@@ -165,7 +165,7 @@ export function AccountWalletPage() {
             </div>
 
             <Link
-              className="border-outline-var bg-surface-container-lowest text-on-surface relative mt-8 flex w-full items-center justify-center gap-2 rounded-xl border p-4 px-4 text-sm leading-5 font-medium no-underline"
+              className="border-outline bg-surface text-on-surface relative mt-8 flex w-full items-center justify-center gap-2 rounded-xl border p-4 px-4 text-sm leading-5 font-medium no-underline"
               to="/account/wallet/history"
             >
               <img src="/icons/walletHistory.svg" alt="" />
@@ -178,13 +178,13 @@ export function AccountWalletPage() {
               >
                 تاریخچه پرداخت
               </Typography>
-              <ChevronLeftIcon className="text-on-surface-var h-4 w-4" />
+              <ChevronLeftIcon className="text-on-surface-variant h-4 w-4" />
             </Link>
           </section>
         ) : null}
       </main>
 
-      <div className="bg-surface-container-lowest absolute inset-x-0 bottom-0 px-3 pt-3 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgba(26,26,26,0.08)]">
+      <div className="bg-surface absolute inset-x-0 bottom-0 px-3 pt-3 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgba(26,26,26,0.08)]">
         <Button
           disabled={!canCharge || chargeWalletMutation.isPending}
           fullWidth

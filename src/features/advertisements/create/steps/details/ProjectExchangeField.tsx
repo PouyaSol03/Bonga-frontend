@@ -15,7 +15,7 @@ export function ProjectExchangeField({ values, errors, setField, onOpenExchange 
   const hasError = Boolean(errors.exchangeTargets);
 
   return (
-    <div className="border-outline-var rounded-[14px] border p-4">
+    <div className="border-outline rounded-[14px] border p-4">
       <div
         className={`flex items-center justify-between text-base leading-6 font-medium [direction:rtl] ${
           hasItems || hasError ? "mb-3" : ""

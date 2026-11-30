@@ -34,7 +34,7 @@ export function AdCardImage({
     <div
       className={`ad-card__image bg-primary-container relative aspect-[328/219.3] shrink-0 overflow-hidden rounded-2xl bg-cover bg-center ${ad.imageClassName} ${className}`}
     >
-      <div className="text-outline absolute inset-0 grid place-items-center" aria-hidden="true">
+      <div className="text-on-surface-variant-low absolute inset-0 grid place-items-center" aria-hidden="true">
         <LinearImage className="h-12 w-12" />
       </div>
       {ad.imageUrl ? (
@@ -93,7 +93,7 @@ export function AdCardImage({
             event.stopPropagation();
             onDeleteIncomplete(event);
           }}
-          className="bg-on-primary text-on-surface-var absolute bottom-2 left-2 z-2 inline-flex h-10 w-10 items-center justify-center rounded-lg transition-colors"
+          className="bg-on-primary text-on-surface-variant absolute bottom-2 left-2 z-2 inline-flex h-10 w-10 items-center justify-center rounded-lg transition-colors"
         >
           <LinearDelete className="h-6 w-6" />
         </button>

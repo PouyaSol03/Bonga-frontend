@@ -46,7 +46,7 @@ export const ChatSearchHeader = memo(function ChatSearchHeader({
         <input
           aria-label="جستجو در گفتگوها"
           autoFocus
-          className="text-on-surface caret-primary placeholder:text-outline h-10 w-full appearance-none border-0 bg-transparent p-0 text-right text-base leading-6 font-medium outline-none"
+          className="text-on-surface caret-primary placeholder:text-on-surface-variant-low h-10 w-full appearance-none border-0 bg-transparent p-0 text-right text-base leading-6 font-medium outline-none"
           inputMode="search"
           onChange={(event) => onQueryChange(event.target.value)}
           placeholder="جستجو"

@@ -50,7 +50,7 @@ export function DashboardUrgentActionsCard({
   const actionItems = Array.isArray(items) ? items : [];
 
   return (
-    <section className="bg-surface-container-lowest w-full rounded-[16px] p-4 shadow-sm [direction:rtl]">
+    <section className="bg-surface w-full rounded-[16px] p-4 shadow-sm [direction:rtl]">
       {/* Header */}
       <div className="mb-3 flex items-center justify-between">
         <Typography
@@ -98,7 +98,7 @@ export function DashboardUrgentActionsCard({
             variant="body"
             size="small"
             weight="regular"
-            className="text-on-surface-var mt-0.5"
+            className="text-on-surface-variant mt-0.5"
           >
             همه موارد تحت کنترل است
           </Typography>
@@ -152,14 +152,14 @@ export function DashboardUrgentActionsCard({
                       variant="body"
                       size="small"
                       weight="regular"
-                      className="text-on-surface-var"
+                      className="text-on-surface-variant"
                     >
                       {item.description}
                     </Typography>
                   </div>
                 </div>
 
-                <LinearArrowLeft1 className="text-on-surface-var h-4 w-4" />
+                <LinearArrowLeft1 className="text-on-surface-variant h-4 w-4" />
               </Link>
             );
           })}

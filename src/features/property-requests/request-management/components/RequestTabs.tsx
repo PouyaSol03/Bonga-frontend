@@ -25,7 +25,7 @@ export function RequestTabs({
   return (
     <section className={variant === "account" ? "px-4 py-2" : "bg-surface-container px-4 py-4"}>
       <div
-        className={`border-outline bg-surface-container-lowest relative grid overflow-hidden border [direction:rtl] ${
+        className={`border-outline bg-surface relative grid overflow-hidden border [direction:rtl] ${
           variant === "account"
             ? "h-10 rounded-xl"
             : "h-10 rounded-xl shadow-[0_1px_2px_rgba(0,0,0,0.18)]"
@@ -48,7 +48,7 @@ export function RequestTabs({
               aria-current={isActive ? "page" : undefined}
               className={`focus-visible:outline-primary/40 relative inline-flex min-w-0 items-center justify-center px-2 leading-5 transition-colors duration-200 focus-visible:z-10 focus-visible:outline-3 focus-visible:outline-offset-[-3px] ${
                 variant === "account" ? "text-sm font-medium" : "text-base font-semibold"
-              } ${isActive ? "text-primary font-semibold" : "text-on-surface-var"}`}
+              } ${isActive ? "text-primary font-semibold" : "text-on-surface-variant"}`}
               key={tab.id}
               onClick={() => onChange(tab.id)}
               type="button"

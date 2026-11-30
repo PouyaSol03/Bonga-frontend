@@ -107,7 +107,7 @@ export function DetailSection({
   title: string;
 }) {
   return (
-    <section className="border-surface-container bg-surface-container-lowest border-t-8 px-4 py-4">
+    <section className="border-surface-container bg-surface border-t-8 px-4 py-4">
       <div className="flex h-6 items-center justify-end [direction:ltr]">
         <Typography
           as="h2"
@@ -115,7 +115,7 @@ export function DetailSection({
           size="medium"
           weight="semibold"
           className={`m-0 text-right text-lg leading-6 font-semibold ${
-            mutedTitle ? "text-outline" : "text-on-surface"
+            mutedTitle ? "text-on-surface-variant-low" : "text-on-surface"
           }`}
         >
           {title}
@@ -171,7 +171,7 @@ export function AccommodationRatingBanner({
         {[1, 2, 3, 4, 5].map((star) => (
           <LinearStar
             aria-hidden="true"
-            className={`h-5 w-5 ${star <= normalizedCount ? "text-warning" : "text-outline-var"}`}
+            className={`h-5 w-5 ${star <= normalizedCount ? "text-warning" : "text-outline"}`}
             innerColor={star <= normalizedCount ? "currentColor" : "transparent"}
             key={star}
           />
@@ -273,7 +273,7 @@ export function PropertyGrid({
             className={`flex min-w-0 items-start gap-2 ${item.fullWidth ? "col-span-2" : ""}`}
             key={`${item.icon}-${item.label}-${item.value}`}
           >
-            <DetailItemIcon className="text-on-surface-var h-6 w-6 shrink-0" item={item} />
+            <DetailItemIcon className="text-on-surface-variant h-6 w-6 shrink-0" item={item} />
             <div className="min-w-0 text-right">
               <div className="flex flex-wrap items-center justify-start gap-1 [direction:rtl]">
                 {starCount !== null ? (
@@ -284,7 +284,7 @@ export function PropertyGrid({
                     {[1, 2, 3, 4, 5].map((star) => (
                       <LinearStar
                         aria-hidden="true"
-                        className={`h-4 w-4 ${star <= starCount ? "text-warning" : "text-outline-var"}`}
+                        className={`h-4 w-4 ${star <= starCount ? "text-warning" : "text-outline"}`}
                         innerColor={star <= starCount ? "currentColor" : "transparent"}
                         key={star}
                       />
@@ -299,7 +299,7 @@ export function PropertyGrid({
                     variant="label"
                     size="small"
                     weight="medium"
-                    className="text-outline"
+                    className="text-on-surface-variant-low"
                   >
                     {item.inlineNote}
                   </Typography>
@@ -317,7 +317,7 @@ export function PropertyGrid({
                 ) : null}
               </div>
               {withLabels ? (
-                <Typography variant="label" size="small" weight="medium" className="text-outline">
+                <Typography variant="label" size="small" weight="medium" className="text-on-surface-variant-low">
                   {item.label}
                 </Typography>
               ) : null}

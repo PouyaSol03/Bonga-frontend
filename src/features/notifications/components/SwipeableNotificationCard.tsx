@@ -78,7 +78,7 @@ export function SwipeableNotificationCard({
 
   return (
     <div
-      className={`border-outline-var bg-error-container/30 relative w-full max-w-full overflow-hidden border-b [contain:paint] ${
+      className={`border-outline bg-error-container/30 relative w-full max-w-full overflow-hidden border-b [contain:paint] ${
         isDeleting ? "opacity-60" : ""
       }`}
       style={{ touchAction: "pan-y" }}
@@ -106,9 +106,9 @@ export function SwipeableNotificationCard({
       <article
         className={`relative z-10 flex w-full max-w-full touch-pan-y flex-col overflow-hidden px-4 py-4 text-right will-change-transform select-none ${
           isAgencyConsultantRequest
-            ? "bg-surface-container-lowest h-[120px] gap-y-2"
+            ? "bg-surface h-[120px] gap-y-2"
             : `h-full gap-y-4 ${
-                isUnread ? "bg-surface-container-low" : "bg-surface-container-lowest"
+                isUnread ? "bg-surface-variant" : "bg-surface"
               }`
         } ${isDragging ? "" : "transition-transform duration-200 ease-out"}`}
         style={{ transform: `translateX(${dragOffset}px)` }}

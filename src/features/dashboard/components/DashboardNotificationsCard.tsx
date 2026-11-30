@@ -18,7 +18,7 @@ export function DashboardNotificationsCard({
   const notificationList = Array.isArray(items) ? items : [];
 
   return (
-    <section className="bg-surface-container-lowest w-full rounded-[16px] p-4 shadow-sm [direction:rtl]">
+    <section className="bg-surface w-full rounded-[16px] p-4 shadow-sm [direction:rtl]">
       {/* Header */}
       <div className="mb-3 flex items-center justify-between">
         <Typography
@@ -71,7 +71,7 @@ export function DashboardNotificationsCard({
             );
           })
         ) : (
-          <div className="text-outline text-body-sm py-6 text-center">اعلانی وجود ندارد</div>
+          <div className="text-on-surface-variant-low text-body-sm py-6 text-center">اعلانی وجود ندارد</div>
         )}
       </div>
     </section>

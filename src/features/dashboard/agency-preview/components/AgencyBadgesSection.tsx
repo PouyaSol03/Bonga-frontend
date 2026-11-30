@@ -19,7 +19,7 @@ interface AgencyBadgesSectionProps {
 
 export function AgencyBadgesSection({ badges, onBadgeClick }: AgencyBadgesSectionProps) {
   return (
-    <section className="bg-surface-container-lowest px-4 py-4">
+    <section className="bg-surface px-4 py-4">
       <Typography
         as="h3"
         variant="title"
@@ -42,7 +42,7 @@ export function AgencyBadgesSection({ badges, onBadgeClick }: AgencyBadgesSectio
                 key={b.slug ?? idx}
                 onClick={() => onBadgeClick?.(b)}
                 type="button"
-                className={`border-outline-var bg-surface-container-lowest flex flex-col items-center rounded-xl border p-3 text-center transition active:scale-[0.98] ${
+                className={`border-outline bg-surface flex flex-col items-center rounded-xl border p-3 text-center transition active:scale-[0.98] ${
                   !b.earned ? "opacity-60 grayscale" : ""
                 }`}
               >
@@ -65,7 +65,7 @@ export function AgencyBadgesSection({ badges, onBadgeClick }: AgencyBadgesSectio
                 <div className="mt-1 flex h-3 items-center justify-center [direction:ltr]">
                   {[0, 1, 2].map((star) => (
                     <LinearStar
-                      className={`h-2.5 w-2.5 ${(b.level ?? 0) > star ? "text-warning" : "text-outline"}`}
+                      className={`h-2.5 w-2.5 ${(b.level ?? 0) > star ? "text-warning" : "text-on-surface-variant-low"}`}
                       innerColor="currentColor"
                       key={star}
                     />
@@ -87,7 +87,7 @@ export function AgencyBadgesSection({ badges, onBadgeClick }: AgencyBadgesSectio
           variant="body"
           size="small"
           weight="regular"
-          className="text-outline m-0 mt-4 text-center"
+          className="text-on-surface-variant-low m-0 mt-4 text-center"
         >
           اطلاعات نشان‌ها از سرور دریافت نشده است.
         </Typography>

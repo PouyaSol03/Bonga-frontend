@@ -14,7 +14,7 @@ interface TopAgenciesPanelProps {
 
 export function TopAgenciesPanel({ agencies, isLoading }: TopAgenciesPanelProps) {
   return (
-    <section className="bg-surface-container-lowest rounded-2xl p-4" aria-label="۱۰ آژانس برتر">
+    <section className="bg-surface rounded-2xl p-4" aria-label="۱۰ آژانس برتر">
       <Typography
         as="h2"
         variant="title"
@@ -26,7 +26,7 @@ export function TopAgenciesPanel({ agencies, isLoading }: TopAgenciesPanelProps)
       </Typography>
 
       <div className="mt-4">
-        <div className="text-outline grid h-7 grid-cols-[56px_1fr] items-center px-2 text-sm leading-5 font-normal [direction:ltr]">
+        <div className="text-on-surface-variant-low grid h-7 grid-cols-[56px_1fr] items-center px-2 text-sm leading-5 font-normal [direction:ltr]">
           <Typography
             as="span"
             variant="body"
@@ -47,7 +47,7 @@ export function TopAgenciesPanel({ agencies, isLoading }: TopAgenciesPanelProps)
           </Typography>
         </div>
 
-        <div className="bg-outline-var h-px" aria-hidden="true" />
+        <div className="bg-outline h-px" aria-hidden="true" />
 
         {isLoading ? (
           <div className="animate-pulse space-y-2 py-2">
@@ -78,7 +78,7 @@ export function TopAgenciesPanel({ agencies, isLoading }: TopAgenciesPanelProps)
                 variant="label"
                 size="medium"
                 weight="semibold"
-                className="text-on-surface-var text-right font-semibold [direction:rtl]"
+                className="text-on-surface-variant text-right font-semibold [direction:rtl]"
               >
                 {formatOptionalNumber(agency.rank)}. {agency.name}
               </Typography>
@@ -92,7 +92,7 @@ export function TopAgenciesPanel({ agencies, isLoading }: TopAgenciesPanelProps)
             variant="body"
             size="small"
             weight="regular"
-            className="text-outline m-0 mx-auto w-full py-6 text-center"
+            className="text-on-surface-variant-low m-0 mx-auto w-full py-6 text-center"
           >
             اطلاعات آژانس‌های برتر از سرور دریافت نشده است.
           </Typography>

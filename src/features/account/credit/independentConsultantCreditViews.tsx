@@ -150,14 +150,14 @@ export function IndependentConsultantCreditPage({ view }: { view: CreditView }) 
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <CreditTopBar />
       <CreditTabs activeTab={isPackages ? "packages" : "panel"} />
 
       <main
-        className={`bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pb-4 ${
+        className={`bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pb-4 ${
           isConsultant ? "pt-4" : ""
         }`}
       >
@@ -237,13 +237,13 @@ function CreditTabs({ activeTab }: { activeTab: "packages" | "panel" }) {
   if (isConsultant) return null;
 
   return (
-    <nav className="bg-surface-container-lowest shrink-0 px-4 py-4" aria-label="نوع افزایش اعتبار">
+    <nav className="bg-surface shrink-0 px-4 py-4" aria-label="نوع افزایش اعتبار">
       <div className="border-primary flex h-11 overflow-hidden rounded-xl border [direction:ltr]">
         <Link
           className={`flex flex-1 items-center justify-center text-base leading-6 font-medium [direction:rtl] ${
             activeTab === "panel"
               ? "bg-primary-container text-primary font-semibold"
-              : "bg-surface-container-lowest text-on-surface-var"
+              : "bg-surface text-on-surface-variant"
           }`}
           to="/account/credit/panel"
         >
@@ -253,7 +253,7 @@ function CreditTabs({ activeTab }: { activeTab: "packages" | "panel" }) {
           className={`border-primary flex flex-1 items-center justify-center border-l text-base leading-6 font-medium [direction:rtl] ${
             activeTab === "packages"
               ? "bg-primary-container text-primary font-semibold"
-              : "bg-surface-container-lowest text-on-surface-var"
+              : "bg-surface text-on-surface-variant"
           }`}
           to="/account/credit/packages"
         >
@@ -277,8 +277,8 @@ function CreditPlanCard({
 }) {
   return (
     <article
-      className={`bg-surface-container-lowest rounded-2xl border p-4 ${
-        plan.selected ? "border-primary" : "border-outline-var"
+      className={`bg-surface rounded-2xl border p-4 ${
+        plan.selected ? "border-primary" : "border-outline"
       }`}
     >
       {isPackage ? (
@@ -326,7 +326,7 @@ function PackageCardContent({ plan }: { plan: CreditPlan }) {
       <div className="h-[108px]">
         <CreditPrice plan={plan} />
       </div>
-      <div className="border-outline-var my-4 h-px border-t border-dashed" />
+      <div className="border-outline my-4 h-px border-t border-dashed" />
       <ul className="space-y-4">
         {(plan.benefits ?? []).map((benefit) => (
           <li className="flex h-6 items-center gap-2 text-base leading-6 font-medium" key={benefit}>
@@ -362,7 +362,7 @@ function CreditPrice({ plan }: { plan: CreditPlan }) {
             variant="body"
             size="small"
             weight="regular"
-            className="border-error bg-surface-container-lowest text-error mb-1 rounded-lg border px-2 py-1 text-xs leading-4 font-normal"
+            className="border-error bg-surface text-error mb-1 rounded-lg border px-2 py-1 text-xs leading-4 font-normal"
           >
             {formatCreditNumber(plan.discountPercent)}٪ تخفیف
           </Typography>
@@ -375,7 +375,7 @@ function CreditPrice({ plan }: { plan: CreditPlan }) {
             variant="body"
             size="large"
             weight="medium"
-            className="text-outline m-0 text-base leading-6 font-semibold line-through"
+            className="text-on-surface-variant-low m-0 text-base leading-6 font-semibold line-through"
           >
             {plan.originalPrice}
           </Typography>
@@ -431,7 +431,7 @@ function CreditPlansSkeleton({ count }: { count: number }) {
     <div className="space-y-4" aria-label="در حال دریافت بسته‌های اعتبار" role="status">
       {Array.from({ length: count }, (_, index) => (
         <div
-          className="border-outline-var bg-surface-container h-[204px] animate-pulse rounded-2xl border"
+          className="border-outline bg-surface-container h-[204px] animate-pulse rounded-2xl border"
           key={index}
         />
       ))}
@@ -449,8 +449,8 @@ function CreditPlansStatus({
   onAction?: () => void;
 }) {
   return (
-    <div className="border-outline-var mx-auto w-full rounded-2xl border border-dashed px-4 py-10 text-center">
-      <Typography as="p" variant="body" size="medium" weight="regular" className="text-outline m-0">
+    <div className="border-outline mx-auto w-full rounded-2xl border border-dashed px-4 py-10 text-center">
+      <Typography as="p" variant="body" size="medium" weight="regular" className="text-on-surface-variant-low m-0">
         {message}
       </Typography>
       {actionLabel && onAction ? (

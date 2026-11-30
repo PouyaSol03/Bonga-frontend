@@ -54,7 +54,7 @@ export function UpgradeOption({
       aria-disabled={!optionEnabled}
       aria-pressed={checked}
       disabled={!optionEnabled}
-      className={`bg-surface-container-lowest block w-full border-0 py-4 text-inherit ${
+      className={`bg-surface block w-full border-0 py-4 text-inherit ${
         optionEnabled ? "cursor-pointer" : "cursor-not-allowed"
       }`}
       key={option.id}
@@ -73,7 +73,7 @@ export function UpgradeOption({
             size="medium"
             weight="semibold"
             className={`m-0 flex items-center justify-start gap-2 ${
-              optionEnabled || isCreditMethod ? "text-on-surface" : "text-outline"
+              optionEnabled || isCreditMethod ? "text-on-surface" : "text-on-surface-variant-low"
             }`}
           >
             <ChoiceIndicator
@@ -90,7 +90,7 @@ export function UpgradeOption({
             size="large"
             weight="semibold"
             className={`m-0 flex shrink-0 items-center gap-1 ${
-              optionEnabled || isCreditMethod ? "text-on-surface" : "text-outline"
+              optionEnabled || isCreditMethod ? "text-on-surface" : "text-on-surface-variant-low"
             }`}
           >
             {isCreditMethod ? (
@@ -112,7 +112,7 @@ export function UpgradeOption({
           size="large"
           weight="regular"
           className={`m-0 text-right ${
-            optionEnabled || isCreditMethod ? "text-on-surface-var" : "text-outline"
+            optionEnabled || isCreditMethod ? "text-on-surface-variant" : "text-on-surface-variant-low"
           }`}
         >
           {getUpgradeDescription(option.id, checkoutItem)}

@@ -66,7 +66,7 @@ export function ConsultantAdsPropertyTypeSheet({
           weight="medium"
           className="text-primary flex items-center gap-1"
         >
-          <LinearArrowLeft1 className="text-on-surface-var h-5 w-5" />
+          <LinearArrowLeft1 className="text-on-surface-variant h-5 w-5" />
           {propertyTypes.length > 0 ? (
             <Typography
               as="span"
@@ -117,7 +117,7 @@ export function ConsultantAdsPropertyTypeSheet({
                 variant="label"
                 size="medium"
                 weight="medium"
-                className="text-outline mb-2"
+                className="text-on-surface-variant-low mb-2"
               >
                 {group.title}
               </Typography>
@@ -136,7 +136,7 @@ export function ConsultantAdsPropertyTypeSheet({
           ))}
         </div>
 
-        <footer className="bg-surface-container-lowest shrink-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-6px_16px_rgba(26,26,26,0.06)]">
+        <footer className="bg-surface shrink-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-6px_16px_rgba(26,26,26,0.06)]">
           <Button
             variant="primary"
             size="x-medium"

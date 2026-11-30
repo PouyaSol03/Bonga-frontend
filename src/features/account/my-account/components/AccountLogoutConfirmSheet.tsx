@@ -24,7 +24,7 @@ export function AccountLogoutConfirmSheet({
       ariaLabel="خروج از حساب"
       className="rounded-t-[16px]"
       contentClassName="px-4 pt-[18px] pb-6"
-      handleClassName="h-1 w-10 rounded-full bg-outline-var"
+      handleClassName="h-1 w-10 rounded-full bg-outline"
       heightClassName=""
       isOpen={isOpen}
       onClose={handleClose}
@@ -46,7 +46,7 @@ export function AccountLogoutConfirmSheet({
       <div className="mt-3 grid grid-cols-2 gap-3 [direction:ltr]">
         <Button
           unstyled
-          className="border-primary bg-surface-container-lowest text-primary inline-flex items-center justify-center rounded-lg border px-4 py-2.5 text-xs leading-4 font-semibold disabled:opacity-60"
+          className="border-primary bg-surface text-primary inline-flex items-center justify-center rounded-lg border px-4 py-2.5 text-xs leading-4 font-semibold disabled:opacity-60"
           disabled={isPending}
           onClick={onConfirm}
           type="button"
@@ -55,7 +55,7 @@ export function AccountLogoutConfirmSheet({
         </Button>
         <Button
           unstyled
-          className="border-primary bg-surface-container-lowest text-primary inline-flex items-center justify-center rounded-lg border px-4 py-2.5 text-xs leading-4 font-semibold disabled:opacity-60"
+          className="border-primary bg-surface text-primary inline-flex items-center justify-center rounded-lg border px-4 py-2.5 text-xs leading-4 font-semibold disabled:opacity-60"
           disabled={isPending}
           onClick={handleClose}
           type="button"

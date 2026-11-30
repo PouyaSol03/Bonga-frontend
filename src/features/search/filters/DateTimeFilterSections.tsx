@@ -60,12 +60,12 @@ export function DateFilterSection({
       >
         <Button
           unstyled
-          className="border-outline-var bg-surface-container-lowest text-on-surface flex h-12 w-full items-center justify-between rounded-xl border px-4 text-right text-sm"
+          className="border-outline bg-surface text-on-surface flex h-12 w-full items-center justify-between rounded-xl border px-4 text-right text-sm"
           onClick={() => setIsOpen(true)}
           type="button"
         >
           <span>{value || "انتخاب تاریخ"}</span>
-          <LinearArrowDown1 aria-hidden="true" className="text-on-surface-var h-5 w-5" />
+          <LinearArrowDown1 aria-hidden="true" className="text-on-surface-variant h-5 w-5" />
         </Button>
       </FilterSection>
       <JalaliDatePickerSheet

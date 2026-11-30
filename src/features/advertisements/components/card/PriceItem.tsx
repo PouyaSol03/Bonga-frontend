@@ -16,7 +16,7 @@ export function PriceItem({ label, price }: { label: string; price: string }) {
           variant="label"
           size="medium"
           weight="medium"
-          className="text-outline text-sm leading-5 font-medium"
+          className="text-on-surface-variant-low text-sm leading-5 font-medium"
         >
           {label}
         </Typography>

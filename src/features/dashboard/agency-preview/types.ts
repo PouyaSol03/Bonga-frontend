@@ -17,7 +17,7 @@ export const agencyPreviewPath = "/account/dashboard/agency/preview";
 export const consultantAvatarClasses = [
   "from-warning-container to-warning/50",
   "from-tertiary-container to-tertiary/50",
-  "from-surface-container-high to-surface-container-highest",
+  "from-surface-container-high to-surface-container-high",
   "from-primary-container to-primary/40",
 ];
 

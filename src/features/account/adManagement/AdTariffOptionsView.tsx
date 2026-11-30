@@ -137,7 +137,7 @@ export function AdTariffOptionsList({
   onToggle: (id: AdTariffOptionId) => void;
 }) {
   return (
-    <div className="divide-outline-var bg-surface-container-lowest divide-y">
+    <div className="divide-outline bg-surface divide-y">
       {options.map((option) => (
         <AdTariffOptionRow
           checked={selectedIds.includes(option.id)}
@@ -160,14 +160,14 @@ function AdTariffOptionRow({
   option: AdTariffOption;
 }) {
   const isDisabled = Boolean(option.disabled);
-  const rowClassName = checked ? "bg-primary-container/20" : "bg-surface-container-lowest";
-  const priceClassName = isDisabled ? "text-outline/60" : "text-on-surface";
+  const rowClassName = checked ? "bg-primary-container/20" : "bg-surface";
+  const priceClassName = isDisabled ? "text-on-surface-variant-low/60" : "text-on-surface";
   const titleClassName = isDisabled
-    ? "text-outline/60"
+    ? "text-on-surface-variant-low/60"
     : checked
       ? "text-on-surface"
-      : "text-on-surface-var";
-  const descriptionClassName = isDisabled ? "text-outline/60" : "text-on-surface-var";
+      : "text-on-surface-variant";
+  const descriptionClassName = isDisabled ? "text-on-surface-variant-low/60" : "text-on-surface-variant";
 
   return (
     <Button
@@ -254,11 +254,11 @@ function SelectionBox({ checked, disabled = false }: { checked: boolean; disable
       className={`grid h-5 w-5 shrink-0 place-items-center rounded-[4px] ${
         checked
           ? disabled
-            ? "bg-outline/60 text-surface-container-lowest"
+            ? "bg-outline/60 text-surface"
             : "bg-primary text-on-primary"
           : disabled
-            ? "border-outline/40 bg-surface-container-lowest border text-transparent"
-            : "border-outline bg-surface-container-lowest border text-transparent"
+            ? "border-outline/40 bg-surface border text-transparent"
+            : "border-outline bg-surface border text-transparent"
       }`}
     >
       <svg className="h-4 w-4" fill="none" viewBox="0 0 16 16">

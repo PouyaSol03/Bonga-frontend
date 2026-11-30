@@ -84,7 +84,7 @@ export function BottomSheet({
   children,
   className = "",
   contentClassName = "",
-  handleClassName = "h-1 w-[56px] rounded-full bg-outline-var",
+  handleClassName = "h-1 w-[56px] rounded-full bg-outline",
   headerClassName = "",
   headerButtonAriaLabel = "بازگشت",
   headerButtonIcon,
@@ -143,7 +143,7 @@ export function BottomSheet({
             animate={{ y: 0 }}
             aria-label={ariaLabel}
             aria-modal="true"
-            className={`bg-surface-container-lowest relative z-10 flex w-full max-w-[500px] flex-col overflow-hidden rounded-t-[20px] ${resolvedPanelPaddingClassName} ${resolvedHeightClassName} ${className}`}
+            className={`bg-surface relative z-10 flex w-full max-w-[500px] flex-col overflow-hidden rounded-t-[20px] ${resolvedPanelPaddingClassName} ${resolvedHeightClassName} ${className}`}
             style={{
               maxHeight:
                 maxHeight ??
@@ -189,18 +189,18 @@ export function BottomSheet({
                   {showBackButton ? (
                     <IconButton
                       aria-label={headerButtonAriaLabel}
-                      className="text-on-surface-var"
+                      className="text-on-surface-variant"
                       onClick={onBack ?? onClose}
                       size="dense"
                     >
                       {headerButtonIcon ?? (
-                        <LinearArrowRight2 className="text-on-surface-var h-6 w-6" />
+                        <LinearArrowRight2 className="text-on-surface-variant h-6 w-6" />
                       )}
                     </IconButton>
                   ) : null}
 
                   {titleIcon ? (
-                    <span className="text-on-surface-var flex h-6 w-6 shrink-0 items-center justify-center">
+                    <span className="text-on-surface-variant flex h-6 w-6 shrink-0 items-center justify-center">
                       {titleIcon}
                     </span>
                   ) : null}
@@ -230,7 +230,7 @@ export function BottomSheet({
 
                 {showHeaderDivider ? (
                   <div className="shrink-0 px-4 pt-3">
-                    <div className="bg-outline-var h-px" />
+                    <div className="bg-outline h-px" />
                   </div>
                 ) : null}
               </>
@@ -279,7 +279,7 @@ export function BottomSheetActionList<TItem extends BottomSheetAction>({
               selected={isSelected}
               tabIndex={isOpen && isInteractive ? 0 : -1}
               title={item.title}
-              leading={Icon ? <Icon className="text-on-surface-var h-6 w-6 shrink-0" /> : undefined}
+              leading={Icon ? <Icon className="text-on-surface-variant h-6 w-6 shrink-0" /> : undefined}
               trailing={
                 showCheckIcon && isSelected ? (
                   <LinearTick aria-hidden="true" className="text-primary h-5 w-5" />
@@ -289,7 +289,7 @@ export function BottomSheetActionList<TItem extends BottomSheetAction>({
 
             {showDividers && index < items.length - 1 ? (
               <div className="px-4 py-2">
-                <div className="bg-outline-var h-px" />
+                <div className="bg-outline h-px" />
               </div>
             ) : null}
           </div>

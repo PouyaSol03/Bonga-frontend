@@ -26,7 +26,7 @@ export function PublisherAvatar({
 
   return (
     <div
-      className={`grid ${sizeClass} bg-surface-container text-outline shrink-0 place-items-center ${radiusClass}`}
+      className={`grid ${sizeClass} bg-surface-container text-on-surface-variant-low shrink-0 place-items-center ${radiusClass}`}
     >
       {publisher.type === "agency" ? (
         <LinearBuilding2 className="h-6 w-6" />

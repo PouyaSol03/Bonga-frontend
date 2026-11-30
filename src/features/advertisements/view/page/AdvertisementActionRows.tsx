@@ -19,17 +19,17 @@ export function AdvertisementActionRows({ad,details,isPreview,hideRestrictedActi
       : actionRows;
 return (<>
       {visibleRows.length > 0 ? (
-        <section className="border-surface-container bg-surface-container-lowest border-t-8">
+        <section className="border-surface-container bg-surface border-t-8">
           {visibleRows.map((row) => (
             <Button
               unstyled
-              className="border-surface-container last:border-surface-container-lowest focus-visible:outline-inset focus-visible:outline-primary/40 flex w-full items-center justify-between border-b-8 p-4 text-right last:border-b-[16px] focus-visible:outline-3"
+              className="border-surface-container last:border-surface focus-visible:outline-inset focus-visible:outline-primary/40 flex w-full items-center justify-between border-b-8 p-4 text-right last:border-b-[16px] focus-visible:outline-3"
               key={row.label}
               onClick={() => onRowAction(row.label)}
               type="button"
             >
               <div className="flex min-w-0 items-center gap-2">
-                <ViewAdIcon className="text-outline" name={row.icon} />
+                <ViewAdIcon className="text-on-surface-variant-low" name={row.icon} />
                 <Typography
                   as="span"
                   variant="label"
@@ -40,7 +40,7 @@ return (<>
                   {row.label}
                 </Typography>
               </div>
-              <ViewAdIcon className="text-on-surface-var" name="arrowLeft" />
+              <ViewAdIcon className="text-on-surface-variant" name="arrowLeft" />
             </Button>
           ))}
         </section>

@@ -89,7 +89,7 @@ const PERFORMANCE_FUNNEL_STAGES: FunnelStage[] = [
 
 function ViewAdPerformanceFunnelCardSkeleton() {
   return (
-    <div className="border-surface-container bg-surface-container-lowest w-full rounded-2xl border p-4 shadow-2xs">
+    <div className="border-surface-container bg-surface w-full rounded-2xl border p-4 shadow-2xs">
       <div className="bg-surface-container h-6 w-36 animate-pulse rounded" />
       <div className="mt-4 flex flex-col gap-3">
         {[1, 2, 3, 4, 5, 6].map((i) => (

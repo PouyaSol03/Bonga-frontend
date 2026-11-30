@@ -53,7 +53,7 @@ export function AgencyAssignedSpecializedSections({
           >
             فرصت ثبت مجدد آگهی
           </Typography>
-          <div className="border-tertiary bg-surface-container-lowest mt-3 rounded-lg border p-2 text-right">
+          <div className="border-tertiary bg-surface mt-3 rounded-lg border p-2 text-right">
             <Typography
               as="p"
               variant="body"
@@ -74,7 +74,7 @@ export function AgencyAssignedSpecializedSections({
             variant="body"
             size="small"
             weight="regular"
-            className="text-on-surface-var m-0 mt-2"
+            className="text-on-surface-variant m-0 mt-2"
           >
             پس از پایان این مهلت، وضعیت آگهی به بایگانی شده تغییر خواهد کرد.
           </Typography>
@@ -107,7 +107,7 @@ export function AgencyAssignedSpecializedSections({
           >
             مهلت ثبت مجدد این آگهی به پایان رسیده و آگهی به حالت بایگانی شده منتقل شده است.
           </Typography>
-          <div className="border-tertiary bg-surface-container-lowest mt-3 rounded-lg border p-2 text-right">
+          <div className="border-tertiary bg-surface mt-3 rounded-lg border p-2 text-right">
             <Typography
               as="p"
               variant="body"
@@ -158,7 +158,7 @@ export function AgencyAssignedSpecializedSections({
             {submitResultStatus?.agency?.name ?? agencyName} این درخواست را بسته است.
             لطفاً نتیجه نهایی این درخواست را ثبت کنید.
           </Typography>
-          <div className="border-tertiary bg-surface-container-lowest mt-3 rounded-lg border p-2 text-right">
+          <div className="border-tertiary bg-surface mt-3 rounded-lg border p-2 text-right">
             <Typography
               as="p"
               variant="body"
@@ -189,7 +189,7 @@ export function AgencyAssignedSpecializedSections({
             <LinearArrowLeft1 className="h-5 w-5" />
           </Button>
 
-          <div className="border-outline-var/20 mt-4 border-b" />
+          <div className="border-outline/20 mt-4 border-b" />
         </div>
       )}
     </>

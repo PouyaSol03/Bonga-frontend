@@ -34,7 +34,7 @@ export function ChatComposer({
         <Button
           unstyled
           aria-label="ارسال فایل"
-          className="text-outline focus-visible:outline-primary/40 grid h-11 w-11 shrink-0 place-items-center rounded-full focus-visible:outline-3 focus-visible:outline-offset-2"
+          className="text-on-surface-variant-low focus-visible:outline-primary/40 grid h-11 w-11 shrink-0 place-items-center rounded-full focus-visible:outline-3 focus-visible:outline-offset-2"
           onClick={onOpenAttach}
           type="button"
         >
@@ -47,7 +47,7 @@ export function ChatComposer({
           </Typography>
           <input
             ref={inputRef}
-            className="text-on-surface placeholder:text-outline h-11 w-full rounded-xl border-0 px-2 text-right text-[12px] leading-5 outline-none focus:ring-0"
+            className="text-on-surface placeholder:text-on-surface-variant-low h-11 w-full rounded-xl border-0 px-2 text-right text-[12px] leading-5 outline-none focus:ring-0"
             dir="rtl"
             placeholder="پیام خود را بنویسید"
             type="text"

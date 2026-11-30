@@ -88,12 +88,12 @@ export function IndependentConsultantBadgeDetailsPage({ badgeKey }: { badgeKey: 
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar backTo="/account/ranking" className="[&_a]:text-on-surface" title="جزییات نشان" />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-6 pt-6">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-6 pt-6">
         <div className="mx-auto flex w-[152px] flex-col items-center">
           <img alt="" className="h-[120px] w-[120px] object-contain" src={badgeImage} />
           <Typography
@@ -108,7 +108,7 @@ export function IndependentConsultantBadgeDetailsPage({ badgeKey }: { badgeKey: 
           <div className="mt-2 flex h-6 items-center justify-center">
             {[0, 1, 2].map((star) => (
               <DetailStarIcon
-                className={`h-6 w-6 ${star < starCount ? "text-warning" : "text-outline-var"}`}
+                className={`h-6 w-6 ${star < starCount ? "text-warning" : "text-outline"}`}
                 key={star}
               />
             ))}
@@ -142,7 +142,7 @@ export function IndependentConsultantBadgeDetailsPage({ badgeKey }: { badgeKey: 
             variant="body"
             size="small"
             weight="regular"
-            className="text-outline m-0 py-8 text-center"
+            className="text-on-surface-variant-low m-0 py-8 text-center"
           >
             در حال دریافت جزئیات نشان...
           </Typography>
@@ -158,7 +158,7 @@ export function IndependentConsultantBadgeDetailsPage({ badgeKey }: { badgeKey: 
             variant="body"
             size="small"
             weight="regular"
-            className="border-outline-var text-outline m-0 mx-auto mt-6 w-full rounded-2xl border px-4 py-6 text-center"
+            className="border-outline text-on-surface-variant-low m-0 mx-auto mt-6 w-full rounded-2xl border px-4 py-6 text-center"
           >
             جزئیات پیشرفت این نشان از سرور دریافت نشده است.
           </Typography>
@@ -177,10 +177,10 @@ function BadgeLevelCard({ done, total, progress, title, variant }: BadgeProgress
     ? "bg-tertiary-container/40"
     : isCurrent
       ? "bg-warning-container/40"
-      : "bg-outline-var";
+      : "bg-outline";
 
   return (
-    <section className="border-outline-var bg-surface-container h-[72px] rounded-2xl border px-4 py-4">
+    <section className="border-outline bg-surface-container h-[72px] rounded-2xl border px-4 py-4">
       <div className="flex h-5 items-center justify-between text-sm leading-5 font-medium [direction:ltr]">
         {isComplete ? (
           <Typography
@@ -205,7 +205,7 @@ function BadgeLevelCard({ done, total, progress, title, variant }: BadgeProgress
               variant="body"
               size="medium"
               weight="regular"
-              className={isCurrent ? "text-warning" : "text-outline"}
+              className={isCurrent ? "text-warning" : "text-on-surface-variant-low"}
             >
               {formatBadgeProgressNumber(Number(done) || 0)}
             </Typography>
@@ -214,7 +214,7 @@ function BadgeLevelCard({ done, total, progress, title, variant }: BadgeProgress
               variant="body"
               size="medium"
               weight="regular"
-              className="text-outline"
+              className="text-on-surface-variant-low"
             >
               /
             </Typography>
@@ -223,7 +223,7 @@ function BadgeLevelCard({ done, total, progress, title, variant }: BadgeProgress
               variant="body"
               size="medium"
               weight="regular"
-              className="text-outline"
+              className="text-on-surface-variant-low"
             >
               {formatBadgeProgressNumber(Number(total) || 0)}
             </Typography>
@@ -234,7 +234,7 @@ function BadgeLevelCard({ done, total, progress, title, variant }: BadgeProgress
             variant="body"
             size="medium"
             weight="regular"
-            className="text-outline"
+            className="text-on-surface-variant-low"
           >
             {done}
           </Typography>
@@ -244,7 +244,7 @@ function BadgeLevelCard({ done, total, progress, title, variant }: BadgeProgress
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface-var [direction:rtl]"
+          className="text-on-surface-variant [direction:rtl]"
         >
           {title}
         </Typography>

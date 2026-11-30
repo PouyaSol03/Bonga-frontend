@@ -10,7 +10,7 @@ export function MapPreviewImages({ images, title }: { images: string[]; title: s
           key={src ? `${src}-${index}` : `no-image-${index}`}
           className="bg-primary-container relative h-[80px] w-[120px] shrink-0 overflow-hidden rounded-xl"
         >
-          <div className="text-outline absolute inset-0 grid place-items-center" aria-hidden="true">
+          <div className="text-on-surface-variant-low absolute inset-0 grid place-items-center" aria-hidden="true">
             <LinearImage className="h-8 w-8" />
           </div>
           {src ? (

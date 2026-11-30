@@ -13,12 +13,12 @@ export function AdvertiserCard({ preview }: { preview: AdvertiserPreview }) {
   const initial = preview.name.trim().charAt(0) || "م";
 
   return (
-    <section className="border-surface-container bg-surface-container-lowest border-t-8 px-4 py-6 text-center">
+    <section className="border-surface-container bg-surface border-t-8 px-4 py-6 text-center">
       <Link
         className="active:bg-surface-container focus-visible:outline-primary/40 block rounded-2xl px-2 py-2 text-inherit no-underline transition focus-visible:outline-3 focus-visible:outline-offset-2"
         to={preview.href}
       >
-        <div className="border-outline-var bg-primary-container mx-auto grid h-16 w-16 place-items-center overflow-hidden rounded-full border">
+        <div className="border-outline bg-primary-container mx-auto grid h-16 w-16 place-items-center overflow-hidden rounded-full border">
           {preview.logoUrl ? (
             <img alt={preview.name} className="h-full w-full object-cover" src={preview.logoUrl} />
           ) : (
@@ -37,7 +37,7 @@ export function AdvertiserCard({ preview }: { preview: AdvertiserPreview }) {
           variant="title"
           size="medium"
           weight="semibold"
-          className="text-on-surface-var mt-4 text-base leading-6 font-semibold"
+          className="text-on-surface-variant mt-4 text-base leading-6 font-semibold"
         >
           {preview.name}
         </Typography>
@@ -46,7 +46,7 @@ export function AdvertiserCard({ preview }: { preview: AdvertiserPreview }) {
           variant="body"
           size="small"
           weight="medium"
-          className="text-outline m-0 mt-1 text-xs leading-4 font-medium"
+          className="text-on-surface-variant-low m-0 mt-1 text-xs leading-4 font-medium"
         >
           {preview.subtitle}
         </Typography>

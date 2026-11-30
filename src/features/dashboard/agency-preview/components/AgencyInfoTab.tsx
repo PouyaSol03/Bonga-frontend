@@ -52,10 +52,10 @@ export function AgencyInfoTab({
     : "محدوده فعالیت ثبت نشده است.";
 
   return (
-    <div className="bg-surface-container-low space-y-2">
+    <div className="bg-surface-variant space-y-2">
       <AgencyBadgesSection badges={badges} onBadgeClick={onBadgeClick} />
 
-      <section className="bg-surface-container-lowest p-4">
+      <section className="bg-surface p-4">
         <Typography
           as="h3"
           variant="title"
@@ -70,7 +70,7 @@ export function AgencyInfoTab({
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface-var m-0 mt-4 text-sm leading-7 font-normal"
+          className="text-on-surface-variant m-0 mt-4 text-sm leading-7 font-normal"
         >
           {activityAreaText}
         </Typography>
@@ -79,7 +79,7 @@ export function AgencyInfoTab({
       {agentAgency?.name ? (
         <Button
           unstyled
-          className="bg-surface-container-lowest flex w-full items-center gap-3 p-4 text-right"
+          className="bg-surface flex w-full items-center gap-3 p-4 text-right"
           onClick={() => {
             if (agentAgency.id) {
               navigate(`/agencies/${encodeURIComponent(agentAgency.id)}`);
@@ -94,7 +94,7 @@ export function AgencyInfoTab({
               src={agentAgency.logo}
             />
           ) : (
-            <div className="bg-surface-container text-outline grid h-12 w-12 shrink-0 place-items-center rounded-xl">
+            <div className="bg-surface-container text-on-surface-variant-low grid h-12 w-12 shrink-0 place-items-center rounded-xl">
               <LinearUserSolid className="h-6 w-6" />
             </div>
           )}
@@ -112,18 +112,18 @@ export function AgencyInfoTab({
                 variant="body"
                 size="small"
                 weight="regular"
-                className="text-outline mt-1 block truncate text-xs"
+                className="text-on-surface-variant-low mt-1 block truncate text-xs"
               >
                 {agentAgency.address}
               </Typography>
             ) : null}
           </Typography>
-          {agentAgency.id ? <LinearArrowLeft1 className="text-on-surface-var h-5 w-5" /> : null}
+          {agentAgency.id ? <LinearArrowLeft1 className="text-on-surface-variant h-5 w-5" /> : null}
         </Button>
       ) : null}
 
       {workingHours ? (
-        <section className="bg-surface-container-lowest p-4">
+        <section className="bg-surface p-4">
           <Typography
             as="h3"
             variant="title"
@@ -138,7 +138,7 @@ export function AgencyInfoTab({
             variant="body"
             size="medium"
             weight="regular"
-            className="text-on-surface-var m-0 mt-3 text-sm leading-6"
+            className="text-on-surface-variant m-0 mt-3 text-sm leading-6"
           >
             {workingHours}
           </Typography>
@@ -147,7 +147,7 @@ export function AgencyInfoTab({
 
       {!isAgent ? (
         <AgencyActionRow
-          icon={<LinearAdd className="text-on-surface-var h-6 w-6" />}
+          icon={<LinearAdd className="text-on-surface-variant h-6 w-6" />}
           onClick={() => {
             const params = new URLSearchParams({
               registrantType: "personal",
@@ -159,7 +159,7 @@ export function AgencyInfoTab({
         />
       ) : null}
       <AgencyActionRow
-        icon={<LinearAddToList className="text-on-surface-var h-6 w-6" />}
+        icon={<LinearAddToList className="text-on-surface-variant h-6 w-6" />}
         onClick={onFeedbackClick}
         title="ثبت بازخورد"
       />

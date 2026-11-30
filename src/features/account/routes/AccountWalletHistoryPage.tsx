@@ -17,7 +17,7 @@ export function AccountWalletHistoryPage() {
     <AccountPageShell title="تاریخچه پرداخت کیف پول">
       <main
         className={`flex min-h-0 flex-1 flex-col gap-2 overflow-x-hidden overflow-y-auto ${
-          isEmpty ? "bg-surface-container-lowest" : "bg-surface-container"
+          isEmpty ? "bg-surface" : "bg-surface-container"
         }`}
       >
         {isLoading ? <PaymentHistorySkeleton count={4} /> : null}
@@ -44,7 +44,7 @@ export function AccountWalletHistoryPage() {
 
 function WalletHistoryEmptyState() {
   return (
-    <section className="bg-surface-container-lowest mx-auto flex min-h-0 w-full flex-1 flex-col items-center justify-center px-6 text-center">
+    <section className="bg-surface mx-auto flex min-h-0 w-full flex-1 flex-col items-center justify-center px-6 text-center">
       <img
         alt=""
         aria-hidden="true"
@@ -67,7 +67,7 @@ function WalletHistoryEmptyState() {
         variant="body"
         size="small"
         weight="regular"
-        className="text-on-surface-var m-0 mt-2 max-w-[290px] text-xs leading-5 font-normal"
+        className="text-on-surface-variant m-0 mt-2 max-w-[290px] text-xs leading-5 font-normal"
       >
         پس از اولین پرداخت، سوابق تراکنش‌های شما در این بخش نمایش داده خواهد شد.
       </Typography>

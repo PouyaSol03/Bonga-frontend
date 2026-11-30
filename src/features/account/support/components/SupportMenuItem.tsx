@@ -24,7 +24,7 @@ export function SupportMenuItem({
         weight="regular"
         className="bg-primary-container text-primary grid h-10 w-10 shrink-0 place-items-center rounded-full"
       >
-        <Icon className="text-on-surface-var h-6 w-6" />
+        <Icon className="text-on-surface-variant h-6 w-6" />
       </Typography>
 
       <Typography
@@ -48,27 +48,27 @@ export function SupportMenuItem({
           variant="body"
           size="medium"
           weight="regular"
-          className="text-outline block text-sm leading-none font-normal"
+          className="text-on-surface-variant-low block text-sm leading-none font-normal"
         >
           {description}
         </Typography>
       </Typography>
 
-      <LinearArrowLeft1 className="text-on-surface-var ml-5 h-6 w-6 shrink-0" />
+      <LinearArrowLeft1 className="text-on-surface-variant ml-5 h-6 w-6 shrink-0" />
       {showDivider ? (
         <Typography
           as="span"
           variant="body"
           size="medium"
           weight="regular"
-          className="bg-outline-var pointer-events-none absolute inset-x-4 bottom-0 h-px"
+          className="bg-outline pointer-events-none absolute inset-x-4 bottom-0 h-px"
         />
       ) : null}
     </>
   );
 
   const className =
-    "relative flex py-5.5 w-full items-center gap-3 bg-surface-container-lowest px-4 text-right outline-none transition-colors active:bg-surface-container focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/20";
+    "relative flex py-5.5 w-full items-center gap-3 bg-surface px-4 text-right outline-none transition-colors active:bg-surface-container focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary/20";
 
   if (to) {
     return (

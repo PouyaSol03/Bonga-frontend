@@ -42,9 +42,9 @@ export function NeighborhoodFilterSection({
 
   return (
     <div className="flex min-h-full flex-col" dir="rtl">
-      <label className="border-outline bg-surface-container-lowest focus-within:border-primary mb-3 flex h-12 shrink-0 items-center rounded-xl border px-4">
+      <label className="border-outline bg-surface focus-within:border-primary mb-3 flex h-12 shrink-0 items-center rounded-xl border px-4">
         <input
-          className="text-on-surface placeholder:text-outline h-full min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-right text-base leading-6 font-normal outline-none [&::-webkit-search-cancel-button]:hidden"
+          className="text-on-surface placeholder:text-on-surface-variant-low h-full min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-right text-base leading-6 font-normal outline-none [&::-webkit-search-cancel-button]:hidden"
           onChange={(event) => onNeighborhoodQueryChange(event.target.value)}
           placeholder="جستجو محله"
           type="search"
@@ -76,7 +76,7 @@ export function NeighborhoodFilterSection({
           variant="body"
           size="small"
           weight="regular"
-          className="text-outline mx-auto w-full py-4 text-center"
+          className="text-on-surface-variant-low mx-auto w-full py-4 text-center"
         >
           برای انتخاب محله، ابتدا شهر را انتخاب کنید.
         </Typography>
@@ -84,7 +84,7 @@ export function NeighborhoodFilterSection({
         <div>
           {Array.from({ length: 5 }, (_, index) => (
             <div
-              className="border-outline-var flex min-h-[72px] animate-pulse items-center justify-between gap-5 border-b py-3"
+              className="border-outline flex min-h-[72px] animate-pulse items-center justify-between gap-5 border-b py-3"
               key={index}
             >
               <div className="min-w-0 flex-1 space-y-2">
@@ -118,7 +118,7 @@ export function NeighborhoodFilterSection({
               <Button
                 unstyled
                 aria-pressed={selected}
-                className="border-outline-var bg-surface-container-lowest flex min-h-[72px] w-full items-center justify-between gap-5 border-b py-3 text-right"
+                className="border-outline bg-surface flex min-h-[72px] w-full items-center justify-between gap-5 border-b py-3 text-right"
                 key={id}
                 onClick={() => onToggleNeighborhood(id)}
                 type="button"
@@ -139,7 +139,7 @@ export function NeighborhoodFilterSection({
                       variant="body"
                       size="small"
                       weight="regular"
-                      className="text-outline mt-0.5 line-clamp-1 block"
+                      className="text-on-surface-variant-low mt-0.5 line-clamp-1 block"
                     >
                       {description}
                     </Typography>
@@ -158,7 +158,7 @@ export function NeighborhoodFilterSection({
           variant="body"
           size="small"
           weight="regular"
-          className="text-outline mx-auto w-full py-4 text-center"
+          className="text-on-surface-variant-low mx-auto w-full py-4 text-center"
         >
           محله‌ای برای این شهر ثبت نشده است.
         </Typography>

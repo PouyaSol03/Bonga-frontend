@@ -65,7 +65,7 @@ export function AccountIdentityPage() {
         }
         title={title}
       />
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-24">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-24">
         {step === "pending" ? (
           <IdentityPendingState
             initialNationalnumber={profile?.nationalnumber ?? ""}
@@ -113,7 +113,7 @@ export function AccountIdentityPage() {
         ariaLabel="هشدار تغییر مالکیت سیم‌کارت"
         className="flex flex-col !rounded-t-[16px]"
         contentClassName="flex min-h-0 flex-1 flex-col"
-        handleClassName="h-1 w-[60px] rounded-full bg-outline-var"
+        handleClassName="h-1 w-[60px] rounded-full bg-outline"
         isOpen={isOwnershipWarningOpen}
         onClose={() => !transferOwnership.isPending && setIsOwnershipWarningOpen(false)}
         panelPaddingClassName="pt-1.5"
@@ -156,7 +156,7 @@ export function AccountIdentityPage() {
           </Typography>
         </div>
 
-        <div className="bg-surface-container-lowest shrink-0 px-4 py-3 shadow-[0_-4px_16px_rgba(77,77,77,0.08)]">
+        <div className="bg-surface shrink-0 px-4 py-3 shadow-[0_-4px_16px_rgba(77,77,77,0.08)]">
           <Button
             className="h-10"
             disabled={transferOwnership.isPending}

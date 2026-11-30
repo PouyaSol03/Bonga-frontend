@@ -4,13 +4,13 @@ import { formatRentNumberText } from "./rentNumberText";
 
 export function RentConversionAmounts({currentMortgage,currentRent}: {currentMortgage:number;currentRent:number}) { return (
       <div className="grid grid-cols-2 gap-3 [direction:rtl]">
-        <div className="bg-surface-container-low border-outline-var flex h-17 flex-col items-center gap-y-1 rounded-lg border p-2">
+        <div className="bg-surface-variant border-outline flex h-17 flex-col items-center gap-y-1 rounded-lg border p-2">
           <Typography
             as="span"
             variant="label"
             size="medium"
             weight="medium"
-            className="text-on-surface-var"
+            className="text-on-surface-variant"
           >
             رهن
           </Typography>
@@ -24,16 +24,16 @@ export function RentConversionAmounts({currentMortgage,currentRent}: {currentMor
             >
               {formatRentNumberText(currentMortgage)}
             </Typography>
-            <AdCardTomanIcon className="text-on-surface-var h-6 w-6" />
+            <AdCardTomanIcon className="text-on-surface-variant h-6 w-6" />
           </div>
         </div>
-        <div className="bg-surface-container-low border-outline-var flex h-17 flex-col items-center gap-y-1 rounded-lg border p-2">
+        <div className="bg-surface-variant border-outline flex h-17 flex-col items-center gap-y-1 rounded-lg border p-2">
           <Typography
             as="span"
             variant="label"
             size="medium"
             weight="medium"
-            className="text-on-surface-var"
+            className="text-on-surface-variant"
           >
             اجاره ماهیانه
           </Typography>
@@ -47,7 +47,7 @@ export function RentConversionAmounts({currentMortgage,currentRent}: {currentMor
             >
               {formatRentNumberText(currentRent)}
             </Typography>
-            <AdCardTomanIcon className="text-on-surface-var h-6 w-6" />
+            <AdCardTomanIcon className="text-on-surface-variant h-6 w-6" />
           </div>
         </div>
       </div>

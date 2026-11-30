@@ -46,7 +46,7 @@ function RequestSuccessContent({
 }: Pick<SearchRequestSenderBottomSheetProps, "onClose" | "onOpenResults">) {
   return (
     <div className="text-right [direction:rtl]">
-      <IconButton aria-label="بستن" className="text-on-surface-var" onClick={onClose} size="dense">
+      <IconButton aria-label="بستن" className="text-on-surface-variant" onClick={onClose} size="dense">
         <LinearArrowRight2 />
       </IconButton>
 
@@ -69,7 +69,7 @@ function RequestSuccessContent({
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface-var m-0 mt-2 text-center text-sm"
+          className="text-on-surface-variant m-0 mt-2 text-center text-sm"
         >
           یافته‌های جدید به محض ثبت، در بخش نتایج درخواست‌های من در مدیریت درخواست‌های پنل کاربری
           برایتان نمایش داده خواهد شد.
@@ -104,7 +104,7 @@ export function SearchRequestSenderBottomSheet({
       >
         {options.map((option) => (
           <ListItem
-            className="border-outline-var border-b last:border-b-0"
+            className="border-outline border-b last:border-b-0"
             description={option.description}
             key={option.id}
             leading={<RequestSenderIcon type={option.icon} />}

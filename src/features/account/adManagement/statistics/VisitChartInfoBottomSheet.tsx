@@ -28,7 +28,7 @@ export function VisitChartInfoBottomSheet({
         variant="body"
         size="medium"
         weight="regular"
-        className="text-on-surface-var m-0 text-sm leading-7 font-normal"
+        className="text-on-surface-variant m-0 text-sm leading-7 font-normal"
       >
         {description}
       </Typography>

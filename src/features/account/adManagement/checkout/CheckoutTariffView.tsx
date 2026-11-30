@@ -38,14 +38,14 @@ export function CheckoutTariffView({
 }) {
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar backTo={backTo} className="bg-surface-container" title="هزینه ثبت آگهی" />
 
       {children}
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-[76px]">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-[76px]">
         <section className="px-4 pt-5 pb-5" aria-label="هزینه ثبت آگهی">
           <div className="flex items-start justify-between gap-5 [direction:ltr]">
             <Typography
@@ -90,7 +90,7 @@ export function CheckoutTariffView({
               variant="body"
               size="medium"
               weight="regular"
-              className="text-on-surface-var m-0 mt-4 text-right text-sm leading-6"
+              className="text-on-surface-variant m-0 mt-4 text-right text-sm leading-6"
             >
               تعرفه رایگان شما به پایان رسیده است. برای ثبت آگهی، هزینه انتشار را پرداخت کنید.
             </Typography>
@@ -111,7 +111,7 @@ export function CheckoutTariffView({
         />
       </main>
 
-      <footer className="bg-surface-container-lowest absolute inset-x-0 bottom-0 px-4 pt-3 pb-3 shadow-sm">
+      <footer className="bg-surface absolute inset-x-0 bottom-0 px-4 pt-3 pb-3 shadow-sm">
         <Button
           unstyled
           className="bg-primary text-on-primary inline-flex h-11 w-full items-center justify-center rounded-lg text-sm leading-5 font-medium shadow-sm disabled:cursor-not-allowed disabled:opacity-60"

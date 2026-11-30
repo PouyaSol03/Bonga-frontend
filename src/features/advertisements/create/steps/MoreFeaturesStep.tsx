@@ -125,7 +125,7 @@ export function MoreFeaturesStep({
         className={
           desktop
             ? "bg-surface-container min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-6 py-5"
-            : "bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 py-6"
+            : "bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 py-6"
         }
         dir="rtl"
       >
@@ -133,7 +133,7 @@ export function MoreFeaturesStep({
           <div
             className={
               desktop
-                ? "border-outline-var bg-surface-container-lowest mx-auto grid max-w-[1120px] grid-cols-2 gap-5 rounded-xl border p-6 shadow-[0_6px_20px_rgba(0,0,0,0.04)]"
+                ? "border-outline bg-surface mx-auto grid max-w-[1120px] grid-cols-2 gap-5 rounded-xl border p-6 shadow-[0_6px_20px_rgba(0,0,0,0.04)]"
                 : "space-y-5"
             }
           >
@@ -239,7 +239,7 @@ export function MoreFeaturesStep({
                     leadingSlot={
                       <LinearCalendar
                         aria-hidden="true"
-                        className="text-on-surface-var h-6 w-6 shrink-0"
+                        className="text-on-surface-variant h-6 w-6 shrink-0"
                       />
                     }
                     onClear={() => setDraftField(field.key, "")}
@@ -264,7 +264,7 @@ export function MoreFeaturesStep({
             })}
           </div>
         ) : (
-          <div className="bg-surface-container text-on-surface-var rounded-[12px] px-4 py-5 text-center text-sm leading-6">
+          <div className="bg-surface-container text-on-surface-variant rounded-[12px] px-4 py-5 text-center text-sm leading-6">
             برای این دسته‌بندی مشخصات بیشتری تعریف نشده است.
           </div>
         )}
@@ -287,7 +287,7 @@ export function MoreFeaturesStep({
         ariaLabel={multiSelectSheet?.title ?? "انتخاب چند گزینه"}
         className="rounded-t-[14px]"
         contentClassName="pt-0 pb-4"
-        handleClassName="h-1 w-[42px] rounded-full bg-outline-var"
+        handleClassName="h-1 w-[42px] rounded-full bg-outline"
         heightClassName="h-auto max-h-[50svh]"
         maxHeight="50svh"
         isOpen={Boolean(multiSelectSheet)}
@@ -333,7 +333,7 @@ export function MoreFeaturesStep({
         ariaLabel={sheet?.title ?? "انتخاب"}
         className="rounded-t-[14px]"
         contentClassName="pt-0 pb-6"
-        handleClassName="h-1 w-[42px] rounded-full bg-outline-var"
+        handleClassName="h-1 w-[42px] rounded-full bg-outline"
         heightClassName="h-auto max-h-[50svh]"
         maxHeight="50svh"
         isOpen={Boolean(sheet)}

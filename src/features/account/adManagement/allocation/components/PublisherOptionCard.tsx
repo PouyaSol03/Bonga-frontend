@@ -78,7 +78,7 @@ export function PublisherOptionCard({
         damping: 30,
       }}
       className={`w-full rounded-xl border p-4 text-right ${
-        selected ? "border-primary" : "border-outline-var"
+        selected ? "border-primary" : "border-outline"
       }`}
     >
       <Button
@@ -97,7 +97,7 @@ export function PublisherOptionCard({
           weight="regular"
           className="flex min-w-0 flex-1 items-start gap-2 text-right [direction:rtl]"
         >
-          <PublisherIcon className="text-on-surface-var h-6 w-6 shrink-0" icon={option.icon} />
+          <PublisherIcon className="text-on-surface-variant h-6 w-6 shrink-0" icon={option.icon} />
           <Typography
             as="span"
             variant="body"
@@ -119,7 +119,7 @@ export function PublisherOptionCard({
               variant="body"
               size="medium"
               weight="regular"
-              className="text-outline block"
+              className="text-on-surface-variant-low block"
             >
               {option.description}
             </Typography>

@@ -7,7 +7,7 @@ function ConsultantInfoSkeletonBlock({ className = "" }: { className?: string })
 
 function ConsultantInfoRowsSkeleton({ rows }: { rows: number }) {
   return (
-    <article className="bg-surface-container-lowest rounded-2xl px-4 py-5">
+    <article className="bg-surface rounded-2xl px-4 py-5">
       <div className="grid gap-8">
         {Array.from({ length: rows }, (_, index) => (
           <div className="flex items-center justify-between" key={index}>
@@ -28,7 +28,7 @@ export function ConsultantInfoPageSkeleton() {
     <section
       aria-busy="true"
       aria-label="در حال دریافت اطلاعات مشاور"
-      className="bg-surface-container-low text-on-surface mx-auto flex h-full min-h-[640px] w-full max-w-[500px] flex-col overflow-hidden"
+      className="bg-surface-variant text-on-surface mx-auto flex h-full min-h-[640px] w-full max-w-[500px] flex-col overflow-hidden"
       dir="rtl"
       role="status"
     >
@@ -41,7 +41,7 @@ export function ConsultantInfoPageSkeleton() {
       />
 
       <main className="min-h-0 flex-1 overflow-y-auto px-4 pb-6">
-        <article className="bg-surface-container-lowest mt-4 rounded-2xl p-4">
+        <article className="bg-surface mt-4 rounded-2xl p-4">
           <div className="flex items-center gap-4">
             <ConsultantInfoSkeletonBlock className="h-16 w-16 shrink-0 rounded-full" />
             <div className="min-w-0 flex-1 space-y-3">
@@ -61,7 +61,7 @@ export function ConsultantInfoPageSkeleton() {
           <ConsultantInfoRowsSkeleton rows={3} />
 
           {Array.from({ length: 3 }, (_, index) => (
-            <article className="bg-surface-container-lowest rounded-2xl p-4" key={index}>
+            <article className="bg-surface rounded-2xl p-4" key={index}>
               <div className="flex items-center justify-between">
                 <ConsultantInfoSkeletonBlock className="h-5 w-40" />
                 <ConsultantInfoSkeletonBlock className="h-7 w-16" />
@@ -78,7 +78,7 @@ export function ConsultantInfoPageSkeleton() {
             </article>
           ))}
 
-          <article className="bg-surface-container-lowest rounded-2xl p-4">
+          <article className="bg-surface rounded-2xl p-4">
             <ConsultantInfoSkeletonBlock className="ml-auto h-5 w-40" />
             <ConsultantInfoSkeletonBlock className="mt-7 h-[220px] w-full" />
           </article>

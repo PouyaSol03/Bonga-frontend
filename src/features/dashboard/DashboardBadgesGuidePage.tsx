@@ -115,7 +115,7 @@ export function DashboardBadgesGuidePage() {
     >
       <TopBar backTo={backTo} title="راهنمای نشان‌ها" />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
         {badgeGuides.map((badge, index) => (
           <BadgeGuideSection badge={badge} key={badge.id} sectionIndex={index} />
         ))}
@@ -126,12 +126,12 @@ export function DashboardBadgesGuidePage() {
 
 function BadgeGuideSection({ badge, sectionIndex }: { badge: BadgeGuide; sectionIndex: number }) {
   return (
-    <section className="bg-surface-container-lowest px-4 py-4 text-right">
+    <section className="bg-surface px-4 py-4 text-right">
       {sectionIndex > 0 ? (
         <div className="bg-surface-container -mx-4 mb-4 h-5" aria-hidden="true" />
       ) : null}
 
-      <div className="border-outline-var from-primary-container/40 to-surface-container-lowest flex h-[88px] items-center justify-center gap-4 rounded-2xl border bg-linear-to-b px-5">
+      <div className="border-outline from-primary-container/40 to-surface flex h-[88px] items-center justify-center gap-4 rounded-2xl border bg-linear-to-b px-5">
         <img alt="" className="h-14 w-14 shrink-0 object-contain" src={badge.image} />
         <Typography
           as="h1"
@@ -273,7 +273,7 @@ function StarRating({ count }: { count: number }) {
 
         return (
           <LinearStar
-            className={`h-3 w-3 ${isActive ? "text-warning" : "text-outline"}`}
+            className={`h-3 w-3 ${isActive ? "text-warning" : "text-on-surface-variant-low"}`}
             innerColor="currentColor"
             key={star}
           />

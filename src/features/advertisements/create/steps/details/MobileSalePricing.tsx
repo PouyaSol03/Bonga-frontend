@@ -39,7 +39,7 @@ export function MobileSalePricing({ values, errors, setField, allowLoan, allowEx
       {allowLoan ? (
         <>
           <div
-            className={`${priceHasSupportingText ? "mt-4" : "mt-5"} border-outline-var border-t`}
+            className={`${priceHasSupportingText ? "mt-4" : "mt-5"} border-outline border-t`}
           >
             <PriceToggleRow checked={isLoanActive} label="وام دارد" onChange={handleLoanToggle} />
           </div>
@@ -84,7 +84,7 @@ export function MobileSalePricing({ values, errors, setField, allowLoan, allowEx
         <div
           className={`${
             !allowLoan ? (priceHasSupportingText ? "mt-4" : "mt-5") : isLoanActive ? "mt-4" : ""
-          } border-outline-var border-t`}
+          } border-outline border-t`}
         >
           <PriceToggleRow
             checked={values.exchangeEnabled}

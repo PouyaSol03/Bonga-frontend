@@ -19,35 +19,35 @@ function ReportsMiniChartSvg({ className }: { className?: string }) {
       <path
         d="M183.951 1802H309.573"
         stroke="currentColor"
-        className="text-outline-var"
+        className="text-outline"
         strokeWidth="0.5"
         strokeDasharray="3 3"
       />
       <path
         d="M183.951 1782H309.573"
         stroke="currentColor"
-        className="text-outline-var"
+        className="text-outline"
         strokeWidth="0.5"
         strokeDasharray="3 3"
       />
       <path
         d="M183.951 1772H309.573"
         stroke="currentColor"
-        className="text-outline-var"
+        className="text-outline"
         strokeWidth="0.5"
         strokeDasharray="3 3"
       />
       <path
         d="M183.951 1762H309.573"
         stroke="currentColor"
-        className="text-outline-var"
+        className="text-outline"
         strokeWidth="0.5"
         strokeDasharray="3 3"
       />
       <path
         d="M183.951 1752H309.573"
         stroke="currentColor"
-        className="text-outline-var"
+        className="text-outline"
         strokeWidth="0.5"
         strokeDasharray="3 3"
       />
@@ -104,63 +104,63 @@ function ReportsMiniChartSvg({ className }: { className?: string }) {
         cx="196.861"
         cy="1765"
         r="1.5"
-        fill="var(--surface-container-lowest, white)"
+        fill="var(--surface, white)"
         stroke="#0048C4"
       />
       <circle
         cx="209.771"
         cy="1780"
         r="1.5"
-        fill="var(--surface-container-lowest, white)"
+        fill="var(--surface, white)"
         stroke="#0048C4"
       />
       <circle
         cx="222.681"
         cy="1783"
         r="1.5"
-        fill="var(--surface-container-lowest, white)"
+        fill="var(--surface, white)"
         stroke="#0048C4"
       />
       <circle
         cx="235.591"
         cy="1773"
         r="1.5"
-        fill="var(--surface-container-lowest, white)"
+        fill="var(--surface, white)"
         stroke="#0048C4"
       />
       <circle
         cx="248.5"
         cy="1777"
         r="1.5"
-        fill="var(--surface-container-lowest, white)"
+        fill="var(--surface, white)"
         stroke="#0048C4"
       />
       <circle
         cx="261.41"
         cy="1771"
         r="1.5"
-        fill="var(--surface-container-lowest, white)"
+        fill="var(--surface, white)"
         stroke="#0048C4"
       />
       <circle
         cx="274.319"
         cy="1784"
         r="1.5"
-        fill="var(--surface-container-lowest, white)"
+        fill="var(--surface, white)"
         stroke="#0048C4"
       />
       <circle
         cx="287.229"
         cy="1783"
         r="1.5"
-        fill="var(--surface-container-lowest, white)"
+        fill="var(--surface, white)"
         stroke="#0048C4"
       />
       <circle
         cx="300.139"
         cy="1792"
         r="1.5"
-        fill="var(--surface-container-lowest, white)"
+        fill="var(--surface, white)"
         stroke="#0048C4"
       />
     </svg>
@@ -174,7 +174,7 @@ export function DashboardReportsTeaserCard({
   actionText = "مشاهده گزارش‌ها",
 }: DashboardReportsTeaserCardProps) {
   return (
-    <section className="bg-surface-container-lowest w-full rounded-[16px] p-4 shadow-sm [direction:rtl]">
+    <section className="bg-surface w-full rounded-[16px] p-4 shadow-sm [direction:rtl]">
       {/* Header with Typography */}
       <Typography
         as="h2"
@@ -190,13 +190,13 @@ export function DashboardReportsTeaserCard({
         variant="body"
         size="small"
         weight="regular"
-        className="text-outline mt-0.5"
+        className="text-on-surface-variant-low mt-0.5"
       >
         {subtitle}
       </Typography>
 
       {/* Content box with mini chart & action button */}
-      <div className="border-surface-container-highest bg-surface-container-lowest mt-3 flex items-center justify-between rounded-[12px] border p-3">
+      <div className="border-surface-container-high bg-surface mt-3 flex items-center justify-between rounded-[12px] border p-3">
         {/* Exact Figma mini chart illustration */}
         <div className="flex h-12 w-32 shrink-0 items-center justify-center">
           <ReportsMiniChartSvg className="h-full w-full" />

@@ -84,7 +84,7 @@ export function ConsultantPerformanceSummary({
 
   return (
     <div className="space-y-2.5">
-      <section className="bg-surface-container-lowest w-full p-4">
+      <section className="bg-surface w-full p-4">
         <Typography
           as="h2"
           variant="title"
@@ -99,12 +99,12 @@ export function ConsultantPerformanceSummary({
           variant="body"
           size="small"
           weight="regular"
-          className="text-on-surface-var mt-0.5"
+          className="text-on-surface-variant mt-0.5"
         >
           تحلیل عملکرد مشاور
         </Typography>
 
-        <div className="border-outline-var bg-surface-container-lowest mt-3 flex items-center justify-between rounded-2xl border p-3.5 shadow-2xs">
+        <div className="border-outline bg-surface mt-3 flex items-center justify-between rounded-2xl border p-3.5 shadow-2xs">
           <button
             type="button"
             onClick={onViewCharts}

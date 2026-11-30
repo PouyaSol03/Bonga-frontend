@@ -66,14 +66,14 @@ export function RentPriceConversionViewer({
   const sliderPercent = totalSteps > 0 ? (step / totalSteps) * 100 : 100;
 
   return (
-    <div className="bg-surface-container-lowest rounded-2xl [direction:rtl]">
-      <div className="bg-surface-container-highest mb-4 h-px w-full"></div>
+    <div className="bg-surface rounded-2xl [direction:rtl]">
+      <div className="bg-surface-container-high mb-4 h-px w-full"></div>
       <Typography
         as="p"
         variant="label"
         size="medium"
         weight="medium"
-        className="text-on-surface-var mb-3 text-right"
+        className="text-on-surface-variant mb-3 text-right"
       >
         رهن و اجاره قابل تبدیل است
       </Typography>

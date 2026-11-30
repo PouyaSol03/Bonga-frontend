@@ -7,7 +7,7 @@ import { DetailInfoValueView } from "./DetailInfoValueView";
 
 export function DetailInfoIcon({
   item,
-  className = "h-6 w-6 shrink-0 text-on-surface-var",
+  className = "h-6 w-6 shrink-0 text-on-surface-variant",
 }: {
   item: DetailInfoItem;
   className?: string;
@@ -61,7 +61,7 @@ export function DetailInfoItemCard({
         variant="label"
         size="small"
         weight="medium"
-        className={`text-outline ${labelPaddingClassName}`}
+        className={`text-on-surface-variant-low ${labelPaddingClassName}`}
       >
         {item.label}
       </Typography>
@@ -78,10 +78,10 @@ export function DetailInfoChoiceRows({ rows }: { rows: DetailInfoItem[] }) {
     <div>
       {rows.map((row) => (
         <div
-          className="border-outline-var flex flex-wrap items-center justify-start gap-2 border-t border-dashed py-4 [direction:rtl]"
+          className="border-outline flex flex-wrap items-center justify-start gap-2 border-t border-dashed py-4 [direction:rtl]"
           key={row.label}
         >
-          <div className="text-outline inline-flex shrink-0 items-center gap-1">
+          <div className="text-on-surface-variant-low inline-flex shrink-0 items-center gap-1">
             <ColorableSvgIcon
               className="h-5 w-5 shrink-0"
               src={row.iconSrc ?? PROPERTY_DETAIL_ICONS.selected}
@@ -103,7 +103,7 @@ export function DetailInfoCheckBadges({ badges }: { badges: DetailInfoItem[] }) 
   }
 
   return (
-    <div className="border-outline-var border-t border-dashed">
+    <div className="border-outline border-t border-dashed">
       <div className="flex flex-wrap justify-start gap-2 pt-4 pb-4 [direction:rtl]">
         {badges.map((badge) => (
           <Typography
@@ -111,7 +111,7 @@ export function DetailInfoCheckBadges({ badges }: { badges: DetailInfoItem[] }) 
             variant="label"
             size="medium"
             weight="semibold"
-            className="bg-surface-container-high text-on-surface-var inline-flex min-h-9 items-center gap-1 rounded-lg p-2 text-sm leading-5 font-semibold"
+            className="bg-surface-container-high text-on-surface-variant inline-flex min-h-9 items-center gap-1 rounded-lg p-2 text-sm leading-5 font-semibold"
             key={badge.label}
           >
             <ColorableSvgIcon
@@ -135,7 +135,7 @@ export function DetailInfoRowCard({ item, showDivider }: { item: DetailInfoItem;
         className={`flex items-center justify-start ${Array.isArray(item.value) ? "min-h-9" : "h-9"} my-4 text-right [direction:rtl]`}
       >
         {item.iconSrc ? (
-          <ColorableSvgIcon className="text-on-surface-var h-6 w-6 shrink-0" src={item.iconSrc} />
+          <ColorableSvgIcon className="text-on-surface-variant h-6 w-6 shrink-0" src={item.iconSrc} />
         ) : null}
 
         <Typography
@@ -143,7 +143,7 @@ export function DetailInfoRowCard({ item, showDivider }: { item: DetailInfoItem;
           variant="label"
           size="large"
           weight="medium"
-          className="text-outline mr-1 text-base font-medium"
+          className="text-on-surface-variant-low mr-1 text-base font-medium"
         >
           {item.label}
         </Typography>
@@ -165,7 +165,7 @@ export function DetailInfoRowCard({ item, showDivider }: { item: DetailInfoItem;
                 variant="label"
                 size="medium"
                 weight="medium"
-                className="text-outline text-sm leading-5 font-medium"
+                className="text-on-surface-variant-low text-sm leading-5 font-medium"
               >
                 {row.label}
               </Typography>
@@ -177,7 +177,7 @@ export function DetailInfoRowCard({ item, showDivider }: { item: DetailInfoItem;
         </div>
       ) : null}
 
-      {showDivider ? <div aria-hidden="true" className="bg-outline-var h-px w-full" /> : null}
+      {showDivider ? <div aria-hidden="true" className="bg-outline h-px w-full" /> : null}
     </div>
   );
 }

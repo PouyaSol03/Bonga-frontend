@@ -16,7 +16,7 @@ export function AgencyProfilePage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-low text-on-surface relative mx-auto flex min-h-0 max-w-[500px] flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface-variant text-on-surface relative mx-auto flex min-h-0 max-w-[500px] flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
@@ -31,7 +31,7 @@ export function AgencyProfilePage() {
 
       <main className="min-h-0 flex-1 space-y-2 overflow-x-hidden overflow-y-auto pb-28">
         {form.isAgencyLoading ? (
-          <div className="bg-surface-container-lowest text-outline px-4 py-3 text-center text-sm font-medium">
+          <div className="bg-surface text-on-surface-variant-low px-4 py-3 text-center text-sm font-medium">
             در حال دریافت اطلاعات آژانس...
           </div>
         ) : null}

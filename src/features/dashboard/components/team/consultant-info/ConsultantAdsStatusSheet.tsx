@@ -18,14 +18,14 @@ export function ConsultantAdsStatusSheet({
 
   return (
     <div>
-      <div className="bg-surface-container-lowest relative flex h-14 w-full items-center rounded-xl border border-[#CCCCCC] px-3 [direction:ltr]">
+      <div className="bg-surface relative flex h-14 w-full items-center rounded-xl border border-[#CCCCCC] px-3 [direction:ltr]">
         {value ? (
           <Typography
             as="span"
             variant="label"
             size="small"
             weight="medium"
-            className="bg-surface-container-lowest text-outline absolute -top-2 right-3 px-1 [direction:rtl]"
+            className="bg-surface text-on-surface-variant-low absolute -top-2 right-3 px-1 [direction:rtl]"
           >
             وضعیت آگهی
           </Typography>
@@ -35,14 +35,14 @@ export function ConsultantAdsStatusSheet({
           <Button
             unstyled
             aria-label="پاک کردن"
-            className="text-outline grid h-5 w-5 shrink-0 place-items-center"
+            className="text-on-surface-variant-low grid h-5 w-5 shrink-0 place-items-center"
             onClick={() => onChange(undefined)}
             type="button"
           >
             <LinearCancelCircle className="h-5 w-5" />
           </Button>
         ) : (
-          <LinearArrowDown1 className="text-on-surface-var h-5 w-5" />
+          <LinearArrowDown1 className="text-on-surface-variant h-5 w-5" />
         )}
 
         <Button
@@ -56,7 +56,7 @@ export function ConsultantAdsStatusSheet({
             variant="body"
             size="medium"
             weight="regular"
-            className={value ? "text-on-surface" : "text-outline"}
+            className={value ? "text-on-surface" : "text-on-surface-variant-low"}
           >
             {value ?? "وضعیت آگهی"}
           </Typography>

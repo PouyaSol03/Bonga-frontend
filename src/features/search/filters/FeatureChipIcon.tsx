@@ -16,7 +16,7 @@ export function FeatureChipIcon({
       selected={selected}
       className={cn(
         "h-5 w-5 shrink-0 object-contain",
-        selected ? "text-primary" : "text-on-surface-var",
+        selected ? "text-primary" : "text-on-surface-variant",
         className,
       )}
     />

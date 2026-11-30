@@ -27,7 +27,7 @@ export function AccountProfilePage() {
 
   return (
     <AccountPageShell title="مشخصات من">
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-24">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-24">
         {isLoading ? <AccountProfileSkeleton /> : null}
         {isError ? (
           <AccountRetryState

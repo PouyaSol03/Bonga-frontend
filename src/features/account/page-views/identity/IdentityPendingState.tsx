@@ -59,7 +59,7 @@ export function IdentityPendingState({
           تایید با کد ملی
         </Typography>
 
-        <div className="text-outline mt-2 flex gap-1">
+        <div className="text-on-surface-variant-low mt-2 flex gap-1">
           <LinearInfoCircle className="h-4.5 w-4.5 shrink-0" />
           <Typography as="p" variant="body" size="small" weight="regular" className="m-0 text-xs">
             کد ملی باید متعلق به مالک همین شماره همراه باشد.
@@ -81,7 +81,7 @@ export function IdentityPendingState({
         />
       </section>
 
-      <div className="bg-surface-container-lowest absolute inset-x-0 bottom-0 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgba(26,26,26,0.08)]">
+      <div className="bg-surface absolute inset-x-0 bottom-0 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgba(26,26,26,0.08)]">
         <Button
           disabled={!isAuthenticated || !isNationalnumberComplete || isPending}
           fullWidth

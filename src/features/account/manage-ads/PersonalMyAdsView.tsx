@@ -48,7 +48,7 @@ export function PersonalMyAdsView({ emptyMode = "compact" }: { emptyMode?: "comp
     >
       <main
         className={`flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto ${
-          showEmptyState ? "bg-surface-container-lowest" : "bg-surface-container"
+          showEmptyState ? "bg-surface" : "bg-surface-container"
         }`}
       >
         <PersonalAdFilterTabs
@@ -60,7 +60,7 @@ export function PersonalMyAdsView({ emptyMode = "compact" }: { emptyMode?: "comp
         <div
           className={`${
             showEmptyState
-              ? "bg-surface-container-lowest flex min-h-0 flex-1 flex-col"
+              ? "bg-surface flex min-h-0 flex-1 flex-col"
               : "bg-surface-container space-y-2"
           }`}
         >

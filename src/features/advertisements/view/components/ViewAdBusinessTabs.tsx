@@ -61,7 +61,7 @@ export function ViewAdBusinessTabs({
   return (
     <nav
       aria-label="تب‌های مدیریتی آگهی"
-      className={`bg-surface-container-lowest border-outline-variant/60 relative z-10 grid h-[72px] w-full grid-cols-3 border-b shadow-[0_4px_16px_0_rgba(26,26,26,0.08)] [direction:rtl] ${className}`}
+      className={`bg-surface border-outline/60 relative z-10 grid h-[72px] w-full grid-cols-3 border-b shadow-[0_4px_16px_0_rgba(26,26,26,0.08)] [direction:rtl] ${className}`}
     >
       {tabs.map((tab) => {
         const isActive = activeTab === tab.key;
@@ -73,18 +73,18 @@ export function ViewAdBusinessTabs({
             type="button"
             onClick={() => onTabChange?.(tab.key)}
             className={`relative flex h-full w-full cursor-pointer flex-col items-center justify-center gap-1.5 border-none bg-transparent transition select-none ${
-              isActive ? "text-primary" : "text-on-surface-var/70"
+              isActive ? "text-primary" : "text-on-surface-variant/70"
             }`}
           >
             <IconComponent
-              className={`h-5 w-5 transition ${isActive ? "text-primary" : "text-on-surface-var/70"}`}
+              className={`h-5 w-5 transition ${isActive ? "text-primary" : "text-on-surface-variant/70"}`}
             />
             <Typography
               as="span"
               variant="label"
               size="small"
               weight={isActive ? "semibold" : "medium"}
-              className={`text-xs ${isActive ? "text-primary font-semibold" : "text-on-surface-var/70"}`}
+              className={`text-xs ${isActive ? "text-primary font-semibold" : "text-on-surface-variant/70"}`}
             >
               {tab.label}
             </Typography>

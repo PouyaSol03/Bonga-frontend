@@ -23,7 +23,7 @@ export function ViewAdPageActionBar({
   onSecondary: () => void;
 }) {
   return (
-    <div className="bg-surface-container-lowest shrink-0 rounded-b-2xl px-4 py-3.5 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
+    <div className="bg-surface shrink-0 rounded-b-2xl px-4 py-3.5 shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
       <div className="grid grid-cols-2 gap-4 [direction:ltr]">
         <Button
           unstyled
@@ -36,7 +36,7 @@ export function ViewAdPageActionBar({
         </Button>
         <Button
           unstyled
-          className="border-primary bg-surface-container-lowest text-primary focus-visible:outline-primary/40 h-10 rounded-[10px] border px-4 text-sm leading-5 font-medium focus-visible:outline-3 focus-visible:outline-offset-2"
+          className="border-primary bg-surface text-primary focus-visible:outline-primary/40 h-10 rounded-[10px] border px-4 text-sm leading-5 font-medium focus-visible:outline-3 focus-visible:outline-offset-2"
           onClick={onSecondary}
           type="button"
         >

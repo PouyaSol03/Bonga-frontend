@@ -31,14 +31,14 @@ export function ManagerStopRequestNotice({ ad }: { ad?: Record<string, unknown> 
         variant="body"
         size="small"
         weight="regular"
-        className="text-on-surface m-0 mt-2 text-xs leading-5"
+        className="text-on-warning-container m-0 mt-2 text-xs leading-5"
       >
         کاربر درخواست توقف انتشار این آگهی را ثبت کرده است.
       </Typography>
       {ad?.delete_reason &&
       typeof ad.delete_reason === "object" &&
       (ad.delete_reason as Record<string, unknown>).reason ? (
-        <div className="bg-surface text-on-surface border-outline-var mt-2 rounded-lg border p-2.5 text-xs font-medium">
+        <div className="bg-surface text-on-surface border-outline mt-2 rounded-lg border p-2.5 text-xs font-medium">
           علت درخواست:{" "}
           {formatStopPublishReason((ad.delete_reason as Record<string, unknown>).reason)}
         </div>

@@ -6,7 +6,7 @@ export function PricingCardsSkeleton({ count = 3 }: { count?: number }) {
     <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
       {Array.from({ length: count }).map((_, index) => (
         <div
-          className="border-outline-var bg-surface-container-lowest h-[238px] rounded-xl border p-5"
+          className="border-outline bg-surface h-[238px] rounded-xl border p-5"
           key={index}
         >
           <div className="bg-surface-container-high mb-8 h-6 w-28 rounded-md" />
@@ -22,7 +22,7 @@ export function PricingCardsSkeleton({ count = 3 }: { count?: number }) {
 export function EmptyPackagesState({ className = "" }: { className?: string }) {
   return (
     <div
-      className={`border-outline-var bg-surface-container-low text-on-surface-var mx-auto w-full rounded-xl border border-dashed px-4 py-10 text-center text-sm font-medium ${className}`}
+      className={`border-outline bg-surface-variant text-on-surface-variant mx-auto w-full rounded-xl border border-dashed px-4 py-10 text-center text-sm font-medium ${className}`}
     >
       بسته‌ای برای نمایش وجود ندارد.
     </div>
@@ -52,7 +52,7 @@ export function MobileCheckSealIcon({ className = "" }: { className?: string }) 
       <path
         d="m6.2 10 2.4 2.3 5.1-5.2"
         fill="none"
-        stroke="var(--surface-container-lowest)"
+        stroke="var(--surface)"
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeWidth="1.6"

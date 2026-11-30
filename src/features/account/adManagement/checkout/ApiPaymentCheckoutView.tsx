@@ -82,7 +82,7 @@ export function ApiPaymentCheckoutView({
         <PaymentSummarySection totalPrice={totalPrice} payableAmount={payableAmount} />
       </main>
 
-      <footer className="bg-surface-container-lowest absolute inset-x-0 bottom-0 px-4 pt-3 pb-3 shadow-sm">
+      <footer className="bg-surface absolute inset-x-0 bottom-0 px-4 pt-3 pb-3 shadow-sm">
         <Button
           unstyled
           className="bg-primary text-on-primary inline-flex h-11 w-full items-center justify-center rounded-lg text-sm leading-5 font-medium shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50"

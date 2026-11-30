@@ -36,7 +36,7 @@ export function IndependentConsultantAdAllocationReviewPage(
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
@@ -46,7 +46,7 @@ export function IndependentConsultantAdAllocationReviewPage(
         title="تخصیص و انتشار"
       />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-4">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-4">
         <section className="px-4 pt-4 pb-4" aria-label="خلاصه آگهی">
           <div className="flex justify-start">
             <Typography
@@ -177,7 +177,7 @@ export function IndependentConsultantAdAllocationReviewPage(
         />
       ) : null}
 
-      <footer className="bg-surface-container-lowest shrink-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+      <footer className="bg-surface shrink-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
         <Button
           unstyled
           className="bg-primary text-on-primary inline-flex h-10 w-full items-center justify-center rounded-lg text-sm leading-5 font-medium transition-colors active:opacity-80"

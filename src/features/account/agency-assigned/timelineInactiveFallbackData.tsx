@@ -23,7 +23,7 @@ export function getInactiveTimelineFallbackEntries({
         time: "دیروز ۱۲:۲۰",
         description: (
           <>
-            آگهی به <span className="text-on-surface-var font-medium">بایگانی شده</span> منتقل شد.
+            آگهی به <span className="text-on-surface-variant font-medium">بایگانی شده</span> منتقل شد.
           </>
         ),
       },
@@ -126,7 +126,7 @@ export function getInactiveTimelineFallbackEntries({
         time: "دیروز ۱۲:۲۰",
         description: (
           <>
-            آگهی به <span className="text-on-surface-var font-medium">بایگانی شده</span> منتقل شد.
+            آگهی به <span className="text-on-surface-variant font-medium">بایگانی شده</span> منتقل شد.
           </>
         ),
       },

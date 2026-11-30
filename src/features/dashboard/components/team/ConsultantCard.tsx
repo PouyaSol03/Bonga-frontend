@@ -39,7 +39,7 @@ export function ConsultantCard({ consultant }: { consultant: TeamConsultant }) {
   const actionTargetId = consultant.agentId ?? consultant.id;
 
   return (
-    <article className="bg-surface-container-lowest w-full p-4 [direction:rtl]">
+    <article className="bg-surface w-full p-4 [direction:rtl]">
       {isPending && (
         <div className="mb-4">
           <div className="flex items-center justify-between">
@@ -54,7 +54,7 @@ export function ConsultantCard({ consultant }: { consultant: TeamConsultant }) {
             </Typography>
             <Button
               unstyled
-              className="bg-surface-container-lowest text-on-error-container inline-flex items-center gap-2 rounded-lg px-1 !text-sm font-medium disabled:opacity-50"
+              className="bg-surface text-on-error-container inline-flex items-center gap-2 rounded-lg px-1 !text-sm font-medium disabled:opacity-50"
               disabled={!consultant.agentId || cancelRequestMutation.isPending}
               onClick={cancelRequest}
               type="button"
@@ -89,26 +89,26 @@ export function ConsultantCard({ consultant }: { consultant: TeamConsultant }) {
           >
             {consultant.name}
           </Typography>
-          <div className="text-on-surface-var flex items-center gap-2">
+          <div className="text-on-surface-variant flex items-center gap-2">
             <Typography
               as="span"
               variant="body"
               size="medium"
               weight="regular"
-              className="text-outline"
+              className="text-on-surface-variant-low"
             >
               {consultant.roleLabel || "مشاور"}
             </Typography>
             {consultant.phone ? (
               <>
-                <span className="bg-outline-var h-5 w-px" />
+                <span className="bg-outline h-5 w-px" />
                 <Typography
                   as="span"
                   dir="ltr"
                   variant="body"
                   size="medium"
                   weight="regular"
-                  className="text-outline [direction:ltr]"
+                  className="text-on-surface-variant-low [direction:ltr]"
                 >
                   {formatPhoneNumber(consultant.phone)}
                 </Typography>
@@ -125,7 +125,7 @@ export function ConsultantCard({ consultant }: { consultant: TeamConsultant }) {
             state={{ consultant }}
             to={`${consultantTeamPaths.info}/${actionTargetId}`}
           >
-            <LinearInfoCircle className="text-on-surface-var h-5 w-5" />
+            <LinearInfoCircle className="text-on-surface-variant h-5 w-5" />
             <Typography
               as="span"
               variant="label"
@@ -136,13 +136,13 @@ export function ConsultantCard({ consultant }: { consultant: TeamConsultant }) {
               اطلاعات
             </Typography>
           </Link>
-          <span className="bg-outline-var h-6 w-px" />
+          <span className="bg-outline h-6 w-px" />
           <Link
             className="flex h-full flex-1 items-center justify-center gap-1.5"
             state={{ consultant }}
             to={`${consultantTeamPaths.edit}/${actionTargetId}`}
           >
-            <LinearEdit2 className="text-on-surface-var h-5 w-5" />
+            <LinearEdit2 className="text-on-surface-variant h-5 w-5" />
             <Typography
               as="span"
               variant="label"
@@ -153,13 +153,13 @@ export function ConsultantCard({ consultant }: { consultant: TeamConsultant }) {
               ویرایش
             </Typography>
           </Link>
-          <span className="bg-outline-var h-6 w-px" />
+          <span className="bg-outline h-6 w-px" />
           <Link
             className="flex h-full flex-1 items-center justify-center gap-1.5"
             state={{ consultant }}
             to={`${consultantTeamPaths.remove}/${actionTargetId}`}
           >
-            <LinearDelete className="text-on-surface-var h-5 w-5" />
+            <LinearDelete className="text-on-surface-variant h-5 w-5" />
             <Typography
               as="span"
               variant="label"

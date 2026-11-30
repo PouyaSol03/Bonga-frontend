@@ -70,7 +70,7 @@ export function NotificationsPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <NotificationHeader
@@ -83,14 +83,14 @@ export function NotificationsPage() {
         selectedFilters={selectedFilters}
       />
 
-      <main className="bg-surface-container-lowest flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto pb-5 [-webkit-overflow-scrolling:touch]">
+      <main className="bg-surface flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto pb-5 [-webkit-overflow-scrolling:touch]">
         {notificationsQuery.isLoading ? (
           <Typography
             as="p"
             variant="body"
             size="medium"
             weight="regular"
-            className="text-outline py-16 text-center text-sm"
+            className="text-on-surface-variant-low py-16 text-center text-sm"
           >
             در حال دریافت اعلان‌ها...
           </Typography>

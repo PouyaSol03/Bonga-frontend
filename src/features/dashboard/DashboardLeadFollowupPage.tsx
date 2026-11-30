@@ -17,13 +17,13 @@ export function DashboardLeadFollowupPage({ items }: DashboardLeadFollowupPagePr
 
   return (
     <PageFrame
-      className="bg-surface-container-low text-on-surface relative mx-auto flex h-full min-h-0 w-full max-w-[500px] flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface-variant text-on-surface relative mx-auto flex h-full min-h-0 w-full max-w-[500px] flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
         backTo="/account/dashboard/urgent-actions"
         backIconDirection="right"
-        className="bg-surface-container-low border-outline-variant border-b"
+        className="bg-surface-variant border-outline border-b"
         contentClassName="px-3"
         title="پیگیری سرنخ"
       />
@@ -37,7 +37,7 @@ export function DashboardLeadFollowupPage({ items }: DashboardLeadFollowupPagePr
               variant="body"
               size="medium"
               weight="medium"
-              className="text-on-surface-var text-sm"
+              className="text-on-surface-variant text-sm"
             >
               موردی برای پیگیری سرنخ وجود ندارد
             </Typography>

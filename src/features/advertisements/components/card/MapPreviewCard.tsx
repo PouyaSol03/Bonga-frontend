@@ -36,7 +36,7 @@ export function MapPreviewCard({
   return (
     <Link
       aria-current={isSelected ? "true" : undefined}
-      className={`bg-surface-container-lowest flex h-[228px] max-h-[228px] w-[min(360px,calc(100vw-28px))] shrink-0 snap-center flex-col overflow-hidden rounded-2xl p-4 text-right no-underline shadow-[0_4px_16px_rgba(0,0,0,0.10)] ${className}`}
+      className={`bg-surface flex h-[228px] max-h-[228px] w-[min(360px,calc(100vw-28px))] shrink-0 snap-center flex-col overflow-hidden rounded-2xl p-4 text-right no-underline shadow-[0_4px_16px_rgba(0,0,0,0.10)] ${className}`}
       data-map-slider-card={mapSliderCardId === undefined ? undefined : String(mapSliderCardId)}
       dir="rtl"
       state={linkState}
@@ -68,7 +68,7 @@ export function MapPreviewCard({
         {hasVisibleBadges ? (
           <>
             <AdCardBadges badges={ad.badges} />
-            <span className="bg-outline-var h-4 w-px shrink-0" aria-hidden="true" />
+            <span className="bg-outline h-4 w-px shrink-0" aria-hidden="true" />
           </>
         ) : null}
         <Typography
@@ -76,7 +76,7 @@ export function MapPreviewCard({
           variant="body"
           size="medium"
           weight="regular"
-          className="text-outline truncate"
+          className="text-on-surface-variant-low truncate"
         >
           {ad.timeAndLocation}
         </Typography>

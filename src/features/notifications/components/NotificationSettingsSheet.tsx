@@ -34,7 +34,7 @@ export function NotificationSettingsSheet({
       ariaLabel="تنظیمات اعلان"
       className="rounded-t-[16px]"
       contentClassName="mt-2"
-      handleClassName="h-[3px] w-[42px] rounded-full bg-outline-var"
+      handleClassName="h-[3px] w-[42px] rounded-full bg-outline"
       isOpen={isOpen}
       onClose={onClose}
       panelPaddingClassName="pt-2.5"
@@ -42,8 +42,8 @@ export function NotificationSettingsSheet({
       showHeader={false}
     >
       <div className="px-3">
-        <div className="border-outline-var flex h-[72px] items-center gap-2 border-b px-1 text-right [direction:rtl]">
-          <LinearArrowRight2 className="text-on-surface-var h-6 w-6 shrink-0" />
+        <div className="border-outline flex h-[72px] items-center gap-2 border-b px-1 text-right [direction:rtl]">
+          <LinearArrowRight2 className="text-on-surface-variant h-6 w-6 shrink-0" />
           <Typography
             as="p"
             variant="label"
@@ -55,7 +55,7 @@ export function NotificationSettingsSheet({
           </Typography>
         </div>
 
-        <div className="border-outline-var flex h-[72px] items-center justify-between border-b px-1 [direction:ltr]">
+        <div className="border-outline flex h-[72px] items-center justify-between border-b px-1 [direction:ltr]">
           <SwitchButton
             ariaLabel="علامت‌گذاری همه به‌عنوان خوانده‌نشده"
             checked={markAllUnread}
@@ -75,11 +75,11 @@ export function NotificationSettingsSheet({
 
         <Button
           unstyled
-          className="border-outline-var text-on-surface flex h-[72px] w-full items-center justify-between border-b px-1 [direction:ltr]"
+          className="border-outline text-on-surface flex h-[72px] w-full items-center justify-between border-b px-1 [direction:ltr]"
           onClick={onManage}
           type="button"
         >
-          <LinearArrowLeft1 className="text-on-surface-var h-6 w-6 shrink-0" />
+          <LinearArrowLeft1 className="text-on-surface-variant h-6 w-6 shrink-0" />
           <Typography
             as="span"
             variant="body"
@@ -87,19 +87,19 @@ export function NotificationSettingsSheet({
             weight="regular"
             className="flex items-center gap-2 leading-4 font-normal [direction:rtl]"
           >
-            <LinearNotification className="text-on-surface-var h-6 w-6" />
+            <LinearNotification className="text-on-surface-variant h-6 w-6" />
             مدیریت اعلان‌ها
           </Typography>
         </Button>
 
         <Button
           unstyled
-          className="border-outline-var text-on-surface flex h-[72px] w-full items-center gap-2 border-b px-1 text-[11px] leading-4 font-normal [direction:rtl] disabled:cursor-wait disabled:opacity-60"
+          className="border-outline text-on-surface flex h-[72px] w-full items-center gap-2 border-b px-1 text-[11px] leading-4 font-normal [direction:rtl] disabled:cursor-wait disabled:opacity-60"
           disabled={isMarkingAllRead}
           onClick={onMarkAllRead}
           type="button"
         >
-          <LinearTickDouble className="text-on-surface-var h-6 w-6" />
+          <LinearTickDouble className="text-on-surface-variant h-6 w-6" />
           <Typography as="span" variant="body" size="medium" weight="regular">
             {isMarkingAllRead ? "در حال ثبت..." : "علامت‌گذاری همه به‌عنوان خوانده شده"}
           </Typography>
@@ -112,7 +112,7 @@ export function NotificationSettingsSheet({
           onClick={onClearRead}
           type="button"
         >
-          <LinearDelete className="text-on-surface-var h-6 w-6" />
+          <LinearDelete className="text-on-surface-variant h-6 w-6" />
           <Typography as="span" variant="body" size="medium" weight="regular">
             {isClearingRead ? "در حال پاک کردن..." : "پاک کردن اعلان‌های خوانده شده"}
           </Typography>

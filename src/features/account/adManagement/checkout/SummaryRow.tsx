@@ -1,9 +1,9 @@
 import LinearTooman from "../../../../shared/icons/LinearTooman";
 import { Typography } from "../../../../shared/ui/Typography";
 export function SummaryRow({
-  iconClassName = "mr-0.5 h-5 w-5 text-on-surface-var",
+  iconClassName = "mr-0.5 h-5 w-5 text-on-surface-variant",
   label,
-  labelClassName = "text-right font-medium text-on-surface-var",
+  labelClassName = "text-right font-medium text-on-surface-variant",
   value,
   valueClassName = "font-medium text-on-surface",
 }: {

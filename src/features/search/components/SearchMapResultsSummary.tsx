@@ -26,7 +26,7 @@ export function SearchMapResultsSummary({
         variant="body"
         size="medium"
         weight="medium"
-        className="bg-surface-container-lowest/95 text-on-surface-var m-0 min-w-0 rounded-full px-4 py-1 text-center text-[13px] leading-5 font-semibold shadow-[0_4px_14px_rgba(26,26,26,0.13)] backdrop-blur-sm min-[400px]:px-5 min-[400px]:text-sm"
+        className="bg-surface/95 text-on-surface-variant m-0 min-w-0 rounded-full px-4 py-1 text-center text-[13px] leading-5 font-semibold shadow-[0_4px_14px_rgba(26,26,26,0.13)] backdrop-blur-sm min-[400px]:px-5 min-[400px]:text-sm"
       >
         {isLoading
           ? "در حال دریافت تعداد آگهی‌ها..."

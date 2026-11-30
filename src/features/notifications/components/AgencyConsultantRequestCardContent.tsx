@@ -44,7 +44,7 @@ export function AgencyConsultantRequestDescription({ item }: { item: Notificatio
         variant="body"
         size="small"
         weight="regular"
-        className="text-on-surface-var m-0 truncate text-xs leading-5 font-normal"
+        className="text-on-surface-variant m-0 truncate text-xs leading-5 font-normal"
       >
         {displayDescription}
       </Typography>
@@ -59,7 +59,7 @@ export function AgencyConsultantRequestDescription({ item }: { item: Notificatio
       variant="body"
       size="small"
       weight="regular"
-      className="text-on-surface-var m-0 truncate text-xs leading-5 font-normal"
+      className="text-on-surface-variant m-0 truncate text-xs leading-5 font-normal"
     >
       {beforeAgency}
       <Typography as="span" variant="body" size="small" weight="regular" className="text-primary">
@@ -88,7 +88,7 @@ export function AgencyConsultantRequestCardContent({
   return (
     <>
       <div className="flex items-start justify-between gap-3 [direction:ltr]">
-        <time className="text-outline shrink-0 pt-0.5 text-xs leading-4 font-normal">
+        <time className="text-on-surface-variant-low shrink-0 pt-0.5 text-xs leading-4 font-normal">
           {formatNotificationTime(item.created_at)}
         </time>
 
@@ -131,7 +131,7 @@ export function AgencyConsultantRequestCardContent({
 
         <Button
           unstyled
-          className="border-primary bg-surface-container-lowest text-primary active:bg-surface-container focus-visible:outline-primary/40 h-7 max-w-full min-w-[76px] shrink-0 rounded-lg border px-3 text-center text-xs leading-4 font-medium whitespace-nowrap focus-visible:outline-3 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
+          className="border-primary bg-surface text-primary active:bg-surface-container focus-visible:outline-primary/40 h-7 max-w-full min-w-[76px] shrink-0 rounded-lg border px-3 text-center text-xs leading-4 font-medium whitespace-nowrap focus-visible:outline-3 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60"
           disabled={isResponding || isResolved}
           onClick={() => onDecision("reject")}
           onPointerDown={(event) => event.stopPropagation()}

@@ -18,7 +18,7 @@ export function AddConsultantRoleSection({
   const isManager = accessRole === "manager";
 
   return (
-    <section className="border-surface-container bg-surface-container-lowest border-t-[8px] px-4 py-5">
+    <section className="border-surface-container bg-surface border-t-[8px] px-4 py-5">
       <Typography
         as="p"
         variant="title"
@@ -52,7 +52,7 @@ export function AddConsultantRoleSection({
               unstyled
               aria-pressed={isChecked}
               className={`flex items-center gap-2 text-right leading-4 ${
-                isManager ? "text-on-surface-var" : "text-outline"
+                isManager ? "text-on-surface-variant" : "text-on-surface-variant-low"
               }`}
               disabled={!isManager}
               key={item.id}
@@ -61,7 +61,7 @@ export function AddConsultantRoleSection({
             >
               <SelectionCheckIndicator
                 className={`h-4.5 w-4.5 rounded-sm ${
-                  isChecked ? "" : isManager ? "!border-on-surface-var" : "!border-outline"
+                  isChecked ? "" : isManager ? "!border-on-surface-variant" : "!border-outline"
                 }`}
                 checked={isChecked}
               />
@@ -70,7 +70,7 @@ export function AddConsultantRoleSection({
                 variant="label"
                 size="medium"
                 weight="medium"
-                className={isManager ? "text-on-surface-var" : "text-outline"}
+                className={isManager ? "text-on-surface-variant" : "text-on-surface-variant-low"}
               >
                 {item.label}
               </Typography>

@@ -110,7 +110,7 @@ export function UserChatBulkDeletePage() {
       }
       title="حذف گروهی چت‌ها"
     >
-      <main className="bg-surface-container-lowest flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain pb-[72px]">
+      <main className="bg-surface flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain pb-[72px]">
         {isLoading && chats.length === 0 ? <ChatListSkeleton count={5} /> : null}
         {isError && chats.length === 0 ? (
           <RequestErrorState error={error} className="h-full min-h-0 flex-1" onRetry={() => void refetch()} />
@@ -136,21 +136,21 @@ export function UserChatBulkDeletePage() {
             variant="body"
             size="medium"
             weight="regular"
-            className="text-outline mx-auto flex min-h-0 w-full flex-1 items-center justify-center px-4 text-center text-sm"
+            className="text-on-surface-variant-low mx-auto flex min-h-0 w-full flex-1 items-center justify-center px-4 text-center text-sm"
           >
             گفتگویی برای حذف وجود ندارد
           </Typography>
         ) : null}
       </main>
 
-      <footer className="border-outline-var bg-surface-container-lowest absolute inset-x-0 bottom-0 z-20 h-[72px] border-t px-4 shadow-[0_-8px_22px_rgba(0,0,0,0.06)]">
+      <footer className="border-outline bg-surface absolute inset-x-0 bottom-0 z-20 h-[72px] border-t px-4 shadow-[0_-8px_22px_rgba(0,0,0,0.06)]">
         {deleteError ? (
           <Typography
             as="p"
             variant="body"
             size="small"
             weight="regular"
-            className="bg-surface-container-lowest text-error absolute inset-x-4 bottom-full mb-2 rounded-lg px-3 py-2 text-center text-xs leading-5 shadow-sm"
+            className="bg-surface text-error absolute inset-x-4 bottom-full mb-2 rounded-lg px-3 py-2 text-center text-xs leading-5 shadow-sm"
           >
             {deleteError}
           </Typography>

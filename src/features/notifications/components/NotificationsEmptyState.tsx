@@ -23,7 +23,7 @@ export function NotificationsEmptyState({ isFiltered = false }: { isFiltered?: b
         variant="body"
         size="medium"
         weight="regular"
-        className="text-on-surface-var m-0 mt-2 text-sm leading-6 font-normal"
+        className="text-on-surface-variant m-0 mt-2 text-sm leading-6 font-normal"
       >
         {isFiltered
           ? "فیلترها را تغییر دهید یا پاک کنید."

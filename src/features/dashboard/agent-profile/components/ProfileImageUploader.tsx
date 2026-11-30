@@ -44,7 +44,7 @@ export function ProfileImageUploader({
       <Button
         unstyled
         aria-label="بارگذاری تصویر مشاور"
-        className={`text-on-surface-var relative grid place-items-center overflow-visible rounded-full ${desktop ? "border-outline-var h-[96px] w-[96px] border" : "mx-auto mr-3 h-22 w-22"}`}
+        className={`text-on-surface-variant relative grid place-items-center overflow-visible rounded-full ${desktop ? "border-outline h-[96px] w-[96px] border" : "mx-auto mr-3 h-22 w-22"}`}
         onClick={() => inputRef.current?.click()}
         type="button"
       >
@@ -66,7 +66,7 @@ export function ProfileImageUploader({
           variant="body"
           size="medium"
           weight="regular"
-          className="border-surface-container-lowest bg-primary text-on-primary absolute -bottom-0.5 -left-0.5 z-10 grid h-8 w-8 place-items-center rounded-full border-4"
+          className="border-surface bg-primary text-on-primary absolute -bottom-0.5 -left-0.5 z-10 grid h-8 w-8 place-items-center rounded-full border-4"
         >
           <LinearEdit2 className="h-4 w-4" />
         </Typography>
@@ -84,8 +84,8 @@ export function ProfileImageUploader({
 
 export function ProfileImageHelpText() {
   return (
-    <div className="text-outline flex gap-1 text-right text-xs font-normal">
-      <LinearInfoCircle className="text-on-surface-var h-4.5 w-4.5 shrink-0" />
+    <div className="text-on-surface-variant-low flex gap-1 text-right text-xs font-normal">
+      <LinearInfoCircle className="text-on-surface-variant h-4.5 w-4.5 shrink-0" />
       <div>
         <Typography as="p" variant="body" size="medium" weight="regular" className="m-0">
           حجم عکس کمتر از 1MB باشد

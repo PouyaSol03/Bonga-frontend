@@ -158,7 +158,7 @@ function AdvertisementFilterPage({
         ))}
       </main>
 
-      <footer className="bg-surface-container-lowest shrink-0 px-4 py-3 shadow-[0_-4px_10px_rgba(26,26,26,0.04)]">
+      <footer className="bg-surface shrink-0 px-4 py-3 shadow-[0_-4px_10px_rgba(26,26,26,0.04)]">
         <div dir="rtl">
           <Button
             unstyled

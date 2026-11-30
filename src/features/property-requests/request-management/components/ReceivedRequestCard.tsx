@@ -21,7 +21,7 @@ export function ReceivedRequestCard({
   const requestDate = formatReceivedRequestDate(request);
 
   return (
-    <article className="border-surface-container bg-surface-container-lowest relative border-b-8 px-4 pt-7 pb-6 text-right">
+    <article className="border-surface-container bg-surface relative border-b-8 px-4 pt-7 pb-6 text-right">
       {isNew ? (
         <Typography
           as="span"
@@ -38,7 +38,7 @@ export function ReceivedRequestCard({
         <Button
           unstyled
           aria-label={`حذف ${request.title}`}
-          className="text-on-surface-var focus-visible:outline-primary/40 active:bg-surface-container grid h-10 w-10 shrink-0 place-items-center rounded-lg transition focus-visible:outline-3 focus-visible:outline-offset-[-3px]"
+          className="text-on-surface-variant focus-visible:outline-primary/40 active:bg-surface-container grid h-10 w-10 shrink-0 place-items-center rounded-lg transition focus-visible:outline-3 focus-visible:outline-offset-[-3px]"
           onClick={onDelete}
           type="button"
         >
@@ -47,7 +47,7 @@ export function ReceivedRequestCard({
 
         <div className="min-w-0 flex-1 [direction:rtl]">
           <div className="flex min-h-10 flex-wrap items-center gap-2">
-            <LinearCity className="text-on-surface-var h-6 w-6 shrink-0" />
+            <LinearCity className="text-on-surface-variant h-6 w-6 shrink-0" />
             <Typography
               as="h2"
               variant="title"
@@ -75,7 +75,7 @@ export function ReceivedRequestCard({
                   variant="label"
                   size="medium"
                   weight="semibold"
-                  className="border-outline-var bg-surface-container-lowest text-on-surface-var inline-flex max-w-full items-center rounded-[9px] border px-2.5 py-1.5 text-sm leading-5 font-semibold"
+                  className="border-outline bg-surface text-on-surface-variant inline-flex max-w-full items-center rounded-[9px] border px-2.5 py-1.5 text-sm leading-5 font-semibold"
                   key={detail}
                   title={detail}
                 >
@@ -88,7 +88,7 @@ export function ReceivedRequestCard({
                   variant="label"
                   size="small"
                   weight="medium"
-                  className="border-outline-var bg-surface-container text-on-surface-var inline-flex items-center rounded-[9px] border px-2.5 py-1.5 text-xs leading-5 font-medium"
+                  className="border-outline bg-surface-container text-on-surface-variant inline-flex items-center rounded-[9px] border px-2.5 py-1.5 text-xs leading-5 font-medium"
                 >
                   و {toPersianDigits(hiddenCount)} مورد بیشتر
                 </Typography>

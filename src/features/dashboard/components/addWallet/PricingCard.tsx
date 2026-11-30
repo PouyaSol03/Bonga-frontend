@@ -26,7 +26,7 @@ function DiscountBadge({ value }: { value?: string | number }) {
       variant="label"
       size="small"
       weight="medium"
-      className="border-error bg-surface-container-lowest text-error rounded-md border px-2 py-1 text-[10px] font-medium"
+      className="border-error bg-surface text-error rounded-md border px-2 py-1 text-[10px] font-medium"
     >
       {value}٪ تخفیف
     </Typography>
@@ -43,7 +43,7 @@ function GreenBadgeIcon() {
 
       <path
         d="M5.2 9.4L8.2 12.4L13.8 6.8"
-        stroke="var(--surface-container-lowest)"
+        stroke="var(--surface)"
         strokeWidth="2"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -65,7 +65,7 @@ export default function PricingCard({
   return (
     <div
       dir="rtl"
-      className="group border-primary bg-surface-container-lowest flex w-full flex-col rounded-xl border px-5 py-6 transition-all duration-200"
+      className="group border-primary bg-surface flex w-full flex-col rounded-xl border px-5 py-6 transition-all duration-200"
     >
       <Typography
         as="h3"
@@ -84,7 +84,7 @@ export default function PricingCard({
             variant="label"
             size="small"
             weight="semibold"
-            className="text-outline text-xs font-semibold line-through"
+            className="text-on-surface-variant-low text-xs font-semibold line-through"
           >
             {formatPrice(price)}
           </Typography>
@@ -105,7 +105,7 @@ export default function PricingCard({
               weight="medium"
               className="text-on-surface text-[11px] font-medium"
             >
-              <AdCardTomanIcon className="text-on-surface-var h-5 w-5 shrink-0" />
+              <AdCardTomanIcon className="text-on-surface-variant h-5 w-5 shrink-0" />
             </Typography>
           </div>
         </div>
@@ -115,7 +115,7 @@ export default function PricingCard({
 
       {hasItems && (
         <>
-          <div className="border-outline-var mb-7 border-t border-dashed" />
+          <div className="border-outline mb-7 border-t border-dashed" />
 
           <div className="mb-10 flex flex-col gap-4">
             {items?.map((item) => (
@@ -137,7 +137,7 @@ export default function PricingCard({
         unstyled
         type="button"
         onClick={onPay}
-        className="border-primary bg-surface-container-lowest text-primary mt-auto h-11 w-full rounded-lg border text-sm font-semibold transition-all duration-200"
+        className="border-primary bg-surface text-primary mt-auto h-11 w-full rounded-lg border text-sm font-semibold transition-all duration-200"
       >
         پرداخت
       </Button>

@@ -48,7 +48,7 @@ export function StopPublishModal({
           variant="body"
           size="small"
           weight="regular"
-          className="text-on-surface-var m-0 mt-2 text-xs leading-5"
+          className="text-on-surface-variant m-0 mt-2 text-xs leading-5"
         >
           لطفا دلیل درخواست توقف انتشار را انتخاب کنید:
         </Typography>
@@ -57,7 +57,7 @@ export function StopPublishModal({
           {STOP_PUBLISH_REASONS.map((option) => (
             <label
               key={option.id}
-              className="border-outline-var flex cursor-pointer items-center justify-between rounded-xl border p-3"
+              className="border-outline flex cursor-pointer items-center justify-between rounded-xl border p-3"
             >
               <div className="flex items-center gap-2.5">
                 <input
@@ -76,7 +76,7 @@ export function StopPublishModal({
 
         {selectedReason === "other" ? (
           <textarea
-            className="border-outline-var bg-surface text-on-surface focus:outline-primary mt-3 w-full rounded-xl border p-3 text-xs"
+            className="border-outline bg-surface text-on-surface focus:outline-primary mt-3 w-full rounded-xl border p-3 text-xs"
             placeholder="توضیح کوتاه دلیل توقف..."
             rows={2}
             value={customReason}
@@ -96,7 +96,7 @@ export function StopPublishModal({
           </Button>
           <Button
             unstyled
-            className="border-outline-var bg-surface text-on-surface active:bg-surface-container inline-flex h-10 flex-1 items-center justify-center rounded-lg border text-xs font-medium"
+            className="border-outline bg-surface text-on-surface active:bg-surface-container inline-flex h-10 flex-1 items-center justify-center rounded-lg border text-xs font-medium"
             disabled={isPending}
             onClick={onClose}
             type="button"

@@ -88,7 +88,7 @@ export function DashboardViewsBarChartCard({
   const contentWidth = needsScroll ? Math.max(340, dataset.length * itemWidth) : "100%";
 
   return (
-    <section className="bg-surface-container-lowest w-full p-4 [direction:rtl]">
+    <section className="bg-surface w-full p-4 [direction:rtl]">
       {/* Header */}
       <div className="flex items-center justify-between">
         <Typography
@@ -121,12 +121,12 @@ export function DashboardViewsBarChartCard({
           </button>
 
           {isDropdownOpen && (
-            <div className="border-outline-var bg-surface-container-lowest absolute top-full left-0 z-30 mt-1 min-w-[110px] rounded-lg border py-1 shadow-md">
+            <div className="border-outline bg-surface absolute top-full left-0 z-30 mt-1 min-w-[110px] rounded-lg border py-1 shadow-md">
               <button
                 className={`flex w-full cursor-pointer items-center justify-between border-none px-3 py-2 text-right text-xs transition ${
                   effectivePeriod === "year"
                     ? "text-primary bg-primary/5 font-bold"
-                    : "text-on-surface-var bg-transparent"
+                    : "text-on-surface-variant bg-transparent"
                 }`}
                 onClick={() => handleSelectPeriod("year")}
                 type="button"
@@ -138,7 +138,7 @@ export function DashboardViewsBarChartCard({
                 className={`flex w-full cursor-pointer items-center justify-between border-none px-3 py-2 text-right text-xs transition ${
                   effectivePeriod === "month"
                     ? "text-primary bg-primary/5 font-bold"
-                    : "text-on-surface-var bg-transparent"
+                    : "text-on-surface-variant bg-transparent"
                 }`}
                 onClick={() => handleSelectPeriod("month")}
                 type="button"
@@ -175,7 +175,7 @@ export function DashboardViewsBarChartCard({
             variant="label"
             size="small"
             weight="medium"
-            className="text-on-surface-var text-xs"
+            className="text-on-surface-variant text-xs"
           >
             {statusText}
           </Typography>
@@ -190,7 +190,7 @@ export function DashboardViewsBarChartCard({
             className={`cursor-pointer border-none bg-transparent p-0 transition ${
               canScrollLeft
                 ? "text-on-surface active:scale-90"
-                : "text-outline-var cursor-not-allowed opacity-20"
+                : "text-outline cursor-not-allowed opacity-20"
             }`}
             disabled={!canScrollLeft}
             onClick={() => handleScrollSmooth("prev")}
@@ -204,7 +204,7 @@ export function DashboardViewsBarChartCard({
             className={`cursor-pointer border-none bg-transparent p-0 transition ${
               canScrollRight
                 ? "text-on-surface active:scale-90"
-                : "text-outline-var cursor-not-allowed opacity-20"
+                : "text-outline cursor-not-allowed opacity-20"
             }`}
             disabled={!canScrollRight}
             onClick={() => handleScrollSmooth("next")}
@@ -241,7 +241,7 @@ export function DashboardViewsBarChartCard({
                 }}
               >
                 <CartesianGrid
-                  stroke="var(--outline-variant, #EBEBEB)"
+                  stroke="var(--outline, #EBEBEB)"
                   strokeDasharray="3 3"
                   vertical={false}
                 />

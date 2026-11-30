@@ -39,7 +39,7 @@ export function NeighborhoodSheetHeader({
         <Button
           unstyled
           aria-label="بازگشت"
-          className="text-on-surface-var grid h-10 w-10 shrink-0 place-items-center"
+          className="text-on-surface-variant grid h-10 w-10 shrink-0 place-items-center"
           onClick={onClose}
           type="button"
         >

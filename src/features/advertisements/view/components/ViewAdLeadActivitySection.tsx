@@ -13,7 +13,7 @@ interface ViewAdLeadActivitySectionProps {
 
 export function ViewAdLeadActivitySection({ activities }: ViewAdLeadActivitySectionProps) {
   return (
-    <section className="bg-surface-container-lowest flex flex-col gap-4 p-4">
+    <section className="bg-surface flex flex-col gap-4 p-4">
       <div className="text-on-surface flex items-center gap-2">
         <Typography
           as="h3"
@@ -31,13 +31,13 @@ export function ViewAdLeadActivitySection({ activities }: ViewAdLeadActivitySect
           <div key={act.id} className="flex flex-col">
             <div className="flex flex-col gap-2 py-2">
               <div className="flex items-center gap-1">
-                <LinearClock className="text-on-surface-var h-4 w-4" />
+                <LinearClock className="text-on-surface-variant h-4 w-4" />
                 <Typography
                   as="span"
                   variant="body"
                   size="small"
                   weight="regular"
-                  className="text-on-surface-var"
+                  className="text-on-surface-variant"
                 >
                   {act.time}
                 </Typography>

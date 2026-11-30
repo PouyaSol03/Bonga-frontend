@@ -20,7 +20,7 @@ export function HotelDailyRoomsSection({ rooms, adId }: { rooms: ViewAdDailyHote
         <div className="grid grid-cols-2 gap-x-4 [direction:rtl]">
           
           <div className="flex items-center gap-2">
-            <LinearBed className="text-on-surface-var h-6 w-6 shrink-0" />
+            <LinearBed className="text-on-surface-variant h-6 w-6 shrink-0" />
             <Typography
               as="span"
               variant="label"
@@ -34,7 +34,7 @@ export function HotelDailyRoomsSection({ rooms, adId }: { rooms: ViewAdDailyHote
 
           
           <div className="flex items-center gap-2">
-            <LinearUserSolid className="text-on-surface-var h-6 w-6 shrink-0" />
+            <LinearUserSolid className="text-on-surface-variant h-6 w-6 shrink-0" />
             <Typography
               as="span"
               variant="label"
@@ -50,7 +50,7 @@ export function HotelDailyRoomsSection({ rooms, adId }: { rooms: ViewAdDailyHote
         <div className="mt-3 grid grid-cols-2 gap-x-4 [direction:rtl]">
           
           <div className="flex items-center gap-2">
-            <LinearUserAdd className="text-on-surface-var h-6 w-6 shrink-0" />
+            <LinearUserAdd className="text-on-surface-variant h-6 w-6 shrink-0" />
             <Typography
               as="span"
               variant="label"
@@ -64,7 +64,7 @@ export function HotelDailyRoomsSection({ rooms, adId }: { rooms: ViewAdDailyHote
 
           
           <div className="flex items-center gap-2">
-            <LinearMeal className="text-on-surface-var h-6 w-6 shrink-0" />
+            <LinearMeal className="text-on-surface-variant h-6 w-6 shrink-0" />
             <Typography
               as="span"
               variant="label"
@@ -78,7 +78,7 @@ export function HotelDailyRoomsSection({ rooms, adId }: { rooms: ViewAdDailyHote
         </div>
 
         
-        <div className="bg-outline-var my-4 h-px w-full" />
+        <div className="bg-outline my-4 h-px w-full" />
 
         
         <div className="space-y-3">
@@ -89,7 +89,7 @@ export function HotelDailyRoomsSection({ rooms, adId }: { rooms: ViewAdDailyHote
               variant="label"
               size="medium"
               weight="medium"
-              className="text-outline"
+              className="text-on-surface-variant-low"
             >
               روزهای عادی:
             </Typography>
@@ -103,11 +103,11 @@ export function HotelDailyRoomsSection({ rooms, adId }: { rooms: ViewAdDailyHote
               >
                 {previewRoom.normalPrice}
               </Typography>
-              <LinearTooman className="text-on-surface-var h-5 w-5 shrink-0" />
+              <LinearTooman className="text-on-surface-variant h-5 w-5 shrink-0" />
             </div>
           </div>
 
-          <div className="border-outline-var border-b border-dashed" />
+          <div className="border-outline border-b border-dashed" />
 
           
           <div className="grid grid-cols-2 items-center gap-x-4 [direction:rtl]">
@@ -116,7 +116,7 @@ export function HotelDailyRoomsSection({ rooms, adId }: { rooms: ViewAdDailyHote
               variant="label"
               size="medium"
               weight="medium"
-              className="text-outline"
+              className="text-on-surface-variant-low"
             >
               آخر هفته:
             </Typography>
@@ -130,11 +130,11 @@ export function HotelDailyRoomsSection({ rooms, adId }: { rooms: ViewAdDailyHote
               >
                 {previewRoom.weekendPrice}
               </Typography>
-              <LinearTooman className="text-on-surface-var h-5 w-5 shrink-0" />
+              <LinearTooman className="text-on-surface-variant h-5 w-5 shrink-0" />
             </div>
           </div>
 
-          <div className="border-outline-var border-b border-dashed" />
+          <div className="border-outline border-b border-dashed" />
 
           
           <div className="grid grid-cols-2 items-center gap-x-4 [direction:rtl]">
@@ -143,7 +143,7 @@ export function HotelDailyRoomsSection({ rooms, adId }: { rooms: ViewAdDailyHote
               variant="label"
               size="medium"
               weight="medium"
-              className="text-outline"
+              className="text-on-surface-variant-low"
             >
               روزهای خاص:
             </Typography>
@@ -157,7 +157,7 @@ export function HotelDailyRoomsSection({ rooms, adId }: { rooms: ViewAdDailyHote
               >
                 {previewRoom.specialPrice}
               </Typography>
-              <LinearTooman className="text-on-surface-var h-5 w-5 shrink-0" />
+              <LinearTooman className="text-on-surface-variant h-5 w-5 shrink-0" />
             </div>
           </div>
         </div>

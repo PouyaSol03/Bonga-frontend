@@ -26,7 +26,7 @@ export function SearchMapFilterChips({
           className={`focus-visible:outline-primary/25 inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 rounded-[10px] border p-2 text-sm leading-5 font-medium focus-visible:outline-[3px] focus-visible:outline-offset-2 ${
             chip.isActive
               ? "border-primary bg-primary/16 text-primary"
-              : "border-outline-var bg-surface-container-lowest text-on-surface"
+              : "border-outline bg-surface text-on-surface"
           }`}
           type="button"
           onClick={() => onChipClick?.(chip)}

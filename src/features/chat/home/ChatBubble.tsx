@@ -24,7 +24,7 @@ export function ChatBubble({
         className={`${wide ? "w-[168px]" : "w-fit max-w-[198px] min-w-[72px]"} rounded-lg px-3 py-2 text-right ${
           isOutgoing
             ? "bg-primary-container/20 rounded-tr-none"
-            : "border-outline-var bg-surface-container-lowest rounded-tl-none border"
+            : "border-outline bg-surface rounded-tl-none border"
         }`}
         dir="rtl"
       >
@@ -39,14 +39,14 @@ export function ChatBubble({
         </Typography>
         <div
           className={`mt-1 flex items-center gap-0.5 text-[11px] leading-4 font-normal ${
-            isOutgoing ? "text-primary justify-end [direction:ltr]" : "text-outline justify-start"
+            isOutgoing ? "text-primary justify-end [direction:ltr]" : "text-on-surface-variant-low justify-start"
           }`}
         >
           <Typography as="span" variant="body" size="medium" weight="regular">
             {time}
           </Typography>
           {isOutgoing ? (
-            <DoubleTickIcon className={`h-4 w-4 ${isRead ? "text-primary" : "text-outline"}`} />
+            <DoubleTickIcon className={`h-4 w-4 ${isRead ? "text-primary" : "text-on-surface-variant-low"}`} />
           ) : null}
         </div>
       </div>
@@ -68,7 +68,7 @@ export function ChatDateChip() {
         variant="body"
         size="small"
         weight="regular"
-        className="bg-surface-container text-outline rounded-lg px-3 py-1 text-[10px] leading-4 font-normal"
+        className="bg-surface-container text-on-surface-variant-low rounded-lg px-3 py-1 text-[10px] leading-4 font-normal"
       >
         {todayPersian}
       </Typography>

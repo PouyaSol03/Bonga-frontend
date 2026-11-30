@@ -137,7 +137,7 @@ export function CitySelectionScreen({
     return (
       <section
         className={
-          "bg-surface-container-lowest absolute inset-0 z-40 overflow-hidden " +
+          "bg-surface absolute inset-0 z-40 overflow-hidden " +
           (isOpen ? "visible" : "invisible")
         }
         aria-hidden={!isOpen}
@@ -150,7 +150,7 @@ export function CitySelectionScreen({
   return (
     <section
       className={
-        "bg-surface-container-lowest text-on-surface absolute inset-0 z-40 flex min-h-0 flex-col overflow-hidden transition-all duration-200 [direction:rtl] " +
+        "bg-surface text-on-surface absolute inset-0 z-40 flex min-h-0 flex-col overflow-hidden transition-all duration-200 [direction:rtl] " +
         (isOpen
           ? "visible translate-y-0 opacity-100"
           : "pointer-events-none invisible translate-y-3 opacity-0")
@@ -185,7 +185,7 @@ export function CitySelectionScreen({
         title={isSearching ? undefined : "انتخاب شهر"}
       />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
         {isSearching ? (
           isLoading ? (
             <div className="flex flex-col gap-4 px-4 py-4">
@@ -207,7 +207,7 @@ export function CitySelectionScreen({
           ) : normalizedQuery.length > 0 ? (
             <SearchErrors variant="not-found" />
           ) : (
-            <div className="bg-surface-container-lowest h-full" />
+            <div className="bg-surface h-full" />
           )
         ) : (
           <div className="flex flex-col gap-2 px-4 pt-4">
@@ -241,7 +241,7 @@ export function CitySelectionScreen({
         )}
       </main>
 
-      <footer className="border-outline-var bg-surface-container-lowest shrink-0 border-t px-4 py-3 shadow-[0_-12px_24px_rgba(26,26,26,0.06)] min-[390px]:py-3.5">
+      <footer className="border-outline bg-surface shrink-0 border-t px-4 py-3 shadow-[0_-12px_24px_rgba(26,26,26,0.06)] min-[390px]:py-3.5">
         <Button
           unstyled
           className="bg-primary text-on-primary focus-visible:outline-primary/40 h-10 w-full rounded-[10px] text-sm leading-5 font-medium focus-visible:outline-3 focus-visible:outline-offset-2 active:opacity-80"
@@ -271,7 +271,7 @@ function CitySearchField({
     <input
       ref={inputRef}
       aria-label="جستجوی شهر"
-      className="home-search-input text-on-surface caret-primary placeholder:text-outline h-12 w-full appearance-none border-0 bg-transparent px-2 text-right text-base leading-6 font-semibold outline-none"
+      className="home-search-input text-on-surface caret-primary placeholder:text-on-surface-variant-low h-12 w-full appearance-none border-0 bg-transparent px-2 text-right text-base leading-6 font-semibold outline-none"
       type="search"
       value={query}
       tabIndex={isOpen ? 0 : -1}
@@ -307,7 +307,7 @@ function CityOptionRow({
     <Button
       unstyled
       aria-pressed={isSelected}
-      className="bg-surface-container-lowest flex h-14 w-full shrink-0 cursor-pointer items-center justify-between rounded-xl pt-2 pr-4 pb-2 pl-5 text-right [direction:ltr]"
+      className="bg-surface flex h-14 w-full shrink-0 cursor-pointer items-center justify-between rounded-xl pt-2 pr-4 pb-2 pl-5 text-right [direction:ltr]"
       type="button"
       onClick={onSelect}
     >

@@ -30,7 +30,7 @@ export function MobilePrice({ plan }: { plan: MobileCreditPlan }) {
             variant="body"
             size="large"
             weight="medium"
-            className="text-outline m-0 text-base leading-6 font-semibold line-through"
+            className="text-on-surface-variant-low m-0 text-base leading-6 font-semibold line-through"
           >
             {toFaNumber(plan.originalPrice)}
           </Typography>
@@ -38,7 +38,7 @@ export function MobilePrice({ plan }: { plan: MobileCreditPlan }) {
             <strong className="text-on-surface text-[22px] leading-7 font-semibold">
               {toFaNumber(plan.currentPrice)}
             </strong>
-            <LinearTooman className="text-on-surface-var h-6 w-6" />
+            <LinearTooman className="text-on-surface-variant h-6 w-6" />
           </div>
         </div>
         <MobileDiscountBadge discount={plan.discount} />
@@ -53,7 +53,7 @@ export function MobilePackageContent({ plan }: { plan: MobileCreditPlan }) {
       <div>
         <MobilePrice plan={plan} />
       </div>
-      <div className="border-outline-var my-4 h-px border-t border-dashed" />
+      <div className="border-outline my-4 h-px border-t border-dashed" />
       <ul className="space-y-4">
         {(plan.benefits ?? []).map((benefit) => (
           <li className="flex h-6 items-center gap-2 text-base leading-6 font-medium" key={benefit}>
@@ -129,8 +129,8 @@ export function MobilePlanCard({
 }) {
   return (
     <article
-      className={`from-surface-container-lowest to-surface-container-low rounded-2xl border bg-gradient-to-b p-4 ${
-        plan.selected ? "border-primary" : "border-outline-var"
+      className={`from-surface to-surface-variant rounded-2xl border bg-gradient-to-b p-4 ${
+        plan.selected ? "border-primary" : "border-outline"
       }`}
     >
       {isPackage ? (
@@ -159,7 +159,7 @@ export function MobilePlansSkeleton({ showGift = false }: { showGift?: boolean }
     <div className="space-y-4">
       {Array.from({ length: 3 }).map((_, index) => (
         <div
-          className={`${showGift ? "h-[284px]" : "h-[204px]"} border-outline-var bg-surface-container-low animate-pulse rounded-2xl border p-4`}
+          className={`${showGift ? "h-[284px]" : "h-[204px]"} border-outline bg-surface-variant animate-pulse rounded-2xl border p-4`}
           key={index}
         >
           <div className="bg-surface-container-high mr-auto h-5 w-16 rounded" />

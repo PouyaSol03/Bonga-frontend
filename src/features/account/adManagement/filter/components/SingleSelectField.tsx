@@ -24,14 +24,14 @@ export function SingleSelectField({
 
   return (
     <>
-      <div className="border-outline-var bg-surface-container-lowest relative flex h-14 w-full items-center rounded-xl border px-3 [direction:ltr]">
+      <div className="border-outline bg-surface relative flex h-14 w-full items-center rounded-xl border px-3 [direction:ltr]">
         {value ? (
           <Typography
             as="span"
             variant="body"
             size="small"
             weight="regular"
-            className="bg-surface-container-lowest text-outline absolute -top-2 [direction:rtl]"
+            className="bg-surface text-on-surface-variant-low absolute -top-2 [direction:rtl]"
           >
             {label}
           </Typography>
@@ -40,14 +40,14 @@ export function SingleSelectField({
           <Button
             unstyled
             aria-label="پاک کردن انتخاب"
-            className="text-outline grid h-5 w-5 shrink-0 place-items-center"
+            className="text-on-surface-variant-low grid h-5 w-5 shrink-0 place-items-center"
             onClick={() => onChange(undefined)}
             type="button"
           >
             <ClearCircleIcon />
           </Button>
         ) : (
-          <LinearArrowDown1 className="text-on-surface-var h-5 w-5" />
+          <LinearArrowDown1 className="text-on-surface-variant h-5 w-5" />
         )}
         <Button
           unstyled
@@ -60,7 +60,7 @@ export function SingleSelectField({
             variant="body"
             size="medium"
             weight="regular"
-            className={value ? "text-on-surface" : "text-outline"}
+            className={value ? "text-on-surface" : "text-on-surface-variant-low"}
           >
             {value ?? label}
           </Typography>

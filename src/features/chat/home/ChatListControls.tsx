@@ -4,9 +4,9 @@ import { CheckIcon } from "./listIcons";
 
 export function ChatListSkeleton({ count = 4 }: { count?: number }) {
   return (
-    <div className="bg-surface-container-lowest space-y-px">
+    <div className="bg-surface space-y-px">
       {Array.from({ length: count }).map((_, index) => (
-        <div className="border-outline-var h-[140px] animate-pulse border-b px-4 py-4" key={index}>
+        <div className="border-outline h-[140px] animate-pulse border-b px-4 py-4" key={index}>
           <div className="bg-surface-container mb-4 h-5 w-3/4 rounded" />
           <div className="bg-surface-container mb-5 h-4 w-full rounded" />
           <div className="flex items-center gap-3">
@@ -47,8 +47,8 @@ export function BulkSelectAllControl({
         weight="regular"
         className={`grid h-[18px] w-[18px] place-items-center rounded border ${
           checked
-            ? "border-outline bg-surface-container-lowest text-on-surface-var"
-            : "border-outline bg-surface-container-lowest text-transparent"
+            ? "border-outline bg-surface text-on-surface-variant"
+            : "border-outline bg-surface text-transparent"
         }`}
       >
         <CheckIcon className="h-[14px] w-[14px]" />

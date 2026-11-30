@@ -92,7 +92,7 @@ export function TrustedPartnersSection() {
 
   return (
     <section
-      className="home-content-visibility border-surface-container bg-surface-container-lowest border-t-[16px] pt-4 pb-6"
+      className="home-content-visibility border-surface-container bg-surface border-t-[16px] pt-4 pb-6"
       aria-labelledby="trusted-partners-title"
       dir="rtl"
     >
@@ -116,7 +116,7 @@ export function TrustedPartnersSection() {
             variant="body"
             size="small"
             weight="regular"
-            className="text-on-surface-var m-0"
+            className="text-on-surface-variant m-0"
           >
             آژانس‌های برتر با عملکرد حرفه‌ای و رضایت کاربران
           </Typography>
@@ -188,7 +188,7 @@ export function TrustedPartnersSection() {
                 aria-label={`نمایش آژانس ${index + 1}`}
                 aria-current={index === activeIndex ? "true" : undefined}
                 className={`${sizeClass} shrink-0 rounded-full transition-all duration-300 ease-out ${
-                  index === activeIndex ? "bg-on-surface-var" : "bg-on-surface-var/16"
+                  index === activeIndex ? "bg-on-surface-variant" : "bg-on-surface-variant/16"
                 }`}
                 onClick={() => scrollToPartner(index)}
               />

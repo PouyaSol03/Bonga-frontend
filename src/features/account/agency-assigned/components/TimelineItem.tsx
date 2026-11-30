@@ -13,8 +13,8 @@ export function TimelineItem({
 }) {
   return (
     <div className="py-3.5 text-right">
-      <div className="text-on-surface-var flex items-center gap-1.5 text-xs">
-        <LinearClock className="text-outline h-4 w-4 shrink-0" />
+      <div className="text-on-surface-variant flex items-center gap-1.5 text-xs">
+        <LinearClock className="text-on-surface-variant-low h-4 w-4 shrink-0" />
         <span>{time}</span>
       </div>
       {title && (
@@ -28,7 +28,7 @@ export function TimelineItem({
           {title}
         </Typography>
       )}
-      <div className="text-on-surface-var mt-1.5 text-xs leading-5">{description}</div>
+      <div className="text-on-surface-variant mt-1.5 text-xs leading-5">{description}</div>
     </div>
   );
 }

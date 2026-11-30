@@ -43,18 +43,18 @@ export const InteractiveRadioGroup: Story = {
     ];
 
     return (
-      <div className="bg-surface-container-lowest border-outline-var max-w-md space-y-3 rounded-xl border p-4">
+      <div className="bg-surface border-outline max-w-md space-y-3 rounded-xl border p-4">
         <h4 className="text-on-surface text-sm font-bold">نحوه پرداخت را انتخاب کنید:</h4>
         {options.map((opt) => (
           <label
             key={opt.id}
-            className="border-outline-var flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-all duration-200 ease-out select-none active:scale-[0.99]"
+            className="border-outline flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-all duration-200 ease-out select-none active:scale-[0.99]"
             onClick={() => setSelected(opt.id)}
           >
             <ChoiceIndicator checked={selected === opt.id} type="radio" className="mt-0.5" />
             <div className="flex flex-col">
               <span className="text-on-surface text-sm font-medium">{opt.label}</span>
-              <span className="text-outline mt-0.5 text-xs">{opt.sub}</span>
+              <span className="text-on-surface-variant-low mt-0.5 text-xs">{opt.sub}</span>
             </div>
           </label>
         ))}
@@ -79,7 +79,7 @@ export const InteractiveCheckboxes: Story = {
     };
 
     return (
-      <div className="bg-surface-container-lowest border-outline-var max-w-md space-y-3 rounded-xl border p-4">
+      <div className="bg-surface border-outline max-w-md space-y-3 rounded-xl border p-4">
         <h4 className="text-on-surface text-sm font-bold">امکانات ضروری ملک:</h4>
         <div className="grid grid-cols-2 gap-3">
           {items.map((item) => (
@@ -101,9 +101,9 @@ export const InteractiveCheckboxes: Story = {
 export const AllStatesOverview: Story = {
   name: "بررسی تمام حالات در یک نما",
   render: () => (
-    <div className="bg-surface-container-lowest border-outline-var flex flex-wrap gap-8 rounded-xl border p-4">
+    <div className="bg-surface border-outline flex flex-wrap gap-8 rounded-xl border p-4">
       <div className="space-y-3">
-        <h5 className="text-on-surface-var text-xs font-bold">چک‌باکس‌ها:</h5>
+        <h5 className="text-on-surface-variant text-xs font-bold">چک‌باکس‌ها:</h5>
         <div className="flex items-center gap-2">
           <ChoiceIndicator checked type="checkbox" />
           <span className="text-on-surface text-sm">انتخاب شده (Checked)</span>
@@ -114,12 +114,12 @@ export const AllStatesOverview: Story = {
         </div>
         <div className="flex items-center gap-2">
           <ChoiceIndicator checked disabled type="checkbox" />
-          <span className="text-outline text-sm">غیرفعال انتخاب شده</span>
+          <span className="text-on-surface-variant-low text-sm">غیرفعال انتخاب شده</span>
         </div>
       </div>
 
       <div className="space-y-3">
-        <h5 className="text-on-surface-var text-xs font-bold">رادیوباتن‌ها:</h5>
+        <h5 className="text-on-surface-variant text-xs font-bold">رادیوباتن‌ها:</h5>
         <div className="flex items-center gap-2">
           <ChoiceIndicator checked type="radio" />
           <span className="text-on-surface text-sm">فعال (Selected)</span>
@@ -130,7 +130,7 @@ export const AllStatesOverview: Story = {
         </div>
         <div className="flex items-center gap-2">
           <ChoiceIndicator checked disabled type="radio" />
-          <span className="text-outline text-sm">غیرفعال شده</span>
+          <span className="text-on-surface-variant-low text-sm">غیرفعال شده</span>
         </div>
       </div>
     </div>

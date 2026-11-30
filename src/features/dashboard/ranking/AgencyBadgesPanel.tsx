@@ -74,14 +74,14 @@ export function AgencyBadgesPanel() {
   });
 
   return (
-    <section className="bg-surface-container-lowest rounded-2xl p-4" aria-label="نشان‌ها">
+    <section className="bg-surface rounded-2xl p-4" aria-label="نشان‌ها">
       <SectionHeader guideTo={DASHBOARD_BADGES_GUIDE_PATH} title="نشان‌ها" />
       {v2BadgesQuery.isLoading ? (
         <div className="mt-6 grid animate-pulse grid-cols-2 gap-4 [direction:ltr]">
           {[0, 1].map((i) => (
             <div
               key={i}
-              className="border-outline-var bg-surface-container-lowest flex h-[186px] w-full flex-col items-center rounded-lg border pt-6"
+              className="border-outline bg-surface flex h-[186px] w-full flex-col items-center rounded-lg border pt-6"
             >
               <div className="bg-surface-container-high h-[72px] w-[72px] rounded-full" />
               <div className="bg-surface-container-high mt-2 h-6 w-20 rounded" />
@@ -97,7 +97,7 @@ export function AgencyBadgesPanel() {
           variant="body"
           size="small"
           weight="regular"
-          className="text-outline m-0 mx-auto w-full py-8 text-center"
+          className="text-on-surface-variant-low m-0 mx-auto w-full py-8 text-center"
         >
           نشانی از سرور دریافت نشده است.
         </Typography>
@@ -113,7 +113,7 @@ export function AgencyBadgesPanel() {
 
 function BadgeCard({ badge }: { badge: AgencyBadge }) {
   const isActive = badge.tone === "active";
-  const className = `flex h-[186px] w-full flex-col items-center rounded-lg border border-outline-var bg-surface-container-lowest pt-6 text-inherit no-underline transition active:scale-[0.99] focus-visible:outline-3 focus-visible:outline-primary/40 ${!isActive ? "grayscale" : ""}`;
+  const className = `flex h-[186px] w-full flex-col items-center rounded-lg border border-outline bg-surface pt-6 text-inherit no-underline transition active:scale-[0.99] focus-visible:outline-3 focus-visible:outline-primary/40 ${!isActive ? "grayscale" : ""}`;
 
   return (
     <Link aria-label={badge.ariaLabel} className={className} to={badge.detailPath}>
@@ -122,7 +122,7 @@ function BadgeCard({ badge }: { badge: AgencyBadge }) {
         variant="body"
         size="medium"
         weight="regular"
-        className={`grid h-[72px] w-[72px] place-items-center ${isActive ? "text-warning" : "text-outline"}`}
+        className={`grid h-[72px] w-[72px] place-items-center ${isActive ? "text-warning" : "text-on-surface-variant-low"}`}
       >
         {badge.src ? (
           <img src={badge.src} className="h-full w-full object-contain" alt="" />
@@ -137,7 +137,7 @@ function BadgeCard({ badge }: { badge: AgencyBadge }) {
         size="medium"
         weight="semibold"
         className={`mt-2 inline-flex h-6 min-w-[92px] items-center justify-center rounded-lg px-2 text-sm leading-5 font-semibold ${
-          isActive ? "bg-primary-container text-primary" : "bg-surface-container text-outline"
+          isActive ? "bg-primary-container text-primary" : "bg-surface-container text-on-surface-variant-low"
         }`}
       >
         {badge.label}
@@ -146,7 +146,7 @@ function BadgeCard({ badge }: { badge: AgencyBadge }) {
       <div className="mt-0.5 flex h-3 items-center justify-center [direction:ltr]">
         {[0, 1, 2].map((star) => (
           <LinearStar
-            className={`h-3 w-3 ${star < badge.level ? "text-warning" : "text-outline"}`}
+            className={`h-3 w-3 ${star < badge.level ? "text-warning" : "text-on-surface-variant-low"}`}
             innerColor="currentColor"
             key={star}
           />

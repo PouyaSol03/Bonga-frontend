@@ -22,7 +22,7 @@ export function ChatLocationBubble({
         className={`block w-[220px] rounded-lg px-3 py-2 text-right no-underline ${
           isOutgoing
             ? "bg-primary-container/20 rounded-tr-none"
-            : "border-outline-var bg-surface-container-lowest rounded-tl-none border"
+            : "border-outline bg-surface rounded-tl-none border"
         }`}
         dir="rtl"
         href={mapsUrl}
@@ -46,20 +46,20 @@ export function ChatLocationBubble({
           variant="body"
           size="small"
           weight="regular"
-          className="text-on-surface-var mt-2 text-[11px] leading-4"
+          className="text-on-surface-variant mt-2 text-[11px] leading-4"
         >
           برای مشاهده موقعیت روی نقشه لمس کنید.
         </Typography>
         <div
           className={`mt-1 flex items-center gap-1 text-[10px] leading-4 [direction:ltr] ${
-            isOutgoing ? "text-primary justify-end" : "text-outline justify-start"
+            isOutgoing ? "text-primary justify-end" : "text-on-surface-variant-low justify-start"
           }`}
         >
           <Typography as="span" variant="body" size="medium" weight="regular">
             {time}
           </Typography>
           {isOutgoing ? (
-            <DoubleTickIcon className={`h-3.5 w-3.5 ${isRead ? "text-primary" : "text-outline"}`} />
+            <DoubleTickIcon className={`h-3.5 w-3.5 ${isRead ? "text-primary" : "text-on-surface-variant-low"}`} />
           ) : null}
         </div>
       </a>

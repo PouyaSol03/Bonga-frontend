@@ -51,7 +51,7 @@ export function ConsultantEditRoleSection({
               unstyled
               aria-pressed={checked}
               className={`flex items-center gap-2 text-right text-sm leading-5 font-medium ${
-                isManager ? "text-on-surface-var" : "text-outline"
+                isManager ? "text-on-surface-variant" : "text-on-surface-variant-low"
               }`}
               disabled={!isManager}
               key={item.id}

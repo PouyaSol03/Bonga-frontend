@@ -57,7 +57,7 @@ export function ContactInfoBottomSheet({
               {phoneDisplay}
             </Typography>
             <a
-              className="text-on-surface-var flex items-center gap-2 text-base leading-6 font-medium no-underline [direction:rtl]"
+              className="text-on-surface-variant flex items-center gap-2 text-base leading-6 font-medium no-underline [direction:rtl]"
               href={`tel:${phoneHref}`}
               tabIndex={isOpen ? 0 : -1}
             >
@@ -67,7 +67,7 @@ export function ContactInfoBottomSheet({
               </Typography>
             </a>
           </div>
-          <div className="bg-outline-var h-px" />
+          <div className="bg-outline h-px" />
           <div className="flex h-14 items-center justify-between [direction:ltr]">
             <Typography
               as="span"
@@ -79,7 +79,7 @@ export function ContactInfoBottomSheet({
               {phoneDisplay}
             </Typography>
             <a
-              className="text-on-surface-var flex items-center gap-2 text-base leading-6 font-medium no-underline [direction:rtl]"
+              className="text-on-surface-variant flex items-center gap-2 text-base leading-6 font-medium no-underline [direction:rtl]"
               href={`sms:${phoneHref}`}
               tabIndex={isOpen ? 0 : -1}
             >
@@ -89,7 +89,7 @@ export function ContactInfoBottomSheet({
               </Typography>
             </a>
           </div>
-          {socialLinks.length ? <div className="bg-outline-var h-px" /> : null}
+          {socialLinks.length ? <div className="bg-outline h-px" /> : null}
         </>
       ) : null}
 
@@ -115,7 +115,7 @@ export function ContactInfoBottomSheet({
             variant="label"
             size="medium"
             weight="medium"
-            className="text-on-surface-var text-right text-sm leading-5 font-medium"
+            className="text-on-surface-variant text-right text-sm leading-5 font-medium"
           >
             شبکه‌های اجتماعی
           </Typography>
@@ -123,7 +123,7 @@ export function ContactInfoBottomSheet({
       ) : null}
 
       {!hasAnyVisibleContact ? (
-        <div className="bg-surface-container text-on-surface-var rounded-xl px-4 py-5 text-center text-sm leading-6 font-medium">
+        <div className="bg-surface-container text-on-surface-variant rounded-xl px-4 py-5 text-center text-sm leading-6 font-medium">
           شماره تماس یا شبکه اجتماعی برای این آگهی ثبت نشده است.
         </div>
       ) : null}

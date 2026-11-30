@@ -192,24 +192,24 @@ export function ViewAdProjectDetailsPage() {
 
       <main className="bg-surface-container min-h-0 flex-1 overflow-y-auto pb-8">
         {/* Section 1: مشخصات اصلی */}
-        <section className="bg-surface-container-lowest px-4 pt-4 pb-5">
+        <section className="bg-surface px-4 pt-4 pb-5">
           <Typography
             as="h2"
             variant="label"
             size="medium"
             weight="medium"
-            className="text-outline text-right text-sm font-medium"
+            className="text-on-surface-variant-low text-right text-sm font-medium"
           >
             مشخصات اصلی
           </Typography>
 
-          <div className="bg-outline-var/40 mt-2.5 mb-5 h-px w-full" />
+          <div className="bg-outline/40 mt-2.5 mb-5 h-px w-full" />
 
           <div className="grid grid-cols-2 gap-x-4 gap-y-5 [direction:rtl]">
             {/* Column 1 (Right): نوع پروژه */}
             <div className="flex flex-col">
               <div className="flex gap-2 [direction:rtl]">
-                <LinearBuilding2 className="text-on-surface-var h-6 w-6 shrink-0" />
+                <LinearBuilding2 className="text-on-surface-variant h-6 w-6 shrink-0" />
                 <Typography
                   as="span"
                   variant="label"
@@ -225,7 +225,7 @@ export function ViewAdProjectDetailsPage() {
                 variant="label"
                 size="small"
                 weight="medium"
-                className="text-outline mt-1 mr-8 text-xs font-medium"
+                className="text-on-surface-variant-low mt-1 mr-8 text-xs font-medium"
               >
                 نوع پروژه
               </Typography>
@@ -234,7 +234,7 @@ export function ViewAdProjectDetailsPage() {
             {/* Column 2 (Left): سند */}
             <div className="flex flex-col">
               <div className="flex gap-2 [direction:rtl]">
-                <LinearAgreement className="text-on-surface-var h-6 w-6 shrink-0" />
+                <LinearAgreement className="text-on-surface-variant h-6 w-6 shrink-0" />
                 <Typography
                   as="span"
                   variant="label"
@@ -250,7 +250,7 @@ export function ViewAdProjectDetailsPage() {
                 variant="label"
                 size="small"
                 weight="medium"
-                className="text-outline mt-1 mr-8 text-xs font-medium"
+                className="text-on-surface-variant-low mt-1 mr-8 text-xs font-medium"
               >
                 سند
               </Typography>
@@ -259,7 +259,7 @@ export function ViewAdProjectDetailsPage() {
             {/* Column 3 (Right): تعداد کل طبقات */}
             <div className="flex flex-col">
               <div className="flex gap-2 [direction:rtl]">
-                <LinearFloor className="text-on-surface-var h-6 w-6 shrink-0" />
+                <LinearFloor className="text-on-surface-variant h-6 w-6 shrink-0" />
                 <Typography
                   as="span"
                   variant="label"
@@ -275,7 +275,7 @@ export function ViewAdProjectDetailsPage() {
                 variant="label"
                 size="small"
                 weight="medium"
-                className="text-outline mt-1 mr-8 text-xs font-medium"
+                className="text-on-surface-variant-low mt-1 mr-8 text-xs font-medium"
               >
                 تعداد کل طبقات
               </Typography>
@@ -284,7 +284,7 @@ export function ViewAdProjectDetailsPage() {
             {/* Column 4 (Left): تعداد کل واحدها */}
             <div className="flex flex-col">
               <div className="flex gap-2 [direction:rtl]">
-                <LinearBed className="text-on-surface-var h-6 w-6 shrink-0" />
+                <LinearBed className="text-on-surface-variant h-6 w-6 shrink-0" />
                 <Typography
                   as="span"
                   variant="label"
@@ -300,7 +300,7 @@ export function ViewAdProjectDetailsPage() {
                 variant="label"
                 size="small"
                 weight="medium"
-                className="text-outline mt-1 mr-8 text-xs font-medium"
+                className="text-on-surface-variant-low mt-1 mr-8 text-xs font-medium"
               >
                 تعداد کل واحدها
               </Typography>
@@ -312,18 +312,18 @@ export function ViewAdProjectDetailsPage() {
         <div className="bg-surface-container h-2.5 w-full" />
 
         {/* Section 2: شرایط فروش */}
-        <section className="bg-surface-container-lowest px-4 pt-4 pb-5">
+        <section className="bg-surface px-4 pt-4 pb-5">
           <Typography
             as="h2"
             variant="label"
             size="medium"
             weight="medium"
-            className="text-outline text-right text-sm font-medium"
+            className="text-on-surface-variant-low text-right text-sm font-medium"
           >
             شرایط فروش
           </Typography>
 
-          <div className="bg-outline-var/40 mt-2.5 mb-5 h-px w-full" />
+          <div className="bg-outline/40 mt-2.5 mb-5 h-px w-full" />
 
           <div className="grid grid-cols-2 gap-x-4 gap-y-5 [direction:rtl]">
             {/* Column 1 (Right): پیش پرداخت */}
@@ -356,7 +356,7 @@ export function ViewAdProjectDetailsPage() {
                 variant="label"
                 size="small"
                 weight="medium"
-                className="text-outline mt-1 mr-8 text-xs font-medium"
+                className="text-on-surface-variant-low mt-1 mr-8 text-xs font-medium"
               >
                 پیش پرداخت
               </Typography>
@@ -392,7 +392,7 @@ export function ViewAdProjectDetailsPage() {
                 variant="label"
                 size="small"
                 weight="medium"
-                className="text-outline mt-1 mr-8 text-xs font-medium"
+                className="text-on-surface-variant-low mt-1 mr-8 text-xs font-medium"
               >
                 تعداد اقساط
               </Typography>
@@ -413,7 +413,7 @@ export function ViewAdProjectDetailsPage() {
               <div className="bg-surface-container h-2.5 w-full" />
 
               {isExpanded ? (
-                <section className="bg-surface-container-lowest px-4 pt-4 pb-5 [direction:rtl]">
+                <section className="bg-surface px-4 pt-4 pb-5 [direction:rtl]">
                   {/* Expanded Header: chevron down and title start-aligned (on right) */}
                   <Button
                     unstyled
@@ -443,7 +443,7 @@ export function ViewAdProjectDetailsPage() {
                           variant="label"
                           size="medium"
                           weight="medium"
-                          className="text-outline shrink-0 py-2"
+                          className="text-on-surface-variant-low shrink-0 py-2"
                         >
                           موجود در طبقات:
                         </Typography>
@@ -463,7 +463,7 @@ export function ViewAdProjectDetailsPage() {
                     {/* Dotted divider */}
                     {variant.floors.length > 0 &&
                     (variant.roomLabel || variant.positions.length > 0) ? (
-                      <div className="border-outline-var/50 my-4 border-b border-dashed" />
+                      <div className="border-outline/50 my-4 border-b border-dashed" />
                     ) : null}
 
                     {/* Row 2: تنوع اتاق: */}
@@ -474,7 +474,7 @@ export function ViewAdProjectDetailsPage() {
                           variant="label"
                           size="medium"
                           weight="medium"
-                          className="text-outline shrink-0 text-sm font-medium"
+                          className="text-on-surface-variant-low shrink-0 text-sm font-medium"
                         >
                           تنوع اتاق:
                         </Typography>
@@ -486,7 +486,7 @@ export function ViewAdProjectDetailsPage() {
 
                     {/* Dotted divider */}
                     {variant.roomLabel && variant.positions.length > 0 ? (
-                      <div className="border-outline-var/50 my-4 border-b border-dashed" />
+                      <div className="border-outline/50 my-4 border-b border-dashed" />
                     ) : null}
 
                     {/* Row 3: تنوع موقعیت: */}
@@ -497,7 +497,7 @@ export function ViewAdProjectDetailsPage() {
                           variant="label"
                           size="medium"
                           weight="medium"
-                          className="text-outline shrink-0 text-sm font-medium"
+                          className="text-on-surface-variant-low shrink-0 text-sm font-medium"
                         >
                           تنوع موقعیت:
                         </Typography>
@@ -516,7 +516,7 @@ export function ViewAdProjectDetailsPage() {
                   </div>
                 </section>
               ) : (
-                <section className="bg-surface-container-lowest px-4 py-4 [direction:rtl]">
+                <section className="bg-surface px-4 py-4 [direction:rtl]">
                   {/* Collapsed Header: chevron left and details start-aligned (on right) */}
                   <Button
                     unstyled
@@ -524,14 +524,14 @@ export function ViewAdProjectDetailsPage() {
                     onClick={() => setExpandedVariantId(variant.id)}
                     className="flex w-full items-center justify-start gap-2.5 text-right transition [direction:rtl] active:opacity-70"
                   >
-                    <LinearArrowLeft1 className="text-on-surface-var h-6 w-6 shrink-0" />
+                    <LinearArrowLeft1 className="text-on-surface-variant h-6 w-6 shrink-0" />
                     <div className="text-on-surface flex items-center gap-2 text-sm font-medium">
                       <Typography as="span" variant="body" size="large" weight="medium">
                         {cleanTitle}
                       </Typography>
                       {variant.roomLabel ? (
                         <>
-                          <span className="text-outline-var/60 text-xs font-normal">|</span>
+                          <span className="text-outline/60 text-xs font-normal">|</span>
                           <Typography as="span" variant="body" size="large" weight="medium">
                             {toPersianDigits(variant.roomLabel)}
                           </Typography>
@@ -539,7 +539,7 @@ export function ViewAdProjectDetailsPage() {
                       ) : null}
                       {positionsSummary ? (
                         <>
-                          <span className="text-outline-var/60 text-xs font-normal">|</span>
+                          <span className="text-outline/60 text-xs font-normal">|</span>
                           <Typography as="span" variant="body" size="large" weight="medium">
                             {positionsSummary}
                           </Typography>

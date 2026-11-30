@@ -19,7 +19,7 @@ export function IndependentConsultantAdAllocationPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
@@ -29,7 +29,7 @@ export function IndependentConsultantAdAllocationPage() {
         title="انتشار آگهی"
       />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto pt-6">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto pt-6">
         <div className="px-4">
           <div className="flex justify-start">
             <Typography
@@ -62,7 +62,7 @@ export function IndependentConsultantAdAllocationPage() {
                 variant="body"
                 size="small"
                 weight="medium"
-                className="text-outline m-0 mt-1 text-xs leading-4 font-medium"
+                className="text-on-surface-variant-low m-0 mt-1 text-xs leading-4 font-medium"
               >
                 {ad.timeAndLocation}
               </Typography>
@@ -73,7 +73,7 @@ export function IndependentConsultantAdAllocationPage() {
             />
           </section>
 
-          <div className="bg-outline-var mt-4 h-px" aria-hidden="true" />
+          <div className="bg-outline mt-4 h-px" aria-hidden="true" />
           <AllocationAction
             icon="preview"
             label="پیش نمایش"
@@ -97,7 +97,7 @@ export function IndependentConsultantAdAllocationPage() {
             }}
             to={getAdPreviewPath(ad.id)}
           />
-          <div className="bg-outline-var h-px" aria-hidden="true" />
+          <div className="bg-outline h-px" aria-hidden="true" />
           <AllocationAction
             icon="edit"
             label="ویرایش"
@@ -107,7 +107,7 @@ export function IndependentConsultantAdAllocationPage() {
         </div>
       </main>
 
-      <footer className="bg-surface-container-lowest shrink-0 px-4 pt-4 pb-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+      <footer className="bg-surface shrink-0 px-4 pt-4 pb-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
         <Link
           className="bg-primary text-on-primary inline-flex h-10 w-full items-center justify-center rounded-lg text-sm leading-5 font-medium no-underline"
           state={{ ad }}
@@ -137,7 +137,7 @@ function AllocationAction({
       state={state}
       to={to}
     >
-      <LinearArrowLeft1 className="text-on-surface-var h-5 w-5" />
+      <LinearArrowLeft1 className="text-on-surface-variant h-5 w-5" />
       <Typography
         as="span"
         variant="label"
@@ -145,7 +145,7 @@ function AllocationAction({
         weight="medium"
         className="inline-flex items-center gap-2 text-base leading-6 font-medium [direction:rtl]"
       >
-        <AllocationIcon className="text-on-surface-var h-6 w-6" icon={icon} />
+        <AllocationIcon className="text-on-surface-variant h-6 w-6" icon={icon} />
         {label}
       </Typography>
     </Link>

@@ -77,7 +77,7 @@ export function ReplacementPicker({
       />
 
       <main className="min-h-0 flex-1 overflow-y-auto pb-24">
-        <div className="bg-surface-container-lowest px-4 pt-3 pb-5">
+        <div className="bg-surface px-4 pt-3 pb-5">
           <SearchInputBar
             compact
             debounceMs={300}
@@ -89,7 +89,7 @@ export function ReplacementPicker({
           />
         </div>
 
-        <section className="bg-surface-container-lowest px-4 py-4">
+        <section className="bg-surface px-4 py-4">
           <Typography
             as="h2"
             variant="title"
@@ -122,7 +122,7 @@ export function ReplacementPicker({
               variant="body"
               size="medium"
               weight="medium"
-              className="text-outline m-0 mx-auto w-full px-2 py-8 text-center text-sm leading-6 font-medium"
+              className="text-on-surface-variant-low m-0 mx-auto w-full px-2 py-8 text-center text-sm leading-6 font-medium"
             >
               مشاور دیگری برای جایگزینی وجود ندارد.
             </Typography>
@@ -130,7 +130,7 @@ export function ReplacementPicker({
         </section>
       </main>
 
-      <div className="bg-surface-container-lowest absolute inset-x-0 bottom-0 px-4 pt-3 pb-[max(8px,env(safe-area-inset-bottom))] shadow-sm">
+      <div className="bg-surface absolute inset-x-0 bottom-0 px-4 pt-3 pb-[max(8px,env(safe-area-inset-bottom))] shadow-sm">
         <Button
           fullWidth
           disabled={!draftTarget}

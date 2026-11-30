@@ -144,7 +144,7 @@ export function AgencyPreviewPage() {
     : undefined;
 
   return (
-    <div className="bg-surface-container-low text-on-surface relative mx-auto flex h-full min-h-0 w-full max-w-[500px] flex-col overflow-hidden [direction:rtl]">
+    <div className="bg-surface-variant text-on-surface relative mx-auto flex h-full min-h-0 w-full max-w-[500px] flex-col overflow-hidden [direction:rtl]">
       <SEO
         title={seoTitle}
         description={seoDescription}
@@ -160,7 +160,7 @@ export function AgencyPreviewPage() {
           { id: "qr-code", label: "کد QR", icon: <LinearQrCode className="h-6 w-6" />, onClick: handleQrClick },
         ]}
         onBack={handleBack}
-        className="bg-surface-container-lowest"
+        className="bg-surface"
         contentClassName="px-2"
         title={pageTitle}
       />

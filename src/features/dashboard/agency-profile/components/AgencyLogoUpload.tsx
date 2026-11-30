@@ -7,9 +7,9 @@ import { Button } from "../../../../shared/ui/Button";
 
 export function LogoHelpText() {
   return (
-    <div className="text-outline flex gap-1 text-right text-xs font-normal">
+    <div className="text-on-surface-variant-low flex gap-1 text-right text-xs font-normal">
       <div className="flex">
-        <LinearInfoCircle className="text-on-surface-var h-4.5 w-4.5" />
+        <LinearInfoCircle className="text-on-surface-variant h-4.5 w-4.5" />
       </div>
       <div>
         <Typography
@@ -63,7 +63,7 @@ export function AgencyLogoUpload({
       <Button
         unstyled
         aria-label="بارگذاری لوگوی آژانس"
-        className="text-on-surface-var relative mx-auto mr-3 grid h-22 w-22 place-items-center overflow-visible rounded-full"
+        className="text-on-surface-variant relative mx-auto mr-3 grid h-22 w-22 place-items-center overflow-visible rounded-full"
         onClick={() => inputRef.current?.click()}
         type="button"
       >
@@ -86,7 +86,7 @@ export function AgencyLogoUpload({
           variant="body"
           size="medium"
           weight="regular"
-          className="border-surface-container-lowest bg-primary text-on-primary absolute -bottom-0.5 -left-0.5 z-10 grid h-8 w-8 place-items-center rounded-full border-4"
+          className="border-surface bg-primary text-on-primary absolute -bottom-0.5 -left-0.5 z-10 grid h-8 w-8 place-items-center rounded-full border-4"
         >
           <LinearEdit2 className="h-4 w-4" />
         </Typography>

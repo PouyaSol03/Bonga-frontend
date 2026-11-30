@@ -59,7 +59,7 @@ export function AdPaymentHistoryPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
@@ -75,7 +75,7 @@ export function AdPaymentHistoryPage() {
         title="تاریخچه پرداخت"
       />
 
-      <main className="bg-surface-container-lowest flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto">
+      <main className="bg-surface flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto">
         {paymentsQuery.isLoading && fallbackPayments.length === 0 ? (
           <PaymentHistoryLoading />
         ) : null}
@@ -110,7 +110,7 @@ export function AdPaymentHistoryPage() {
 
 function PaymentHistoryCard({ payment }: { payment: AdPayment }) {
   return (
-    <article className="bg-surface-container-lowest mb-2 flex min-h-[224px] flex-col justify-between gap-y-2 p-4 text-right last:mb-0">
+    <article className="bg-surface mb-2 flex min-h-[224px] flex-col justify-between gap-y-2 p-4 text-right last:mb-0">
       <PaymentHistoryRow
         label="وضعیت"
         value={readPaymentStatus(payment)}

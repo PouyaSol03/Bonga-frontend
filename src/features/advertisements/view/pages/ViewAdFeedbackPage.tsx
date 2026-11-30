@@ -51,7 +51,7 @@ function FeedbackIconButton({
     <Button
       unstyled
       aria-label={type === "positive" ? "بازخورد مثبت" : "بازخورد منفی"}
-      className={`focus-visible:outline-primary/40 grid h-10 w-10 place-items-center rounded-full focus-visible:outline-3 focus-visible:outline-offset-2 ${active ? activeClassName : "text-outline-var bg-transparent"}`}
+      className={`focus-visible:outline-primary/40 grid h-10 w-10 place-items-center rounded-full focus-visible:outline-3 focus-visible:outline-offset-2 ${active ? activeClassName : "text-outline bg-transparent"}`}
       onClick={onClick}
       type="button"
     >
@@ -102,11 +102,11 @@ export function ViewAdFeedbackPage({
   };
 
   return (
-    <div className="bg-surface-container-lowest text-on-surface absolute inset-0 z-40 flex flex-col [direction:rtl]">
+    <div className="bg-surface text-on-surface absolute inset-0 z-40 flex flex-col [direction:rtl]">
       <ViewAdActionPageTopBar onBack={onClose} title="ثبت بازخورد" />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-2">
-        <div className="divide-outline-var divide-y">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-2">
+        <div className="divide-outline divide-y">
           {feedbackOptions.map((option) => (
             <div
               className="flex min-h-[60px] items-center justify-between gap-4 text-right [direction:rtl]"

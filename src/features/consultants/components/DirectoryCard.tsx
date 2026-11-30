@@ -68,7 +68,7 @@ export function DirectoryCard({
             variant="label"
             size="small"
             weight="medium"
-            className="bg-surface-container-high text-on-surface-var mt-0.5 w-fit rounded-full px-2 text-[9px] font-medium"
+            className="bg-surface-container-high text-on-surface-variant mt-0.5 w-fit rounded-full px-2 text-[9px] font-medium"
           >
             {item.badge}
           </Typography>
@@ -82,7 +82,7 @@ export function DirectoryCard({
               variant="body"
               size="small"
               weight="regular"
-              className="text-on-surface-var mr-1 text-xs leading-4 font-normal"
+              className="text-on-surface-variant mr-1 text-xs leading-4 font-normal"
             >
               رتبه
             </Typography>
@@ -104,7 +104,7 @@ export function DirectoryCard({
               variant="body"
               size="small"
               weight="regular"
-              className="text-on-surface-var mr-1 text-xs leading-4 font-normal"
+              className="text-on-surface-variant mr-1 text-xs leading-4 font-normal"
             >
               امتیاز
             </Typography>
@@ -124,7 +124,7 @@ export function DirectoryCard({
   );
 
   const baseClassName =
-    "flex h-[104px] items-center gap-4 rounded-xl border border-outline-var bg-surface-container-lowest p-4 text-right shadow-[0_0_6px_rgba(26,26,26,0.04)]";
+    "flex h-[104px] items-center gap-4 rounded-xl border border-outline bg-surface p-4 text-right shadow-[0_0_6px_rgba(26,26,26,0.04)]";
   const layoutClassName = layout === "carousel" ? "mx-0 w-[300px]" : "mx-4 w-[calc(100%_-_2rem)]";
   const mergedClassName = cn(
     baseClassName,
@@ -152,7 +152,7 @@ export function DirectoryCardSkeleton({
   return (
     <div
       className={cn(
-        "border-outline-var bg-surface-container-lowest flex h-[104px] items-center gap-4 rounded-xl border p-4",
+        "border-outline bg-surface flex h-[104px] items-center gap-4 rounded-xl border p-4",
         layout === "carousel" ? "mx-0 w-[300px]" : "mx-4",
         className,
       )}

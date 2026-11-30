@@ -23,7 +23,7 @@ export function ChatMenuRow({
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface-var grid h-6 w-6 shrink-0 place-items-center"
+          className="text-on-surface-variant grid h-6 w-6 shrink-0 place-items-center"
         >
           {icon}
         </Typography>
@@ -51,7 +51,7 @@ export function ChatMenuRow({
     </>
   );
 
-  const className = `flex ${compact ? "h-14" : "h-[72px]"} w-full items-center gap-3 bg-surface-container-lowest px-4 text-right text-on-surface focus-visible:outline-3 focus-visible:outline-inset focus-visible:outline-primary/40`;
+  const className = `flex ${compact ? "h-14" : "h-[72px]"} w-full items-center gap-3 bg-surface px-4 text-right text-on-surface focus-visible:outline-3 focus-visible:outline-inset focus-visible:outline-primary/40`;
 
   if (!onClick) {
     return <div className={className}>{content}</div>;

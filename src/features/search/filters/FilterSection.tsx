@@ -11,11 +11,11 @@ export type FilterSectionProps = {
 export function FilterSection({ children, icon, sectionId, title }: FilterSectionProps) {
   return (
     <section
-      className="border-surface-container bg-surface-container-lowest relative scroll-mt-4 border-b-8 p-4"
+      className="border-surface-container bg-surface relative scroll-mt-4 border-b-8 p-4"
       data-filter-section={sectionId}
       dir="rtl"
     >
-      <div className="text-on-surface-var mb-2 flex h-8 items-center justify-start gap-2">
+      <div className="text-on-surface-variant mb-2 flex h-8 items-center justify-start gap-2">
         {icon}
         <Typography
           as="h2"

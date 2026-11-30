@@ -30,7 +30,7 @@ export function IdentityVerifiedState({
             variant="body"
             size="large"
             weight="regular"
-            className="text-on-surface-var mt-4"
+            className="text-on-surface-variant mt-4"
           >
             احراز هویت شما
             {formattedDate ? (
@@ -49,15 +49,15 @@ export function IdentityVerifiedState({
         </div>
       </section>
 
-      <div className="bg-outline-var mt-3 h-px" />
+      <div className="bg-outline mt-3 h-px" />
 
       <section className="p-4">
         <Typography as="h2" variant="title" size="medium" className="text-on-surface m-0">
           مالکیت سیم‌کارت
         </Typography>
 
-        <div className="text-outline mt-2 flex items-start gap-1">
-          <LinearInfoCircle className="text-on-surface-var h-4.5 w-4.5 shrink-0" />
+        <div className="text-on-surface-variant-low mt-2 flex items-start gap-1">
+          <LinearInfoCircle className="text-on-surface-variant h-4.5 w-4.5 shrink-0" />
           <Typography as="p" variant="body" size="small" weight="regular" className="">
             در صورتی که سیم‌کارت را تازه خریده‌اید و یا قصد فروش دارید، حتماً تغییر مالکیت آن را
             اعلام کنید.

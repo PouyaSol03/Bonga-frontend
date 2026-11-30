@@ -21,7 +21,7 @@ export function AgencyConsultantsTab({ consultants }: AgencyConsultantsTabProps)
       {consultants.map((consultant, index) => (
         <Button
           unstyled
-          className={`bg-surface-container-lowest active:bg-surface-container-low flex w-full items-center justify-center gap-4 px-4 py-4 text-center transition ${index < consultants.length - 1 ? "border-outline-var border-b" : ""}`}
+          className={`bg-surface active:bg-surface-variant flex w-full items-center justify-center gap-4 px-4 py-4 text-center transition ${index < consultants.length - 1 ? "border-outline border-b" : ""}`}
           key={consultant.agentId ?? consultant.userId}
           onClick={() => {
             if (consultant.agentId === undefined) return;
@@ -40,7 +40,7 @@ export function AgencyConsultantsTab({ consultants }: AgencyConsultantsTabProps)
               variant="title"
               size="medium"
               weight="medium"
-              className="text-on-surface-var m-0 mt-2"
+              className="text-on-surface-variant m-0 mt-2"
             >
               {consultant.name}
             </Typography>
@@ -49,11 +49,11 @@ export function AgencyConsultantsTab({ consultants }: AgencyConsultantsTabProps)
               variant="body"
               size="small"
               weight="regular"
-              className="bg-surface-container text-outline m-0 mt-1 rounded-lg px-2 py-0.5"
+              className="bg-surface-container text-on-surface-variant-low m-0 mt-1 rounded-lg px-2 py-0.5"
             >
               {getAgencyConsultantRoleLabel(consultant.role)}
             </Typography>
-            <div className="text-on-surface-var mt-4 flex items-center justify-center gap-5 text-xs leading-4 font-medium">
+            <div className="text-on-surface-variant mt-4 flex items-center justify-center gap-5 text-xs leading-4 font-medium">
               <Typography
                 as="span"
                 variant="body"
@@ -81,7 +81,7 @@ export function AgencyConsultantsTab({ consultants }: AgencyConsultantsTabProps)
                   {toPersianDigits(consultant.metrics.rankingScore)}
                 </Typography>
               </Typography>
-              <div className="bg-outline-var h-4.75 w-px"></div>
+              <div className="bg-outline h-4.75 w-px"></div>
               <Typography
                 as="span"
                 variant="body"
@@ -130,7 +130,7 @@ function ConsultantAvatar({
   const shouldShowImage = Boolean(src) && !hasImageError;
 
   return (
-    <div className="bg-surface-container-low grid h-18 w-18 place-items-center overflow-hidden rounded-full bg-gradient-to-br">
+    <div className="bg-surface-variant grid h-18 w-18 place-items-center overflow-hidden rounded-full bg-gradient-to-br">
       {shouldShowImage ? (
         <img
           alt={name}
@@ -139,7 +139,7 @@ function ConsultantAvatar({
           src={src}
         />
       ) : (
-        <LinearUserSolid className="text-outline h-9 w-9" />
+        <LinearUserSolid className="text-on-surface-variant-low h-9 w-9" />
       )}
     </div>
   );

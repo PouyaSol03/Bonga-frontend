@@ -35,7 +35,7 @@ export function FilterPageHeader({
         title={title}
       />
 
-      <div className="border-surface-container bg-surface-container-lowest border-b-8 px-4 py-3">
+      <div className="border-surface-container bg-surface border-b-8 px-4 py-3">
         <Button
           unstyled
           className="flex w-full items-center justify-between gap-3 text-right"

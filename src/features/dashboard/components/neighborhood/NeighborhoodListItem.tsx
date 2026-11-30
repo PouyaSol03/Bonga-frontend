@@ -27,7 +27,7 @@ export function NeighborhoodListItem({
     <Button
       unstyled
       aria-pressed={isSelected}
-      className={`bg-surface-container-lowest active:bg-primary/5 flex min-h-[64px] w-full items-center justify-between gap-4 rounded-[10px] py-2 pr-0 pl-3 text-right transition-colors [direction:ltr] ${
+      className={`bg-surface active:bg-primary/5 flex min-h-[64px] w-full items-center justify-between gap-4 rounded-[10px] py-2 pr-0 pl-3 text-right transition-colors [direction:ltr] ${
         isSelected ? "text-primary" : "text-on-surface"
       }`}
       key={neighborhoodId}
@@ -60,7 +60,7 @@ export function NeighborhoodListItem({
           variant="body"
           size="small"
           weight="regular"
-          className="text-outline mt-1 line-clamp-2 block text-xs leading-5 font-normal"
+          className="text-on-surface-variant-low mt-1 line-clamp-2 block text-xs leading-5 font-normal"
         >
           {getNeighborhoodHierarchyDescription(neighborhood) || cityName || "شهر انتخاب‌شده"}
         </Typography>

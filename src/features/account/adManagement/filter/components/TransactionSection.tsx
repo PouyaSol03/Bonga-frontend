@@ -25,11 +25,11 @@ export function TransactionSection({
 }) {
   return (
     <section
-      className="bg-surface-container-lowest mt-2 px-4 pt-4 pb-4"
+      className="bg-surface mt-2 px-4 pt-4 pb-4"
       aria-label="نوع معامله"
     >
       <div className="text-on-surface mb-4 flex items-center justify-start gap-2 text-base leading-6 font-medium">
-        <LinearApartment className="text-on-surface-var h-6 w-6 shrink-0" />
+        <LinearApartment className="text-on-surface-variant h-6 w-6 shrink-0" />
         <Typography as="p" variant="label" size="large" className="m-0">
           نوع معامله
         </Typography>
@@ -46,7 +46,7 @@ export function TransactionSection({
               className={`rounded-xl border py-2.5 text-sm font-medium transition-colors ${
                 isSelected
                   ? "border-primary bg-primary/16 text-primary"
-                  : "border-outline-var bg-surface-container-lowest text-on-surface"
+                  : "border-outline bg-surface text-on-surface"
               }`}
               key={option.id}
               onClick={() => onSelectTransaction(option.id)}
@@ -61,7 +61,7 @@ export function TransactionSection({
         })}
       </div>
 
-      <div className="bg-outline-var mt-4 h-px" />
+      <div className="bg-outline mt-4 h-px" />
 
       <Button
         unstyled
@@ -76,7 +76,7 @@ export function TransactionSection({
           weight="medium"
           className="flex min-w-0 items-center gap-1 text-sm leading-5 font-medium text-primary"
         >
-          <LinearArrowLeft1 className="text-on-surface-var h-6 w-6" />
+          <LinearArrowLeft1 className="text-on-surface-variant h-6 w-6" />
         </Typography>
         <Typography
           as="span"

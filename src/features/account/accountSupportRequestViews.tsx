@@ -75,7 +75,7 @@ const statusPresentation: Record<SupportRequestStatus, { label: string; classNam
   },
   closed: {
     label: "بسته شده",
-    className: "bg-surface-container text-outline",
+    className: "bg-surface-container text-on-surface-variant-low",
   },
 };
 
@@ -125,7 +125,7 @@ function SupportRequestStatusChip({ status }: { status: SupportRequestStatus }) 
 
 export function SupportRequestCard({ request }: { request: SupportRequest }) {
   const card = (
-    <article className="border-outline-var bg-surface-container-lowest rounded-2xl border px-4 py-3.5 text-right shadow-sm">
+    <article className="border-outline bg-surface rounded-2xl border px-4 py-3.5 text-right shadow-sm">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <Typography
@@ -133,7 +133,7 @@ export function SupportRequestCard({ request }: { request: SupportRequest }) {
             variant="body"
             size="small"
             weight="regular"
-            className="text-on-surface-var m-0 text-xs leading-5 font-normal"
+            className="text-on-surface-variant m-0 text-xs leading-5 font-normal"
           >
             {request.category}
           </Typography>
@@ -151,7 +151,7 @@ export function SupportRequestCard({ request }: { request: SupportRequest }) {
         <SupportRequestStatusChip status={request.status} />
       </div>
 
-      <div className="text-outline mt-3 flex items-center justify-between gap-3 text-[10px] leading-4 font-normal">
+      <div className="text-on-surface-variant-low mt-3 flex items-center justify-between gap-3 text-[10px] leading-4 font-normal">
         <Typography as="span" variant="body" size="medium" weight="regular">
           {request.createdAt}
         </Typography>
@@ -207,7 +207,7 @@ export function SupportRequestsEmptyState() {
         variant="body"
         size="medium"
         weight="regular"
-        className="text-on-surface-var m-0 mt-2 max-w-[300px] text-sm leading-6 font-normal"
+        className="text-on-surface-variant m-0 mt-2 max-w-[300px] text-sm leading-6 font-normal"
       >
         اگر به راهنمایی یا پیگیری نیاز دارید، می‌توانید یک درخواست جدید برای تیم پشتیبانی ثبت کنید.
       </Typography>
@@ -225,7 +225,7 @@ export function SupportRequestTabs({
   return (
     <nav
       aria-label="فیلتر وضعیت درخواست‌ها"
-      className="border-outline-var bg-surface-container-lowest flex h-[52px] shrink-0 [scrollbar-width:none] gap-2 overflow-x-auto border-b px-3 py-2 [-ms-overflow-style:none] [direction:rtl] [&::-webkit-scrollbar]:hidden"
+      className="border-outline bg-surface flex h-[52px] shrink-0 [scrollbar-width:none] gap-2 overflow-x-auto border-b px-3 py-2 [-ms-overflow-style:none] [direction:rtl] [&::-webkit-scrollbar]:hidden"
     >
       {filters.map((filter) => {
         const isActive = activeFilter === filter.id;
@@ -237,7 +237,7 @@ export function SupportRequestTabs({
             className={`focus-visible:outline-primary/40 flex h-9 shrink-0 items-center justify-center rounded-lg border px-3 text-xs leading-4 font-medium transition-colors focus-visible:outline-3 focus-visible:outline-offset-1 ${
               isActive
                 ? "border-primary bg-primary-container text-primary"
-                : "border-outline-var bg-surface-container-lowest text-on-surface-var active:bg-surface-container"
+                : "border-outline bg-surface text-on-surface-variant active:bg-surface-container"
             }`}
             key={filter.id}
             onClick={() => onChange(filter.id)}
@@ -293,13 +293,13 @@ export function RequestSelectField({
       <RequiredLabel>{label}</RequiredLabel>
       <Button
         unstyled
-        className={`border-outline-var bg-surface-container-lowest focus-visible:border-primary focus-visible:ring-primary/20 mt-2 flex h-12 w-full items-center justify-between rounded-xl border px-3 text-right text-sm leading-5 font-normal transition outline-none [direction:ltr] focus-visible:ring-3 ${
-          value ? "text-on-surface" : "text-outline"
+        className={`border-outline bg-surface focus-visible:border-primary focus-visible:ring-primary/20 mt-2 flex h-12 w-full items-center justify-between rounded-xl border px-3 text-right text-sm leading-5 font-normal transition outline-none [direction:ltr] focus-visible:ring-3 ${
+          value ? "text-on-surface" : "text-on-surface-variant-low"
         }`}
         onClick={onClick}
         type="button"
       >
-        <LinearArrowDown1 className="text-on-surface-var h-5 w-5 shrink-0" />
+        <LinearArrowDown1 className="text-on-surface-variant h-5 w-5 shrink-0" />
         <Typography
           as="span"
           variant="body"
@@ -353,7 +353,7 @@ export function RequestOptionBottomSheet({
                 <Button
                   unstyled
                   aria-pressed={isSelected}
-                  className={`bg-surface-container-lowest focus-visible:ring-primary/40 relative flex min-h-12 w-full items-center justify-center px-10 py-2.5 text-center transition-colors outline-none focus-visible:ring-3 focus-visible:ring-inset ${
+                  className={`bg-surface focus-visible:ring-primary/40 relative flex min-h-12 w-full items-center justify-center px-10 py-2.5 text-center transition-colors outline-none focus-visible:ring-3 focus-visible:ring-inset ${
                     isSelected ? "text-primary" : "text-on-surface"
                   }`}
                   onClick={() => onSelect(option.value)}
@@ -386,7 +386,7 @@ export function RequestOptionBottomSheet({
                         variant="body"
                         size="small"
                         weight="regular"
-                        className="text-outline mt-1 max-w-[360px] text-xs leading-5 font-normal"
+                        className="text-on-surface-variant-low mt-1 max-w-[360px] text-xs leading-5 font-normal"
                       >
                         {option.description}
                       </Typography>
@@ -396,7 +396,7 @@ export function RequestOptionBottomSheet({
 
                 {index < options.length - 1 ? (
                   <div className="px-4 py-2">
-                    <div className="bg-outline-var h-px" />
+                    <div className="bg-outline h-px" />
                   </div>
                 ) : null}
               </div>

@@ -70,7 +70,7 @@ export function ViewAdPerformanceProgressCharts({
     : activeMetric.defaultTotal;
 
   return (
-    <section className={`bg-surface-container-lowest w-full p-4 [direction:rtl] ${className}`}>
+    <section className={`bg-surface w-full p-4 [direction:rtl] ${className}`}>
       <Typography
         as="h3"
         variant="title"
@@ -97,10 +97,10 @@ export function ViewAdPerformanceProgressCharts({
         ))}
       </div>
 
-      <div className="border-surface-container bg-surface-container-lowest mt-4 rounded-2xl border p-4 shadow-2xs">
+      <div className="border-surface-container bg-surface mt-4 rounded-2xl border p-4 shadow-2xs">
         <div className="flex h-10 items-center justify-between [direction:rtl]">
           <div className="inline-flex items-center gap-2">
-            <LinearAnalytics className="text-on-surface-var h-6 w-6" />
+            <LinearAnalytics className="text-on-surface-variant h-6 w-6" />
             <Typography
               as="h4"
               variant="title"
@@ -112,7 +112,7 @@ export function ViewAdPerformanceProgressCharts({
             </Typography>
             <button
               aria-label={`توضیحات ${activeMetric.chartTitle}`}
-              className="text-on-surface-var grid h-5 w-5 cursor-pointer place-items-center rounded-full"
+              className="text-on-surface-variant grid h-5 w-5 cursor-pointer place-items-center rounded-full"
               onClick={() => setIsOpen(true)}
               type="button"
             >
@@ -124,7 +124,7 @@ export function ViewAdPerformanceProgressCharts({
             <Button
               unstyled
               aria-label="بازه قبلی (هفته قبل)"
-              className="text-on-surface-var grid h-9 w-9 cursor-pointer place-items-center"
+              className="text-on-surface-variant grid h-9 w-9 cursor-pointer place-items-center"
               onClick={() => setWeekOffset((p) => p + 1)}
               type="button"
             >
@@ -136,8 +136,8 @@ export function ViewAdPerformanceProgressCharts({
               disabled={weekOffset <= 0}
               className={`grid h-9 w-9 place-items-center ${
                 weekOffset <= 0
-                  ? "text-outline cursor-not-allowed opacity-30"
-                  : "text-on-surface-var cursor-pointer"
+                  ? "text-on-surface-variant-low cursor-not-allowed opacity-30"
+                  : "text-on-surface-variant cursor-pointer"
               }`}
               onClick={() => setWeekOffset((p) => Math.max(0, p - 1))}
               type="button"
@@ -153,7 +153,7 @@ export function ViewAdPerformanceProgressCharts({
             variant="body"
             size="small"
             weight="regular"
-            className="text-on-surface-var"
+            className="text-on-surface-variant"
           >
             {activeMetric.summaryLabel}
           </Typography>
@@ -170,19 +170,19 @@ export function ViewAdPerformanceProgressCharts({
                 data={days}
                 margin={{ bottom: 0, left: 0, right: 0, top: 32 }}
               >
-                <CartesianGrid stroke="var(--outline-var)" strokeDasharray="4 4" vertical={false} />
+                <CartesianGrid stroke="var(--on-surface-variant-low)" strokeDasharray="4 4" vertical={false} />
                 <XAxis
-                  axisLine={{ stroke: "var(--outline-var)" }}
+                  axisLine={{ stroke: "var(--on-surface-variant-low)" }}
                   dataKey="displayName"
                   height={28}
                   interval={0}
-                  tick={{ fill: "var(--on-surface-var)", fontSize: 11 }}
+                  tick={{ fill: "var(--on-surface-variant)", fontSize: 11 }}
                   tickLine={false}
                 />
                 <YAxis
                   axisLine={false}
                   domain={[0, 5000]}
-                  tick={{ fill: "var(--outline)", fontSize: 11 }}
+                  tick={{ fill: "var(--on-surface-variant-low)", fontSize: 11 }}
                   tickFormatter={(val) => (val === 0 ? "۰" : `${toPersianNumber(val / 1000)} k`)}
                   tickLine={false}
                   ticks={[0, 1000, 2000, 3000, 4000, 5000]}
@@ -234,7 +234,7 @@ export function ViewAdPerformanceProgressCharts({
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface-var text-sm leading-7"
+          className="text-on-surface-variant text-sm leading-7"
         >
           {activeMetric.infoDesc}
         </Typography>

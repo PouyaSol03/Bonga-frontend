@@ -99,7 +99,7 @@ export function SupportChatsEmptyState() {
         variant="body"
         size="medium"
         weight="regular"
-        className="text-on-surface-var m-0 mt-2 max-w-[270px] text-sm leading-6 font-normal"
+        className="text-on-surface-variant m-0 mt-2 max-w-[270px] text-sm leading-6 font-normal"
       >
         اگر سوال یا مشکلی دارید، پیام خود را برای پشتیبان ارسال کنید.
       </Typography>
@@ -110,7 +110,7 @@ export function SupportChatsEmptyState() {
 export function ConversationCard({ conversation }: { conversation: Conversation }) {
   return (
     <Link
-      className="border-outline-var bg-surface-container-lowest active:bg-surface-container focus-visible:ring-primary/20 block w-full rounded-2xl border px-4 py-5 text-right outline-none focus-visible:ring-2"
+      className="border-outline bg-surface active:bg-surface-container focus-visible:ring-primary/20 block w-full rounded-2xl border px-4 py-5 text-right outline-none focus-visible:ring-2"
       state={{ thread: conversation.thread, threadId: conversation.id }}
       to={`${SUPPORT_NEW_CHAT_PATH}?thread_id=${encodeURIComponent(conversation.id)}`}
     >
@@ -126,7 +126,7 @@ export function ConversationCard({ conversation }: { conversation: Conversation 
           variant="body"
           size="small"
           weight="regular"
-          className="text-outline text-xs leading-none font-normal"
+          className="text-on-surface-variant-low text-xs leading-none font-normal"
         >
           {conversation.date}
         </Typography>
@@ -138,7 +138,7 @@ export function ConversationCard({ conversation }: { conversation: Conversation 
           className={`inline-flex items-center justify-center rounded-md px-3 py-1 text-xs leading-none font-medium ${
             conversation.isOpen
               ? "bg-tertiary-container/40 text-tertiary"
-              : "bg-surface-container text-outline"
+              : "bg-surface-container text-on-surface-variant-low"
           }`}
         >
           {conversation.isOpen ? "باز" : "بسته شده"}
@@ -150,7 +150,7 @@ export function ConversationCard({ conversation }: { conversation: Conversation 
         variant="body"
         size="medium"
         weight="regular"
-        className="text-on-surface-var mt-3 block truncate text-sm leading-4 font-normal"
+        className="text-on-surface-variant mt-3 block truncate text-sm leading-4 font-normal"
       >
         {conversation.message}
       </Typography>

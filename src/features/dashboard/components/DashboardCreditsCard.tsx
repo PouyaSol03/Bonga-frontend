@@ -29,7 +29,7 @@ const iconMap: Record<
   update: { icon: LinearRefresh, bg: "bg-tertiary-container", text: "text-tertiary" },
   special: { icon: LinearStartup, bg: "bg-warning-container", text: "text-warning" },
   extend: { icon: LinearClock, bg: "bg-secondary-container", text: "text-secondary" },
-  expiry: { icon: LinearCalendar, bg: "bg-surface-container-high", text: "text-on-surface-var" },
+  expiry: { icon: LinearCalendar, bg: "bg-surface-container-high", text: "text-on-surface-variant" },
   ladder: { icon: LinearRefresh, bg: "bg-tertiary-container", text: "text-tertiary" },
   urgent: { icon: LinearClock, bg: "bg-warning-container", text: "text-warning" },
 };
@@ -60,7 +60,7 @@ export function DashboardCreditsCard({
   const creditList = Array.isArray(items) && items.length > 0 ? items : defaultCredits;
 
   return (
-    <section className="bg-surface-container-lowest w-full rounded-[16px] shadow-sm [direction:rtl]">
+    <section className="bg-surface w-full rounded-[16px] shadow-sm [direction:rtl]">
       {/* Title */}
       <Typography
         as="h2"
@@ -95,7 +95,7 @@ export function DashboardCreditsCard({
                   variant="label"
                   size="medium"
                   weight="medium"
-                  className="text-on-surface-var"
+                  className="text-on-surface-variant"
                 >
                   {col.label}
                 </Typography>
@@ -127,7 +127,7 @@ export function DashboardCreditsCard({
                         ? "text-tertiary"
                         : col.isNegative
                           ? "text-error"
-                          : "text-outline"
+                          : "text-on-surface-variant-low"
                     }
                   >
                     {col.deltaText}

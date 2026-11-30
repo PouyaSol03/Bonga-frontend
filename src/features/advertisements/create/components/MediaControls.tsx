@@ -22,7 +22,7 @@ export function RadioCard({
       unstyled
       aria-pressed={checked}
       className={`w-full rounded-[12px] border px-4 py-3.5 text-right transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] [direction:ltr] active:scale-[0.99] ${
-        checked ? "border-primary bg-primary-container/20 shadow-sm" : "border-outline-var"
+        checked ? "border-primary bg-primary-container/20 shadow-sm" : "border-outline"
       }`}
       onClick={onClick}
       type="button"
@@ -72,13 +72,13 @@ export function RadioCard({
           >
             <div className="pt-3">
               <div className="flex items-start gap-2 [direction:rtl]">
-                <LinearInfoCircle className="text-on-surface-var mt-0.5 h-4 w-4 shrink-0" />
+                <LinearInfoCircle className="text-on-surface-variant mt-0.5 h-4 w-4 shrink-0" />
                 <Typography
                   as="p"
                   variant="body"
                   size="medium"
                   weight="regular"
-                  className="text-on-surface-var m-0 flex-1 rounded-[10px] text-right text-sm leading-5 font-normal whitespace-pre-line"
+                  className="text-on-surface-variant m-0 flex-1 rounded-[10px] text-right text-sm leading-5 font-normal whitespace-pre-line"
                 >
                   {description}
                 </Typography>

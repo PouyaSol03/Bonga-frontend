@@ -87,7 +87,7 @@ function AgencyCard({
 
   return (
     <article
-      className={`mx-4 overflow-hidden rounded-[13px] border transition-colors ${selected ? "border-primary bg-primary-container/20" : "border-outline-var bg-surface-container-lowest"}`}
+      className={`mx-4 overflow-hidden rounded-[13px] border transition-colors ${selected ? "border-primary bg-primary-container/20" : "border-outline bg-surface"}`}
       ref={loadMoreRef}
     >
       <Button
@@ -116,7 +116,7 @@ function AgencyCard({
           weight="regular"
           className="flex min-w-0 flex-1 flex-col justify-between py-1.5"
         >
-          <strong className="text-on-surface-var truncate text-base font-medium">
+          <strong className="text-on-surface-variant truncate text-base font-medium">
             {agency.name}
           </strong>
           <Typography
@@ -133,7 +133,7 @@ function AgencyCard({
               weight="regular"
               className="flex items-center gap-1"
             >
-              <LinearStar className="text-on-surface-var h-4 w-4" />
+              <LinearStar className="text-on-surface-variant h-4 w-4" />
               <Typography as="span" variant="body" size="medium" weight="regular">
                 امتیاز
               </Typography>
@@ -146,7 +146,7 @@ function AgencyCard({
               weight="regular"
               className="flex items-center gap-1"
             >
-              <LinearRanking className="text-on-surface-var h-4 w-4" />
+              <LinearRanking className="text-on-surface-variant h-4 w-4" />
               <Typography as="span" variant="body" size="medium" weight="regular">
                 رتبه
               </Typography>
@@ -156,12 +156,12 @@ function AgencyCard({
         </Typography>
       </Button>
 
-      <div className="bg-outline-var mx-4 h-px" />
+      <div className="bg-outline mx-4 h-px" />
 
       <div className="flex h-[58px] items-center justify-between gap-3 px-4" dir="rtl">
         <Button
           unstyled
-          className="text-on-surface-var flex items-center gap-3"
+          className="text-on-surface-variant flex items-center gap-3"
           onClick={onSelect}
           type="button"
         >
@@ -178,7 +178,7 @@ function AgencyCard({
         </Button>
         <Button
           unstyled
-          className={`flex h-10 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 ${selected ? "border-primary text-primary" : "border-outline-var text-on-surface"}`}
+          className={`flex h-10 items-center justify-center gap-2 rounded-xl border px-4 py-2.5 ${selected ? "border-primary text-primary" : "border-outline text-on-surface"}`}
           onClick={onOpenProfile}
           type="button"
         >
@@ -191,7 +191,7 @@ function AgencyCard({
           >
             مشاهده پروفایل آژانس
           </Typography>
-          <LinearArrowLeft2 className="text-on-surface-var h-5 w-5" />
+          <LinearArrowLeft2 className="text-on-surface-variant h-5 w-5" />
         </Button>
       </div>
     </article>
@@ -200,7 +200,7 @@ function AgencyCard({
 
 function Notice({ onClose }: { onClose: () => void }) {
   return (
-    <aside className="border-warning bg-warning-container/30 text-on-surface-var mx-4 rounded-[13px] border px-4 py-4">
+    <aside className="border-warning bg-warning-container/30 text-on-surface-variant mx-4 rounded-[13px] border px-4 py-4">
       <div className="flex items-center justify-between">
         <div className="text-warning flex items-center gap-2">
           <Typography
@@ -234,7 +234,7 @@ function Notice({ onClose }: { onClose: () => void }) {
 
 function LoadingCard() {
   return (
-    <div className="border-outline-var bg-surface-container-lowest mx-4 h-[164px] animate-pulse rounded-[13px] border p-4">
+    <div className="border-outline bg-surface mx-4 h-[164px] animate-pulse rounded-[13px] border p-4">
       <div className="flex gap-4">
         <div className="bg-surface-container h-[72px] w-[72px] rounded-xl" />
         <div className="flex-1">
@@ -242,7 +242,7 @@ function LoadingCard() {
           <div className="bg-surface-container mt-5 h-4 w-full rounded" />
         </div>
       </div>
-      <div className="bg-outline-var mt-4 h-px" />
+      <div className="bg-outline mt-4 h-px" />
       <div className="bg-surface-container mt-3 h-9 rounded-xl" />
     </div>
   );
@@ -422,14 +422,14 @@ export function AgencySelectionStep({
     <>
       <TopBar onBack={onBack} title="ثبت آگهی / انتخاب آژانس" />
       <main
-        className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-28"
+        className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-28"
         dir="rtl"
       >
         <div className="bg-surface-container sticky top-0 z-20 px-4 pt-4 pb-3 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
-          <label className="border-outline bg-surface-container-lowest text-on-surface-var focus-within:border-primary flex h-12 items-center gap-3 rounded-xl border px-4">
+          <label className="border-outline bg-surface text-on-surface-variant focus-within:border-primary flex h-12 items-center gap-3 rounded-xl border px-4">
             <SearchIcon />
             <input
-              className="placeholder:text-outline min-w-0 flex-1 border-0 bg-transparent text-right text-base outline-none"
+              className="placeholder:text-on-surface-variant-low min-w-0 flex-1 border-0 bg-transparent text-right text-base outline-none"
               onChange={(event) => setSearch(event.target.value)}
               placeholder="جستجوی آژانس"
               value={search}
@@ -438,7 +438,7 @@ export function AgencySelectionStep({
           <div className="mt-2 flex items-center justify-start gap-2">
             <Button
               unstyled
-              className={`flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm ${selectedNeighborhood ? "border-primary bg-primary-container text-primary" : "border-outline-var bg-surface-container-lowest text-on-surface-var"}`}
+              className={`flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm ${selectedNeighborhood ? "border-primary bg-primary-container text-primary" : "border-outline bg-surface text-on-surface-variant"}`}
               onClick={() => {
                 setPendingNeighborhood(selectedNeighborhood);
                 setNeighborhoodSearch("");
@@ -459,11 +459,11 @@ export function AgencySelectionStep({
             </Button>
             <Button
               unstyled
-              className={`flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm ${sort !== "score" ? "border-primary bg-primary-container text-primary" : "border-outline-var bg-surface-container-lowest text-on-surface-var"}`}
+              className={`flex h-9 items-center gap-1.5 rounded-lg border px-3 text-sm ${sort !== "score" ? "border-primary bg-primary-container text-primary" : "border-outline bg-surface text-on-surface-variant"}`}
               onClick={() => setIsSortOpen(true)}
               type="button"
             >
-              <SortIcon className="text-on-surface-var h-5 w-5" />
+              <SortIcon className="text-on-surface-variant h-5 w-5" />
               <Typography as="span" variant="body" size="medium" weight="regular">
                 {sort === "score"
                   ? "مرتب سازی"
@@ -514,23 +514,23 @@ export function AgencySelectionStep({
       </main>
 
       <footer
-        className="border-outline-var bg-surface-container-lowest absolute inset-x-0 bottom-0 z-30 flex h-[76px] items-center gap-3 border-t px-4"
+        className="border-outline bg-surface absolute inset-x-0 bottom-0 z-30 flex h-[76px] items-center gap-3 border-t px-4"
         dir="rtl"
       >
         <Button
           unstyled
-          className="border-outline-var bg-surface-container-lowest text-on-surface active:bg-surface-container flex h-12 w-[100px] shrink-0 items-center justify-center gap-2 rounded-xl border text-base font-semibold"
+          className="border-outline bg-surface text-on-surface active:bg-surface-container flex h-12 w-[100px] shrink-0 items-center justify-center gap-2 rounded-xl border text-base font-semibold"
           onClick={() => setView("map")}
           type="button"
         >
-          <LinearMapsLocation className="text-on-surface-var h-6 w-6" />
+          <LinearMapsLocation className="text-on-surface-variant h-6 w-6" />
           <Typography as="span" variant="body" size="medium" weight="regular">
             نقشه
           </Typography>
         </Button>
         <Button
           unstyled
-          className="bg-primary text-on-primary disabled:bg-surface-container-high disabled:text-outline h-12 min-w-0 flex-1 rounded-xl px-4 text-base font-semibold"
+          className="bg-primary text-on-primary disabled:bg-surface-container-high disabled:text-on-surface-variant-low h-12 min-w-0 flex-1 rounded-xl px-4 text-base font-semibold"
           disabled={!selectedAgency || submitDisabled}
           onClick={() => {
             if (!submitDisabled && selectedAgency) onConfirm(selectedAgency);
@@ -555,7 +555,7 @@ export function AgencySelectionStep({
             <Button
               unstyled
               aria-label="بازگشت"
-              className="text-on-surface-var grid h-10 w-10 shrink-0 place-items-center"
+              className="text-on-surface-variant grid h-10 w-10 shrink-0 place-items-center"
               onClick={() => setIsSortOpen(false)}
               type="button"
             >

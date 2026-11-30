@@ -39,7 +39,7 @@ export function AccountRecentViewsPage() {
       title="بازدیدهای اخیر"
     >
       <main
-        className={`flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto ${!recentViewsQuery.isLoading && !recentViewsQuery.isError && recentAdvertises.length === 0 ? "bg-surface-container-lowest" : "bg-surface-container"}`}
+        className={`flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto ${!recentViewsQuery.isLoading && !recentViewsQuery.isError && recentAdvertises.length === 0 ? "bg-surface" : "bg-surface-container"}`}
       >
         {recentViewsQuery.isLoading ? <AccountAdCardsSkeleton /> : null}
         {recentViewsQuery.isError ? (
@@ -54,7 +54,7 @@ export function AccountRecentViewsPage() {
         ) : null}
         {!recentViewsQuery.isLoading && !recentViewsQuery.isError ? (
           <div
-            className={`min-h-0 flex-1 ${recentAdvertises.length === 0 ? "bg-surface-container-lowest flex flex-col" : "bg-surface-container space-y-2"}`}
+            className={`min-h-0 flex-1 ${recentAdvertises.length === 0 ? "bg-surface flex flex-col" : "bg-surface-container space-y-2"}`}
           >
             {recentAdvertises.map((advertise, index) => {
               const ad = mapAdvertisementToAdCard(advertise, index);

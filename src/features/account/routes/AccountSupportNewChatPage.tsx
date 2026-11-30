@@ -313,7 +313,7 @@ export function AccountSupportNewChatPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
@@ -326,7 +326,7 @@ export function AccountSupportNewChatPage() {
         ]}
         backLabel="بازگشت به گفتگوهای پشتیبانی"
         backTo={SUPPORT_CHAT_PATH}
-        className="border-outline-var border-b"
+        className="border-outline border-b"
         contentClassName="px-0"
         heightClassName="h-[52px]"
         reserveStartSpace
@@ -335,7 +335,7 @@ export function AccountSupportNewChatPage() {
       />
 
       <main
-        className="bg-surface-container-lowest min-h-0 flex-1 overflow-y-auto px-2.5 pt-3 pb-[92px]"
+        className="bg-surface min-h-0 flex-1 overflow-y-auto px-2.5 pt-3 pb-[92px]"
         onScroll={handleScroll}
         ref={scrollAreaRef}
       >
@@ -345,7 +345,7 @@ export function AccountSupportNewChatPage() {
             variant="body"
             size="small"
             weight="regular"
-            className="text-outline pb-3 text-center text-xs"
+            className="text-on-surface-variant-low pb-3 text-center text-xs"
           >
             در حال دریافت پیام‌های قبلی...
           </Typography>
@@ -357,7 +357,7 @@ export function AccountSupportNewChatPage() {
             variant="body"
             size="medium"
             weight="regular"
-            className="text-outline py-16 text-center text-sm"
+            className="text-on-surface-variant-low py-16 text-center text-sm"
           >
             در حال شروع گفتگو...
           </Typography>
@@ -379,7 +379,7 @@ export function AccountSupportNewChatPage() {
                 variant="body"
                 size="small"
                 weight="regular"
-                className="text-outline px-3 py-1 text-right text-xs"
+                className="text-on-surface-variant-low px-3 py-1 text-right text-xs"
               >
                 پشتیبان در حال نوشتن است...
               </Typography>
@@ -389,7 +389,7 @@ export function AccountSupportNewChatPage() {
         )}
       </main>
 
-      <footer className="bg-surface-container-lowest absolute inset-x-0 bottom-0 z-20 px-2 pt-2 pb-3">
+      <footer className="bg-surface absolute inset-x-0 bottom-0 z-20 px-2 pt-2 pb-3">
         {errorMessage ? (
           <Typography
             as="p"

@@ -10,7 +10,7 @@ export function AgencyActionsFooter({
   onCallAgency: () => void;
 }) {
   return (
-    <footer className="border-surface-container bg-surface-container-lowest shrink-0 border-t px-4 py-3 shadow-[0_-4px_16px_rgba(26,26,26,0.08)] [direction:rtl]">
+    <footer className="border-surface-container bg-surface shrink-0 border-t px-4 py-3 shadow-[0_-4px_16px_rgba(26,26,26,0.08)] [direction:rtl]">
       <div className="flex items-center gap-3">
         <Button
           unstyled

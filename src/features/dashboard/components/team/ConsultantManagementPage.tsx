@@ -32,7 +32,7 @@ function TeamFilterButton({
 
 function ConsultantCardSkeleton() {
   return (
-    <div className="bg-surface-container-lowest w-full animate-pulse space-y-4 p-4 [direction:rtl]">
+    <div className="bg-surface w-full animate-pulse space-y-4 p-4 [direction:rtl]">
       <div className="flex items-center gap-3">
         <div className="bg-surface-container-high h-12 w-12 shrink-0 rounded-full" />
         <div className="flex-1 space-y-2">
@@ -40,7 +40,7 @@ function ConsultantCardSkeleton() {
           <div className="bg-surface-container-high h-3 w-24 rounded" />
         </div>
       </div>
-      <div className="border-outline-var/40 flex items-center justify-between border-t pt-3">
+      <div className="border-outline/40 flex items-center justify-between border-t pt-3">
         <div className="bg-surface-container-high h-4 w-20 rounded" />
         <div className="flex gap-2">
           <div className="bg-surface-container-high h-8 w-8 rounded-lg" />
@@ -53,7 +53,7 @@ function ConsultantCardSkeleton() {
 
 function ConsultantEmptyState() {
   return (
-    <div className="bg-surface-container-lowest mx-auto flex min-h-0 w-full flex-1 items-center justify-center px-8 py-8 text-center">
+    <div className="bg-surface mx-auto flex min-h-0 w-full flex-1 items-center justify-center px-8 py-8 text-center">
       <div className="mx-auto grid w-full max-w-[260px] justify-items-center">
         <img src="/vectors/NoAgent.svg" alt="" className="h-[66px] w-[66px]" />
         <Typography
@@ -70,7 +70,7 @@ function ConsultantEmptyState() {
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface-var mt-2 text-sm"
+          className="text-on-surface-variant mt-2 text-sm"
         >
           برای افزودن مشاورین جدید،
           <br />
@@ -114,7 +114,7 @@ export function ConsultantManagementPage() {
 
   return (
     <section
-      className="bg-surface-container-lowest text-on-surface mx-auto flex h-full min-h-0 w-full max-w-[500px] flex-col overflow-hidden"
+      className="bg-surface text-on-surface mx-auto flex h-full min-h-0 w-full max-w-[500px] flex-col overflow-hidden"
       dir="rtl"
     >
       <TopBar
@@ -127,7 +127,7 @@ export function ConsultantManagementPage() {
 
       <div
         className={`flex min-h-0 flex-1 flex-col overflow-y-auto ${
-          showConsultantControls ? "bg-surface-container" : "bg-surface-container-lowest"
+          showConsultantControls ? "bg-surface-container" : "bg-surface"
         }`}
       >
         {showConsultantControls ? (
@@ -180,7 +180,7 @@ export function ConsultantManagementPage() {
         )}
       </div>
 
-      <div className="bg-surface-container-lowest shrink-0 px-4 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] shadow-sm">
+      <div className="bg-surface shrink-0 px-4 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] shadow-sm">
         <Button
           fullWidth
           leadingIcon={<LinearUserAdd className="h-5 w-5" />}

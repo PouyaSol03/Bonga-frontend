@@ -7,7 +7,7 @@ import type { RankIndicator, RankingPeriod } from "../types";
 
 export function RankIndicatorRow({ indicator }: { indicator: RankIndicator }) {
   return (
-    <div className="border-outline-var flex h-20 items-center rounded-lg border px-4 [direction:ltr]">
+    <div className="border-outline flex h-20 items-center rounded-lg border px-4 [direction:ltr]">
       <Typography
         as="strong"
         variant="label"
@@ -22,7 +22,7 @@ export function RankIndicatorRow({ indicator }: { indicator: RankIndicator }) {
         variant="label"
         size="medium"
         weight="semibold"
-        className="text-on-surface-var min-w-0 flex-1 px-2.5 text-right text-sm font-semibold [direction:rtl]"
+        className="text-on-surface-variant min-w-0 flex-1 px-2.5 text-right text-sm font-semibold [direction:rtl]"
       >
         {indicator.label}
       </Typography>
@@ -65,7 +65,7 @@ export function RankingIndicatorsPanel({
   }, [isOpen]);
 
   return (
-    <section className="bg-surface-container-lowest rounded-2xl p-4" aria-label="خلاصه فعالیت">
+    <section className="bg-surface rounded-2xl p-4" aria-label="خلاصه فعالیت">
       <div className="flex h-7 items-center justify-between [direction:ltr]">
         <div ref={dropdownRef} className="relative">
           <Button
@@ -76,7 +76,7 @@ export function RankingIndicatorsPanel({
             aria-haspopup="listbox"
             aria-expanded={isOpen}
           >
-            <LinearArrowDown1 className="text-on-surface-var h-4 w-4" />
+            <LinearArrowDown1 className="text-on-surface-variant h-4 w-4" />
             <Typography
               as="span"
               variant="body"
@@ -90,7 +90,7 @@ export function RankingIndicatorsPanel({
 
           {isOpen && (
             <div
-              className="border-outline-var bg-surface-container-lowest absolute top-full left-0 z-30 mt-1 min-w-[100px] rounded-lg border py-1 shadow-md [direction:rtl]"
+              className="border-outline bg-surface absolute top-full left-0 z-30 mt-1 min-w-[100px] rounded-lg border py-1 shadow-md [direction:rtl]"
               role="listbox"
             >
               {(["ماه", "هفته"] as const).map((opt) => {
@@ -108,14 +108,14 @@ export function RankingIndicatorsPanel({
                     className={`flex w-full cursor-pointer items-center justify-between border-none px-3 py-2 text-right text-xs transition ${
                       isSelected
                         ? "bg-primary/5 text-primary font-bold"
-                        : "text-on-surface-var bg-transparent"
+                        : "text-on-surface-variant bg-transparent"
                     }`}
                   >
                     <Typography
                       variant="label"
                       size="small"
                       weight="medium"
-                      className={isSelected ? "text-primary text-xs" : "text-on-surface-var text-xs"}
+                      className={isSelected ? "text-primary text-xs" : "text-on-surface-variant text-xs"}
                     >
                       {opt}
                     </Typography>
@@ -141,7 +141,7 @@ export function RankingIndicatorsPanel({
           [0, 1, 2, 3].map((i) => (
             <div
               key={i}
-              className="border-outline-var flex min-h-20 animate-pulse items-center justify-between rounded-lg border px-4 py-3 [direction:ltr]"
+              className="border-outline flex min-h-20 animate-pulse items-center justify-between rounded-lg border px-4 py-3 [direction:ltr]"
             >
               <div className="bg-surface-container-high h-6 w-10 rounded" />
               <div className="bg-surface-container-high h-5 w-32 rounded" />

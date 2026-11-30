@@ -48,7 +48,7 @@ export function NewAdLocationPage() {
   return (
     <NewAdDesktopLayoutContext.Provider value={isCrmSource}>
       <PageFrame
-        className="bg-surface-container-lowest text-on-surface relative flex h-full min-h-0 flex-col overflow-hidden [direction:rtl]"
+        className="bg-surface text-on-surface relative flex h-full min-h-0 flex-col overflow-hidden [direction:rtl]"
         variant="flush"
       >
         <Header onBack={confirmation.handleBack} title="موقعیت آگهی" />
@@ -82,7 +82,7 @@ export function NewAdLocationPage() {
           <Button
             unstyled
             aria-label="موقعیت من"
-            className={`bg-surface-container-lowest text-on-surface absolute z-20 flex h-9 items-center gap-1 rounded-[10px] px-3 text-xs leading-4 font-medium shadow-[0_4px_14px_rgba(26,26,26,0.14)] ${isCrmSource ? "bottom-6 left-6" : "right-4 bottom-[200px]"}`}
+            className={`bg-surface text-on-surface absolute z-20 flex h-9 items-center gap-1 rounded-[10px] px-3 text-xs leading-4 font-medium shadow-[0_4px_14px_rgba(26,26,26,0.14)] ${isCrmSource ? "bottom-6 left-6" : "right-4 bottom-[200px]"}`}
             onClick={confirmation.moveToBrowserLocation}
             type="button"
           >
@@ -91,7 +91,7 @@ export function NewAdLocationPage() {
               variant="body"
               size="medium"
               weight="regular"
-              className="text-on-surface-var"
+              className="text-on-surface-variant"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"

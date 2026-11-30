@@ -15,7 +15,7 @@ export function SingleRangeSection({
 
   return (
     <section
-      className="border-surface-container bg-surface-container-lowest scroll-mt-4 border-b-8 p-4"
+      className="border-surface-container bg-surface scroll-mt-4 border-b-8 p-4"
       data-filter-section={getFilterSectionAnchor(block)}
       dir="rtl"
     >
@@ -41,7 +41,7 @@ export function RangeGroupSection({
 }) {
   return (
     <section
-      className="border-surface-container bg-surface-container-lowest scroll-mt-4 border-b-8 p-4"
+      className="border-surface-container bg-surface scroll-mt-4 border-b-8 p-4"
       data-filter-section={getFilterSectionAnchor(block)}
       dir="rtl"
     >
@@ -50,7 +50,7 @@ export function RangeGroupSection({
 
         return (
           <div key={rangeBlock.id}>
-            {index > 0 ? <div className="border-outline-var my-4 border-t" /> : null}
+            {index > 0 ? <div className="border-outline my-4 border-t" /> : null}
             <RangeItemContent
               block={rangeBlock}
               maximum={value.maximum}

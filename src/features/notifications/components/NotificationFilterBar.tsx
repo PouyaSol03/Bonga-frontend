@@ -39,7 +39,7 @@ function NotificationFilterButton({
   return (
     <Button
       unstyled
-      className="border-outline-var bg-surface-container-lowest text-on-surface-var focus-visible:outline-primary/40 active:bg-surface-container relative flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-2 text-sm leading-5 font-medium focus-visible:outline-3 focus-visible:outline-offset-2"
+      className="border-outline bg-surface text-on-surface-variant focus-visible:outline-primary/40 active:bg-surface-container relative flex shrink-0 items-center gap-1 rounded-xl border px-2.5 py-2 text-sm leading-5 font-medium focus-visible:outline-3 focus-visible:outline-offset-2"
       onClick={onClick}
       type="button"
     >

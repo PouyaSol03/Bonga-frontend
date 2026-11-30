@@ -40,7 +40,7 @@ export function ConsultantPickerPage({
     <section
       aria-label="انتخاب مشاور"
       aria-modal="true"
-      className="bg-surface-container-lowest text-on-surface fixed inset-y-0 left-1/2 z-[1200] flex w-full max-w-[500px] -translate-x-1/2 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface fixed inset-y-0 left-1/2 z-[1200] flex w-full max-w-[500px] -translate-x-1/2 flex-col overflow-hidden [direction:rtl]"
       role="dialog"
     >
       <TopBar
@@ -53,7 +53,7 @@ export function ConsultantPickerPage({
         titleClassName="text-center text-sm font-semibold leading-5"
       />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-y-auto px-4 pt-3 pb-24">
+      <main className="bg-surface min-h-0 flex-1 overflow-y-auto px-4 pt-3 pb-24">
         <SearchInputBar
           compact
           containerClassName="border-outline"
@@ -72,12 +72,12 @@ export function ConsultantPickerPage({
               variant="body"
               size="medium"
               weight="regular"
-              className="text-outline py-10 text-center text-sm"
+              className="text-on-surface-variant-low py-10 text-center text-sm"
             >
               در حال دریافت مشاوران...
             </Typography>
           ) : isError ? (
-            <div className="text-outline py-8 text-center text-sm leading-6">
+            <div className="text-on-surface-variant-low py-8 text-center text-sm leading-6">
               دریافت فهرست مشاوران با خطا مواجه شد.
               <Button
                 unstyled
@@ -98,7 +98,7 @@ export function ConsultantPickerPage({
                 <Button
                   unstyled
                   aria-checked={selected}
-                  className="bg-surface-container-lowest active:bg-surface-container flex w-full items-center justify-between gap-3 rounded-lg px-6 text-right [direction:ltr]"
+                  className="bg-surface active:bg-surface-container flex w-full items-center justify-between gap-3 rounded-lg px-6 text-right [direction:ltr]"
                   key={consultant.id}
                   onClick={() => setDraftConsultantId(consultant.id)}
                   role="radio"
@@ -130,13 +130,13 @@ export function ConsultantPickerPage({
         </div>
       </main>
 
-      <footer className="bg-surface-container-lowest absolute inset-x-0 bottom-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+      <footer className="bg-surface absolute inset-x-0 bottom-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
         <Button
           unstyled
           className={`inline-flex h-10 w-full items-center justify-center rounded-lg text-sm leading-5 font-medium ${
             draftConsultant
               ? "bg-primary text-on-primary"
-              : "bg-surface-container-high text-outline"
+              : "bg-surface-container-high text-on-surface-variant-low"
           }`}
           disabled={!draftConsultant}
           onClick={() => {

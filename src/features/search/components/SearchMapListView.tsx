@@ -219,7 +219,7 @@ export function SearchMapListView({
         dir="rtl"
       >
         <div
-          className={`flex min-h-full flex-col ${hasEmptyResults ? "bg-surface-container-lowest" : "bg-surface-container"}`}
+          className={`flex min-h-full flex-col ${hasEmptyResults ? "bg-surface" : "bg-surface-container"}`}
         >
           {isLoading ? (
             Array.from({ length: 3 }).map((_, index) => (
@@ -229,7 +229,7 @@ export function SearchMapListView({
               />
             ))
           ) : hasEmptyResults ? (
-            <div className="bg-surface-container-lowest flex flex-1 flex-col pt-3">
+            <div className="bg-surface flex flex-1 flex-col pt-3">
               <SearchNoResultsRequestCard className="mx-4" onSubmit={onRequestSubmit} />
             </div>
           ) : (
@@ -258,7 +258,7 @@ export function SearchMapListView({
                 ))
               ) : null}
               {isFetchNextPageError && hasNextPage && !isFetchingNextPage ? (
-                <div className="bg-surface-container-lowest flex flex-col items-center justify-center gap-2 px-4 py-4 text-center">
+                <div className="bg-surface flex flex-col items-center justify-center gap-2 px-4 py-4 text-center">
                   <Typography as="p" variant="body" size="small" className="text-error">
                     خطا در دریافت آگهی‌های بیشتر
                   </Typography>

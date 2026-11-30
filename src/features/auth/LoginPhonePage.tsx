@@ -55,7 +55,7 @@ export function LoginPhonePage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden"
       variant="flush"
     >
       <form className="contents" noValidate onSubmit={handleSubmit}>
@@ -68,7 +68,7 @@ export function LoginPhonePage() {
           title="ورود به حساب کاربری"
         />
 
-        <main className="bg-surface-container-lowest flex min-h-0 flex-1 flex-col overflow-y-auto pt-4">
+        <main className="bg-surface flex min-h-0 flex-1 flex-col overflow-y-auto pt-4">
           <section
             className="flex min-h-[168px] flex-1 basis-0 items-center justify-center overflow-hidden min-[390px]:min-h-60"
             aria-hidden="true"
@@ -100,7 +100,7 @@ export function LoginPhonePage() {
               variant="body"
               size="medium"
               weight="regular"
-              className="text-on-surface-var m-0 w-full text-right text-sm leading-5 font-normal min-[390px]:text-sm"
+              className="text-on-surface-variant m-0 w-full text-right text-sm leading-5 font-normal min-[390px]:text-sm"
             >
               برای استفاده از تمام امکانات وارد حساب کاربری خود شوید.
             </Typography>
@@ -108,7 +108,7 @@ export function LoginPhonePage() {
             <label className="block w-full" htmlFor="mobileNumber">
               <input
                 aria-invalid={notice?.variant === "error" ? "true" : undefined}
-                className="border-outline-var bg-surface-container-lowest text-on-surface placeholder:text-outline caret-primary focus:border-primary h-14 w-full rounded-xl border px-3 py-4.5 text-right text-sm font-normal outline-none focus:border-2 [:-webkit-autofill]:[box-shadow:0_0_0_1000px_var(--color-surface-container-lowest)_inset] [:-webkit-autofill]:[-webkit-text-fill-color:var(--color-on-surface)]"
+                className="border-outline bg-surface text-on-surface placeholder:text-on-surface-variant-low caret-primary focus:border-primary h-14 w-full rounded-xl border px-3 py-4.5 text-right text-sm font-normal outline-none focus:border-2 [:-webkit-autofill]:[box-shadow:0_0_0_1000px_var(--color-surface)_inset] [:-webkit-autofill]:[-webkit-text-fill-color:var(--color-on-surface)]"
                 autoComplete="tel-national"
                 dir="ltr"
                 id="mobileNumber"
@@ -158,7 +158,7 @@ export function LoginPhonePage() {
           </section>
         </main>
 
-        <footer className="bg-surface-container-lowest shrink-0 px-4 py-3.5 shadow-[0_-4px_16px_rgba(26,26,26,0.08)]">
+        <footer className="bg-surface shrink-0 px-4 py-3.5 shadow-[0_-4px_16px_rgba(26,26,26,0.08)]">
           <Button
             unstyled
             className="bg-primary text-on-primary focus-visible:outline-primary/40 inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center rounded-[10px] px-4 py-2.5 text-sm leading-5 font-medium focus-visible:outline-3 focus-visible:outline-offset-[-3px] disabled:cursor-not-allowed disabled:opacity-60"

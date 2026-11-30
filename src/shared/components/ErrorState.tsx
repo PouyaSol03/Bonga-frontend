@@ -46,7 +46,7 @@ function BaseErrorState({
   return (
     <div
       dir="rtl"
-      className={`bg-surface-container-lowest mx-auto flex h-full min-h-0 w-full items-center justify-center px-6 ${className}`}
+      className={`bg-surface mx-auto flex h-full min-h-0 w-full items-center justify-center px-6 ${className}`}
     >
       <div className="mx-auto flex w-full max-w-[320px] flex-col items-center text-center">
         <img src={icon} alt="" className={`mb-4 object-contain ${iconClassName}`} />
@@ -66,7 +66,7 @@ function BaseErrorState({
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface-var mb-6"
+          className="text-on-surface-variant mb-6"
         >
           {description}
         </Typography>
@@ -178,7 +178,7 @@ function AccessDeniedIcon() {
       />
       <path
         d="M25.5 29.5v-4.2a7.5 7.5 0 0 1 15 0v4.2"
-        stroke="var(--color-surface-container-lowest)"
+        stroke="var(--color-surface)"
         strokeLinecap="round"
         strokeWidth="3"
       />
@@ -188,7 +188,7 @@ function AccessDeniedIcon() {
         width="24"
         height="17"
         rx="3"
-        fill="var(--color-surface-container-lowest)"
+        fill="var(--color-surface)"
       />
     </svg>
   );
@@ -197,7 +197,7 @@ function AccessDeniedIcon() {
 export function AccessDeniedState({ onBack }: { onBack: () => void }) {
   return (
     <div
-      className="bg-surface-container-lowest mx-auto flex h-full min-h-0 w-full items-center justify-center px-6"
+      className="bg-surface mx-auto flex h-full min-h-0 w-full items-center justify-center px-6"
       dir="rtl"
     >
       <div className="mx-auto flex w-full max-w-[320px] flex-col items-center text-center">
@@ -220,7 +220,7 @@ export function AccessDeniedState({ onBack }: { onBack: () => void }) {
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface-var m-0 mt-2 text-sm leading-6"
+          className="text-on-surface-variant m-0 mt-2 text-sm leading-6"
         >
           شما مجوز استفاده از این بخش را ندارید.
           <br />

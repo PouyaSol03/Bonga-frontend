@@ -7,7 +7,7 @@ export function PriceRow({ label, value }: { label: string; value: string }) {
   return (
     <div className="bg-surface-container flex items-center justify-between rounded-lg p-4 [direction:ltr]">
       <div className="flex items-center gap-1">
-        <AdCardTomanIcon className="text-on-surface-var h-6 w-6" />
+        <AdCardTomanIcon className="text-on-surface-variant h-6 w-6" />
         <Typography
           as="p"
           variant="label"
@@ -23,7 +23,7 @@ export function PriceRow({ label, value }: { label: string; value: string }) {
         variant="label"
         size="medium"
         weight="medium"
-        className="text-on-surface-var"
+        className="text-on-surface-variant"
       >
         {label}
       </Typography>

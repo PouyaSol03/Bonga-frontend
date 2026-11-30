@@ -78,10 +78,10 @@ export function AccountBookmarksPage() {
       title="نشان‌ها"
     >
       <main
-        className={`flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto ${!isLoading && !isError && bookmarks.length === 0 ? "bg-surface-container-lowest" : "bg-surface-container"}`}
+        className={`flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto ${!isLoading && !isError && bookmarks.length === 0 ? "bg-surface" : "bg-surface-container"}`}
       >
         <div
-          className={`${!isLoading && !isError && bookmarks.length === 0 ? "bg-surface-container-lowest flex min-h-0 flex-1 flex-col" : "bg-surface-container space-y-2"}`}
+          className={`${!isLoading && !isError && bookmarks.length === 0 ? "bg-surface flex min-h-0 flex-1 flex-col" : "bg-surface-container space-y-2"}`}
         >
           {isLoading ? <AccountAdCardsSkeleton showDeleteButton /> : null}
           {isError ? (

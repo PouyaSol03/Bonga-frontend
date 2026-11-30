@@ -5,7 +5,7 @@ import { ChevronLeftIcon, Divider } from "./AccountMenuRow";
 
 export function LoggedOutAccountHeader() {
   return (
-    <section className="bg-surface-container-lowest pt-4" aria-label="ورود به حساب">
+    <section className="bg-surface pt-4" aria-label="ورود به حساب">
       <div className="px-4 pt-2 pb-2">
         <Link
           className="border-primary text-primary focus-visible:outline-primary/25 flex h-14 w-full items-center gap-2 rounded-xl border px-4 [direction:ltr] focus-visible:outline-3 focus-visible:outline-offset-[-3px]"
@@ -29,7 +29,7 @@ export function LoggedOutAccountHeader() {
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface-var m-0 mt-4 text-right text-sm leading-5 font-normal"
+          className="text-on-surface-variant m-0 mt-4 text-right text-sm leading-5 font-normal"
         >
           برای استفاده از تمام امکانات وارد حساب کاربری خود شوید.
         </Typography>

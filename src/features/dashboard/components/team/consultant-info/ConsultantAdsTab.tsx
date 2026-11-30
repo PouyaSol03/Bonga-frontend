@@ -79,7 +79,7 @@ export function ConsultantAdsTab({
 
   return (
     <div className="bg-surface-container flex flex-1 flex-col">
-      <div className="bg-surface-container-lowest no-scrollbar flex items-center justify-start gap-2 overflow-x-auto px-4 pt-6 pb-4">
+      <div className="bg-surface no-scrollbar flex items-center justify-start gap-2 overflow-x-auto px-4 pt-6 pb-4">
         <Chip
           icon={<LinearFilterHorizontal className="h-4 w-4" />}
           onClick={handleOpen}
@@ -156,7 +156,7 @@ export function ConsultantAdsTab({
           />
         ))
       ) : (
-        <div className="bg-surface-container-lowest flex flex-1 flex-col items-center justify-center px-4 py-20 text-center">
+        <div className="bg-surface flex flex-1 flex-col items-center justify-center px-4 py-20 text-center">
           <img
             alt=""
             aria-hidden="true"
@@ -168,7 +168,7 @@ export function ConsultantAdsTab({
             variant="body"
             size="medium"
             weight="medium"
-            className="text-outline m-0"
+            className="text-on-surface-variant-low m-0"
           >
             هیچ آگهی‌‎ای برای نمایش وجود ندارد؛
           </Typography>

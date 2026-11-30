@@ -30,9 +30,9 @@ function toAmount(value: number | string | undefined) {
 }
 
 function SummaryRow({
-  iconClassName = "mr-0.5 h-5 w-5 text-on-surface-var",
+  iconClassName = "mr-0.5 h-5 w-5 text-on-surface-variant",
   label,
-  labelClassName = "text-right font-medium text-on-surface-var",
+  labelClassName = "text-right font-medium text-on-surface-variant",
   value,
   valueClassName = "font-medium text-on-surface",
   showTooman = true,
@@ -211,7 +211,7 @@ export function PackagePaymentPage({
 
       <main className="bg-surface-container min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-[84px]">
         {/* Package Card */}
-        <section className="bg-surface-container-lowest px-4 py-4" aria-label="مشخصات بسته">
+        <section className="bg-surface px-4 py-4" aria-label="مشخصات بسته">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-right">
               <Typography
@@ -238,7 +238,7 @@ export function PackagePaymentPage({
 
         {/* Payment Method Section */}
         <section
-          className="bg-surface-container-lowest mt-2 px-4 pt-5 pb-4"
+          className="bg-surface mt-2 px-4 pt-5 pb-4"
           aria-label="روش پرداخت"
         >
           <Typography
@@ -280,7 +280,7 @@ export function PackagePaymentPage({
             </div>
           ) : null}
 
-          <div className="border-outline-var mt-2 border-t pt-2">
+          <div className="border-outline mt-2 border-t pt-2">
             <PaymentMethodOption
               active={paymentType === 0}
               disabled={isGatewayDisabled}
@@ -299,7 +299,7 @@ export function PackagePaymentPage({
         </section>
 
         {/* Discount Code Section */}
-        <section className="bg-surface-container-lowest mt-2 px-4 py-4" aria-label="کد تخفیف">
+        <section className="bg-surface mt-2 px-4 py-4" aria-label="کد تخفیف">
           <Typography
             as="h2"
             variant="title"
@@ -327,7 +327,7 @@ export function PackagePaymentPage({
             <div className="flex items-center gap-2 [direction:ltr]">
               <Button
                 unstyled
-                className="bg-primary text-on-primary disabled:bg-surface-container-high disabled:text-outline h-12 shrink-0 rounded-xl px-5 text-sm leading-5 font-semibold shadow-xs transition-colors disabled:cursor-not-allowed"
+                className="bg-primary text-on-primary disabled:bg-surface-container-high disabled:text-on-surface-variant-low h-12 shrink-0 rounded-xl px-5 text-sm leading-5 font-semibold shadow-xs transition-colors disabled:cursor-not-allowed"
                 disabled={discountLoading || !discountInput.trim()}
                 onClick={handleApplyDiscount}
                 type="button"
@@ -336,7 +336,7 @@ export function PackagePaymentPage({
               </Button>
               <label className="min-w-0 flex-1">
                 <input
-                  className="border-outline-var bg-surface-container-lowest text-on-surface placeholder:text-outline focus:border-primary h-12 w-full rounded-xl border px-4 text-right text-sm leading-5 font-normal outline-none"
+                  className="border-outline bg-surface text-on-surface placeholder:text-on-surface-variant-low focus:border-primary h-12 w-full rounded-xl border px-4 text-right text-sm leading-5 font-normal outline-none"
                   disabled={discountLoading}
                   onChange={(e) => {
                     setDiscountInput(e.target.value);
@@ -363,7 +363,7 @@ export function PackagePaymentPage({
 
         {/* Summary Section */}
         <section
-          className="bg-surface-container-lowest mt-2 px-4 pt-5 pb-6"
+          className="bg-surface mt-2 px-4 pt-5 pb-6"
           aria-label="خلاصه پرداخت"
         >
           <Typography
@@ -377,7 +377,7 @@ export function PackagePaymentPage({
           </Typography>
           <SummaryRow label="قیمت" value={formatTariffToman(basePrice)} />
           <SummaryRow label="تخفیف" value={formatTariffToman(totalDiscount)} />
-          <div className="border-outline-var my-4 border-t border-dashed" aria-hidden="true" />
+          <div className="border-outline my-4 border-t border-dashed" aria-hidden="true" />
           <SummaryRow
             iconClassName="h-6 w-6 text-primary"
             label="جمع پرداختی"
@@ -390,7 +390,7 @@ export function PackagePaymentPage({
       </main>
 
       {/* Sticky Bottom Button */}
-      <footer className="bg-surface-container-lowest absolute inset-x-0 bottom-0 px-4 pt-3 pb-3 shadow-sm">
+      <footer className="bg-surface absolute inset-x-0 bottom-0 px-4 pt-3 pb-3 shadow-sm">
         {(() => {
           const isWalletDeficit =
             paymentType === 1 && walletSupported && walletDeficit > 0 && !isFree;

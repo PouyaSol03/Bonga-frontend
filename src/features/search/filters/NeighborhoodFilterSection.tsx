@@ -70,7 +70,7 @@ export function NeighborhoodFilterSection({
 
   return (
     <section
-      className="border-surface-container bg-surface-container-lowest scroll-mt-4 border-b-8 px-4 py-2"
+      className="border-surface-container bg-surface scroll-mt-4 border-b-8 px-4 py-2"
       data-filter-section={sectionId}
       dir="rtl"
     >

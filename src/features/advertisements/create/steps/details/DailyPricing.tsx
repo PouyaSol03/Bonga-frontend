@@ -41,7 +41,7 @@ export function DailyPricing({ values, errors, setField, desktop, isDailyHotelRe
 
       {!isDailyHotelRent ? (
         <>
-          <div className="border-outline-var my-5 border-t border-dashed" />
+          <div className="border-outline my-5 border-t border-dashed" />
           <div className={desktop ? "grid grid-cols-2 gap-4" : "space-y-4"}>
             <div data-field-key="normalDailyPrice">
               <InputBox

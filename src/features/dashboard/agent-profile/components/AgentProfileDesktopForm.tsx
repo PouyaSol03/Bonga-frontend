@@ -48,7 +48,7 @@ export function AgentProfileDesktopForm({
           variant="body"
           size="medium"
           weight="medium"
-          className="text-outline m-0 mt-5 text-right text-sm font-medium"
+          className="text-on-surface-variant-low m-0 mt-5 text-right text-sm font-medium"
         >
           در حال دریافت اطلاعات مشاور...
         </Typography>

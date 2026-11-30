@@ -14,7 +14,7 @@ import { getLoginRequiredPath } from "../navigationHelpers";
 export function Divider({ spaced = false }: { spaced?: boolean }) {
   return (
     <div className={spaced ? "py-0.5" : ""} aria-hidden="true">
-      <div className="bg-outline-var mx-4 h-px" />
+      <div className="bg-outline mx-4 h-px" />
     </div>
   );
 }
@@ -47,7 +47,7 @@ export function AccountMenuRow({
         ) : null
       ) : (
         <ChevronLeftIcon
-          className={`h-6 w-6 shrink-0 ${isDanger ? "text-error" : isWarning ? "text-amber-500" : "text-on-surface-var"}`}
+          className={`h-6 w-6 shrink-0 ${isDanger ? "text-error" : isWarning ? "text-amber-500" : "text-on-surface-variant"}`}
         />
       )}
       <Typography
@@ -62,7 +62,7 @@ export function AccountMenuRow({
         {action.label}
       </Typography>
       <AccountIcon
-        className={`h-6 w-6 shrink-0 ${isDanger ? "text-error" : isWarning ? "text-amber-600" : "text-on-surface-var"}`}
+        className={`h-6 w-6 shrink-0 ${isDanger ? "text-error" : isWarning ? "text-amber-600" : "text-on-surface-variant"}`}
         name={action.icon}
       />
     </>
@@ -86,7 +86,7 @@ export function AccountMenuRow({
     <>
       {action.to ? (
         <Link
-          className="bg-surface-container-lowest text-on-surface focus-visible:outline-primary/25 flex w-full cursor-pointer items-center gap-2 p-4 [direction:ltr] focus-visible:outline-3 focus-visible:outline-offset-[-3px]"
+          className="bg-surface text-on-surface focus-visible:outline-primary/25 flex w-full cursor-pointer items-center gap-2 p-4 [direction:ltr] focus-visible:outline-3 focus-visible:outline-offset-[-3px]"
           onClick={(event) => {
             if (action.requiresAuth && !getStoredAuthSession()) {
               event.preventDefault();
@@ -108,7 +108,7 @@ export function AccountMenuRow({
       ) : (
         <Button
           unstyled
-          className="bg-surface-container-lowest text-on-surface focus-visible:outline-primary/25 flex h-14 w-full cursor-pointer items-center gap-2 px-4 [direction:ltr] focus-visible:outline-3 focus-visible:outline-offset-[-3px]"
+          className="bg-surface text-on-surface focus-visible:outline-primary/25 flex h-14 w-full cursor-pointer items-center gap-2 px-4 [direction:ltr] focus-visible:outline-3 focus-visible:outline-offset-[-3px]"
           onClick={action.onClick}
           type="button"
         >

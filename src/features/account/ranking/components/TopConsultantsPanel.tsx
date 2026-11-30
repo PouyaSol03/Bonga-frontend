@@ -8,7 +8,7 @@ export function TopConsultantsPanel() {
 
   return (
     <section
-      className="bg-surface-container-lowest h-[509px] rounded-2xl p-4"
+      className="bg-surface h-[509px] rounded-2xl p-4"
       aria-label="10 مشاور برتر"
     >
       <Typography
@@ -21,7 +21,7 @@ export function TopConsultantsPanel() {
         10 مشاور برتر
       </Typography>
       <div className="mt-4">
-        <div className="text-outline flex h-9.25 items-start pt-1 text-sm font-normal [direction:ltr]">
+        <div className="text-on-surface-variant-low flex h-9.25 items-start pt-1 text-sm font-normal [direction:ltr]">
           <Typography
             as="span"
             variant="body"
@@ -41,7 +41,7 @@ export function TopConsultantsPanel() {
             رتبه و نام مشاور
           </Typography>
         </div>
-        <div className="bg-outline-var h-px" aria-hidden="true" />
+        <div className="bg-outline h-px" aria-hidden="true" />
         {consultantsQuery.isPending ? (
           <div className="animate-pulse space-y-2 py-2">
             {[0, 1, 2, 3, 4].map((i) => (
@@ -92,7 +92,7 @@ export function TopConsultantsPanel() {
             variant="body"
             size="small"
             weight="regular"
-            className="text-outline m-0 mx-auto w-full py-6 text-center"
+            className="text-on-surface-variant-low m-0 mx-auto w-full py-6 text-center"
           >
             اطلاعات مشاوران برتر از سرور دریافت نشده است.
           </Typography>

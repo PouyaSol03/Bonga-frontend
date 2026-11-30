@@ -125,7 +125,7 @@ function AppRouterInner() {
           contentKey={canonicalPath}
           renderContent={(viewProps: CrmRoutePageProps) => (
             <Suspense
-              fallback={<div className="bg-surface-container-lowest h-full min-h-80 rounded-xl" />}
+              fallback={<div className="bg-surface h-full min-h-80 rounded-xl" />}
             >
               <ActivePage {...viewProps} />
             </Suspense>
@@ -159,7 +159,7 @@ function AppRouterInner() {
 
   return (
     <MobileAppShell>
-      <div className="bg-surface-container-lowest relative grid h-full w-full grid-cols-1 grid-rows-1 overflow-hidden">
+      <div className="bg-surface relative grid h-full w-full grid-cols-1 grid-rows-1 overflow-hidden">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={canonicalPath}

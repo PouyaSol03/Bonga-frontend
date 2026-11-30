@@ -86,7 +86,7 @@ function BottomNavigationComponent({ activeKey = "account" }: { activeKey?: stri
   return (
     <>
       <nav
-        className="bg-surface-container-lowest sticky bottom-0 z-10 h-16 shrink-0 shadow-[0_-4px_12px_rgba(26,26,26,0.08)]"
+        className="bg-surface sticky bottom-0 z-10 h-16 shrink-0 shadow-[0_-4px_12px_rgba(26,26,26,0.08)]"
         aria-label="ناوبری اصلی"
       >
         <div className="grid h-full w-full grid-cols-5 px-1 [direction:rtl]">
@@ -123,7 +123,7 @@ function BottomNavigationComponent({ activeKey = "account" }: { activeKey?: stri
                   setHasLoadedCreateAdSheet(true);
                   setIsCreateAdOpen(true);
                 }}
-                className={`focus-visible:outline-primary/25 flex min-w-0 flex-col items-center justify-center gap-1 py-2 text-center whitespace-nowrap focus-visible:outline-3 focus-visible:outline-offset-[-3px] ${isActive ? "text-primary" : "text-outline"}`}
+                className={`focus-visible:outline-primary/25 flex min-w-0 flex-col items-center justify-center gap-1 py-2 text-center whitespace-nowrap focus-visible:outline-3 focus-visible:outline-offset-[-3px] ${isActive ? "text-primary" : "text-on-surface-variant-low"}`}
               >
                 <Typography
                   as="p"
@@ -137,7 +137,7 @@ function BottomNavigationComponent({ activeKey = "account" }: { activeKey?: stri
                     aria-hidden="true"
                     className="h-6 w-6 shrink-0"
                     size={24}
-                    color={isActive ? "var(--primary)" : "var(--outline)"}
+                    color={isActive ? "var(--primary)" : "var(--on-surface-variant-low)"}
                     {...(isNewAd
                       ? {}
                       : {

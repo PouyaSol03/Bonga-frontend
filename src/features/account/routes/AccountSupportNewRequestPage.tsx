@@ -73,12 +73,12 @@ export function AccountSupportNewRequestPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden"
       variant="flush"
     >
       <TopBar
         backTo={REQUESTS_PATH}
-        className="border-outline-var border-b"
+        className="border-outline border-b"
         heightClassName="h-[52px]"
 
         reserveStartSpace
@@ -87,12 +87,12 @@ export function AccountSupportNewRequestPage() {
       />
 
       <form className="flex min-h-0 flex-1 flex-col" onSubmit={handleSubmit}>
-        <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-y-auto px-3 pt-4 pb-[76px]">
+        <main className="bg-surface min-h-0 flex-1 overflow-y-auto px-3 pt-4 pb-[76px]">
           <div className="space-y-5">
             <label className="block">
               <RequiredLabel>موضوع درخواست</RequiredLabel>
               <input
-                className="border-outline-var bg-surface-container-lowest text-on-surface placeholder:text-outline focus:border-primary focus:ring-primary/20 mt-2 h-12 w-full rounded-xl border px-3 text-right text-sm leading-5 font-normal transition outline-none focus:ring-3"
+                className="border-outline bg-surface text-on-surface placeholder:text-on-surface-variant-low focus:border-primary focus:ring-primary/20 mt-2 h-12 w-full rounded-xl border px-3 text-right text-sm leading-5 font-normal transition outline-none focus:ring-3"
                 onChange={(event) => {
                   setSubject(event.target.value);
                   setErrorMessage("");
@@ -120,7 +120,7 @@ export function AccountSupportNewRequestPage() {
             <label className="block">
               <RequiredLabel>شرح مشکل</RequiredLabel>
               <textarea
-                className="border-outline-var bg-surface-container-lowest text-on-surface placeholder:text-outline focus:border-primary focus:ring-primary/20 mt-2 min-h-[104px] w-full resize-none rounded-xl border px-3 py-3 text-right text-sm leading-6 font-normal transition outline-none focus:ring-3"
+                className="border-outline bg-surface text-on-surface placeholder:text-on-surface-variant-low focus:border-primary focus:ring-primary/20 mt-2 min-h-[104px] w-full resize-none rounded-xl border px-3 py-3 text-right text-sm leading-6 font-normal transition outline-none focus:ring-3"
                 onChange={(event) => {
                   setDescription(event.target.value);
                   setErrorMessage("");
@@ -144,7 +144,7 @@ export function AccountSupportNewRequestPage() {
                   variant="body"
                   size="small"
                   weight="regular"
-                  className="text-outline mr-1 text-xs font-normal"
+                  className="text-on-surface-variant-low mr-1 text-xs font-normal"
                 >
                   (اختیاری)
                 </Typography>
@@ -172,11 +172,11 @@ export function AccountSupportNewRequestPage() {
 
               <Button
                 unstyled
-                className="border-outline bg-surface-container-lowest active:bg-surface-container focus-visible:border-primary focus-visible:ring-primary/20 mt-2 flex min-h-[92px] w-full flex-col items-center justify-center rounded-xl border border-dashed px-4 py-4 text-center transition outline-none focus-visible:ring-3"
+                className="border-outline bg-surface active:bg-surface-container focus-visible:border-primary focus-visible:ring-primary/20 mt-2 flex min-h-[92px] w-full flex-col items-center justify-center rounded-xl border border-dashed px-4 py-4 text-center transition outline-none focus-visible:ring-3"
                 onClick={() => fileInputRef.current?.click()}
                 type="button"
               >
-                <LinearAttachment className="text-on-surface-var h-5 w-5" />
+                <LinearAttachment className="text-on-surface-variant h-5 w-5" />
                 {attachment ? (
                   <Typography
                     as="span"
@@ -194,7 +194,7 @@ export function AccountSupportNewRequestPage() {
                       variant="body"
                       size="small"
                       weight="regular"
-                      className="text-on-surface-var mt-2 text-xs leading-5 font-normal"
+                      className="text-on-surface-variant mt-2 text-xs leading-5 font-normal"
                     >
                       برای انتخاب فایل لمس کنید
                     </Typography>
@@ -203,7 +203,7 @@ export function AccountSupportNewRequestPage() {
                       variant="body"
                       size="small"
                       weight="regular"
-                      className="text-outline text-[10px] leading-4 font-normal"
+                      className="text-on-surface-variant-low text-[10px] leading-4 font-normal"
                     >
                       حداکثر حجم فایل ۵ مگابایت
                     </Typography>
@@ -227,7 +227,7 @@ export function AccountSupportNewRequestPage() {
           </div>
         </main>
 
-        <div className="bg-surface-container-lowest absolute inset-x-0 bottom-0 z-20 px-3 pt-2 pb-2.5">
+        <div className="bg-surface absolute inset-x-0 bottom-0 z-20 px-3 pt-2 pb-2.5">
           <Button
             unstyled
             className="bg-primary text-on-primary focus-visible:ring-primary/20 h-10 w-full rounded-lg px-4 text-sm leading-5 font-semibold outline-none focus-visible:ring-3 active:opacity-80"

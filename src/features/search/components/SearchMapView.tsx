@@ -269,7 +269,7 @@ function SearchMapViewComponent({
 
   return (
     <MapContainer
-      className="bg-surface-container-low! relative z-0 h-full min-h-[320px] w-full"
+      className="bg-surface-variant! relative z-0 h-full min-h-[320px] w-full"
       center={[center.latitude, center.longitude]}
       zoom={center.zoom}
       minZoom={tileConfig.minZoom}

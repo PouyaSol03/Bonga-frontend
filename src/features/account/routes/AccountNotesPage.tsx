@@ -119,10 +119,10 @@ export function AccountNotesPage() {
       title="یادداشت ها"
     >
       <main
-        className={`flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto ${!isLoading && !isError && notes.length === 0 ? "bg-surface-container-lowest" : "bg-surface-container"}`}
+        className={`flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto ${!isLoading && !isError && notes.length === 0 ? "bg-surface" : "bg-surface-container"}`}
       >
         <div
-          className={`${!isLoading && !isError && notes.length === 0 ? "bg-surface-container-lowest flex min-h-0 flex-1 flex-col" : "bg-surface-container-lowest space-y-0"}`}
+          className={`${!isLoading && !isError && notes.length === 0 ? "bg-surface flex min-h-0 flex-1 flex-col" : "bg-surface space-y-0"}`}
         >
           {isLoading ? <AccountNotesSkeleton count={6} /> : null}
           {isError ? (
@@ -206,7 +206,7 @@ export function AccountNotesPage() {
       >
         <textarea
           aria-label="متن یادداشت"
-          className="border-outline-var bg-surface-container-lowest text-on-surface placeholder:text-outline focus:border-primary h-40 w-full resize-none rounded-xl border px-4 py-3 text-right text-sm leading-5 font-normal outline-none focus:shadow-[0_0_0_3px_rgba(0,72,196,0.12)]"
+          className="border-outline bg-surface text-on-surface placeholder:text-on-surface-variant-low focus:border-primary h-40 w-full resize-none rounded-xl border px-4 py-3 text-right text-sm leading-5 font-normal outline-none focus:shadow-[0_0_0_3px_rgba(0,72,196,0.12)]"
           onChange={(event) => setNoteDraft(event.target.value)}
           placeholder="یادداشت شما"
           value={noteDraft}

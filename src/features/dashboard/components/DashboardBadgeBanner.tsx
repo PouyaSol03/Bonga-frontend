@@ -25,7 +25,7 @@ export function DashboardBadgeBanner({
 }: DashboardBadgeBannerProps) {
   return (
     <Link
-      className="bg-surface-container-lowest flex h-[64px] items-center justify-between rounded-[16px] px-4 no-underline shadow-sm transition [direction:rtl] active:scale-[0.99]"
+      className="bg-surface flex h-[64px] items-center justify-between rounded-[16px] px-4 no-underline shadow-sm transition [direction:rtl] active:scale-[0.99]"
       to={to}
     >
       <div className="flex items-center gap-3">
@@ -47,7 +47,7 @@ export function DashboardBadgeBanner({
             variant="label"
             size="small"
             weight="medium"
-            className="text-on-surface-var"
+            className="text-on-surface-variant"
           >
             {categoryLabel}
           </Typography>
@@ -63,7 +63,7 @@ export function DashboardBadgeBanner({
         </div>
       </div>
 
-      <LinearArrowLeft1 className="text-on-surface-var h-4 w-4" />
+      <LinearArrowLeft1 className="text-on-surface-variant h-4 w-4" />
     </Link>
   );
 }

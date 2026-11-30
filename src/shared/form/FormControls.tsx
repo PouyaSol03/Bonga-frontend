@@ -33,7 +33,7 @@ export function FormSegmentedControl<T extends string>({
   return (
     <div
       aria-label={ariaLabel}
-      className="border-outline bg-surface-container-lowest relative flex h-10 w-full overflow-hidden rounded-xl border"
+      className="border-outline bg-surface relative flex h-10 w-full overflow-hidden rounded-xl border"
       dir="rtl"
       role="radiogroup"
     >
@@ -53,7 +53,7 @@ export function FormSegmentedControl<T extends string>({
             aria-checked={selected}
             className={`border-outline focus-visible:outline-primary/40 relative flex min-w-0 flex-1 items-center justify-center text-base leading-6 font-medium transition-colors duration-200 focus-visible:outline-3 focus-visible:outline-offset-[-3px] ${
               showDividers && index < options.length - 1 ? "border-l" : ""
-            } ${selected ? "text-primary font-semibold" : "text-on-surface-var"}`}
+            } ${selected ? "text-primary font-semibold" : "text-on-surface-variant"}`}
             key={option.value}
             onClick={() => onChange(option.value)}
             role="radio"

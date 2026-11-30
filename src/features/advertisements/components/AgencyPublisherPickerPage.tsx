@@ -40,7 +40,7 @@ function AgencyPublisherAvatar({
 
   return (
     <div
-      className={`grid ${sizeClass} bg-surface-container text-outline shrink-0 place-items-center ${radiusClass}`}
+      className={`grid ${sizeClass} bg-surface-container text-on-surface-variant-low shrink-0 place-items-center ${radiusClass}`}
     >
       {publisher.type === "agency" ? (
         <LinearBuilding2 className="h-6 w-6" />
@@ -91,7 +91,7 @@ export function AgencyPublisherPickerPage({
   return (
     <section
       aria-label={title}
-      className="bg-surface-container-lowest text-on-surface fixed inset-y-0 left-1/2 z-[1200] flex w-full max-w-[500px] -translate-x-1/2 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface fixed inset-y-0 left-1/2 z-[1200] flex w-full max-w-[500px] -translate-x-1/2 flex-col overflow-hidden [direction:rtl]"
     >
       <TopBar
         centerClassName="px-0"
@@ -103,10 +103,10 @@ export function AgencyPublisherPickerPage({
         titleClassName="text-center text-base font-semibold leading-6"
       />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-y-auto px-4 pt-5 pb-28">
+      <main className="bg-surface min-h-0 flex-1 overflow-y-auto px-4 pt-5 pb-28">
         <SearchInputBar
           aria-label="جستجو مشاور"
-          containerClassName="rounded-xl border-outline-var"
+          containerClassName="rounded-xl border-outline"
           inputClassName="text-base leading-6"
           onClear={() => setSearchValue("")}
           onValueChange={setSearchValue}
@@ -118,7 +118,7 @@ export function AgencyPublisherPickerPage({
 
         <div className="mt-5" role="radiogroup" aria-label="انتخاب منتشرکننده">
           {isLoading ? (
-            <div className="text-outline grid min-h-40 place-items-center text-sm">
+            <div className="text-on-surface-variant-low grid min-h-40 place-items-center text-sm">
               در حال دریافت منتشرکننده‌ها...
             </div>
           ) : visiblePublishers.length === 0 ? (
@@ -162,7 +162,7 @@ export function AgencyPublisherPickerPage({
                   </Button>
 
                   {shouldShowDivider ? (
-                    <div className="bg-outline-var mx-2 h-px" aria-hidden="true" />
+                    <div className="bg-outline mx-2 h-px" aria-hidden="true" />
                   ) : null}
                 </div>
               );
@@ -171,7 +171,7 @@ export function AgencyPublisherPickerPage({
         </div>
       </main>
 
-      <footer className="bg-surface-container-lowest absolute inset-x-0 bottom-0 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+      <footer className="bg-surface absolute inset-x-0 bottom-0 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
         <Button
           unstyled
           className="bg-primary text-on-primary inline-flex h-12 w-full items-center justify-center gap-3 rounded-xl text-base leading-6 font-medium active:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"

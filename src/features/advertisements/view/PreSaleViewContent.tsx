@@ -11,7 +11,7 @@ function ProjectDetailsCard({ details }: { details: ViewAdProjectDetailVariant[]
   if (!first) return null;
 
   return (
-    <div className="border-surface-container bg-surface-container-lowest mt-6 rounded-xl border p-4 [direction:rtl]">
+    <div className="border-surface-container bg-surface mt-6 rounded-xl border p-4 [direction:rtl]">
       <Typography as="p" variant="label" size="large" weight="semibold" className="text-on-surface">
         {first.meterageTitle}
       </Typography>
@@ -26,8 +26,8 @@ function ProjectDetailsCard({ details }: { details: ViewAdProjectDetailVariant[]
 
 function ChipRow({ label, values }: { label: string; values: string[] }) {
   return (
-    <div className="border-outline-var/40 flex flex-wrap items-center gap-2 border-b border-dashed pb-3 [direction:rtl] last:border-0">
-      <Typography as="span" variant="label" size="medium" weight="medium" className="text-outline">
+    <div className="border-outline/40 flex flex-wrap items-center gap-2 border-b border-dashed pb-3 [direction:rtl] last:border-0">
+      <Typography as="span" variant="label" size="medium" weight="medium" className="text-on-surface-variant-low">
         {label}
       </Typography>
       {values.filter(Boolean).map((value) => (
@@ -57,7 +57,7 @@ export function PreSaleViewContent({
 
   return (
     <>
-      <section className="border-surface-container bg-surface-container-lowest border-t-8 px-4 py-4 [direction:rtl]">
+      <section className="border-surface-container bg-surface border-t-8 px-4 py-4 [direction:rtl]">
         <Typography
           as="h2"
           variant="title"

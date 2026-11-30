@@ -20,7 +20,7 @@ export function ActivityAreaSection({
   title?: string;
 }) {
   return (
-    <section className="bg-surface-container-lowest px-4 py-4">
+    <section className="bg-surface px-4 py-4">
       <div className="flex items-center justify-between gap-3">
         <Typography
           as="h2"
@@ -38,7 +38,7 @@ export function ActivityAreaSection({
           type="button"
         >
           {activityAreas.length ? `${activityAreas.length} انتخاب` : "انتخاب"}
-          <LinearArrowLeft1 className="text-on-surface-var h-5 w-5" />
+          <LinearArrowLeft1 className="text-on-surface-variant h-5 w-5" />
         </Button>
       </div>
 
@@ -60,7 +60,7 @@ export function ActivityAreaSection({
           variant="body"
           size="medium"
           weight="regular"
-          className="text-outline m-0 mt-3 text-right text-sm leading-6 font-normal"
+          className="text-on-surface-variant-low m-0 mt-3 text-right text-sm leading-6 font-normal"
         >
           {emptyText ?? "محله‌های محدوده فعالیت را انتخاب کنید."}
         </Typography>

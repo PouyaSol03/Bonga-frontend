@@ -30,7 +30,7 @@ export function DisabledUpgradeOptionsSection({
       );
 
   return (
-    <section className="bg-surface-container-lowest" aria-label="امکانات ارتقای آگهی">
+    <section className="bg-surface" aria-label="امکانات ارتقای آگهی">
       <Typography
         as="h2"
         variant="title"
@@ -42,7 +42,7 @@ export function DisabledUpgradeOptionsSection({
         امکانات ارتقای آگهی
       </Typography>
 
-      <div className="divide-outline-var/40 divide-y px-4">
+      <div className="divide-outline/40 divide-y px-4">
         {visibleOptions.map((option) => (
           <UpgradeOption
             key={option.id}

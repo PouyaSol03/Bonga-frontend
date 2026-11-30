@@ -48,8 +48,8 @@ export function ViewAdLeadsSection({
       aria-label="لیست سرنخ‌های آگهی"
       className={`flex min-h-[420px] flex-col [direction:rtl] ${className}`}
     >
-      <div className="bg-surface-container-lowest p-4">
-        <div className="border-surface-container bg-surface-container-lowest flex items-center justify-between gap-2 rounded-2xl border p-4">
+      <div className="bg-surface p-4">
+        <div className="border-surface-container bg-surface flex items-center justify-between gap-2 rounded-2xl border p-4">
           {LEAD_FILTERS.map((f) => (
             <Chip
               key={f.key}
@@ -68,7 +68,7 @@ export function ViewAdLeadsSection({
           {[1, 2, 3].map((i) => (
             <div
               key={i}
-              className="bg-surface-container-lowest h-28 w-full animate-pulse rounded-2xl"
+              className="bg-surface h-28 w-full animate-pulse rounded-2xl"
             />
           ))}
         </div>
@@ -85,7 +85,7 @@ export function ViewAdLeadsSection({
           ))}
 
           {filteredLeads.length === 0 && (
-            <div className="bg-surface-container-lowest mx-4 my-2 flex min-h-[320px] flex-1 items-center justify-center rounded-2xl p-6">
+            <div className="bg-surface mx-4 my-2 flex min-h-[320px] flex-1 items-center justify-center rounded-2xl p-6">
               <SearchEmptyState
                 title="هیچ سرنخی یافت نشد"
                 description={

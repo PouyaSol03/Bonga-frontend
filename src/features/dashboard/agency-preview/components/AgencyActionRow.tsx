@@ -13,7 +13,7 @@ export function AgencyActionRow({ icon, onClick, title }: AgencyActionRowProps) 
   return (
     <Button
       unstyled
-      className="bg-surface-container-lowest flex w-full items-center gap-3 p-4 text-right"
+      className="bg-surface flex w-full items-center gap-3 p-4 text-right"
       onClick={onClick}
       type="button"
     >
@@ -22,7 +22,7 @@ export function AgencyActionRow({ icon, onClick, title }: AgencyActionRowProps) 
         variant="body"
         size="medium"
         weight="regular"
-        className="text-on-surface-var grid h-6 w-6 place-items-center"
+        className="text-on-surface-variant grid h-6 w-6 place-items-center"
       >
         {icon}
       </Typography>
@@ -35,7 +35,7 @@ export function AgencyActionRow({ icon, onClick, title }: AgencyActionRowProps) 
       >
         {title}
       </Typography>
-      <LinearArrowLeft1 className="text-on-surface-var h-6 w-6" />
+      <LinearArrowLeft1 className="text-on-surface-variant h-6 w-6" />
     </Button>
   );
 }

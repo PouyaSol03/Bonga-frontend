@@ -53,7 +53,7 @@ return (
                 {details.description}
               </Typography>
               {shouldShowDescriptionMore && !isDescriptionExpanded ? (
-                <div className="from-surface-container-lowest/0 to-surface-container-lowest pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b" />
+                <div className="from-surface/0 to-surface pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b" />
               ) : null}
             </div>
             {shouldShowDescriptionMore ? (

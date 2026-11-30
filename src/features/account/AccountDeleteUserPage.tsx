@@ -60,7 +60,7 @@ function ConfirmCheckIcon({ checked }: { checked: boolean }) {
       weight="regular"
       aria-hidden="true"
       className={`grid h-[18px] w-[18px] shrink-0 place-items-center rounded-[4px] border ${
-        checked ? "border-primary bg-primary" : "border-outline bg-surface-container-lowest"
+        checked ? "border-primary bg-primary" : "border-outline bg-surface"
       }`}
     >
       {checked ? (
@@ -104,7 +104,7 @@ export function AccountDeleteUserPage() {
     >
       <TopBar backTo="/account" title="حذف کسب‌وکار" />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto pt-6 pb-[92px]">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto pt-6 pb-[92px]">
         <section className="px-4 text-right">
           <Typography
             as="h1"
@@ -120,7 +120,7 @@ export function AccountDeleteUserPage() {
             variant="body"
             size="medium"
             weight="regular"
-            className="text-on-surface-var m-0 mt-4 mb-2.5 text-sm font-normal"
+            className="text-on-surface-variant m-0 mt-4 mb-2.5 text-sm font-normal"
           >
             برای حذف این کسب و کار همه موارد زیر را به دقت مطالعه کنید:
           </Typography>
@@ -167,11 +167,11 @@ export function AccountDeleteUserPage() {
         </section>
       </main>
 
-      <footer className="bg-surface-container-lowest absolute inset-x-0 bottom-0 z-20 px-4 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_rgba(26,26,26,0.08)]">
+      <footer className="bg-surface absolute inset-x-0 bottom-0 z-20 px-4 pt-3 pb-[max(0.875rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_rgba(26,26,26,0.08)]">
         <div className="grid grid-cols-2 gap-4" dir="ltr">
           <Button
             unstyled
-            className="border-error bg-surface-container-lowest text-error inline-flex h-10 items-center justify-center rounded-[10px] border px-4 text-sm leading-5 font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+            className="border-error bg-surface text-error inline-flex h-10 items-center justify-center rounded-[10px] border px-4 text-sm leading-5 font-semibold disabled:cursor-not-allowed disabled:opacity-50"
             disabled={!isConfirmed || deleteMutation.isPending}
             onClick={handleDelete}
             type="button"
@@ -180,7 +180,7 @@ export function AccountDeleteUserPage() {
           </Button>
           <Button
             unstyled
-            className="border-outline-var bg-surface-container-lowest text-on-surface inline-flex h-10 items-center justify-center rounded-[10px] border px-4 text-sm leading-5 font-semibold"
+            className="border-outline bg-surface text-on-surface inline-flex h-10 items-center justify-center rounded-[10px] border px-4 text-sm leading-5 font-semibold"
             onClick={() => navigate("/account")}
             type="button"
           >

@@ -48,7 +48,7 @@ export function DashboardRankScoreCard({
 
   if (rank === undefined && score === undefined) {
     return (
-      <section className="bg-surface-container-lowest w-full p-4 pb-3 [direction:rtl]">
+      <section className="bg-surface w-full p-4 pb-3 [direction:rtl]">
         <div className="flex items-center justify-between">
           <Typography
             as="h2"
@@ -69,7 +69,7 @@ export function DashboardRankScoreCard({
   }
 
   return (
-    <section className="bg-surface-container-lowest w-full p-4 pb-3 [direction:rtl]">
+    <section className="bg-surface w-full p-4 pb-3 [direction:rtl]">
       {/* Header */}
       <div className="mb-3 flex items-center justify-between">
         <Typography
@@ -98,7 +98,7 @@ export function DashboardRankScoreCard({
       {/* 3 Metric Cards */}
       <div className="grid grid-cols-3 gap-2 text-center">
         {/* Card 1: Rank */}
-        <div className="border-surface-container-low bg-surface-container-lowest flex flex-col items-center justify-center rounded-[12px] border p-2">
+        <div className="border-surface-variant bg-surface flex flex-col items-center justify-center rounded-[12px] border p-2">
           <LinearRanking className="text-primary h-5 w-5" innerColor="currentColor" />
           <Typography
             as="span"
@@ -114,14 +114,14 @@ export function DashboardRankScoreCard({
             variant="body"
             size="medium"
             weight="medium"
-            className="text-on-surface-var"
+            className="text-on-surface-variant"
           >
             رتبه
           </Typography>
         </div>
 
         {/* Card 2: Center Badge Graphic - No border */}
-        <div className="bg-surface-container-lowest flex flex-col items-center justify-between rounded-[12px] p-2">
+        <div className="bg-surface flex flex-col items-center justify-between rounded-[12px] p-2">
           <img src={centerImage} alt="رتبه و سطح" className="my-auto h-10 w-auto object-contain" />
           <span className="bg-primary-container mt-1 inline-block w-full rounded-full px-1.5 py-0.5 text-center">
             <Typography
@@ -137,7 +137,7 @@ export function DashboardRankScoreCard({
         </div>
 
         {/* Card 3: Score */}
-        <div className="border-surface-container-low bg-surface-container-lowest flex flex-col items-center justify-center rounded-[12px] border p-2">
+        <div className="border-surface-variant bg-surface flex flex-col items-center justify-center rounded-[12px] border p-2">
           <LinearStar className="text-warning h-5 w-5" innerColor="currentColor" />
           <Typography
             as="span"
@@ -153,7 +153,7 @@ export function DashboardRankScoreCard({
             variant="body"
             size="medium"
             weight="medium"
-            className="text-on-surface-var"
+            className="text-on-surface-variant"
           >
             امتیاز
           </Typography>
@@ -180,7 +180,7 @@ export function DashboardRankScoreCard({
             variant="body"
             size="medium"
             weight="medium"
-            className="text-on-surface-var"
+            className="text-on-surface-variant"
           >
             رتبه نسبت به ماه گذشته
           </Typography>

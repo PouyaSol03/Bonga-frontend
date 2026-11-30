@@ -38,11 +38,11 @@ export function ProjectPricing({ values, errors, setField, desktop, onOpenExchan
         />
       </div>
 
-      <div className="border-outline-var mt-4 border-t">
+      <div className="border-outline mt-4 border-t">
         <ProjectSaleTermsFields errors={errors} values={values} setField={setField} />
       </div>
 
-      <div className="border-outline-var border-t">
+      <div className="border-outline border-t">
         <PriceToggleRow
           checked={values.exchangeEnabled}
           label="معاوضه"

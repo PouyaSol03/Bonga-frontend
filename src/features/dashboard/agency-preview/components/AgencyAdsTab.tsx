@@ -36,7 +36,7 @@ export function AgencyAdsTab({
   );
 
   return (
-    <div className="bg-surface-container-lowest space-y-2 px-0 pt-5 pb-3">
+    <div className="bg-surface space-y-2 px-0 pt-5 pb-3">
       <div className="flex items-center gap-2 px-4 [direction:ltr]">
         {showFilter ? (
           <Button
@@ -77,7 +77,7 @@ export function AgencyAdsTab({
         ) : normalizedQuery ? (
           <SearchEmptyState />
         ) : (
-          <div className="bg-surface-container-lowest text-outline px-4 py-12 text-center text-sm">
+          <div className="bg-surface text-on-surface-variant-low px-4 py-12 text-center text-sm">
             آگهی فعالی برای نمایش وجود ندارد.
           </div>
         )}

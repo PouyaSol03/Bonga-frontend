@@ -47,7 +47,7 @@ export function AgencyCancelAssignmentBottomSheet({
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface-var m-0 mt-3"
+          className="text-on-surface-variant m-0 mt-3"
         >
           آگهی شما تا ۷ روز در وضعیت «در انتظار ثبت مجدد» باقی می‌ماند و در این مدت می‌توانید:
         </Typography>
@@ -60,7 +60,7 @@ export function AgencyCancelAssignmentBottomSheet({
               variant="body"
               size="medium"
               weight="regular"
-              className="text-on-surface-var m-0 mt-2"
+              className="text-on-surface-variant m-0 mt-2"
             >
               آگهی را به آژانس دیگری واگذار کنید.
             </Typography>
@@ -73,7 +73,7 @@ export function AgencyCancelAssignmentBottomSheet({
               variant="body"
               size="medium"
               weight="regular"
-              className="text-on-surface-var m-0"
+              className="text-on-surface-variant m-0"
             >
               آگهی را به صورت شخصی منتشر کنید.
             </Typography>
@@ -85,7 +85,7 @@ export function AgencyCancelAssignmentBottomSheet({
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface-var m-0 mt-4"
+          className="text-on-surface-variant m-0 mt-4"
         >
           پس از پایان مهلت، آگهی به بایگانی منتقل خواهد شد.
         </Typography>

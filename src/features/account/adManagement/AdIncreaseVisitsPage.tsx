@@ -275,18 +275,18 @@ export function AdIncreaseVisitsPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar backTo={backTo} className="bg-surface-container" title="افزایش بازدید" />
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-[76px]">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-[76px]">
         <AdTariffOptionsList
           onToggle={toggleTariff}
           options={tariffOptions}
           selectedIds={selectedTariffs}
         />
       </main>
-      <footer className="bg-surface-container-lowest absolute inset-x-0 bottom-0 px-4 pt-3 pb-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+      <footer className="bg-surface absolute inset-x-0 bottom-0 px-4 pt-3 pb-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
         <Button
           unstyled
           className="bg-primary text-on-primary inline-flex h-11 w-full items-center justify-center rounded-lg text-sm leading-5 font-medium disabled:opacity-60"
@@ -391,7 +391,7 @@ function StatusPage({
 }) {
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar backTo={backTo} title="افزایش بازدید" />
@@ -401,7 +401,7 @@ function StatusPage({
           variant="body"
           size="medium"
           weight="medium"
-          className="text-on-surface-var m-0 text-sm leading-6 font-medium"
+          className="text-on-surface-variant m-0 text-sm leading-6 font-medium"
         >
           {message}
         </Typography>

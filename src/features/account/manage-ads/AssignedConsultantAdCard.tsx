@@ -36,7 +36,7 @@ function getAllocationCountdownBadge(countdown: AssignmentCountdown) {
   }
   const text = `${formatAllocationCountdown(countdown)} تا پایان مهلت تایید تخصیص`;
   if (countdown.hours < 4) return { className: "bg-error-container text-error", text };
-  if (countdown.hours < 12) return { className: "bg-warning-container text-on-warning-container", text };
+  if (countdown.hours < 12) return { className: "bg-warning-container text-warning", text };
   return { className: "bg-tertiary-container text-tertiary", text };
 }
 
@@ -89,7 +89,7 @@ export function AssignedConsultantAdCard({
   );
 
   return (
-    <article className="bg-surface-container-lowest w-full overflow-hidden rounded-none p-4 [direction:rtl]" ref={loadMoreRef}>
+    <article className="bg-surface w-full overflow-hidden rounded-none p-4 [direction:rtl]" ref={loadMoreRef}>
       <div className={`flex h-9 items-center justify-center gap-2 rounded-xl px-3 text-center text-xs font-medium ${countdownBadge.className}`}>
         <LinearClock className="h-4 w-4 shrink-0" />
         <Typography as="span" variant="label" size="small" weight="medium" className="text-xs font-medium">
@@ -101,7 +101,7 @@ export function AssignedConsultantAdCard({
         {imageSrc ? (
           <img alt={ad.title} className="h-full w-full object-cover object-center" draggable={false} src={imageSrc} />
         ) : (
-          <div className="text-outline absolute inset-0 grid place-items-center" aria-hidden="true">
+          <div className="text-on-surface-variant-low absolute inset-0 grid place-items-center" aria-hidden="true">
             <LinearImage className="h-12 w-12" />
           </div>
         )}
@@ -140,7 +140,7 @@ export function AssignedConsultantAdCard({
 
       <div className="mt-4 pt-1">
         <Link
-          className="border-primary bg-surface-container-lowest text-primary active:bg-primary/10 flex h-11 w-full items-center justify-center gap-2 rounded-lg border text-sm leading-5 font-medium no-underline"
+          className="border-primary bg-surface text-primary active:bg-primary/10 flex h-11 w-full items-center justify-center gap-2 rounded-lg border text-sm leading-5 font-medium no-underline"
           state={routeState}
           to={getAllocationReviewPath(ad.id)}
         >

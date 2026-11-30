@@ -33,7 +33,7 @@ export function RequestResultCard({
 }) {
   return (
     <article
-      className={`bg-surface-container-lowest relative px-4 pt-3 pb-4 text-right [direction:rtl] ${className}`}
+      className={`bg-surface relative px-4 pt-3 pb-4 text-right [direction:rtl] ${className}`}
     >
       {topBadge}
 

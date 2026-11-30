@@ -15,7 +15,7 @@ export function LevelSummaryCard({ image, levelTitle, score, guideTo }: LevelSum
   return (
     <section
       aria-label="سطح پیشرفت آژانس"
-      className="bg-surface-container-lowest flex min-h-22 items-center justify-between gap-3 rounded-2xl px-4 py-4 [direction:ltr]"
+      className="bg-surface flex min-h-22 items-center justify-between gap-3 rounded-2xl px-4 py-4 [direction:ltr]"
     >
       <div className="min-w-0 flex-1">
         <div className="flex h-6 items-center justify-between gap-2 [direction:ltr]">
@@ -25,7 +25,7 @@ export function LevelSummaryCard({ image, levelTitle, score, guideTo }: LevelSum
             variant="label"
             size="medium"
             weight="semibold"
-            className="text-on-surface-var truncate text-right text-sm leading-5 font-semibold [direction:rtl]"
+            className="text-on-surface-variant truncate text-right text-sm leading-5 font-semibold [direction:rtl]"
           >
             {levelTitle}
           </Typography>
@@ -36,7 +36,7 @@ export function LevelSummaryCard({ image, levelTitle, score, guideTo }: LevelSum
             variant="body"
             size="medium"
             weight="regular"
-            className="text-outline [direction:rtl]"
+            className="text-on-surface-variant-low [direction:rtl]"
           >
             امتیاز فعلی
           </Typography>
@@ -65,7 +65,7 @@ interface MetricSummaryCardProps {
 
 export function MetricSummaryCard({ icon, iconClassName, label, value }: MetricSummaryCardProps) {
   return (
-    <section className="bg-surface-container-lowest flex h-20 items-center justify-between gap-3 rounded-2xl px-4 py-3 [direction:ltr]">
+    <section className="bg-surface flex h-20 items-center justify-between gap-3 rounded-2xl px-4 py-3 [direction:ltr]">
       <strong className="text-on-surface text-base leading-6 font-semibold [direction:rtl]">
         {value}
       </strong>
@@ -75,7 +75,7 @@ export function MetricSummaryCard({ icon, iconClassName, label, value }: MetricS
           variant="label"
           size="medium"
           weight="semibold"
-          className="text-on-surface-var truncate text-sm leading-5 font-semibold [direction:rtl]"
+          className="text-on-surface-variant truncate text-sm leading-5 font-semibold [direction:rtl]"
         >
           {label}
         </Typography>

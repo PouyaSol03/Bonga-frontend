@@ -22,10 +22,10 @@ export function DiscountTable({
   onToggleStatus: (id: number) => void;
 }) {
   return (
-    <div className="border-outline-var bg-surface-container-lowest overflow-hidden rounded-2xl border shadow-sm">
+    <div className="border-outline bg-surface overflow-hidden rounded-2xl border shadow-sm">
       <div className="overflow-x-auto">
         <table className="w-full text-right text-sm">
-          <thead className="border-outline-var bg-surface-container text-on-surface-var border-b text-xs font-semibold">
+          <thead className="border-outline bg-surface-container text-on-surface-variant border-b text-xs font-semibold">
             <tr>
               <th className="px-4 py-3.5">کد تخفیف</th>
               <th className="px-4 py-3.5">درصد تخفیف</th>
@@ -37,10 +37,10 @@ export function DiscountTable({
               <th className="px-4 py-3.5 text-center">عملیات</th>
             </tr>
           </thead>
-          <tbody className="divide-outline-var divide-y">
+          <tbody className="divide-outline divide-y">
             {isLoading ? (
               <tr>
-                <td colSpan={8} className="text-on-surface-var py-12 text-center">
+                <td colSpan={8} className="text-on-surface-variant py-12 text-center">
                   در حال بارگذاری کدهای تخفیف...
                 </td>
               </tr>
@@ -52,7 +52,7 @@ export function DiscountTable({
               </tr>
             ) : discountCodes.length === 0 ? (
               <tr>
-                <td colSpan={8} className="text-on-surface-var py-12 text-center">
+                <td colSpan={8} className="text-on-surface-variant py-12 text-center">
                   هیچ کد تخفیفی تاکنون تعریف نشده است.
                 </td>
               </tr>
@@ -62,14 +62,14 @@ export function DiscountTable({
                 const isExpired = item.expire_at && new Date(item.expire_at) < new Date();
 
                 return (
-                  <tr className="hover:bg-surface-container-low transition-colors" key={item.id}>
+                  <tr className="hover:bg-surface-variant transition-colors" key={item.id}>
                     <td className="text-on-surface px-4 py-4 font-mono font-bold" dir="ltr">
                       <span className="bg-surface-container-high text-primary rounded-lg px-2.5 py-1 text-sm font-semibold tracking-wider">
                         {item.code}
                       </span>
                       {item.description ? (
                         <div
-                          className="text-on-surface-var mt-1 font-sans text-xs font-normal"
+                          className="text-on-surface-variant mt-1 font-sans text-xs font-normal"
                           dir="rtl"
                         >
                           {item.description}
@@ -115,12 +115,12 @@ export function DiscountTable({
                         {formatPersianNumber(item.used_count || 0)}
                       </span>
                       {item.usage_limit ? (
-                        <span className="text-on-surface-var">
+                        <span className="text-on-surface-variant">
                           {" "}
                           / {formatPersianNumber(item.usage_limit)}
                         </span>
                       ) : (
-                        <span className="text-on-surface-var text-xs"> (نامحدود)</span>
+                        <span className="text-on-surface-variant text-xs"> (نامحدود)</span>
                       )}
                     </td>
 

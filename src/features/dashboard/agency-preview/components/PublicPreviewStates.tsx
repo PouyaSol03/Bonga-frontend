@@ -4,7 +4,7 @@ import { Typography } from "../../../../shared/ui/Typography";
 export function PublicPreviewLoadingState() {
   return (
     <div className="animate-pulse space-y-2">
-      <section className="bg-surface-container-lowest px-4 pt-5 pb-5 text-center">
+      <section className="bg-surface px-4 pt-5 pb-5 text-center">
         <div className="bg-surface-container-high mx-auto h-20 w-20 rounded-full" />
         <div className="bg-surface-container-high mx-auto mt-4 h-7 w-40 rounded-lg" />
         <div className="bg-surface-container mx-auto mt-3 h-6 w-28 rounded-full" />
@@ -14,8 +14,8 @@ export function PublicPreviewLoadingState() {
           ))}
         </div>
       </section>
-      <div className="bg-surface-container-lowest h-14" />
-      <div className="bg-surface-container-lowest h-48" />
+      <div className="bg-surface h-14" />
+      <div className="bg-surface h-48" />
     </div>
   );
 }
@@ -46,7 +46,7 @@ export function PublicPreviewErrorState({
         variant="body"
         size="medium"
         weight="regular"
-        className="text-outline m-0 mt-2 max-w-sm text-sm leading-6"
+        className="text-on-surface-variant-low m-0 mt-2 max-w-sm text-sm leading-6"
       >
         {message}
       </Typography>

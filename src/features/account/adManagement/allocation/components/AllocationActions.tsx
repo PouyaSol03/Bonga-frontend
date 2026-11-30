@@ -20,7 +20,7 @@ export function ReviewAction({
 }) {
   const content = (
     <>
-      <LinearArrowLeft1 className="text-on-surface-var h-5 w-5" />
+      <LinearArrowLeft1 className="text-on-surface-variant h-5 w-5" />
       <Typography
         as="span"
         variant="label"
@@ -33,7 +33,7 @@ export function ReviewAction({
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface-var"
+          className="text-on-surface-variant"
         >
           {icon}
         </Typography>
@@ -69,11 +69,11 @@ export function ReviewAction({
 export function RejectAction({ state, to }: { state?: unknown; to: string }) {
   return (
     <Link
-      className="bg-surface-container-lowest text-on-surface flex h-[52px] w-full items-center justify-between p-0 no-underline [direction:ltr] active:bg-black/5"
+      className="bg-surface text-on-surface flex h-[52px] w-full items-center justify-between p-0 no-underline [direction:ltr] active:bg-black/5"
       state={state}
       to={to}
     >
-      <LinearArrowLeft1 className="text-on-surface-var h-5 w-5" />
+      <LinearArrowLeft1 className="text-on-surface-variant h-5 w-5" />
       <Typography
         as="span"
         variant="label"
@@ -81,7 +81,7 @@ export function RejectAction({ state, to }: { state?: unknown; to: string }) {
         weight="medium"
         className="inline-flex items-center gap-2 text-base leading-6 font-medium [direction:rtl]"
       >
-        <LinearCancel className="text-on-surface-var h-6 w-6" />
+        <LinearCancel className="text-on-surface-variant h-6 w-6" />
         رد ثبت آگهی
       </Typography>
     </Link>

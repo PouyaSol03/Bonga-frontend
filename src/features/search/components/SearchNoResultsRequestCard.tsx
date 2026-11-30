@@ -27,7 +27,7 @@ export function SearchNoResultsRequestCard({
 
   return (
     <form
-      className={`mx-auto flex ${showEmptyHeader ? "min-h-[444px]" : ""} border-outline-var bg-surface-container-lowest w-full flex-col rounded-2xl border px-4 pt-8 pb-4 text-right [direction:rtl] ${className}`}
+      className={`mx-auto flex ${showEmptyHeader ? "min-h-[444px]" : ""} border-outline bg-surface w-full flex-col rounded-2xl border px-4 pt-8 pb-4 text-right [direction:rtl] ${className}`}
       onSubmit={submit}
     >
       <div>
@@ -81,13 +81,13 @@ export function SearchNoResultsRequestCard({
               variant="body"
               size="small"
               weight="regular"
-              className="text-outline text-xs font-normal"
+              className="text-on-surface-variant-low text-xs font-normal"
             >
               (اختیاری)
             </Typography>
           </Typography>
           <input
-            className="border-outline-var bg-surface-container-lowest text-on-surface placeholder:text-outline focus:border-primary focus:ring-primary/10 h-14 w-full rounded-xl border px-3 text-right text-sm transition outline-none placeholder:text-sm focus:ring-2"
+            className="border-outline bg-surface text-on-surface placeholder:text-on-surface-variant-low focus:border-primary focus:ring-primary/10 h-14 w-full rounded-xl border px-3 text-right text-sm transition outline-none placeholder:text-sm focus:ring-2"
             onChange={(event) => setTitle(event.target.value)}
             placeholder="یک نام برای درخواست خود وارد کنید"
             type="text"
@@ -100,7 +100,7 @@ export function SearchNoResultsRequestCard({
           disabled={!hasFilters}
           className={`mt-8 inline-flex h-10 w-full items-center justify-center rounded-xl border text-sm font-semibold transition ${
             !hasFilters
-              ? "border-outline-var bg-surface-container text-outline cursor-not-allowed opacity-60"
+              ? "border-outline bg-surface-container text-on-surface-variant-low cursor-not-allowed opacity-60"
               : "border-primary bg-primary-container text-primary focus-visible:outline-primary/25 focus-visible:outline-3 focus-visible:outline-offset-2"
           }`}
           type="submit"

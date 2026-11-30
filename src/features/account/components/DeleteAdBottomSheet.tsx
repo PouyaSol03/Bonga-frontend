@@ -35,7 +35,7 @@ export const DeleteAdBottomSheet: FC<DeleteAdBottomSheetProps> = ({
       ariaLabel="حذف آگهی"
       className="rounded-t-[16px]"
       contentClassName="px-4 pt-[18px] pb-6"
-      handleClassName="h-1 w-10 rounded-full bg-outline-var"
+      handleClassName="h-1 w-10 rounded-full bg-outline"
       heightClassName=""
       isOpen={isOpen}
       onClose={handleClose}
@@ -60,7 +60,7 @@ export const DeleteAdBottomSheet: FC<DeleteAdBottomSheetProps> = ({
           variant="body"
           size="small"
           weight="regular"
-          className="text-on-surface-var m-0 mt-1.5 text-center text-xs leading-5"
+          className="text-on-surface-variant m-0 mt-1.5 text-center text-xs leading-5"
         >
           {description}
         </Typography>
@@ -78,7 +78,7 @@ export const DeleteAdBottomSheet: FC<DeleteAdBottomSheetProps> = ({
         </Button>
         <Button
           unstyled
-          className="border-primary bg-surface-container-lowest text-primary inline-flex items-center justify-center rounded-lg border px-4 py-2.5 text-xs leading-4 font-semibold disabled:opacity-60"
+          className="border-primary bg-surface text-primary inline-flex items-center justify-center rounded-lg border px-4 py-2.5 text-xs leading-4 font-semibold disabled:opacity-60"
           disabled={isDeleting}
           onClick={handleClose}
           type="button"

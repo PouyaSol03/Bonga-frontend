@@ -49,7 +49,7 @@ export function AgencyDealResultPage(props?: AgencyDealResultPageProps) {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative mx-auto flex h-full min-h-0 w-full max-w-[500px] flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative mx-auto flex h-full min-h-0 w-full max-w-[500px] flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar backTo={returnTo} className="[&_a]:text-on-surface" title="نتیجه درخواست" />
@@ -70,7 +70,7 @@ export function AgencyDealResultPage(props?: AgencyDealResultPageProps) {
           variant="body"
           size="small"
           weight="regular"
-          className="text-on-surface-var m-0 mt-2 text-xs leading-5"
+          className="text-on-surface-variant m-0 mt-2 text-xs leading-5"
         >
           آژانس اعلام کرده است که پیگیری این درخواست به پایان رسیده است. لطفاً نتیجه نهایی را مشخص
           کنید.
@@ -103,7 +103,7 @@ export function AgencyDealResultPage(props?: AgencyDealResultPageProps) {
       </main>
 
       {/* Fixed footer: Primary button on left, outline on right */}
-      <footer className="border-outline-var/20 bg-surface-container-lowest absolute inset-x-0 bottom-0 mx-auto grid w-full max-w-[500px] grid-cols-2 gap-3 border-t px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_12px_rgba(0,0,0,0.06)] [direction:ltr]">
+      <footer className="border-outline/20 bg-surface absolute inset-x-0 bottom-0 mx-auto grid w-full max-w-[500px] grid-cols-2 gap-3 border-t px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_12px_rgba(0,0,0,0.06)] [direction:ltr]">
         <Button
           fullWidth
           variant="primary"

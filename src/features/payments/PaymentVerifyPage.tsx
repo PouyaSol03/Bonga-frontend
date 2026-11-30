@@ -85,7 +85,7 @@ export function PaymentVerifyPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden px-5 [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden px-5 [direction:rtl]"
       variant="flush"
     >
       <main className="mx-auto flex min-h-0 w-full flex-1 flex-col items-center justify-center px-5 py-8 text-center">
@@ -116,7 +116,7 @@ export function PaymentVerifyPage() {
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface-var m-0 mt-3 max-w-[330px] text-sm leading-7 font-normal"
+          className="text-on-surface-variant m-0 mt-3 max-w-[330px] text-sm leading-7 font-normal"
         >
           {isChecking ? "لطفاً این صفحه را نبندید؛ نتیجه پرداخت در حال ثبت و بررسی است." : detail}
         </Typography>

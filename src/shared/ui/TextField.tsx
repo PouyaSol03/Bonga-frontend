@@ -87,8 +87,8 @@ export function TextField({
         size="medium"
         weight="regular"
         className={cn(
-          "bg-surface-container-lowest relative flex h-14 items-center gap-2 rounded-[12px] border px-4 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] [direction:rtl]",
-          error ? "border-error" : hasHighlightedBorder ? "border-primary" : "border-outline-var",
+          "bg-surface relative flex h-14 items-center gap-2 rounded-[12px] border px-4 transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] [direction:rtl]",
+          error ? "border-error" : hasHighlightedBorder ? "border-primary" : "border-outline",
           hasFocusedStyle
             ? error
               ? "shadow-[inset_0_0_0_1px_var(--error)]"
@@ -112,12 +112,12 @@ export function TextField({
                 size="small"
                 weight="regular"
                 className={cn(
-                  "bg-surface-container-lowest block truncate rounded px-1.5",
+                  "bg-surface block truncate rounded px-1.5",
                   error
                     ? "text-error"
                     : hasFocusedStyle
                       ? "text-primary font-medium"
-                      : "text-outline",
+                      : "text-on-surface-variant-low",
                 )}
               >
                 {label}
@@ -130,7 +130,7 @@ export function TextField({
           ref={inputRef}
           aria-invalid={Boolean(error)}
           className={cn(
-            "text-on-surface caret-primary placeholder:text-outline min-w-0 flex-1 border-0 bg-transparent p-0 text-right outline-none [direction:rtl] placeholder:transition-colors placeholder:duration-150",
+            "text-on-surface caret-primary placeholder:text-on-surface-variant-low min-w-0 flex-1 border-0 bg-transparent p-0 text-right outline-none [direction:rtl] placeholder:transition-colors placeholder:duration-150",
             label && "focus:placeholder:text-transparent",
             className,
           )}
@@ -168,7 +168,7 @@ export function TextField({
                 variant="body"
                 size="medium"
                 weight="regular"
-                className="text-outline text-sm leading-5 font-normal whitespace-nowrap"
+                className="text-on-surface-variant-low text-sm leading-5 font-normal whitespace-nowrap"
               >
                 {badge}
               </Typography>
@@ -188,7 +188,7 @@ export function TextField({
               <Button
                 unstyled
                 aria-label="پاک کردن"
-                className="text-on-surface-var active:bg-surface-container-high grid h-6 w-6 shrink-0 place-items-center rounded-full opacity-40 transition-colors duration-150"
+                className="text-on-surface-variant active:bg-surface-container-high grid h-6 w-6 shrink-0 place-items-center rounded-full opacity-40 transition-colors duration-150"
                 onClick={(event) => {
                   event.preventDefault();
                   onClear();
@@ -212,7 +212,7 @@ export function TextField({
           weight="regular"
           className={cn(
             "mt-1 block px-4 text-right text-xs leading-5 font-normal",
-            error ? "text-error" : "text-outline",
+            error ? "text-error" : "text-on-surface-variant-low",
           )}
         >
           {helperText}

@@ -72,7 +72,7 @@ export function ConsultantRemovePage() {
 
   return (
     <section
-      className="bg-surface-container-lowest text-on-surface relative mx-auto flex h-full min-h-[640px] w-full max-w-[500px] flex-col overflow-hidden"
+      className="bg-surface text-on-surface relative mx-auto flex h-full min-h-[640px] w-full max-w-[500px] flex-col overflow-hidden"
       dir="rtl"
     >
       <TopBar
@@ -104,7 +104,7 @@ export function ConsultantRemovePage() {
             variant="body"
             size="medium"
             weight="medium"
-            className="text-on-surface-var m-0 mt-4 text-sm leading-6 font-medium"
+            className="text-on-surface-variant m-0 mt-4 text-sm leading-6 font-medium"
           >
             در صورت حذف تمامی اطلاعات ثبت شده به مشاور جایگزین منتقل می‌گردد.
           </Typography>
@@ -125,7 +125,7 @@ export function ConsultantRemovePage() {
           </label>
           <Button
             unstyled
-            className="border-outline bg-surface-container-lowest text-on-surface mt-3 flex h-14 w-full items-center justify-between rounded-xl border px-4 text-sm leading-5 font-medium"
+            className="border-outline bg-surface text-on-surface mt-3 flex h-14 w-full items-center justify-between rounded-xl border px-4 text-sm leading-5 font-medium"
             onClick={() => setIsReplacementPickerOpen(true)}
             type="button"
           >
@@ -139,7 +139,7 @@ export function ConsultantRemovePage() {
         </section>
       </main>
 
-      <div className="bg-surface-container-lowest absolute inset-x-0 bottom-0 grid grid-cols-2 gap-4 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-sm">
+      <div className="bg-surface absolute inset-x-0 bottom-0 grid grid-cols-2 gap-4 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-sm">
         <Button
           fullWidth
           onClick={() => {

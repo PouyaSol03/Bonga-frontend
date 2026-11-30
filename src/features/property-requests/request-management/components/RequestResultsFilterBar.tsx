@@ -28,14 +28,14 @@ export function RequestResultsFilterBar({
     return (
       <HorizontalFilterBar
         ariaLabel="فیلتر نتایج بر اساس درخواست"
-        className="border-outline-var bg-surface-container-lowest border-t py-2"
+        className="border-outline bg-surface border-t py-2"
       >
         <Button
           unstyled
           className={`focus-visible:outline-primary/40 inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[10px] border px-3 py-1.5 text-sm leading-5 font-medium transition focus-visible:outline-[3px] focus-visible:outline-offset-2 ${
             activeFilterId === "all"
               ? "border-primary bg-primary/16 text-primary"
-              : "border-outline-var bg-surface-container-lowest text-on-surface"
+              : "border-outline bg-surface text-on-surface"
           }`}
           onClick={() => onSelectFilter("all")}
           type="button"
@@ -53,7 +53,7 @@ export function RequestResultsFilterBar({
               className={`focus-visible:outline-primary/40 inline-flex max-w-[200px] shrink-0 cursor-pointer items-center justify-center rounded-[10px] border px-3 py-1.5 text-sm leading-5 font-medium transition focus-visible:outline-[3px] focus-visible:outline-offset-2 ${
                 isSelected
                   ? "border-primary bg-primary/16 text-primary"
-                  : "border-outline-var bg-surface-container-lowest text-on-surface"
+                  : "border-outline bg-surface text-on-surface"
               }`}
               onClick={() => onSelectFilter(request.id)}
               type="button"
@@ -75,14 +75,14 @@ export function RequestResultsFilterBar({
   }
 
   return (
-    <div className="bg-surface-container-lowest px-4 py-2 shadow-[0_4px_16px_rgba(26,26,26,0.08)]">
+    <div className="bg-surface px-4 py-2 shadow-[0_4px_16px_rgba(26,26,26,0.08)]">
       <Button
         unstyled
         aria-label="انتخاب درخواست"
         aria-haspopup="dialog"
         aria-expanded={isFilterSheetOpen}
         onClick={onOpenFilterSheet}
-        className="border-outline-var text-on-surface focus-visible:outline-primary flex h-10 w-full items-center justify-between gap-3 rounded-xl border px-3 [direction:rtl] focus-visible:outline-2"
+        className="border-outline text-on-surface focus-visible:outline-primary flex h-10 w-full items-center justify-between gap-3 rounded-xl border px-3 [direction:rtl] focus-visible:outline-2"
         type="button"
       >
         <Typography
@@ -96,7 +96,7 @@ export function RequestResultsFilterBar({
         </Typography>
         <LinearArrowDown1
           aria-hidden="true"
-          className="text-on-surface-var h-6 w-6 shrink-0 opacity-40"
+          className="text-on-surface-variant h-6 w-6 shrink-0 opacity-40"
         />
       </Button>
     </div>

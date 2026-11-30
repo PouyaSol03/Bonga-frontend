@@ -190,7 +190,7 @@ export function CrmFeedbackViews({ notify, refreshNonce }: CrmRoutePageProps) {
                           onChange={() => toggleStatusMutation.mutate(item)}
                         />
                         <span
-                          className={`text-xs ${item.is_active ? "text-tertiary" : "text-outline"}`}
+                          className={`text-xs ${item.is_active ? "text-tertiary" : "text-on-surface-variant-low"}`}
                         >
                           {item.is_active ? "فعال" : "غیرفعال"}
                         </span>

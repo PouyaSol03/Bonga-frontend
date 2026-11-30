@@ -158,7 +158,7 @@ export function SearchMapSearchScreen({
   return (
     <section
       aria-hidden={!isOpen}
-      className={`bg-surface-container-lowest text-on-surface absolute inset-0 z-[600] flex min-h-0 flex-col overflow-hidden [direction:rtl] ${
+      className={`bg-surface text-on-surface absolute inset-0 z-[600] flex min-h-0 flex-col overflow-hidden [direction:rtl] ${
         isOpen ? "visible" : "pointer-events-none invisible"
       }`}
     >
@@ -198,11 +198,11 @@ export function SearchMapSearchScreen({
         </div>
       </div>
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto pt-4">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto pt-4">
         {view === "saved" ? (
           <div className="flex flex-col">
             {saveInput ? (
-              <div className="border-outline-var border-b px-4 pb-4">
+              <div className="border-outline border-b px-4 pb-4">
                 <Button
                   unstyled
                   className="bg-primary text-on-primary flex h-11 w-full items-center justify-center rounded-xl px-4 text-sm font-bold disabled:opacity-50"
@@ -266,7 +266,7 @@ export function SearchMapSearchScreen({
           <div className="flex flex-col">
             <Button
               unstyled
-              className="border-outline-var bg-surface-container-lowest flex min-h-[72px] w-full items-center justify-between gap-4 border-b px-4 py-3 text-right [direction:ltr]"
+              className="border-outline bg-surface flex min-h-[72px] w-full items-center justify-between gap-4 border-b px-4 py-3 text-right [direction:ltr]"
               onClick={() => publishQuery(query, true)}
               type="button"
             >
@@ -294,7 +294,7 @@ export function SearchMapSearchScreen({
                   variant="body"
                   size="medium"
                   weight="regular"
-                  className="text-outline text-sm leading-5 font-normal"
+                  className="text-on-surface-variant-low text-sm leading-5 font-normal"
                 >
                   عبارت مستقیماً به جستجوی آگهی‌های نقشه ارسال می‌شود
                 </Typography>
@@ -370,7 +370,7 @@ function SavedSearchRow({
 
   return (
     <article
-      className={`border-outline-var bg-error-container relative min-h-[92px] overflow-hidden border-b last:border-b-0 ${isDeleting ? "opacity-60" : ""}`}
+      className={`border-outline bg-error-container relative min-h-[92px] overflow-hidden border-b last:border-b-0 ${isDeleting ? "opacity-60" : ""}`}
       onPointerCancel={finishSwipe}
       onPointerDown={(event) => {
         if (isDeleting) return;
@@ -399,7 +399,7 @@ function SavedSearchRow({
       </Button>
       <Button
         unstyled
-        className="bg-surface-container-lowest relative flex min-h-[92px] w-full flex-col justify-center px-4 py-4 text-right transition-transform duration-150 ease-out"
+        className="bg-surface relative flex min-h-[92px] w-full flex-col justify-center px-4 py-4 text-right transition-transform duration-150 ease-out"
         disabled={isDeleting}
         onClick={() => {
           if (!didSwipeRef.current) onSelect();
@@ -424,7 +424,7 @@ function SavedSearchRow({
                 variant="label"
                 size="small"
                 weight="medium"
-                className="bg-surface-container-high text-on-surface-var rounded-md px-2 py-1 text-xs leading-4 font-medium"
+                className="bg-surface-container-high text-on-surface-variant rounded-md px-2 py-1 text-xs leading-4 font-medium"
                 key={tag}
               >
                 {tag}
@@ -489,7 +489,7 @@ function SearchMapField({
 
   return (
     <form
-      className={`bg-surface-container-lowest focus-within:outline-primary/25 flex h-12 w-full min-w-0 items-center rounded-[12px] border pl-3 text-right transition focus-within:outline-3 focus-within:outline-offset-[-3px] ${
+      className={`bg-surface focus-within:outline-primary/25 flex h-12 w-full min-w-0 items-center rounded-[12px] border pl-3 text-right transition focus-within:outline-3 focus-within:outline-offset-[-3px] ${
         query ? "border-primary" : "border-outline"
       }`}
       dir="rtl"
@@ -502,7 +502,7 @@ function SearchMapField({
         className={`grid h-10 w-10 shrink-0 place-items-center rounded-lg bg-transparent transition-colors disabled:cursor-not-allowed ${
           isSaved || isSaving
             ? "text-on-surface"
-            : "text-on-surface-var active:bg-primary-container"
+            : "text-on-surface-variant active:bg-primary-container"
         }`}
         disabled={isSaveDisabled || isSaving || isSaved}
         onClick={onSavedClick}
@@ -515,11 +515,11 @@ function SearchMapField({
           <LinearBookmarkSolid className="h-6 w-6" />
         )}
       </Button>
-      <div aria-hidden="true" className="bg-outline-var me-3 h-6 w-px shrink-0" />
+      <div aria-hidden="true" className="bg-outline me-3 h-6 w-px shrink-0" />
       <input
         aria-label="جستجو در آگهی‌های نقشه"
         autoFocus={isOpen}
-        className="home-search-input text-on-surface caret-primary placeholder:text-outline min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-right text-base leading-6 font-normal outline-none"
+        className="home-search-input text-on-surface caret-primary placeholder:text-on-surface-variant-low min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-right text-base leading-6 font-normal outline-none"
         onChange={(event) => handleChange(event.target.value)}
         placeholder="جستجو در آگهی‌ها"
         tabIndex={isOpen ? 0 : -1}
@@ -530,7 +530,7 @@ function SearchMapField({
         <Button
           unstyled
           aria-label="پاک کردن جستجو"
-          className="text-outline active:bg-surface-container grid h-8 w-8 shrink-0 place-items-center rounded-full transition"
+          className="text-on-surface-variant-low active:bg-surface-container grid h-8 w-8 shrink-0 place-items-center rounded-full transition"
           onClick={handleClear}
           tabIndex={isOpen ? 0 : -1}
           type="button"

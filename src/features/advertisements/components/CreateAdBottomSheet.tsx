@@ -53,7 +53,7 @@ export function CreateAdBottomSheet({
     >
       {options.map((option) => (
         <ListItem
-          className="after:bg-outline-var after:absolute after:inset-x-4 after:bottom-0 after:h-px last:after:hidden"
+          className="after:bg-outline after:absolute after:inset-x-4 after:bottom-0 after:h-px last:after:hidden"
           description={option.description}
           key={option.id}
           leading={<CreateAdIcon type={option.icon} />}

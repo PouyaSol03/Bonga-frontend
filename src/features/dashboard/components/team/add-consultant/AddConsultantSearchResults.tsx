@@ -8,14 +8,14 @@ import type { PublicAgentListDto } from "../../../../agencies/api/agency.service
 
 function AddConsultantEmptyState() {
   return (
-    <div className="bg-surface-container-lowest mx-auto flex h-[104px] w-full items-center justify-center gap-3 px-4 text-center">
+    <div className="bg-surface mx-auto flex h-[104px] w-full items-center justify-center gap-3 px-4 text-center">
       <img src={NoSearchIcon} alt="" className="h-[40px] w-[40px]" />
       <Typography
         as="span"
         variant="label"
         size="medium"
         weight="medium"
-        className="text-outline font-medium"
+        className="text-on-surface-variant-low font-medium"
       >
         مشاوری برای نمایش نیست!
       </Typography>
@@ -40,7 +40,7 @@ export function AddConsultantSearchResults({
 }) {
   if (hasSearch && results.length > 0) {
     return (
-      <section className="bg-surface-container-lowest px-4 py-4">
+      <section className="bg-surface px-4 py-4">
         <Typography
           as="h2"
           variant="title"
@@ -61,7 +61,7 @@ export function AddConsultantSearchResults({
                 className={`flex h-[76px] w-full items-center gap-3 rounded-xl border px-3 text-right transition ${
                   isSelected
                     ? "border-primary bg-primary-container"
-                    : "border-outline-var bg-surface-container-lowest"
+                    : "border-outline bg-surface"
                 }`}
                 key={consultant.id}
                 onClick={() => onSelectAgent(consultant.id)}
@@ -81,7 +81,7 @@ export function AddConsultantSearchResults({
                       variant="body"
                       size="medium"
                       weight="regular"
-                      className="bg-surface-container-high text-outline grid h-11 w-11 shrink-0 place-items-center rounded-full"
+                      className="bg-surface-container-high text-on-surface-variant-low grid h-11 w-11 shrink-0 place-items-center rounded-full"
                     >
                       <LinearUserSolid className="h-6 w-6" />
                     </Typography>
@@ -101,7 +101,7 @@ export function AddConsultantSearchResults({
                       variant="label"
                       size="small"
                       weight="medium"
-                      className="text-outline block text-xs font-medium"
+                      className="text-on-surface-variant-low block text-xs font-medium"
                     >
                       {consultant.mobile ?? ""}
                     </Typography>

@@ -51,19 +51,19 @@ export function WaitForRepostNotice({
         variant="body"
         size="small"
         weight="regular"
-        className="text-on-surface m-0 mt-2 text-xs leading-5"
+        className="text-on-warning-container m-0 mt-2 text-xs leading-5"
       >
         واگذاری این آگهی لغو شده است. شما ۷ روز فرصت دارید تا این آگهی را به آژانس دیگری واگذار کنید
         یا با پرداخت هزینه، مستقیماً منتشر نمایید.
       </Typography>
 
-      <div className="border-outline-var text-outline mt-3 flex items-center justify-between border-t border-dashed pt-3 text-xs [direction:ltr]">
+      <div className="border-outline text-on-warning-container/80 mt-3 flex items-center justify-between border-t border-dashed pt-3 text-xs [direction:ltr]">
         <Typography
           as="span"
           variant="body"
           size="small"
           weight="medium"
-          className="text-on-surface [direction:rtl]"
+          className="text-on-warning-container [direction:rtl]"
         >
           {repostRemaining}
         </Typography>

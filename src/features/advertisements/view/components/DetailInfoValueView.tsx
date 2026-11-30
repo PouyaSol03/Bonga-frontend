@@ -49,7 +49,7 @@ export function DetailInfoValueView({
           {[1, 2, 3, 4, 5].map((star) => (
             <LinearStar
               aria-hidden="true"
-              className={`h-5 w-5 ${star <= count ? "text-warning" : "text-outline-var"}`}
+              className={`h-5 w-5 ${star <= count ? "text-warning" : "text-outline"}`}
               innerColor={star <= count ? "currentColor" : "transparent"}
               key={star}
             />
@@ -67,7 +67,7 @@ export function DetailInfoValueView({
           ? "bg-error-container text-error border border-error"
           : item.tone === "warning"
             ? "bg-warning-container text-on-warning-container border border-on-warning-container"
-            : "bg-surface-container-high text-on-surface-var";
+            : "bg-surface-container-high text-on-surface-variant";
 
     return (
       <Typography

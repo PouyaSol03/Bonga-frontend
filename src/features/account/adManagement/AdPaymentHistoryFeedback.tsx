@@ -11,7 +11,7 @@ import {
 
 export function PaymentHistoryLoading() {
   return (
-    <div className="text-outline flex h-full min-h-0 flex-1 items-center justify-center px-4 text-sm leading-5 font-medium">
+    <div className="text-on-surface-variant-low flex h-full min-h-0 flex-1 items-center justify-center px-4 text-sm leading-5 font-medium">
       در حال دریافت تاریخچه پرداخت...
     </div>
   );
@@ -69,7 +69,7 @@ export function EmptyPaymentHistory({
         variant="body"
         size="small"
         weight="regular"
-        className="text-on-surface-var m-0 mt-2 max-w-[260px] text-xs leading-5 font-normal"
+        className="text-on-surface-variant m-0 mt-2 max-w-[260px] text-xs leading-5 font-normal"
       >
         پس از اولین پرداخت برای این آگهی، سابقه‌ها در این بخش نمایش داده می‌شود
       </Typography>

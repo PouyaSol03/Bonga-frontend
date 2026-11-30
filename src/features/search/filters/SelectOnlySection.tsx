@@ -25,11 +25,11 @@ export function SelectOnlySection({
 
   return (
     <section
-      className={`bg-surface-container-lowest px-4 ${topPadding ? "pt-2" : ""}`}
+      className={`bg-surface px-4 ${topPadding ? "pt-2" : ""}`}
       data-filter-section={sectionId}
       dir="rtl"
     >
-      <div className="border-outline-var flex h-[59px] w-full items-center justify-between gap-3 border-b text-right">
+      <div className="border-outline flex h-[59px] w-full items-center justify-between gap-3 border-b text-right">
         <Button
           unstyled
           className="flex h-full min-w-0 flex-1 items-center text-right"
@@ -109,7 +109,7 @@ export function SelectOnlySection({
                 className={`flex h-12 w-full items-center justify-between rounded-[10px] px-2 text-right text-sm leading-5 font-medium ${
                   selected
                     ? "bg-primary-container text-primary"
-                    : "bg-surface-container-lowest text-on-surface"
+                    : "bg-surface text-on-surface"
                 }`}
                 key={option}
                 onClick={() => {

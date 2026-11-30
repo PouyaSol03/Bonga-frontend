@@ -183,7 +183,7 @@ export function HomeSearchScreen({
   if (!isResultsView && activeError) {
     return (
       <section
-        className={`bg-surface-container-lowest absolute inset-0 z-[600] overflow-hidden ${isOpen ? "visible" : "invisible"}`}
+        className={`bg-surface absolute inset-0 z-[600] overflow-hidden ${isOpen ? "visible" : "invisible"}`}
         aria-hidden={!isOpen}
       >
         <RequestErrorState error={activeError} className="h-full" onRetry={retryActiveError} />
@@ -193,7 +193,7 @@ export function HomeSearchScreen({
 
   return (
     <section
-      className={`bg-surface-container-lowest text-on-surface absolute inset-0 z-[600] flex min-h-0 flex-col overflow-hidden [direction:rtl] ${
+      className={`bg-surface text-on-surface absolute inset-0 z-[600] flex min-h-0 flex-col overflow-hidden [direction:rtl] ${
         isOpen ? "visible" : "invisible"
       }`}
       aria-hidden={!isOpen}
@@ -236,7 +236,7 @@ export function HomeSearchScreen({
         </div>
       </div>
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
         {isResultsView ? (
           !hasEnoughSearchQueryLength ? (
             <div className="flex flex-col">
@@ -245,7 +245,7 @@ export function HomeSearchScreen({
                 variant="body"
                 size="small"
                 weight="regular"
-                className="text-outline m-0 px-4 py-3 text-right text-xs leading-5 font-normal"
+                className="text-on-surface-variant-low m-0 px-4 py-3 text-right text-xs leading-5 font-normal"
               >
                 برای دریافت نتایج، حداقل {toPersianDigits(String(minSearchQueryLength))} کاراکتر
                 وارد کنید.
@@ -260,7 +260,7 @@ export function HomeSearchScreen({
               onRetry={() => void refetchQuickSearch()}
             />
           ) : quickSearchResults.length > 0 ? (
-            <div className="bg-surface-container-lowest flex flex-col pt-4">
+            <div className="bg-surface flex flex-col pt-4">
               {quickSearchResults.map((item) => (
                 <QuickSearchResultRow
                   item={item}
@@ -286,7 +286,7 @@ export function HomeSearchScreen({
             onRetry={() => void savedSearchesQuery.refetch()}
           />
         ) : visibleRecentSearches.length > 0 ? (
-          <div className="bg-surface-container-lowest flex flex-col">
+          <div className="bg-surface flex flex-col">
             {visibleRecentSearches.map((item) => (
               <SearchRecordRow
                 item={item}
@@ -338,14 +338,14 @@ function SavedSearchesView({
 
   return (
     <section
-      className={`bg-surface-container-lowest text-on-surface absolute inset-0 z-[600] flex min-h-0 flex-col overflow-hidden [direction:rtl] ${
+      className={`bg-surface text-on-surface absolute inset-0 z-[600] flex min-h-0 flex-col overflow-hidden [direction:rtl] ${
         isOpen ? "visible" : "invisible"
       }`}
       aria-hidden={!isOpen}
     >
       <TopBar onBack={onBack} title="جستجوی ذخیره شده" />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
         {isLoading ? (
           <SearchRowsSkeleton variant="records" />
         ) : isError ? (
@@ -358,7 +358,7 @@ function SavedSearchesView({
             دریافت جستجوهای ذخیره‌شده ناموفق بود؛ تلاش دوباره
           </Button>
         ) : savedSearches.length > 0 ? (
-          <div className="bg-surface-container-lowest flex flex-col">
+          <div className="bg-surface flex flex-col">
             {savedSearches.map((item) => (
               <SearchRecordRow
                 item={item}
@@ -382,11 +382,11 @@ function SearchRowsSkeleton({ variant }: { variant: "records" | "results" }) {
 
   return (
     <div
-      className={`bg-surface-container-lowest flex flex-col ${isRecords ? "" : "pt-4"}`}
+      className={`bg-surface flex flex-col ${isRecords ? "" : "pt-4"}`}
       aria-hidden="true"
     >
       {Array.from({ length: 6 }).map((_, index) => (
-        <div className="bg-surface-container-lowest" key={index}>
+        <div className="bg-surface" key={index}>
           {isRecords ? (
             <div className="flex h-[118px] flex-col justify-center px-4 py-4">
               <div className="flex items-center justify-end gap-2">
@@ -409,7 +409,7 @@ function SearchRowsSkeleton({ variant }: { variant: "records" | "results" }) {
             </div>
           )}
           {index < 5 ? (
-            <div className={isRecords ? "bg-outline-var h-px" : "bg-outline-var mx-4 h-px"} />
+            <div className={isRecords ? "bg-outline h-px" : "bg-outline mx-4 h-px"} />
           ) : null}
         </div>
       ))}
@@ -495,7 +495,7 @@ function SearchRecordRow({
 
   return (
     <article
-      className={`bg-surface-container-lowest relative h-[119px] overflow-hidden ${isDeleting ? "opacity-60" : ""}`}
+      className={`bg-surface relative h-[119px] overflow-hidden ${isDeleting ? "opacity-60" : ""}`}
       onPointerCancel={finishSwipe}
       onPointerDown={(event) => {
         if (isDeleting) return;
@@ -534,7 +534,7 @@ function SearchRecordRow({
 
         <Button
           unstyled
-          className="bg-surface-container-lowest relative flex h-[118px] w-full flex-col px-4 py-4 text-right transition-transform duration-150 ease-out"
+          className="bg-surface relative flex h-[118px] w-full flex-col px-4 py-4 text-right transition-transform duration-150 ease-out"
           disabled={isDeleting}
           onClick={() => {
             if (didSwipeRef.current) return;
@@ -548,7 +548,7 @@ function SearchRecordRow({
           type="button"
         >
           <span className="flex w-full items-center gap-2 [direction:rtl]">
-            <span className="text-on-surface-var grid h-6 w-6 shrink-0 place-items-center">
+            <span className="text-on-surface-variant grid h-6 w-6 shrink-0 place-items-center">
               <ApartmentIcon />
             </span>
             <Typography
@@ -570,7 +570,7 @@ function SearchRecordRow({
                   variant="body"
                   size="small"
                   weight="regular"
-                  className="bg-surface-container text-on-surface-var inline-flex h-6 max-w-full items-center rounded-[6px] px-2 text-right"
+                  className="bg-surface-container text-on-surface-variant inline-flex h-6 max-w-full items-center rounded-[6px] px-2 text-right"
                   key={tag}
                 >
                   {tag}
@@ -581,7 +581,7 @@ function SearchRecordRow({
         </Button>
       </div>
 
-      <div aria-hidden="true" className="bg-outline-var h-px" />
+      <div aria-hidden="true" className="bg-outline h-px" />
     </article>
   );
 }
@@ -597,10 +597,10 @@ function QuickSearchResultRow({
     item.count >= 1000 ? `${toPersianDigits(1000)}+ آگهی` : `${toPersianDigits(item.count)} آگهی`;
 
   return (
-    <div className="bg-surface-container-lowest">
+    <div className="bg-surface">
       <Button
         unstyled
-        className="bg-surface-container-lowest flex h-[72px] w-full cursor-pointer items-center justify-between gap-4 px-4 text-right [direction:ltr]"
+        className="bg-surface flex h-[72px] w-full cursor-pointer items-center justify-between gap-4 px-4 text-right [direction:ltr]"
         onClick={onSelect}
         type="button"
       >
@@ -609,7 +609,7 @@ function QuickSearchResultRow({
           variant="body"
           size="small"
           weight="regular"
-          className="text-outline inline-flex shrink-0 [direction:rtl]"
+          className="text-on-surface-variant-low inline-flex shrink-0 [direction:rtl]"
         >
           {formattedCount}
         </Typography>
@@ -630,14 +630,14 @@ function QuickSearchResultRow({
               variant="body"
               size="medium"
               weight="regular"
-              className="text-outline max-w-full truncate"
+              className="text-on-surface-variant-low max-w-full truncate"
             >
               {item.category}
             </Typography>
           ) : null}
         </span>
       </Button>
-      <div aria-hidden="true" className="bg-outline-var mx-4 h-px" />
+      <div aria-hidden="true" className="bg-outline mx-4 h-px" />
     </div>
   );
 }

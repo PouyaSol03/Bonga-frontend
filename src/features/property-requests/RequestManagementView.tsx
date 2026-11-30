@@ -22,7 +22,7 @@ export function RequestManagementView({
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative mx-auto flex h-full min-h-0 w-full max-w-[500px] flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative mx-auto flex h-full min-h-0 w-full max-w-[500px] flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
@@ -41,7 +41,7 @@ export function RequestManagementView({
         backTo={backTo}
         className={
           variant === "account"
-            ? "border-outline-var bg-surface-container border-b"
+            ? "border-outline bg-surface-container border-b"
             : "bg-surface-container"
         }
         contentClassName="px-2"
@@ -61,7 +61,7 @@ export function RequestManagementView({
 
       <main className="bg-surface-container min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-[max(1rem,env(safe-area-inset-bottom,0px))]">
         <div
-          className={variant === "account" ? "bg-surface-container" : "bg-surface-container-lowest"}
+          className={variant === "account" ? "bg-surface-container" : "bg-surface"}
         >
           <RequestTabs
             activeTab={m.activeTab}

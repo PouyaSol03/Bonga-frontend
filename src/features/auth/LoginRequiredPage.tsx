@@ -34,7 +34,7 @@ export function LoginRequiredPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
@@ -49,7 +49,7 @@ export function LoginRequiredPage() {
         title=""
       />
 
-      <main className="bg-surface-container-lowest flex min-h-0 flex-1 items-center justify-center overflow-hidden px-4">
+      <main className="bg-surface flex min-h-0 flex-1 items-center justify-center overflow-hidden px-4">
         <section
           aria-labelledby="login-required-title"
           className="relative flex max-h-full max-w-full flex-col items-center gap-y-4"
@@ -64,7 +64,7 @@ export function LoginRequiredPage() {
               variant="body"
               size="medium"
               weight="regular"
-              className="text-on-surface-var text-center text-sm font-normal"
+              className="text-on-surface-variant text-center text-sm font-normal"
             >
               این قابلیت فقط برای کاربران ثبت‌نام‌شده <br />
               در دسترس است.

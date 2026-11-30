@@ -14,7 +14,7 @@ export function ManagerPublisherSection({
   onOpen: () => void;
 }) {
   return (
-    <section className="bg-surface-container-lowest px-4 pt-4 pb-4" aria-label="مسئول آگهی">
+    <section className="bg-surface px-4 pt-4 pb-4" aria-label="مسئول آگهی">
       <Typography
         as="h2"
         variant="label"
@@ -29,7 +29,7 @@ export function ManagerPublisherSection({
           {publisher ? (
             <PublisherAvatar publisher={publisher} size="small" />
           ) : (
-            <div className="bg-surface-container text-outline grid h-12 w-12 shrink-0 place-items-center rounded-full">
+            <div className="bg-surface-container text-on-surface-variant-low grid h-12 w-12 shrink-0 place-items-center rounded-full">
               <LinearUserSolid className="h-6 w-6" />
             </div>
           )}
@@ -39,7 +39,7 @@ export function ManagerPublisherSection({
               variant="body"
               size="large"
               weight="medium"
-              className="text-on-surface-var m-0"
+              className="text-on-surface-variant m-0"
             >
               {publisher?.name ?? "مسئول آگهی مشخص نیست"}
             </Typography>
@@ -48,7 +48,7 @@ export function ManagerPublisherSection({
               variant="body"
               size="small"
               weight="regular"
-              className="text-outline m-0"
+              className="text-on-surface-variant-low m-0"
             >
               {publisher ? (publisher.type === "agency" ? "مدیریت آژانس" : "مشاور مسئول") : "—"}
             </Typography>
@@ -57,7 +57,7 @@ export function ManagerPublisherSection({
 
         <Button
           unstyled
-          className="border-primary bg-surface-container-lowest text-primary active:bg-primary-container mt-3 inline-flex h-10 w-full items-center justify-center gap-1 rounded-lg border text-sm font-medium"
+          className="border-primary bg-surface text-primary active:bg-primary-container mt-3 inline-flex h-10 w-full items-center justify-center gap-1 rounded-lg border text-sm font-medium"
           onClick={onOpen}
           type="button"
         >

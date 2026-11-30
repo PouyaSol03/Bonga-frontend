@@ -98,7 +98,7 @@ export function DashboardReportsView({
   }));
 
   return (
-    <div className="bg-surface-container-low min-h-full pb-6 [direction:rtl]">
+    <div className="bg-surface-variant min-h-full pb-6 [direction:rtl]">
       {/* TopBar - Registered to App TopBar without notifications */}
       <TopBar
         actions={[]}

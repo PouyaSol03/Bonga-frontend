@@ -134,7 +134,7 @@ function FaqCategoryTabs({
             className={`focus-visible:outline-primary/25 flex h-9 shrink-0 items-center justify-center rounded-lg border px-3 text-xs leading-4 font-medium transition-colors focus-visible:outline-3 focus-visible:outline-offset-1 ${
               isActive
                 ? "border-primary bg-primary-container text-primary"
-                : "border-outline-var bg-surface-container-lowest text-on-surface-var active:bg-surface-container-low"
+                : "border-outline bg-surface text-on-surface-variant active:bg-surface-variant"
             }`}
             key={category.id}
             onClick={() => onChange(category.id)}
@@ -158,11 +158,11 @@ function FaqAccordionItem({
   onToggle: () => void;
 }) {
   return (
-    <article className="border-outline-var bg-surface-container-lowest overflow-hidden rounded-xl border p-4">
+    <article className="border-outline bg-surface overflow-hidden rounded-xl border p-4">
       <Button
         unstyled
         aria-expanded={isOpen}
-        className="active:bg-surface-container-low focus-visible:ring-primary/25 flex w-full items-center justify-between gap-3 text-right transition-colors outline-none focus-visible:ring-3 focus-visible:ring-inset"
+        className="active:bg-surface-variant focus-visible:ring-primary/25 flex w-full items-center justify-between gap-3 text-right transition-colors outline-none focus-visible:ring-3 focus-visible:ring-inset"
         onClick={onToggle}
         type="button"
       >
@@ -179,7 +179,7 @@ function FaqAccordionItem({
         </Typography>
 
         <LinearArrowDown1
-          className={`text-on-surface-var h-5 w-5 shrink-0 transition-transform duration-300 ease-out motion-reduce:transition-none ${
+          className={`text-on-surface-variant h-5 w-5 shrink-0 transition-transform duration-300 ease-out motion-reduce:transition-none ${
             isOpen ? "rotate-180" : "rotate-0"
           }`}
         />
@@ -197,7 +197,7 @@ function FaqAccordionItem({
             variant="body"
             size="medium"
             weight="regular"
-            className="text-on-surface-var m-0 pt-4 text-right text-sm leading-6 font-normal"
+            className="text-on-surface-variant m-0 pt-4 text-right text-sm leading-6 font-normal"
           >
             {item.answer}
           </Typography>
@@ -228,12 +228,12 @@ export function AccountSupportFaqPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden"
       variant="flush"
     >
       <TopBar
         backTo={SUPPORT_PATH}
-        className="border-outline-var border-b"
+        className="border-outline border-b"
         heightClassName="h-[52px]"
 
         reserveStartSpace
@@ -241,11 +241,11 @@ export function AccountSupportFaqPage() {
         titleClassName="text-center text-sm font-semibold leading-5"
       />
 
-      <section className="border-outline-var bg-surface-container-lowest shrink-0 border-b pt-3">
-        <label className="border-outline bg-surface-container-lowest text-outline focus-within:border-primary focus-within:ring-primary/20 mx-3 mb-2 flex h-12 items-center gap-2 rounded-xl border px-3 focus-within:ring-3">
+      <section className="border-outline bg-surface shrink-0 border-b pt-3">
+        <label className="border-outline bg-surface text-on-surface-variant-low focus-within:border-primary focus-within:ring-primary/20 mx-3 mb-2 flex h-12 items-center gap-2 rounded-xl border px-3 focus-within:ring-3">
           <input
             aria-label="جستجو در سوالات متداول"
-            className="text-on-surface placeholder:text-outline min-w-0 flex-1 bg-transparent text-right text-sm leading-5 font-normal outline-none"
+            className="text-on-surface placeholder:text-on-surface-variant-low min-w-0 flex-1 bg-transparent text-right text-sm leading-5 font-normal outline-none"
             onChange={(event) => setSearch(event.target.value)}
             placeholder="دنبال چه چیزی هستید؟"
             type="search"
@@ -263,7 +263,7 @@ export function AccountSupportFaqPage() {
         />
       </section>
 
-      <main className="bg-surface-container-lowest flex min-h-0 flex-1 flex-col overflow-y-auto px-3 pt-3 pb-24">
+      <main className="bg-surface flex min-h-0 flex-1 flex-col overflow-y-auto px-3 pt-3 pb-24">
         <div className="space-y-2.5">
           {visibleItems.map((item) => (
             <FaqAccordionItem
@@ -282,7 +282,7 @@ export function AccountSupportFaqPage() {
 
       <Link
         aria-label="گفتگو با پشتیبانی"
-        className="bg-primary text-on-primary focus-visible:ring-surface-container-lowest focus-visible:ring-offset-primary absolute right-4 bottom-5 z-20 grid h-12 w-12 place-items-center rounded-full shadow-[0_6px_16px_rgba(0,72,196,0.24)] outline-none focus-visible:ring-3 focus-visible:ring-offset-2 active:scale-[0.98]"
+        className="bg-primary text-on-primary focus-visible:ring-surface focus-visible:ring-offset-primary absolute right-4 bottom-5 z-20 grid h-12 w-12 place-items-center rounded-full shadow-[0_6px_16px_rgba(0,72,196,0.24)] outline-none focus-visible:ring-3 focus-visible:ring-offset-2 active:scale-[0.98]"
         to={SUPPORT_CHAT_PATH}
       >
         <LinearChat className="h-5.5 w-5.5" />

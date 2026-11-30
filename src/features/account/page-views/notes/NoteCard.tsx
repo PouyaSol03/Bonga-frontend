@@ -60,7 +60,7 @@ export function NoteCard({
   };
 
   return (
-    <article className="border-outline-var bg-surface-container-lowest relative h-[137px] overflow-hidden border-b text-right [direction:rtl]">
+    <article className="border-outline bg-surface relative h-[137px] overflow-hidden border-b text-right [direction:rtl]">
       <Button
         unstyled
         data-note-action
@@ -77,7 +77,7 @@ export function NoteCard({
       </Button>
 
       <div
-        className="bg-surface-container-lowest relative z-10 h-[136px] touch-pan-y px-4 py-4 transition-transform duration-150 ease-out"
+        className="bg-surface relative z-10 h-[136px] touch-pan-y px-4 py-4 transition-transform duration-150 ease-out"
         onClick={(event) => {
           const target = event.target as HTMLElement;
           if (target.closest("button, a, [data-note-action]")) return;
@@ -116,7 +116,7 @@ export function NoteCard({
             unstyled
             data-note-action
             aria-label="ویرایش یادداشت"
-            className="text-on-surface-var grid h-6 w-6 shrink-0 place-items-center disabled:opacity-50"
+            className="text-on-surface-variant grid h-6 w-6 shrink-0 place-items-center disabled:opacity-50"
             disabled={!noteId || disabled}
             onPointerDown={(event) => {
               event.stopPropagation();
@@ -166,7 +166,7 @@ export function NoteCard({
               variant="body"
               size="small"
               weight="regular"
-              className="text-outline m-0 mt-2"
+              className="text-on-surface-variant-low m-0 mt-2"
             >
               {dateText}
             </Typography>

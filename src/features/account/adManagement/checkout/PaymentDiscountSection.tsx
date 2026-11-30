@@ -20,7 +20,7 @@ export function PaymentDiscountSection({
   | "onRemoveDiscount"
 >) {
   return (
-    <section className="bg-surface-container-lowest mt-2 px-4 py-4" aria-label="کد تخفیف">
+    <section className="bg-surface mt-2 px-4 py-4" aria-label="کد تخفیف">
       <Typography
         as="h2"
         variant="title"
@@ -48,7 +48,7 @@ export function PaymentDiscountSection({
         <div className="flex items-center gap-2 [direction:ltr]">
           <Button
             unstyled
-            className="bg-primary text-on-primary disabled:bg-surface-container-high disabled:text-outline h-12 shrink-0 rounded-xl px-5 text-sm leading-5 font-semibold shadow-xs transition-colors disabled:cursor-not-allowed"
+            className="bg-primary text-on-primary disabled:bg-surface-container-high disabled:text-on-surface-variant-low h-12 shrink-0 rounded-xl px-5 text-sm leading-5 font-semibold shadow-xs transition-colors disabled:cursor-not-allowed"
             disabled={discountLoading || !discountInput.trim() || !onApplyDiscount}
             onClick={onApplyDiscount}
             type="button"
@@ -60,7 +60,7 @@ export function PaymentDiscountSection({
               کد تخفیف
             </Typography>
             <input
-              className="border-outline-var bg-surface-container-lowest text-on-surface placeholder:text-outline focus:border-primary h-12 w-full rounded-xl border px-4 text-right text-sm leading-5 font-normal outline-none"
+              className="border-outline bg-surface text-on-surface placeholder:text-on-surface-variant-low focus:border-primary h-12 w-full rounded-xl border px-4 text-right text-sm leading-5 font-normal outline-none"
               disabled={discountLoading || !onApplyDiscount}
               onChange={(e) => {
                 onDiscountInputChange?.(e.target.value);

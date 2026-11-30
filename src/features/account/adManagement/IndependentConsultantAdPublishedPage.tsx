@@ -54,7 +54,7 @@ export function IndependentConsultantAdPublishedPage(
 
       <main className="bg-surface-container flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto">
         <section
-          className="bg-surface-container-lowest shrink-0 px-4 pt-4 pb-2"
+          className="bg-surface shrink-0 px-4 pt-4 pb-2"
           aria-label={ad.title}
         >
           <div className="flex justify-start">
@@ -85,7 +85,7 @@ export function IndependentConsultantAdPublishedPage(
                 variant="body"
                 size="small"
                 weight="medium"
-                className="text-outline m-0 mt-1 text-xs leading-4 font-medium"
+                className="text-on-surface-variant-low m-0 mt-1 text-xs leading-4 font-medium"
               >
                 {ad.timeAndLocation}
               </Typography>
@@ -111,7 +111,7 @@ export function IndependentConsultantAdPublishedPage(
               variant="body"
               size="medium"
               weight="regular"
-              className="text-outline [direction:rtl]"
+              className="text-on-surface-variant-low [direction:rtl]"
             >
               انقضا
             </Typography>
@@ -119,7 +119,7 @@ export function IndependentConsultantAdPublishedPage(
         </section>
 
         <div className="bg-surface-container h-2 shrink-0" aria-hidden="true" />
-        <div className="bg-surface-container-lowest min-h-[300px] flex-1">
+        <div className="bg-surface min-h-[300px] flex-1">
           <PublishedAction
             icon="preview"
             label="پیش‌نمایش"
@@ -197,7 +197,7 @@ export function IndependentConsultantAdPublishedPage(
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface-var m-0 mt-5 text-sm leading-5 font-normal"
+          className="text-on-surface-variant m-0 mt-5 text-sm leading-5 font-normal"
         >
           پرداخت موفق و آگهی منتشر شد
         </Typography>
@@ -250,7 +250,7 @@ function PublishedAction({
 }) {
   const content = (
     <>
-      <LinearArrowLeft1 className="text-on-surface-var h-6 w-6" />
+      <LinearArrowLeft1 className="text-on-surface-variant h-6 w-6" />
       <Typography
         as="span"
         variant="label"
@@ -258,7 +258,7 @@ function PublishedAction({
         weight="medium"
         className="inline-flex items-center gap-2 text-base leading-6 font-medium [direction:rtl]"
       >
-        <PublishedActionIcon className="text-on-surface-var h-6 w-6" icon={icon} />
+        <PublishedActionIcon className="text-on-surface-variant h-6 w-6" icon={icon} />
         {label}
       </Typography>
     </>
@@ -267,7 +267,7 @@ function PublishedAction({
   if (to) {
     return (
       <Link
-        className="text-on-surface-var flex h-14 w-full items-center justify-between px-4 no-underline [direction:ltr]"
+        className="text-on-surface-variant flex h-14 w-full items-center justify-between px-4 no-underline [direction:ltr]"
         state={{
           ad,
           card: ad,
@@ -303,7 +303,7 @@ function PublishedAction({
 function PublishedActionDivider() {
   return (
     <div className="flex h-[5px] items-center px-4" aria-hidden="true">
-      <div className="bg-outline-var h-px w-full" />
+      <div className="bg-outline h-px w-full" />
     </div>
   );
 }

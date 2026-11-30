@@ -129,7 +129,7 @@ export function ChevronDownIcon({ className }: { className?: string } = {}) {
   return (
     <LinearArrowDown1
       aria-hidden="true"
-      className={className ?? "text-on-surface-var h-5 w-5 shrink-0"}
+      className={className ?? "text-on-surface-variant h-5 w-5 shrink-0"}
     />
   );
 }

@@ -19,7 +19,7 @@ export function NotificationManagementPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
@@ -30,7 +30,7 @@ export function NotificationManagementPage() {
         titleClassName="text-sm font-semibold leading-5"
       />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-y-auto pb-6">
+      <main className="bg-surface min-h-0 flex-1 overflow-y-auto pb-6">
         <section className="flex items-center justify-between px-4 py-3 [direction:ltr]">
           <SwitchButton
             ariaLabel="فعال‌سازی اعلان‌ها"
@@ -39,7 +39,7 @@ export function NotificationManagementPage() {
             onChange={(enabled) => void updateAllCategories(enabled)}
           />
           <div className="flex min-w-0 flex-1 items-start gap-2 text-right [direction:rtl]">
-            <LinearNotification className="text-on-surface-var h-6 w-6 shrink-0" />
+            <LinearNotification className="text-on-surface-variant h-6 w-6 shrink-0" />
             <div className="min-w-0">
               <Typography
                 as="h2"
@@ -55,7 +55,7 @@ export function NotificationManagementPage() {
                 variant="body"
                 size="medium"
                 weight="regular"
-                className="text-outline m-0 max-w-[220px] text-sm"
+                className="text-on-surface-variant-low m-0 max-w-[220px] text-sm"
               >
                 با غیرفعال کردن این گزینه، همه اعلان‌ها متوقف می‌شوند.
               </Typography>
@@ -71,7 +71,7 @@ export function NotificationManagementPage() {
 
             return (
               <div
-                className="border-outline-var flex items-center justify-between border-b px-4 py-3.5 [direction:ltr] last:border-b-0"
+                className="border-outline flex items-center justify-between border-b px-4 py-3.5 [direction:ltr] last:border-b-0"
                 key={option.category}
               >
                 <SwitchButton
@@ -95,7 +95,7 @@ export function NotificationManagementPage() {
                     variant="body"
                     size="medium"
                     weight="regular"
-                    className="text-outline m-0 text-sm font-normal"
+                    className="text-on-surface-variant-low m-0 text-sm font-normal"
                   >
                     {option.description}
                   </Typography>

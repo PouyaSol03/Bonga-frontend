@@ -75,7 +75,7 @@ export default function SearchErrors({
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface-var"
+          className="text-on-surface-variant"
         >
           {content.description}
         </Typography>

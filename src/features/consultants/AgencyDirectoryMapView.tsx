@@ -130,25 +130,25 @@ export function AgencyDirectoryMapView({
         </MapContainer>
 
         {isSelection ? (
-          <label className="border-outline bg-surface-container-lowest text-on-surface-var focus-within:border-primary absolute inset-x-4 top-4 z-[500] flex h-12 items-center gap-3 rounded-xl border px-4 shadow-[0_3px_12px_rgba(26,26,26,0.08)]">
+          <label className="border-outline bg-surface text-on-surface-variant focus-within:border-primary absolute inset-x-4 top-4 z-[500] flex h-12 items-center gap-3 rounded-xl border px-4 shadow-[0_3px_12px_rgba(26,26,26,0.08)]">
             <input
-              className="text-on-surface placeholder:text-outline min-w-0 flex-1 border-0 bg-transparent p-0 text-right text-base leading-6 outline-none"
+              className="text-on-surface placeholder:text-on-surface-variant-low min-w-0 flex-1 border-0 bg-transparent p-0 text-right text-base leading-6 outline-none"
               onChange={(event) => onSearchChange?.(event.target.value)}
               placeholder={searchPlaceholder}
               type="search"
               value={searchValue}
             />
-            <LinearSearch className="text-on-surface-var h-6 w-6" />
+            <LinearSearch className="text-on-surface-variant h-6 w-6" />
           </label>
         ) : null}
 
         {isSelection && searchValue.trim() && items.length === 0 ? (
-          <div className="bg-surface-container-lowest absolute inset-x-0 top-16 bottom-0 z-[450] overflow-y-auto">
+          <div className="bg-surface absolute inset-x-0 top-16 bottom-0 z-[450] overflow-y-auto">
             <SearchEmptyState />
           </div>
         ) : mappableItems.length === 0 ? (
           <div
-            className={`bg-surface-container-lowest/95 text-on-surface-var pointer-events-none absolute inset-x-6 z-[400] rounded-xl px-4 py-3 text-center text-sm leading-6 font-medium shadow-sm ${isSelection ? "top-20" : "top-6"}`}
+            className={`bg-surface/95 text-on-surface-variant pointer-events-none absolute inset-x-6 z-[400] rounded-xl px-4 py-3 text-center text-sm leading-6 font-medium shadow-sm ${isSelection ? "top-20" : "top-6"}`}
           >
             برای آژانس‌های دریافت‌شده هنوز موقعیت مکانی ثبت نشده است.
           </div>

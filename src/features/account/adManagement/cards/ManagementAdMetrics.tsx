@@ -69,17 +69,17 @@ export const ManagementAdMetrics: React.FC<Props> = ({ metrics, sourceAd }) => {
 
   const items = [
     {
-      icon: <LinearViewOn className="text-on-surface-var h-6 w-6" />,
+      icon: <LinearViewOn className="text-on-surface-variant h-6 w-6" />,
       label: "بازدید",
       value: views,
     },
     {
-      icon: <LinearDocumentSearch className="text-on-surface-var h-6 w-6" />,
+      icon: <LinearDocumentSearch className="text-on-surface-variant h-6 w-6" />,
       label: "نمایش",
       value: impressions,
     },
-    { icon: <LinearCall className="text-on-surface-var h-6 w-6" />, label: "تماس", value: calls },
-    { icon: <LinearChat className="text-on-surface-var h-6 w-6" />, label: "چت", value: chats },
+    { icon: <LinearCall className="text-on-surface-variant h-6 w-6" />, label: "تماس", value: calls },
+    { icon: <LinearChat className="text-on-surface-variant h-6 w-6" />, label: "چت", value: chats },
   ];
 
   return (
@@ -101,7 +101,7 @@ export const ManagementAdMetrics: React.FC<Props> = ({ metrics, sourceAd }) => {
             variant="label"
             size="small"
             weight="medium"
-            className="text-on-surface-var text-xs font-normal"
+            className="text-on-surface-variant text-xs font-normal"
           >
             {item.label}
           </Typography>

@@ -34,7 +34,7 @@ export function PaymentHistoryRow({
         variant="label"
         size="large"
         weight="medium"
-        className="text-outline shrink-0 text-right [direction:rtl]"
+        className="text-on-surface-variant-low shrink-0 text-right [direction:rtl]"
       >
         {label}
       </Typography>

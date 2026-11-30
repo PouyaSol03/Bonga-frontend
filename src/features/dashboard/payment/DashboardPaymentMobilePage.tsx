@@ -86,7 +86,7 @@ export function DashboardPaymentMobilePage({
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
@@ -124,7 +124,7 @@ export function DashboardPaymentMobilePage({
       ) : null}
 
       <main
-        className={`bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pb-4 ${
+        className={`bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pb-4 ${
           isConsultant ? "pt-4" : ""
         }`}
       >

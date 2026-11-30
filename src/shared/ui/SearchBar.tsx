@@ -36,7 +36,7 @@ export function SearchBar({
     <Button
       unstyled
       className={cn(
-        "border-outline-var bg-surface-container-lowest text-on-surface flex w-full items-center gap-3 rounded-[12px] border px-4 text-right text-base leading-6 font-normal transition",
+        "border-outline bg-surface text-on-surface flex w-full items-center gap-3 rounded-[12px] border px-4 text-right text-base leading-6 font-normal transition",
         compact ? "h-12" : "h-14",
         focusRing,
         className,
@@ -45,7 +45,7 @@ export function SearchBar({
       {...props}
     >
       {leadingIcon ?? (
-        <SearchBarSearchIcon aria-hidden="true" className="text-on-surface-var h-6 w-6 shrink-0" />
+        <SearchBarSearchIcon aria-hidden="true" className="text-on-surface-variant h-6 w-6 shrink-0" />
       )}
       <Typography
         as="span"
@@ -148,9 +148,9 @@ export const SearchInputBar = forwardRef<HTMLInputElement, SearchInputBarProps>(
     return (
       <form
         className={cn(
-          "bg-surface-container-lowest flex w-full min-w-0 items-center rounded-[12px] border px-3 text-right transition [direction:ltr]",
+          "bg-surface flex w-full min-w-0 items-center rounded-[12px] border px-3 text-right transition [direction:ltr]",
           resolvedSize === "dense" ? "h-10" : resolvedSize === "compact" ? "h-12" : "h-14",
-          hasValue ? "border-primary" : "border-outline-var",
+          hasValue ? "border-primary" : "border-outline",
           focusRing,
           containerClassName,
         )}
@@ -159,20 +159,20 @@ export const SearchInputBar = forwardRef<HTMLInputElement, SearchInputBarProps>(
         {savedSlot ? (
           <>
             {savedSlot}
-            <div className="bg-outline-var me-3 h-6 w-px shrink-0" />
+            <div className="bg-outline me-3 h-6 w-px shrink-0" />
           </>
         ) : null}
 
         {showSearchIcon ? (
           <SearchBarSearchIcon
             aria-hidden="true"
-            className="text-on-surface-var h-5 w-5 shrink-0"
+            className="text-on-surface-variant h-5 w-5 shrink-0"
           />
         ) : null}
 
         <input
           className={cn(
-            "text-on-surface placeholder:text-outline min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-right text-base leading-6 font-normal outline-none [direction:rtl]",
+            "text-on-surface placeholder:text-on-surface-variant-low min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-right text-base leading-6 font-normal outline-none [direction:rtl]",
             showSearchIcon ? "pr-2" : "",
             inputClassName,
             className,
@@ -190,7 +190,7 @@ export const SearchInputBar = forwardRef<HTMLInputElement, SearchInputBarProps>(
           <Button
             unstyled
             aria-label="پاک کردن جستجو"
-            className="text-outline active:bg-surface-container grid h-8 w-8 shrink-0 place-items-center rounded-full transition"
+            className="text-on-surface-variant-low active:bg-surface-container grid h-8 w-8 shrink-0 place-items-center rounded-full transition"
             onClick={handleClear}
             tabIndex={tabIndex}
             type="button"

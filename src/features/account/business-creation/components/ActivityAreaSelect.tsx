@@ -24,7 +24,7 @@ export function ActivityAreaSelect({
   return (
     <div
       aria-invalid={Boolean(error)}
-      className={`bg-surface-container-lowest focus-within:border-primary focus-within:outline-primary/40 flex min-h-14 w-full cursor-pointer items-center gap-2 rounded-[16px] border py-3 pr-4 pl-3 text-base leading-6 font-normal transition focus-within:outline-3 focus-within:outline-offset-2 ${
+      className={`bg-surface focus-within:border-primary focus-within:outline-primary/40 flex min-h-14 w-full cursor-pointer items-center gap-2 rounded-[16px] border py-3 pr-4 pl-3 text-base leading-6 font-normal transition focus-within:outline-3 focus-within:outline-offset-2 ${
         error ? "border-error" : "border-outline"
       }`}
       onClick={onClick}
@@ -64,7 +64,7 @@ export function ActivityAreaSelect({
                 >
                   {neighborhood.name}
                 </Typography>
-                <LinearCancelSmall className="text-on-surface-var h-5 w-5" />
+                <LinearCancelSmall className="text-on-surface-variant h-5 w-5" />
               </Button>
             );
           })
@@ -74,7 +74,7 @@ export function ActivityAreaSelect({
             variant="body"
             size="medium"
             weight="regular"
-            className="text-outline min-w-0 flex-1 truncate text-right"
+            className="text-on-surface-variant-low min-w-0 flex-1 truncate text-right"
           >
             {placeholder}
           </Typography>
@@ -98,7 +98,7 @@ export function ActivityAreaSelect({
         variant="body"
         size="medium"
         weight="regular"
-        className="text-on-surface-var grid h-8 w-8 shrink-0 place-items-center"
+        className="text-on-surface-variant grid h-8 w-8 shrink-0 place-items-center"
       >
         <LinearArrowLeft1 className="h-5 w-5" />
       </Typography>

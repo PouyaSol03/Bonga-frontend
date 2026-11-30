@@ -28,7 +28,7 @@ export function DashboardRankingLevelsGuidePage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative mx-auto flex h-full min-h-0 w-full max-w-[500px] flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative mx-auto flex h-full min-h-0 w-full max-w-[500px] flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
@@ -38,8 +38,8 @@ export function DashboardRankingLevelsGuidePage() {
         title={pageTitle}
       />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
-        <div className="border-outline-var text-on-surface-var grid h-12 grid-cols-3 items-center border-b text-base leading-6 font-normal [direction:rtl]">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
+        <div className="border-outline text-on-surface-variant grid h-12 grid-cols-3 items-center border-b text-base leading-6 font-normal [direction:rtl]">
           <Typography as="span" variant="body" size="medium" weight="regular" className="pr-4">
             امتیاز
           </Typography>
@@ -73,7 +73,7 @@ export function DashboardRankingLevelsGuidePage() {
 
 function AgencyLevelRow({ level }: { level: RankingLevel }) {
   return (
-    <div className="border-outline-var grid h-[88px] grid-cols-3 items-center border-b text-sm leading-5 [direction:rtl] last:border-b-0">
+    <div className="border-outline grid h-[88px] grid-cols-3 items-center border-b text-sm leading-5 [direction:rtl] last:border-b-0">
       <strong className="text-on-surface pr-4 text-right text-sm font-semibold">
         {level.points}
       </strong>

@@ -167,18 +167,18 @@ function TopBarSearchButton({ search }: { search: TopBarSearch }) {
 
   return (
     <div
-      className="border-outline bg-surface-container-lowest text-outline focus-within:outline-primary/25 relative flex h-12 w-full min-w-0 items-center overflow-hidden rounded-xl border text-right text-sm leading-5 font-normal focus-within:outline-3 focus-within:outline-offset-[-3px]"
+      className="border-outline bg-surface text-on-surface-variant-low focus-within:outline-primary/25 relative flex h-12 w-full min-w-0 items-center overflow-hidden rounded-xl border text-right text-sm leading-5 font-normal focus-within:outline-3 focus-within:outline-offset-[-3px]"
       dir="rtl"
     >
       <Button
         unstyled
         aria-label={search.label}
-        className="text-outline flex h-full min-w-0 flex-1 cursor-pointer items-center gap-3 bg-transparent py-0 ps-0 pe-3 text-right text-sm leading-5 font-normal"
+        className="text-on-surface-variant-low flex h-full min-w-0 flex-1 cursor-pointer items-center gap-3 bg-transparent py-0 ps-0 pe-3 text-right text-sm leading-5 font-normal"
         onClick={search.onClick}
         type="button"
       >
-        <SearchBarSearchIcon aria-hidden="true" className="text-outline h-5 w-5 shrink-0" />
-        <span aria-hidden="true" className="bg-outline-var h-6 w-px shrink-0" />
+        <SearchBarSearchIcon aria-hidden="true" className="text-on-surface-variant-low h-5 w-5 shrink-0" />
+        <span aria-hidden="true" className="bg-outline h-6 w-px shrink-0" />
         <Typography
           as="span"
           variant="body"

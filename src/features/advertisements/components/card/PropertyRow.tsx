@@ -26,7 +26,7 @@ function PropertyItem({ icon, value }: { icon: ReactNode; value: string }) {
       variant="body"
       size="medium"
       weight="medium"
-      className="text-on-surface-var inline-flex items-center gap-1.5 whitespace-nowrap"
+      className="text-on-surface-variant inline-flex items-center gap-1.5 whitespace-nowrap"
     >
       {icon}
       <Typography

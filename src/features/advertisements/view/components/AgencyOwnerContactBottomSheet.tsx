@@ -161,14 +161,14 @@ export function AgencyOwnerContactBottomSheet({
                   variant="label"
                   size="small"
                   weight="medium"
-                  className="text-on-surface-var text-xs font-medium"
+                  className="text-on-surface-variant text-xs font-medium"
                 >
                   ویرایش نام مالک
                 </Typography>
               </div>
               <input
                 autoFocus
-                className="border-outline-var bg-surface-container text-on-surface focus:border-primary w-full rounded-lg border px-3 py-2 text-sm outline-none"
+                className="border-outline bg-surface-container text-on-surface focus:border-primary w-full rounded-lg border px-3 py-2 text-sm outline-none"
                 maxLength={50}
                 onChange={(e) => setDraftValue(e.target.value.slice(0, 50))}
                 placeholder="نام و نام خانوادگی مالک"
@@ -182,7 +182,7 @@ export function AgencyOwnerContactBottomSheet({
               ) : null}
               <div className="flex items-center justify-end gap-2 pt-1">
                 <button
-                  className="text-on-surface-var rounded-md px-3 py-1 text-xs font-medium"
+                  className="text-on-surface-variant rounded-md px-3 py-1 text-xs font-medium"
                   disabled={isSaving}
                   onClick={handleCancelEdit}
                   type="button"
@@ -203,7 +203,7 @@ export function AgencyOwnerContactBottomSheet({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <LinearUserSolid className="h-5 w-5 text-[#4D4D4D]" />
-                <Typography as="span" className="text-on-surface-var text-sm font-medium">
+                <Typography as="span" className="text-on-surface-variant text-sm font-medium">
                   نام مالک
                 </Typography>
               </div>
@@ -242,14 +242,14 @@ export function AgencyOwnerContactBottomSheet({
                   variant="label"
                   size="small"
                   weight="medium"
-                  className="text-on-surface-var text-xs font-medium"
+                  className="text-on-surface-variant text-xs font-medium"
                 >
                   ویرایش شماره همراه
                 </Typography>
               </div>
               <input
                 autoFocus
-                className="border-outline-var bg-surface-container text-on-surface focus:border-primary w-full rounded-lg border px-3 py-2 text-sm outline-none [direction:ltr]"
+                className="border-outline bg-surface-container text-on-surface focus:border-primary w-full rounded-lg border px-3 py-2 text-sm outline-none [direction:ltr]"
                 maxLength={11}
                 onChange={(e) => {
                   const val = toEnglishDigits(e.target.value).replace(/\D/g, "").slice(0, 11);
@@ -266,7 +266,7 @@ export function AgencyOwnerContactBottomSheet({
               ) : null}
               <div className="flex items-center justify-end gap-2 pt-1">
                 <button
-                  className="text-on-surface-var rounded-md px-3 py-1 text-xs font-medium"
+                  className="text-on-surface-variant rounded-md px-3 py-1 text-xs font-medium"
                   disabled={isSaving}
                   onClick={handleCancelEdit}
                   type="button"
@@ -287,7 +287,7 @@ export function AgencyOwnerContactBottomSheet({
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <LinearCall className="h-5 w-5 text-[#4D4D4D]" />
-                <Typography as="span" className="text-on-surface-var text-sm font-medium">
+                <Typography as="span" className="text-on-surface-variant text-sm font-medium">
                   شماره همراه
                 </Typography>
               </div>
@@ -329,14 +329,14 @@ export function AgencyOwnerContactBottomSheet({
                   variant="label"
                   size="small"
                   weight="medium"
-                  className="text-on-surface-var text-xs font-medium"
+                  className="text-on-surface-variant text-xs font-medium"
                 >
                   ویرایش نشانی دقیق
                 </Typography>
               </div>
               <textarea
                 autoFocus
-                className="border-outline-var bg-surface-container text-on-surface focus:border-primary w-full rounded-lg border px-3 py-2 text-sm outline-none break-words"
+                className="border-outline bg-surface-container text-on-surface focus:border-primary w-full rounded-lg border px-3 py-2 text-sm outline-none break-words"
                 maxLength={300}
                 onChange={(e) => setDraftValue(e.target.value.slice(0, 300))}
                 placeholder="نشانی دقیق ملک"
@@ -350,7 +350,7 @@ export function AgencyOwnerContactBottomSheet({
               ) : null}
               <div className="flex items-center justify-end gap-2 pt-1">
                 <button
-                  className="text-on-surface-var rounded-md px-3 py-1 text-xs font-medium"
+                  className="text-on-surface-variant rounded-md px-3 py-1 text-xs font-medium"
                   disabled={isSaving}
                   onClick={handleCancelEdit}
                   type="button"
@@ -372,7 +372,7 @@ export function AgencyOwnerContactBottomSheet({
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
                   <LinearLocation className="h-5 w-5 text-[#4D4D4D]" />
-                  <Typography as="span" className="text-on-surface-var text-sm font-medium">
+                  <Typography as="span" className="text-on-surface-variant text-sm font-medium">
                     نشانی دقیق آگهی
                   </Typography>
                 </div>

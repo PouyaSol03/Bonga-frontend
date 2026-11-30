@@ -48,7 +48,7 @@ function FilterChip({
   const chipClassName = `inline-flex items-center justify-center gap-1 rounded-lg border p-2 text-sm! font-medium! transition-colors ${
     active
       ? "border-primary bg-primary/10 text-primary"
-      : "border-outline-var bg-surface-container-lowest text-on-surface-var"
+      : "border-outline bg-surface text-on-surface-variant"
   }`;
 
   if (onRemove) {

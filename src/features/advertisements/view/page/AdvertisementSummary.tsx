@@ -6,7 +6,7 @@ import { AdvertisementPriceBlock } from "./AdvertisementPriceBlock";
 import { GalleryHero } from "./GalleryHero";
 
 export function AdvertisementSummary({details,hasTour3d,mediaItems,onOpenAlbum,tour3dUrl}: {details:ViewAdDetails;hasTour3d:boolean;mediaItems:AlbumMediaItem[];onOpenAlbum:(index?:number)=>void;tour3dUrl:string}) { return (
-      <section className="bg-surface-container-lowest pb-4">
+      <section className="bg-surface pb-4">
         <GalleryHero
           hasTour3d={hasTour3d}
           imagesNotBelongToAd={details.imagesNotBelongToAd}
@@ -17,7 +17,7 @@ export function AdvertisementSummary({details,hasTour3d,mediaItems,onOpenAlbum,t
 
         <div className="px-4 pt-4">
           <div className="flex h-7 items-center justify-between [direction:ltr]">
-            <div className="text-on-surface-var flex items-center gap-1 text-xs leading-4 font-medium [direction:ltr]">
+            <div className="text-on-surface-variant flex items-center gap-1 text-xs leading-4 font-medium [direction:ltr]">
               <Typography as="span" variant="label" size="small" weight="medium" dir="rtl">
                 {details.age}
               </Typography>
@@ -29,7 +29,7 @@ export function AdvertisementSummary({details,hasTour3d,mediaItems,onOpenAlbum,t
                 variant="label"
                 size="medium"
                 weight="medium"
-                className="text-on-surface-var"
+                className="text-on-surface-variant"
               >
                 کد آگهی:
               </Typography>
@@ -78,7 +78,7 @@ export function AdvertisementSummary({details,hasTour3d,mediaItems,onOpenAlbum,t
               variant="body"
               size="medium"
               weight="regular"
-              className="text-on-surface-var"
+              className="text-on-surface-variant"
             >
               {details.categoryNeighborhood}
             </Typography>

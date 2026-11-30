@@ -27,7 +27,7 @@ export function BadgeCard({ badge }: { badge: V2RankingBadge }) {
   return (
     <Link
       aria-label={`جزییات نشان ${title}`}
-      className={`border-outline-var flex h-[186px] w-full flex-col items-center rounded-lg border pt-6 text-inherit no-underline transition active:scale-[0.99] ${!isEarned ? "grayscale" : ""}`}
+      className={`border-outline flex h-[186px] w-full flex-col items-center rounded-lg border pt-6 text-inherit no-underline transition active:scale-[0.99] ${!isEarned ? "grayscale" : ""}`}
       to={detailPath}
     >
       {badgeSrc ? (
@@ -38,7 +38,7 @@ export function BadgeCard({ badge }: { badge: V2RankingBadge }) {
           variant="body"
           size="medium"
           weight="regular"
-          className="bg-surface-container text-outline grid h-[72px] w-[72px] place-items-center rounded-full"
+          className="bg-surface-container text-on-surface-variant-low grid h-[72px] w-[72px] place-items-center rounded-full"
         >
           <LinearStar className="h-8 w-8" />
         </Typography>
@@ -48,14 +48,14 @@ export function BadgeCard({ badge }: { badge: V2RankingBadge }) {
         variant="label"
         size="medium"
         weight="semibold"
-        className={`mt-2 inline-flex h-6 min-w-[92px] items-center justify-center rounded-lg px-2 text-sm font-semibold ${isEarned ? "bg-primary-container text-primary" : "bg-surface-container-high text-outline"}`}
+        className={`mt-2 inline-flex h-6 min-w-[92px] items-center justify-center rounded-lg px-2 text-sm font-semibold ${isEarned ? "bg-primary-container text-primary" : "bg-surface-container-high text-on-surface-variant-low"}`}
       >
         {title}
       </Typography>
       <div className="mt-0.5 flex h-3 items-center justify-center">
         {[0, 1, 2].map((star) => (
           <LinearStar
-            className={`h-3 w-3 ${star < levelCount ? "text-warning" : "text-outline-var"}`}
+            className={`h-3 w-3 ${star < levelCount ? "text-warning" : "text-outline"}`}
             key={star}
           />
         ))}
@@ -73,14 +73,14 @@ export function BadgesPanel() {
     data?.badges ?? data?.data ?? (Array.isArray(data) ? data : []);
 
   return (
-    <section className="bg-surface-container-lowest rounded-2xl p-4" aria-label="نشان‌ها">
+    <section className="bg-surface rounded-2xl p-4" aria-label="نشان‌ها">
       <SectionHeader title="نشان‌ها" />
       {isLoading ? (
         <div className="mt-6 grid animate-pulse grid-cols-2 gap-4 [direction:ltr]">
           {[0, 1].map((i) => (
             <div
               key={i}
-              className="border-outline-var bg-surface-container-lowest flex h-[186px] w-full flex-col items-center rounded-lg border pt-6"
+              className="border-outline bg-surface flex h-[186px] w-full flex-col items-center rounded-lg border pt-6"
             >
               <div className="bg-surface-container-high h-[72px] w-[72px] rounded-full" />
               <div className="bg-surface-container-high mt-2 h-6 w-20 rounded" />
@@ -91,7 +91,7 @@ export function BadgesPanel() {
         </div>
       ) : null}
       {isError ? (
-        <div className="text-outline py-8 text-center text-sm">خطا در دریافت نشان‌ها</div>
+        <div className="text-on-surface-variant-low py-8 text-center text-sm">خطا در دریافت نشان‌ها</div>
       ) : null}
       {!isLoading && !isError && rawBadges.length === 0 ? (
         <Typography
@@ -99,7 +99,7 @@ export function BadgesPanel() {
           variant="body"
           size="small"
           weight="regular"
-          className="text-outline m-0 mx-auto w-full py-8 text-center"
+          className="text-on-surface-variant-low m-0 mx-auto w-full py-8 text-center"
         >
           نشانی از سرور دریافت نشده است.
         </Typography>

@@ -39,14 +39,14 @@ export function PublisherSelectField({
 
   return (
     <>
-      <div className="border-outline-var bg-surface-container-lowest relative flex h-14 w-full items-center rounded-xl border px-4 [direction:ltr]">
+      <div className="border-outline bg-surface relative flex h-14 w-full items-center rounded-xl border px-4 [direction:ltr]">
         {value ? (
           <Typography
             as="span"
             variant="body"
             size="small"
             weight="regular"
-            className="bg-surface-container-lowest text-outline absolute -top-2 right-3 px-1 text-xs leading-4 font-normal [direction:rtl]"
+            className="bg-surface text-on-surface-variant-low absolute -top-2 right-3 px-1 text-xs leading-4 font-normal [direction:rtl]"
           >
             نشر دهنده
           </Typography>
@@ -55,14 +55,14 @@ export function PublisherSelectField({
           <Button
             unstyled
             aria-label="پاک کردن انتخاب نشر دهنده"
-            className="text-outline grid h-5 w-5 shrink-0 place-items-center"
+            className="text-on-surface-variant-low grid h-5 w-5 shrink-0 place-items-center"
             onClick={() => onChange(undefined)}
             type="button"
           >
             <ClearCircleIcon />
           </Button>
         ) : (
-          <LinearArrowDown1 className="text-on-surface-var h-5 w-5 shrink-0" />
+          <LinearArrowDown1 className="text-on-surface-variant h-5 w-5 shrink-0" />
         )}
         <Button
           unstyled
@@ -75,7 +75,7 @@ export function PublisherSelectField({
             variant="body"
             size="medium"
             weight="regular"
-            className={value ? "text-on-surface" : "text-outline"}
+            className={value ? "text-on-surface" : "text-on-surface-variant-low"}
           >
             {selectedPublisher?.name ?? value ?? "نشر دهنده"}
           </Typography>
@@ -86,7 +86,7 @@ export function PublisherSelectField({
         <section
           aria-label="انتخاب نشر دهنده"
           aria-modal="true"
-          className="bg-surface-container-lowest text-on-surface fixed inset-y-0 left-1/2 z-[1100] flex w-full max-w-[500px] -translate-x-1/2 flex-col overflow-hidden [direction:rtl]"
+          className="bg-surface text-on-surface fixed inset-y-0 left-1/2 z-[1100] flex w-full max-w-[500px] -translate-x-1/2 flex-col overflow-hidden [direction:rtl]"
           role="dialog"
         >
           <TopBar
@@ -108,7 +108,7 @@ export function PublisherSelectField({
             reserveStartSpace
           />
 
-          <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-4 pb-28 [-webkit-overflow-scrolling:touch]">
+          <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-4 pb-28 [-webkit-overflow-scrolling:touch]">
             <SearchInputBar
               containerClassName="border-outline"
               debounceMs={300}
@@ -141,7 +141,7 @@ export function PublisherSelectField({
                         variant="body"
                         size="large"
                         weight="regular"
-                        className="bg-surface-container-lowest grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full"
+                        className="bg-surface grid h-14 w-14 shrink-0 place-items-center overflow-hidden rounded-full"
                       >
                         {publisherOption.image ? (
                           <img
@@ -150,7 +150,7 @@ export function PublisherSelectField({
                             src={publisherOption.image}
                           />
                         ) : (
-                          <LinearRealestate className="text-outline h-7 w-7" />
+                          <LinearRealestate className="text-on-surface-variant-low h-7 w-7" />
                         )}
                       </Typography>
                       <Typography
@@ -172,7 +172,7 @@ export function PublisherSelectField({
                 variant="body"
                 size="medium"
                 weight="regular"
-                className="text-outline m-0 mt-8 text-center"
+                className="text-on-surface-variant-low m-0 mt-8 text-center"
               >
                 در حال دریافت نشر دهنده‌ها...
               </Typography>
@@ -181,7 +181,7 @@ export function PublisherSelectField({
             )}
           </main>
 
-          <footer className="bg-surface-container-lowest shrink-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgba(26,26,26,0.08)]">
+          <footer className="bg-surface shrink-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgba(26,26,26,0.08)]">
             <Button
               unstyled
               className="bg-primary text-on-primary flex h-10 w-full items-center justify-center rounded-lg text-sm leading-5 font-medium"

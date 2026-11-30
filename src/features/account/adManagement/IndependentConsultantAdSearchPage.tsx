@@ -54,13 +54,13 @@ export function IndependentConsultantAdSearchPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest relative flex min-h-0 flex-col overflow-hidden"
+      className="bg-surface relative flex min-h-0 flex-col overflow-hidden"
       variant="flush"
     >
       <TopBar
         backState={{ tab }}
         backTo={adManagementPaths.root}
-        className="[&_a]:text-on-surface-var"
+        className="[&_a]:text-on-surface-variant"
         centerSlot={
           <SearchInputBar
             aria-label="جستجوی آگهی"
@@ -80,11 +80,11 @@ export function IndependentConsultantAdSearchPage() {
       <main className="bg-surface-container flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto">
         {normalizedQuery.length > 0 ? (
           isLoading ? (
-            <div className="text-outline flex min-h-0 flex-1 items-center justify-center px-4 text-center text-sm">
+            <div className="text-on-surface-variant-low flex min-h-0 flex-1 items-center justify-center px-4 text-center text-sm">
               در حال دریافت آگهی‌ها...
             </div>
           ) : isError ? (
-            <div className="text-outline flex min-h-0 flex-1 items-center justify-center px-4 text-center text-sm">
+            <div className="text-on-surface-variant-low flex min-h-0 flex-1 items-center justify-center px-4 text-center text-sm">
               دریافت آگهی‌ها با خطا مواجه شد.
             </div>
           ) : matchedAds.length > 0 ? (

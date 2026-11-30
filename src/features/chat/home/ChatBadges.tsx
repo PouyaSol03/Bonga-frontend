@@ -27,7 +27,7 @@ export function BlockedBadge() {
       weight="regular"
       className="bg-error-container/30 text-error flex h-5 items-center gap-1 rounded-lg px-2 text-xs leading-4 font-normal"
     >
-      <BlockedIcon className="text-outline h-3 w-3" />
+      <BlockedIcon className="text-on-surface-variant-low h-3 w-3" />
       <Typography as="span" variant="body" size="medium" weight="regular">
         مسدود
       </Typography>

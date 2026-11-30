@@ -190,7 +190,7 @@ export function OnboardingPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex h-full min-h-0 flex-col overflow-hidden"
+      className="bg-surface text-on-surface relative flex h-full min-h-0 flex-col overflow-hidden"
       dir="rtl"
       variant="flush"
     >
@@ -217,7 +217,7 @@ export function OnboardingPage() {
                 <motion.div
                   key={stepIndex}
                   aria-hidden="true"
-                  className="bg-surface-container-lowest relative z-20 h-full w-full origin-top overflow-hidden rounded-3xl will-change-[transform,opacity] [backface-visibility:hidden]"
+                  className="bg-surface relative z-20 h-full w-full origin-top overflow-hidden rounded-3xl will-change-[transform,opacity] [backface-visibility:hidden]"
                   initial={
                     shouldReduceMotion
                       ? false
@@ -313,7 +313,7 @@ export function OnboardingPage() {
 
                 <Typography
                   as="p"
-                  className="text-outline m-0 mt-3 px-4 text-center"
+                  className="text-on-surface-variant-low m-0 mt-3 px-4 text-center"
                   variant="body"
                   size="medium"
                   weight="regular"
@@ -354,7 +354,7 @@ export function OnboardingPage() {
         </div>
       </main>
 
-      <footer className="border-outline-var bg-surface-container-lowest shrink-0 border-t px-4 pt-3 pb-4">
+      <footer className="border-outline bg-surface shrink-0 border-t px-4 pt-3 pb-4">
         <div className="mx-auto flex w-full max-w-[500px] justify-center">
           <div className="flex w-full gap-4 [direction:rtl]">
             <Button
@@ -372,7 +372,7 @@ export function OnboardingPage() {
             </Button>
 
             <Button
-              className="text-outline border-outline-var h-10 flex-1 rounded-[10px]"
+              className="text-on-surface-variant-low border-outline h-10 flex-1 rounded-[10px]"
               trailingIcon={<LinearCancel className="h-5 w-5" />}
               onClick={showCityStep}
               size="x-medium"
@@ -440,7 +440,7 @@ function OnboardingCitySelectionPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex h-full min-h-0 flex-col overflow-hidden"
+      className="bg-surface text-on-surface relative flex h-full min-h-0 flex-col overflow-hidden"
       dir="rtl"
       variant="flush"
     >
@@ -461,7 +461,7 @@ function OnboardingCitySelectionPage() {
 
               <div
                 aria-hidden="true"
-                className="bg-surface-container-lowest relative z-20 h-full w-full overflow-hidden rounded-3xl"
+                className="bg-surface relative z-20 h-full w-full overflow-hidden rounded-3xl"
               >
                 <img
                   alt=""
@@ -486,7 +486,7 @@ function OnboardingCitySelectionPage() {
             </Typography>
             <Typography
               as="p"
-              className="text-outline m-0 mt-2"
+              className="text-on-surface-variant-low m-0 mt-2"
               size="medium"
               variant="body"
               weight="regular"
@@ -503,7 +503,7 @@ function OnboardingCitySelectionPage() {
             </Typography>
             <input
               autoComplete="off"
-              className="bg-surface-container text-on-surface placeholder:text-outline focus:ring-primary/20 h-12 w-full rounded-[12px] border-0 py-0 pr-4 pl-12 text-right outline-none focus:ring-2"
+              className="bg-surface-container text-on-surface placeholder:text-on-surface-variant-low focus:ring-primary/20 h-12 w-full rounded-[12px] border-0 py-0 pr-4 pl-12 text-right outline-none focus:ring-2"
               onChange={(event) => setQuery(event.target.value)}
               placeholder="جستجوی شهر..."
               type="search"
@@ -546,7 +546,7 @@ function OnboardingCitySelectionPage() {
                         className={
                           isSelected
                             ? "border-primary bg-primary/10 text-primary flex h-9 min-w-0 items-center justify-center rounded-[8px] border px-2"
-                            : "border-outline-var bg-surface-container-lowest text-on-surface-var flex h-9 min-w-0 items-center justify-center rounded-[8px] border px-2"
+                            : "border-outline bg-surface text-on-surface-variant flex h-9 min-w-0 items-center justify-center rounded-[8px] border px-2"
                         }
                         key={city.key}
                         onClick={() => selectCity(city)}
@@ -569,7 +569,7 @@ function OnboardingCitySelectionPage() {
             {!isCityListLoading && visibleCities.length === 0 ? (
               <Typography
                 as="p"
-                className="text-outline m-0 mt-4 text-center"
+                className="text-on-surface-variant-low m-0 mt-4 text-center"
                 size="small"
                 variant="body"
                 weight="regular"
@@ -581,7 +581,7 @@ function OnboardingCitySelectionPage() {
         </div>
       </main>
 
-      <footer className="border-outline-var bg-surface-container-lowest shrink-0 border-t px-4 pt-3 pb-4">
+      <footer className="border-outline bg-surface shrink-0 border-t px-4 pt-3 pb-4">
         <div className="mx-auto flex w-full max-w-[500px] justify-center">
           <Button
             className="h-10 w-full rounded-[10px]"

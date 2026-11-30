@@ -12,7 +12,7 @@ export function AgencyAboutSection({ aboutText, agencyName }: AgencyAboutSection
   const [isAboutExpanded, setIsAboutExpanded] = useState(false);
 
   return (
-    <section className="bg-surface-container-lowest p-4 text-center">
+    <section className="bg-surface p-4 text-center">
       <Typography
         as="h3"
         variant="title"
@@ -28,7 +28,7 @@ export function AgencyAboutSection({ aboutText, agencyName }: AgencyAboutSection
         variant="body"
         size="medium"
         weight="regular"
-        className={`text-on-surface-var m-0 mt-5 text-right leading-8 font-normal ${isAboutExpanded ? "" : "line-clamp-5"}`}
+        className={`text-on-surface-variant m-0 mt-5 text-right leading-8 font-normal ${isAboutExpanded ? "" : "line-clamp-5"}`}
       >
         {aboutText}
       </Typography>

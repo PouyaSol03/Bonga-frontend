@@ -46,12 +46,12 @@ export function NeighborhoodPicker({
             centerClassName="px-0"
             centerSlot={
               <label
-                className="border-outline bg-surface-container-lowest focus-within:border-primary flex h-12 w-full min-w-0 items-center rounded-xl border px-4"
+                className="border-outline bg-surface focus-within:border-primary flex h-12 w-full min-w-0 items-center rounded-xl border px-4"
                 dir="rtl"
               >
                 <input
                   autoFocus
-                  className="text-on-surface placeholder:text-outline h-full min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-right text-base leading-6 font-normal outline-none [&::-webkit-search-cancel-button]:hidden"
+                  className="text-on-surface placeholder:text-on-surface-variant-low h-full min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-right text-base leading-6 font-normal outline-none [&::-webkit-search-cancel-button]:hidden"
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="جستجو محله"
                   type="search"
@@ -84,7 +84,7 @@ export function NeighborhoodPicker({
         </div>
 
         <main
-          className="bg-surface-container-lowest min-h-0 flex-1 overflow-y-auto overscroll-contain px-4"
+          className="bg-surface min-h-0 flex-1 overflow-y-auto overscroll-contain px-4"
           dir="rtl"
         >
           <NeighborhoodResults
@@ -99,7 +99,7 @@ export function NeighborhoodPicker({
           />
         </main>
 
-        <footer className="bg-surface-container-lowest shrink-0 px-4 py-3 shadow-[0_-4px_10px_rgba(26,26,26,0.04)]">
+        <footer className="bg-surface shrink-0 px-4 py-3 shadow-[0_-4px_10px_rgba(26,26,26,0.04)]">
           <Button
             unstyled
             className="bg-primary text-on-primary flex h-10 w-full items-center justify-center rounded-lg text-sm leading-5 font-medium no-underline"

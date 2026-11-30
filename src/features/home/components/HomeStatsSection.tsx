@@ -31,7 +31,7 @@ export function HomeStatsSection() {
 
   return (
     <section
-      className="home-content-visibility border-surface-container bg-surface-container-lowest border-t-[16px] px-4 py-4"
+      className="home-content-visibility border-surface-container bg-surface border-t-[16px] px-4 py-4"
       aria-labelledby="home-stats-title"
       dir="rtl"
     >
@@ -55,7 +55,7 @@ export function HomeStatsSection() {
             variant="body"
             size="small"
             weight="regular"
-            className="text-on-surface-var m-0"
+            className="text-on-surface-variant m-0"
           >
             نمایی از رشد و اعتماد کاربران به ما
           </Typography>
@@ -66,7 +66,7 @@ export function HomeStatsSection() {
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="border-surface-container-low from-surface-container-lowest to-surface-container-low flex h-[78px] min-w-0 flex-col items-center justify-center rounded-2xl border bg-linear-to-b text-center transition-all duration-200 ease-out select-none"
+            className="border-surface-variant from-surface to-surface-variant flex h-[78px] min-w-0 flex-col items-center justify-center rounded-2xl border bg-linear-to-b text-center transition-all duration-200 ease-out select-none"
           >
             {isLoading ? (
               <div className="bg-surface-container mb-1.5 h-6 w-20 animate-pulse rounded-md" />
@@ -87,7 +87,7 @@ export function HomeStatsSection() {
               variant="label"
               size="small"
               weight="medium"
-              className="text-outline m-0"
+              className="text-on-surface-variant-low m-0"
             >
               {stat.label}
             </Typography>

@@ -34,8 +34,8 @@ export function ArchivedNotice({
       : fallbackRemaining;
 
   return (
-    <div className="border-outline-var bg-surface mt-4 rounded-2xl border p-4 text-right">
-      <div className="text-outline flex items-center gap-2">
+    <div className="border-outline bg-surface mt-4 rounded-2xl border p-4 text-right">
+      <div className="text-on-surface-variant-low flex items-center gap-2">
         <ClockIcon className="h-5 w-5 shrink-0" />
         <Typography
           as="h3"
@@ -53,13 +53,13 @@ export function ArchivedNotice({
         variant="body"
         size="small"
         weight="regular"
-        className="text-on-surface-var m-0 mt-2 text-xs leading-5"
+        className="text-on-surface-variant m-0 mt-2 text-xs leading-5"
       >
         مهلت انتشار مجدد این آگهی به پایان رسیده و آگهی به بایگانی منتقل شده است. تا ۱ ماه می‌توانید
         آگهی را بازیابی کنید. پس از آن برای همیشه حذف خواهد شد.
       </Typography>
 
-      <div className="border-outline-var text-outline mt-3 flex items-center justify-between border-t border-dashed pt-3 text-xs [direction:ltr]">
+      <div className="border-outline text-on-surface-variant-low mt-3 flex items-center justify-between border-t border-dashed pt-3 text-xs [direction:ltr]">
         <Typography
           as="span"
           variant="body"
@@ -74,7 +74,7 @@ export function ArchivedNotice({
 
       <Button
         unstyled
-        className="border-primary bg-surface-container-lowest text-primary active:bg-primary-container mt-3 inline-flex h-10 w-full items-center justify-center rounded-lg border text-xs font-medium disabled:opacity-50"
+        className="border-primary bg-surface text-primary active:bg-primary-container mt-3 inline-flex h-10 w-full items-center justify-center rounded-lg border text-xs font-medium disabled:opacity-50"
         disabled={isPending}
         onClick={onRestore}
         type="button"

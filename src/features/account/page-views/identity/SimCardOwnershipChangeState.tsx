@@ -45,7 +45,7 @@ export function SimCardOwnershipChangeState({ onSubmit }: { onSubmit: () => void
         </div>
       </section>
 
-      <div className="bg-surface-container-lowest absolute inset-x-0 bottom-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_rgba(77,77,77,0.08)]">
+      <div className="bg-surface absolute inset-x-0 bottom-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_rgba(77,77,77,0.08)]">
         <Button fullWidth onClick={onSubmit} size="x-medium" type="button" variant="primary">
           ثبت
         </Button>

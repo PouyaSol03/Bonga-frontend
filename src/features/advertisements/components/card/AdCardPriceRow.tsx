@@ -42,7 +42,7 @@ export function AdCardPriceRow({
           variant="label"
           size="medium"
           weight="medium"
-          className="text-outline text-sm leading-5 font-medium"
+          className="text-on-surface-variant-low text-sm leading-5 font-medium"
         >
           درصد مشارکت:
         </Typography>
@@ -81,7 +81,7 @@ export function AdCardPriceRow({
           variant="body"
           size="medium"
           weight="regular"
-          className="bg-outline-var h-6 w-px"
+          className="bg-outline h-6 w-px"
           aria-hidden="true"
         />
       ) : null}

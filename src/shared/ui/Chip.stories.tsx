@@ -45,7 +45,7 @@ export const InteractiveFilterGroup: Story = {
     };
 
     return (
-      <div className="bg-surface-container-lowest border-outline-var flex flex-wrap gap-2 rounded-xl border p-4">
+      <div className="bg-surface border-outline flex flex-wrap gap-2 rounded-xl border p-4">
         {filters.map((filter) => {
           const isSelected = selectedFilters.includes(filter);
           return (
@@ -65,8 +65,8 @@ export const RemovableChips: Story = {
     const [chips, setChips] = useState(["تهران، نیاوران", "حداقل ۱۰۰ متر", "۳ خواب"]);
 
     return (
-      <div className="bg-surface-container-lowest border-outline-var flex flex-wrap items-center gap-2 rounded-xl border p-4">
-        <span className="text-on-surface-var ml-2 text-xs">فیلترهای اعمال‌شده:</span>
+      <div className="bg-surface border-outline flex flex-wrap items-center gap-2 rounded-xl border p-4">
+        <span className="text-on-surface-variant ml-2 text-xs">فیلترهای اعمال‌شده:</span>
         {chips.map((item) => (
           <Chip
             key={item}
@@ -77,7 +77,7 @@ export const RemovableChips: Story = {
             {item}
           </Chip>
         ))}
-        {chips.length === 0 && <span className="text-outline text-xs">هیچ فیلتری فعال نیست.</span>}
+        {chips.length === 0 && <span className="text-on-surface-variant-low text-xs">هیچ فیلتری فعال نیست.</span>}
       </div>
     );
   },
@@ -86,7 +86,7 @@ export const RemovableChips: Story = {
 export const WithIconsAndStates: Story = {
   name: "حالت‌ها و آیکون‌ها",
   render: () => (
-    <div className="bg-surface-container-lowest border-outline-var flex flex-wrap items-center gap-3 rounded-xl border p-4">
+    <div className="bg-surface border-outline flex flex-wrap items-center gap-3 rounded-xl border p-4">
       <Chip icon={<LinearLocation className="h-4 w-4" />} selected={false}>
         انتخاب لوکیشن
       </Chip>

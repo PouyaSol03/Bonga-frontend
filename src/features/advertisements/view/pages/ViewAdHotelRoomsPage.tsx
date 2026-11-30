@@ -96,7 +96,7 @@ export function ViewAdHotelRoomsPage() {
             const isExpanded = expandedIndex === idx;
 
             return (
-              <div key={room.id || idx} className="bg-surface-container-lowest">
+              <div key={room.id || idx} className="bg-surface">
                 <button
                   type="button"
                   onClick={() => setExpandedIndex(isExpanded ? null : idx)}
@@ -116,7 +116,7 @@ export function ViewAdHotelRoomsPage() {
                     transition={{ duration: 0.25, ease: "easeInOut" }}
                     className="inline-flex shrink-0 items-center justify-center"
                   >
-                    <LinearArrowDown1 className="text-on-surface-var h-5 w-5 shrink-0" />
+                    <LinearArrowDown1 className="text-on-surface-variant h-5 w-5 shrink-0" />
                   </motion.div>
                 </button>
 
@@ -130,18 +130,18 @@ export function ViewAdHotelRoomsPage() {
                       className="overflow-hidden"
                     >
                       <div className="px-4 pb-4">
-                        <div className="bg-outline-var mb-4 h-px w-full" />
+                        <div className="bg-outline mb-4 h-px w-full" />
 
                         {/* Metadata items */}
                         <div className="space-y-3">
                           <div className="flex items-center gap-2">
-                            <LinearUserSolid className="text-on-surface-var h-5 w-5 shrink-0" />
+                            <LinearUserSolid className="text-on-surface-variant h-5 w-5 shrink-0" />
                             <Typography
                               as="span"
                               variant="label"
                               size="medium"
                               weight="medium"
-                              className="text-outline"
+                              className="text-on-surface-variant-low"
                             >
                               ظرفیت:
                             </Typography>
@@ -157,13 +157,13 @@ export function ViewAdHotelRoomsPage() {
                           </div>
 
                           <div className="flex items-center gap-2">
-                            <LinearUserAdd className="text-on-surface-var h-5 w-5 shrink-0" />
+                            <LinearUserAdd className="text-on-surface-variant h-5 w-5 shrink-0" />
                             <Typography
                               as="span"
                               variant="label"
                               size="medium"
                               weight="medium"
-                              className="text-outline"
+                              className="text-on-surface-variant-low"
                             >
                               ظرفیت اضافه:
                             </Typography>
@@ -179,13 +179,13 @@ export function ViewAdHotelRoomsPage() {
                           </div>
 
                           <div className="flex items-center gap-2">
-                            <LinearMeal className="text-on-surface-var h-5 w-5 shrink-0" />
+                            <LinearMeal className="text-on-surface-variant h-5 w-5 shrink-0" />
                             <Typography
                               as="span"
                               variant="label"
                               size="medium"
                               weight="medium"
-                              className="text-outline"
+                              className="text-on-surface-variant-low"
                             >
                               وعده غذایی:
                             </Typography>
@@ -201,7 +201,7 @@ export function ViewAdHotelRoomsPage() {
                           </div>
                         </div>
 
-                        <div className="border-outline-var my-3 border-b border-dashed" />
+                        <div className="border-outline my-3 border-b border-dashed" />
 
                         {/* Price items */}
                         <div className="space-y-3">
@@ -211,7 +211,7 @@ export function ViewAdHotelRoomsPage() {
                               variant="label"
                               size="medium"
                               weight="medium"
-                              className="text-outline"
+                              className="text-on-surface-variant-low"
                             >
                               روزهای عادی:
                             </Typography>
@@ -225,11 +225,11 @@ export function ViewAdHotelRoomsPage() {
                               >
                                 {room.normalPrice}
                               </Typography>
-                              <LinearTooman className="text-on-surface-var h-4 w-4 shrink-0" />
+                              <LinearTooman className="text-on-surface-variant h-4 w-4 shrink-0" />
                             </div>
                           </div>
 
-                          <div className="border-outline-var border-b border-dashed" />
+                          <div className="border-outline border-b border-dashed" />
 
                           <div className="flex items-center justify-between">
                             <Typography
@@ -237,7 +237,7 @@ export function ViewAdHotelRoomsPage() {
                               variant="label"
                               size="medium"
                               weight="medium"
-                              className="text-outline"
+                              className="text-on-surface-variant-low"
                             >
                               آخر هفته:
                             </Typography>
@@ -251,11 +251,11 @@ export function ViewAdHotelRoomsPage() {
                               >
                                 {room.weekendPrice}
                               </Typography>
-                              <LinearTooman className="text-on-surface-var h-4 w-4 shrink-0" />
+                              <LinearTooman className="text-on-surface-variant h-4 w-4 shrink-0" />
                             </div>
                           </div>
 
-                          <div className="border-outline-var border-b border-dashed" />
+                          <div className="border-outline border-b border-dashed" />
 
                           <div className="flex items-center justify-between">
                             <Typography
@@ -263,7 +263,7 @@ export function ViewAdHotelRoomsPage() {
                               variant="label"
                               size="medium"
                               weight="medium"
-                              className="text-outline"
+                              className="text-on-surface-variant-low"
                             >
                               روزهای خاص:
                             </Typography>
@@ -277,7 +277,7 @@ export function ViewAdHotelRoomsPage() {
                               >
                                 {room.specialPrice}
                               </Typography>
-                              <LinearTooman className="text-on-surface-var h-4 w-4 shrink-0" />
+                              <LinearTooman className="text-on-surface-variant h-4 w-4 shrink-0" />
                             </div>
                           </div>
                         </div>
@@ -289,7 +289,7 @@ export function ViewAdHotelRoomsPage() {
             );
           })
         ) : (
-          <div className="bg-surface-container-lowest text-outline mx-auto w-full px-4 py-10 text-center text-sm leading-5 font-medium">
+          <div className="bg-surface text-on-surface-variant-low mx-auto w-full px-4 py-10 text-center text-sm leading-5 font-medium">
             اطلاعاتی برای نمایش وجود ندارد.
           </div>
         )}

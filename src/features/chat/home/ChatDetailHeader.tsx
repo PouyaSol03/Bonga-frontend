@@ -40,14 +40,14 @@ export function ChatDetailHeader({
               variant="body"
               size="small"
               weight="regular"
-              className="text-outline mt-0.5 truncate text-[10px] leading-4 font-normal"
+              className="text-on-surface-variant-low mt-0.5 truncate text-[10px] leading-4 font-normal"
             >
               {subtitle}
             </Typography>
           ) : null}
         </div>
       }
-      className="border-outline-var border-b"
+      className="border-outline border-b"
       contentClassName="px-0"
       heightClassName={subtitle ? "h-[60px]" : "h-[52px]"}
     />

@@ -15,7 +15,7 @@ export function AccountSection({
   }
 
   return (
-    <section className={`bg-surface-container-lowest ${className}`} aria-label="گزینه‌های حساب">
+    <section className={`bg-surface ${className}`} aria-label="گزینه‌های حساب">
       {actions.map((action, index) => (
         <AccountMenuRow
           action={action}

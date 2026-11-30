@@ -93,9 +93,40 @@ function SearchMapController({
   onMapClick: () => void;
 }) {
   const map = useMap();
-  const emitBounds = useCallback(() => {
+  const isInteractingRef = useRef(false);
+  const boundsTimerRef = useRef<number | null>(null);
+  const hasInitialBoundsRef = useRef(false);
+
+  const cancelPendingBounds = useCallback(() => {
+    if (boundsTimerRef.current !== null) {
+      window.clearTimeout(boundsTimerRef.current);
+      boundsTimerRef.current = null;
+    }
+  }, []);
+
+  const emitBoundsImmediate = useCallback(() => {
+    cancelPendingBounds();
+    hasInitialBoundsRef.current = true;
     onBoundsChange(getMapBounds(map));
-  }, [map, onBoundsChange]);
+  }, [cancelPendingBounds, map, onBoundsChange]);
+
+  const scheduleBoundsEmit = useCallback(() => {
+    cancelPendingBounds();
+    if (!hasInitialBoundsRef.current) {
+      emitBoundsImmediate();
+      return;
+    }
+    boundsTimerRef.current = window.setTimeout(() => {
+      boundsTimerRef.current = null;
+      if (!isInteractingRef.current) {
+        onBoundsChange(getMapBounds(map));
+      }
+    }, 700);
+  }, [cancelPendingBounds, emitBoundsImmediate, map, onBoundsChange]);
+
+  useEffect(() => {
+    return () => cancelPendingBounds();
+  }, [cancelPendingBounds]);
 
   useMapEvents({
     click: (event) => {
@@ -114,8 +145,22 @@ function SearchMapController({
       }
       onMapClick();
     },
-    moveend: emitBounds,
-    zoomend: emitBounds,
+    movestart: () => {
+      isInteractingRef.current = true;
+      cancelPendingBounds();
+    },
+    zoomstart: () => {
+      isInteractingRef.current = true;
+      cancelPendingBounds();
+    },
+    moveend: () => {
+      isInteractingRef.current = false;
+      scheduleBoundsEmit();
+    },
+    zoomend: () => {
+      isInteractingRef.current = false;
+      scheduleBoundsEmit();
+    },
   });
 
   const lastPannedListingIdRef = useRef<SearchMapListingId | null>(null);
@@ -170,15 +215,19 @@ function SearchMapController({
 
   useEffect(() => {
     map.invalidateSize();
-    emitBounds();
+    if (!hasInitialBoundsRef.current) {
+      emitBoundsImmediate();
+    }
 
     const timer = window.setTimeout(() => {
       map.invalidateSize();
-      emitBounds();
+      if (!hasInitialBoundsRef.current) {
+        emitBoundsImmediate();
+      }
     }, 120);
 
     return () => window.clearTimeout(timer);
-  }, [emitBounds, map, resizeSignal]);
+  }, [emitBoundsImmediate, map, resizeSignal]);
 
   useEffect(() => {
     map.setView([center.latitude, center.longitude], center.zoom, {
@@ -227,6 +276,16 @@ function SearchMapViewComponent({
       maxZoom={tileConfig.maxZoom}
       zoomControl={false}
       attributionControl={false}
+      fadeAnimation={false}
+      markerZoomAnimation={false}
+      zoomAnimation
+      inertia
+      inertiaDeceleration={2600}
+      inertiaMaxSpeed={1800}
+      easeLinearity={0.25}
+      zoomSnap={0.5}
+      zoomDelta={0.5}
+      wheelPxPerZoomLevel={90}
       preferCanvas
     >
       <SearchMapController

@@ -17,8 +17,10 @@ interface SearchMapClusterLayerProps {
   radius?: number;
 }
 
-const PRICE_PILL_COLLISION_X = 88;
-const PRICE_PILL_COLLISION_Y = 34;
+const PRICE_PILL_COLLISION_X = 94;
+const PRICE_PILL_COLLISION_Y = 38;
+const DOT_COLLISION_PX = 18;
+const MAX_VISIBLE_DOTS = 45;
 const FAR_ZOOM_PRICE_LIMIT = 6;
 const FAR_ZOOM_THRESHOLD = 14;
 
@@ -30,7 +32,7 @@ function SearchMapClusterLayerComponent({
   onSelectListing,
   maxZoom = DEFAULT_CLUSTER_MAX_ZOOM,
   mapMaxZoom = 19,
-  radius = 48,
+  radius = 160,
 }: SearchMapClusterLayerProps) {
   const map = useMap();
   const { items, zoom, expandCluster } = useSearchMapClusters({
@@ -41,9 +43,11 @@ function SearchMapClusterLayerComponent({
     radius,
   });
 
-  const visiblePriceIds = useMemo(() => {
-    const chosen = new Set<string>();
-    const placedPoints: Array<{ x: number; y: number }> = [];
+  const { visiblePriceIds, visibleDotIds } = useMemo(() => {
+    const chosenPills = new Set<string>();
+    const chosenDots = new Set<string>();
+    const placedPills: Array<{ x: number; y: number }> = [];
+    const placedMarkers: Array<{ x: number; y: number }> = [];
     const singles = items.filter((item): item is SearchMapSingleItem => !item.isCluster);
     const isFarZoom = zoom < FAR_ZOOM_THRESHOLD;
     const collisionX = isFarZoom ? 104 : PRICE_PILL_COLLISION_X;
@@ -56,34 +60,56 @@ function SearchMapClusterLayerComponent({
 
     if (selectedItem) {
       const point = map.latLngToContainerPoint([selectedItem.latitude, selectedItem.longitude]);
-      chosen.add(String(selectedItem.listing.id));
-      placedPoints.push({ x: point.x, y: point.y });
+      chosenPills.add(String(selectedItem.listing.id));
+      placedPills.push({ x: point.x, y: point.y });
+      placedMarkers.push({ x: point.x, y: point.y });
     }
 
-    for (const item of singles) {
-      if (isFarZoom && chosen.size >= FAR_ZOOM_PRICE_LIMIT) {
+    const singlePoints = singles.map((item) => ({
+      item,
+      idKey: String(item.listing.id),
+      point: map.latLngToContainerPoint([item.latitude, item.longitude]),
+    }));
+
+    for (const { item, idKey, point } of singlePoints) {
+      if (isFarZoom && chosenPills.size >= FAR_ZOOM_PRICE_LIMIT) {
         break;
       }
 
-      const idKey = String(item.listing.id);
-      if (chosen.has(idKey) || !priceMarkerListingIds.has(item.listing.id)) {
+      if (chosenPills.has(idKey) || !priceMarkerListingIds.has(item.listing.id)) {
         continue;
       }
 
-      const point = map.latLngToContainerPoint([item.latitude, item.longitude]);
-      const overlaps = placedPoints.some(
+      const overlaps = placedPills.some(
         (placed) =>
           Math.abs(placed.x - point.x) < collisionX &&
           Math.abs(placed.y - point.y) < collisionY,
       );
 
       if (!overlaps) {
-        chosen.add(idKey);
-        placedPoints.push({ x: point.x, y: point.y });
+        chosenPills.add(idKey);
+        placedPills.push({ x: point.x, y: point.y });
+        placedMarkers.push({ x: point.x, y: point.y });
       }
     }
 
-    return chosen;
+    for (const { idKey, point } of singlePoints) {
+      if (chosenDots.size >= MAX_VISIBLE_DOTS) break;
+      if (chosenPills.has(idKey)) continue;
+
+      const tooClose = placedMarkers.some(
+        (placed) =>
+          Math.abs(placed.x - point.x) < DOT_COLLISION_PX &&
+          Math.abs(placed.y - point.y) < DOT_COLLISION_PX,
+      );
+
+      if (!tooClose) {
+        chosenDots.add(idKey);
+        placedMarkers.push({ x: point.x, y: point.y });
+      }
+    }
+
+    return { visiblePriceIds: chosenPills, visibleDotIds: chosenDots };
   }, [items, map, priceMarkerListingIds, selectedListingId, zoom]);
 
   return (
@@ -100,9 +126,15 @@ function SearchMapClusterLayerComponent({
         }
 
         const listing = item.listing;
+        const idKey = String(listing.id);
         const isSelected =
           selectedListingId != null &&
-          String(listing.id) === String(selectedListingId);
+          idKey === String(selectedListingId);
+        const isPriceVisible = isSelected || visiblePriceIds.has(idKey);
+
+        if (!isPriceVisible && !visibleDotIds.has(idKey)) {
+          return null;
+        }
 
         return (
           <SearchMapMarker
@@ -110,7 +142,7 @@ function SearchMapClusterLayerComponent({
             listing={listing}
             latitude={item.latitude}
             longitude={item.longitude}
-            isPriceVisible={isSelected || visiblePriceIds.has(String(listing.id))}
+            isPriceVisible={isPriceVisible}
             isSeen={seenListingIds.has(listing.id)}
             isSelected={isSelected}
             onSelect={onSelectListing}

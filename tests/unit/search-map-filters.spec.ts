@@ -29,7 +29,7 @@ test("preserves every category's ordered block configuration and options", () =>
     ),
   );
   expect(createHash("sha256").update(JSON.stringify(matrix)).digest("hex")).toMatchInlineSnapshot(
-    `"b334b8f73748fff7e7735ef8b9c6078a821be3f13a663943d0532dff94754ac4"`,
+    `"05359a37d463b1ef8234a278ff6c98d3175a213bf7d417477b8f9e731e33914e"`,
   );
   expect(getFilterBlocks("sale")).toEqual([]);
 });

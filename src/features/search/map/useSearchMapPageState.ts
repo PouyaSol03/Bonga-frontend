@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { startTransition, useCallback, useEffect, useState } from "react";
 import { getStoredAuthSession } from "../../../shared/auth/auth-storage";
 import { useToast } from "../../../shared/hooks/useToast";
 import type {
@@ -119,17 +119,19 @@ export function useSearchMapPageState() {
   }, [queries.visibleListings, selectedListingId]);
 
   const handleBoundsChange = useCallback((bounds: SearchMapBounds) => {
-    setMapBounds((current) => {
-      if (
-        current &&
-        Math.abs(current.north - bounds.north) < 0.00001 &&
-        Math.abs(current.south - bounds.south) < 0.00001 &&
-        Math.abs(current.east - bounds.east) < 0.00001 &&
-        Math.abs(current.west - bounds.west) < 0.00001
-      ) {
-        return current;
-      }
-      return bounds;
+    startTransition(() => {
+      setMapBounds((current) => {
+        if (
+          current &&
+          Math.abs(current.north - bounds.north) < 0.00001 &&
+          Math.abs(current.south - bounds.south) < 0.00001 &&
+          Math.abs(current.east - bounds.east) < 0.00001 &&
+          Math.abs(current.west - bounds.west) < 0.00001
+        ) {
+          return current;
+        }
+        return bounds;
+      });
     });
   }, []);
 

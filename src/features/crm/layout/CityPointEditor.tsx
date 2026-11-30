@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Typography } from "../../../shared/ui/Typography";
 import type { LatLngTuple } from "leaflet";
-import { MapContainer, TileLayer, useMapEvents } from "react-leaflet";
-import { searchMapTileConfig } from "../../search/searchMapData";
+import { MapContainer, useMapEvents } from "react-leaflet";
 import { parseMapPointValue } from "./mapFormatters";
 
 export function CityPointEditor({
@@ -51,13 +50,6 @@ export function CityPointEditor({
           zoom={15}
           zoomControl={false}
         >
-          <TileLayer
-            attribution={searchMapTileConfig.attribution}
-            className={searchMapTileConfig.className}
-            maxZoom={searchMapTileConfig.maxZoom}
-            tms={searchMapTileConfig.isTms}
-            url={searchMapTileConfig.urlTemplate}
-          />
           <MapCenterCollector onSelect={selectPoint} />
         </MapContainer>
         <Typography

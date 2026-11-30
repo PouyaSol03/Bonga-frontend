@@ -1,8 +1,14 @@
+import { fileURLToPath } from "node:url";
 import { loadEnv } from "vite";
 import { defineConfig } from "vitest/config";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { VitePWA } from "vite-plugin-pwa";
+
+const neshanLeafletPath = fileURLToPath(new URL("./src/shared/lib/neshanLeaflet.ts", import.meta.url));
+const neshanLeafletCssPath = fileURLToPath(
+  new URL("./node_modules/@neshan-maps-platform/leaflet/dist/leaflet.css", import.meta.url),
+);
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => {
@@ -18,6 +24,12 @@ export default defineConfig(({ mode }) => {
   }
 
   return {
+    resolve: {
+      alias: [
+        { find: /^leaflet$/, replacement: neshanLeafletPath },
+        { find: /^leaflet\/dist\/leaflet\.css$/, replacement: neshanLeafletCssPath },
+      ],
+    },
     test: {
       pool: "vmThreads",
       testTimeout: 60_000,

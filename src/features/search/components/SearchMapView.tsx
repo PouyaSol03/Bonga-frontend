@@ -6,7 +6,6 @@ import {
   MapContainer,
   Marker,
   Polygon,
-  TileLayer,
   useMap,
   useMapEvents,
 } from "react-leaflet";
@@ -230,14 +229,6 @@ function SearchMapViewComponent({
       attributionControl={false}
       preferCanvas
     >
-      <TileLayer
-        url={tileConfig.urlTemplate}
-        attribution={tileConfig.attribution}
-        tms={tileConfig.isTms}
-        className={tileConfig.className}
-        maxZoom={tileConfig.maxZoom}
-      />
-
       <SearchMapController
         center={center}
         centerSignal={centerSignal}

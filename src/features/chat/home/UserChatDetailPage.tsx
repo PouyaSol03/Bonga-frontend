@@ -5,7 +5,7 @@ import { ChatTimeline } from "./ChatTimeline";
 import { useMemo, useState } from "react";
 import { useTransientNotice } from "../../../shared/hooks/useTransientNotice";
 import { PageFrame } from "../../../shared/layout/PageFrame";
-import { useChatEntryQuery, useChatMessagesQuery } from "../api/chat.hooks";
+import { useChatEntryQuery, useInfiniteChatMessagesQuery } from "../api/chat.hooks";
 import { type ChatMessage } from "../api/chat.service";
 import { BlockChatConfirmBottomSheet } from "./BlockChatConfirmBottomSheet";
 import { ChatBlockedFooter } from "./ChatBlockedFooter";
@@ -47,7 +47,7 @@ export function UserChatDetailPage() {
   const resolvedThreadId = readChatThreadId(chatThread) || routeThreadId;
   const [activeThreadId, setActiveThreadId] = useActiveChatThread(routeThreadId, resolvedThreadId);
   const chatCategory = getChatCategory(chatThread);
-  const messagesQuery = useChatMessagesQuery(activeThreadId || null);
+  const messagesQuery = useInfiniteChatMessagesQuery(activeThreadId || null, 30);
   const {
     liveMessages,
     readThreadIds,
@@ -66,16 +66,27 @@ export function UserChatDetailPage() {
   });
   const apiMessages = useMemo(() => {
     const lastMessage = readPathRecord(chatThread, ["last_message", "lastMessage"]);
+    const pagedMessages = [...(messagesQuery.data?.pages ?? [])]
+      .reverse()
+      .flatMap((page) => page.data);
 
     return dedupeChatMessages([
-      ...(messagesQuery.data ?? []),
+      ...pagedMessages,
       ...(lastMessage ? [lastMessage as ChatMessage] : []),
       ...liveMessages,
     ]);
-  }, [chatThread, liveMessages, messagesQuery.data]);
+  }, [chatThread, liveMessages, messagesQuery.data?.pages]);
   const { chatScrollRef, updateScrollShadow } = useChatScroll(
     apiMessages.length,
     sentMessages.length,
+    {
+      threadId: activeThreadId,
+      hasNextPage: Boolean(messagesQuery.hasNextPage),
+      isFetchingNextPage: messagesQuery.isFetchingNextPage,
+      onLoadOlder: () => {
+        void messagesQuery.fetchNextPage();
+      },
+    },
   );
 
   const [draftMessage, setDraftMessage] = useState("");
@@ -140,6 +151,7 @@ export function UserChatDetailPage() {
 
           <ChatTimeline
             isLoading={messagesQuery.isLoading}
+            isFetchingOlder={messagesQuery.isFetchingNextPage}
             apiMessages={apiMessages}
             sentMessages={sentMessages}
             currentUserId={currentUserId}

@@ -430,6 +430,7 @@ export async function getChatDetail(threadId: string) {
 }
 
 function readCursorValue(value: unknown) {
+  if (typeof value === "number" && Number.isFinite(value)) return String(value);
   return typeof value === "string" && value.trim() ? value.trim() : null;
 }
 

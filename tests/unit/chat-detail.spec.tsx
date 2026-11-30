@@ -7,7 +7,13 @@ const mocks = vi.hoisted(() => ({
   on: vi.fn<(event: string, handler: (payload: unknown) => void) => void>(),
   off: vi.fn<(event: string, handler: (payload: unknown) => void) => void>(), join: vi.fn(), leave: vi.fn(), read: vi.fn(),
   text: vi.fn(() => Promise.resolve()), image: vi.fn(), location: vi.fn(), typing: vi.fn(),
-  upload: vi.fn(), refetch: vi.fn(), notice: vi.fn(),
+  upload: vi.fn(), refetch: vi.fn(), fetchNextPage: vi.fn(), notice: vi.fn(),
+  infiniteMessages: {
+    data: { pages: [] as Array<{ data: Array<Record<string, unknown>>; nextCursor: string | null }> },
+    isLoading: false,
+    hasNextPage: false,
+    isFetchingNextPage: false,
+  },
 }));
 vi.mock("../../src/features/chat/api/chat-socket", () => ({
   joinChatThread: mocks.join, leaveChatThread: mocks.leave, markChatRead: mocks.read,
@@ -16,7 +22,11 @@ vi.mock("../../src/features/chat/api/chat-socket", () => ({
 }));
 vi.mock("../../src/features/chat/api/chat.hooks", () => ({
   useChatEntryQuery: () => ({ data: { id: "thread-1", category: "advertise", participant: { name: "Alice" } } }),
-  useChatMessagesQuery: () => ({ data: [], isLoading: false, refetch: mocks.refetch }),
+  useInfiniteChatMessagesQuery: () => ({
+    ...mocks.infiniteMessages,
+    refetch: mocks.refetch,
+    fetchNextPage: mocks.fetchNextPage,
+  }),
   useBlockChatMutation: () => ({ isPending: false, mutate: vi.fn() }),
   useUnblockChatMutation: () => ({ isPending: false, mutate: vi.fn() }),
   useDeleteChatMutation: () => ({ mutate: vi.fn() }),
@@ -26,6 +36,10 @@ vi.mock("../../src/shared/hooks/useTransientNotice", () => ({ useTransientNotice
 
 beforeEach(() => {
   vi.clearAllMocks();
+  mocks.infiniteMessages.data = { pages: [] };
+  mocks.infiniteMessages.isLoading = false;
+  mocks.infiniteMessages.hasNextPage = false;
+  mocks.infiniteMessages.isFetchingNextPage = false;
   mocks.join.mockReturnValue({ on: mocks.on, off: mocks.off });
   HTMLElement.prototype.scrollTo = vi.fn();
   window.history.replaceState({}, "", "/chat/thread-1");
@@ -84,5 +98,24 @@ describe("chat detail characterization", () => {
     const handler = mocks.on.mock.calls.find(([event]) => event === "chat:message:new")![1];
     await act(async () => handler({ message: { id: "echo", type: "image", metadata: { attachment_url: "images/a.jpg", file_name: "server.jpg" } } }));
     expect(container.querySelectorAll('img[alt="server.jpg"]')).toHaveLength(1);
+  });
+  it("fetches next cursor page when scrolling near the top if hasNextPage is true", async () => {
+    mocks.infiniteMessages.data = {
+      pages: [
+        { data: [{ id: "m-2", body: "Newest" }], nextCursor: "cursor-2" },
+        { data: [{ id: "m-1", body: "Older" }], nextCursor: "cursor-1" },
+      ],
+    };
+    mocks.infiniteMessages.hasNextPage = true;
+    const container = await render(<UserChatDetailPage />);
+    const text = container.textContent ?? "";
+    expect(text.indexOf("Older")).toBeLessThan(text.indexOf("Newest"));
+
+    const main = container.querySelector("main")!;
+    Object.defineProperty(main, "scrollHeight", { configurable: true, value: 1000 });
+    Object.defineProperty(main, "clientHeight", { configurable: true, value: 400 });
+    Object.defineProperty(main, "scrollTop", { configurable: true, writable: true, value: 20 });
+    await act(async () => main.dispatchEvent(new Event("scroll", { bubbles: true })));
+    expect(mocks.fetchNextPage).toHaveBeenCalledOnce();
   });
 });

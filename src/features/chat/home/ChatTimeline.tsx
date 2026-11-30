@@ -7,12 +7,14 @@ import { type SentChatMessage } from "./types";
 
 export function ChatTimeline({
   isLoading,
+  isFetchingOlder = false,
   apiMessages,
   sentMessages,
   currentUserId,
   forceRead,
 }: {
   isLoading: boolean;
+  isFetchingOlder?: boolean;
   apiMessages: ChatMessage[];
   sentMessages: SentChatMessage[];
   currentUserId: string;
@@ -20,6 +22,18 @@ export function ChatTimeline({
 }) {
   return (
           <div className="space-y-3">
+            {isFetchingOlder ? (
+              <Typography
+                as="p"
+                variant="body"
+                size="small"
+                weight="regular"
+                className="text-outline py-2 text-center text-xs"
+              >
+                در حال دریافت پیام‌های قبلی...
+              </Typography>
+            ) : null}
+
             {isLoading && apiMessages.length === 0 ? (
               <Typography
                 as="p"

@@ -36,7 +36,7 @@ export function MapPreviewCard({
   return (
     <Link
       aria-current={isSelected ? "true" : undefined}
-      className={`bg-surface-container-lowest flex min-h-[244px] w-[min(360px,calc(100vw-28px))] shrink-0 snap-center flex-col overflow-hidden rounded-2xl p-3 text-right no-underline shadow-[0_4px_16px_rgba(0,0,0,0.10)] ${className}`}
+      className={`bg-surface-container-lowest flex w-[min(360px,calc(100vw-28px))] shrink-0 snap-center flex-col overflow-hidden rounded-2xl p-4 text-right no-underline shadow-[0_4px_16px_rgba(0,0,0,0.10)] ${className}`}
       data-map-slider-card={mapSliderCardId === undefined ? undefined : String(mapSliderCardId)}
       dir="rtl"
       state={linkState}

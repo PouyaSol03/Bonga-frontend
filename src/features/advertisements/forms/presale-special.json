@@ -339,7 +339,7 @@
         "kind": "single",
         "id": "projectType",
         "title": "نوع پروژه",
-        "icon": "building",
+        "icon": "projectType",
         "options": [
           "مسکونی",
           "تجاری",
@@ -353,7 +353,7 @@
         "kind": "single",
         "id": "projectStatus",
         "title": "وضعیت پروژه",
-        "icon": "settings",
+        "icon": "construction",
         "options": [
           "گودبرداری",
           "فونداسیون",

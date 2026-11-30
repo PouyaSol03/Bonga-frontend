@@ -4,6 +4,7 @@ import type { SearchMapListing } from "../searchMapData";
 type SearchMapPreviewCardProps = {
   isSelected: boolean;
   listing: SearchMapListing;
+  shouldLoadImages?: boolean;
 };
 
 const previewImageCount = 3;
@@ -14,12 +15,19 @@ function getAdNavigationState() {
   };
 }
 
-export function SearchMapPreviewCard({ isSelected, listing }: SearchMapPreviewCardProps) {
+export function SearchMapPreviewCard({
+  isSelected,
+  listing,
+  shouldLoadImages = true,
+}: SearchMapPreviewCardProps) {
+  const baseAdCard = listing.adCard ?? searchMapListingToPreviewAdCardData(listing);
+  const adCard = shouldLoadImages ? baseAdCard : { ...baseAdCard, imageUrl: undefined };
+
   return (
     <AdCard
-      ad={listing.adCard ?? searchMapListingToPreviewAdCardData(listing)}
+      ad={adCard}
       isSelected={isSelected}
-      mapPreviewImages={normalizePreviewImages(listing.images)}
+      mapPreviewImages={shouldLoadImages ? normalizePreviewImages(listing.images) : []}
       mapSliderCardId={listing.id}
       state={getAdNavigationState()}
       to={`/ads/${listing.id}`}

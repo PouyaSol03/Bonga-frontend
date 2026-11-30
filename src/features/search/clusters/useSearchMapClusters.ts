@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from "react";
+import { startTransition, useCallback, useMemo, useState } from "react";
 import Supercluster from "supercluster";
 import { useMap, useMapEvents } from "react-leaflet";
 import type { SearchMapListing, SearchMapListingId } from "../searchMapData";
@@ -27,6 +27,7 @@ interface UseSearchMapClustersResult {
 
 const SAME_SPOT_THRESHOLD_DEG = 0.00008;
 const FAN_OUT_RADIUS_DEG = 0.00014;
+const DEFAULT_CLUSTER_RADIUS = 160;
 
 function getBBox(map: ReturnType<typeof useMap>): [number, number, number, number] {
   const bounds = map.getBounds();
@@ -37,36 +38,22 @@ function fanOutOverlappingSingles(items: SearchMapRenderItem[]): SearchMapRender
   const singles = items.filter((item): item is SearchMapSingleItem => !item.isCluster);
   if (singles.length < 2) return items;
 
-  const visited = new Set<number>();
-  const groups: SearchMapSingleItem[][] = [];
-
-  for (let i = 0; i < singles.length; i += 1) {
-    if (visited.has(i)) continue;
-    visited.add(i);
-    const seed = singles[i];
-    const group: SearchMapSingleItem[] = [seed];
-
-    for (let j = i + 1; j < singles.length; j += 1) {
-      if (visited.has(j)) continue;
-      const candidate = singles[j];
-      if (
-        Math.abs(candidate.latitude - seed.latitude) < SAME_SPOT_THRESHOLD_DEG &&
-        Math.abs(candidate.longitude - seed.longitude) < SAME_SPOT_THRESHOLD_DEG
-      ) {
-        visited.add(j);
-        group.push(candidate);
-      }
-    }
-
-    if (group.length > 1) {
-      groups.push(group);
+  const cellBuckets = new Map<string, SearchMapSingleItem[]>();
+  for (const single of singles) {
+    const cellLat = Math.floor(single.latitude / SAME_SPOT_THRESHOLD_DEG);
+    const cellLng = Math.floor(single.longitude / SAME_SPOT_THRESHOLD_DEG);
+    const key = `${cellLat}:${cellLng}`;
+    const bucket = cellBuckets.get(key);
+    if (bucket) {
+      bucket.push(single);
+    } else {
+      cellBuckets.set(key, [single]);
     }
   }
 
-  if (groups.length === 0) return items;
-
   const adjustedCoords = new Map<string, { latitude: number; longitude: number }>();
-  for (const group of groups) {
+  for (const group of cellBuckets.values()) {
+    if (group.length < 2) continue;
     const centerLat = group.reduce((sum, item) => sum + item.latitude, 0) / group.length;
     const centerLng = group.reduce((sum, item) => sum + item.longitude, 0) / group.length;
     group.forEach((item, index) => {
@@ -78,6 +65,8 @@ function fanOutOverlappingSingles(items: SearchMapRenderItem[]): SearchMapRender
     });
   }
 
+  if (adjustedCoords.size === 0) return items;
+
   return items.map((item) => {
     if (item.isCluster) return item;
     const override = adjustedCoords.get(String(item.id));
@@ -85,13 +74,17 @@ function fanOutOverlappingSingles(items: SearchMapRenderItem[]): SearchMapRender
   });
 }
 
-export const DEFAULT_CLUSTER_MAX_ZOOM = 14;
+export const DEFAULT_CLUSTER_MAX_ZOOM = 15;
 
 export function buildClusterIndex(
   listings: SearchMapListing[],
   options: { radius?: number; maxZoom?: number; minPoints?: number } = {},
 ) {
-  const { radius = 48, maxZoom = DEFAULT_CLUSTER_MAX_ZOOM, minPoints = 2 } = options;
+  const {
+    radius = DEFAULT_CLUSTER_RADIUS,
+    maxZoom = DEFAULT_CLUSTER_MAX_ZOOM,
+    minPoints = 2,
+  } = options;
   const index = new Supercluster<SearchMapListingFeatureProps>({
     radius,
     maxZoom,
@@ -131,19 +124,26 @@ export function resolveClusterRenderItems({
   const rawClusters = clusterIndex.getClusters(bbox, zoom);
   const results: SearchMapRenderItem[] = [];
   const selectedKey = selectedListingId == null ? null : String(selectedListingId);
+  let foundSelectedInCluster = false;
 
   for (const item of rawClusters) {
     const [lng, lat] = item.geometry.coordinates;
 
     if (item.properties.cluster) {
-      const shouldInspectLeaves = zoom >= maxZoom || selectedKey !== null;
+      const shouldInspectLeaves =
+        zoom >= maxZoom || (selectedKey !== null && !foundSelectedInCluster);
       const leaves = shouldInspectLeaves
         ? clusterIndex.getLeaves(item.properties.cluster_id, Infinity)
         : null;
       const containsSelected =
         selectedKey !== null &&
+        !foundSelectedInCluster &&
         leaves !== null &&
         leaves.some((leaf) => String(leaf.properties.listingId) === selectedKey);
+
+      if (containsSelected) {
+        foundSelectedInCluster = true;
+      }
 
       if (zoom >= maxZoom || containsSelected) {
         for (const leaf of leaves ?? []) {
@@ -183,7 +183,7 @@ export function resolveClusterRenderItems({
 export function useSearchMapClusters({
   listings,
   selectedListingId = null,
-  radius = 48,
+  radius = DEFAULT_CLUSTER_RADIUS,
   maxZoom = DEFAULT_CLUSTER_MAX_ZOOM,
   mapMaxZoom = 19,
   minPoints = 2,
@@ -199,12 +199,16 @@ export function useSearchMapClusters({
 
   useMapEvents({
     moveend: () => {
-      setZoom(Math.round(map.getZoom()));
-      setBBox(getBBox(map));
+      startTransition(() => {
+        setZoom(Math.round(map.getZoom()));
+        setBBox(getBBox(map));
+      });
     },
     zoomend: () => {
-      setZoom(Math.round(map.getZoom()));
-      setBBox(getBBox(map));
+      startTransition(() => {
+        setZoom(Math.round(map.getZoom()));
+        setBBox(getBBox(map));
+      });
     },
   });
 

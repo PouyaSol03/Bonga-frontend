@@ -62,7 +62,7 @@ test("opens the cluster containing selectedListingId while keeping other cluster
   expect(singles.map((item) => item.id).sort()).toEqual([1, 2]);
 });
 
-test("renders all listings without clustering at DEFAULT_CLUSTER_MAX_ZOOM (14) and above", () => {
+test(`renders all listings without clustering at DEFAULT_CLUSTER_MAX_ZOOM (${DEFAULT_CLUSTER_MAX_ZOOM}) and above`, () => {
   const listings = [
     makeListing(10, 35.7, 51.4),
     makeListing(11, 35.7, 51.4),

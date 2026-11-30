@@ -88,7 +88,7 @@ export function getApprovedSaleCommercialFilterBlocks(): FilterBlock[] {
       title: "مجوز تجاری",
     },
     {
-      icon: "settings",
+      icon: "construction",
       id: "currentStatus",
       kind: "single",
       options: approvedBusinessCurrentStatusOptions,

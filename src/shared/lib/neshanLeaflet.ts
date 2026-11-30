@@ -38,7 +38,7 @@ function NeshanMap(
     ...options,
     key: apiKey,
     maptype: options?.maptype ?? "neshan",
-    poi: options?.poi ?? true,
+    poi: options?.poi ?? false,
     traffic: options?.traffic ?? false,
     attributionControl: false,
   };

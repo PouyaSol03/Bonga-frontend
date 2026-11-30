@@ -35,8 +35,8 @@ describe("AdCard variants characterization", () => {
         "carousel/true": "df7b4ce6c8bf5054fdc59abea2e758c648599ed4ef3a884f5be1fce937d93182",
         "dashboard/false": "fb84456e75206bb33fbe546c777a54273c93ac6f8f0108c61872d28a17f2c981",
         "dashboard/true": "73ccf8d77ae0d2f0a1651ca1288eecfbe832bf03bf3d99848aeafd46ec1dca8f",
-        "mapPreview/false": "a986daf33e4f497bc4045867d4fa7888bb59c56c0de6b047dd3e164016704744",
-        "mapPreview/true": "cb7367d73ac80aa2aa2d0978088a90bddb147b936cb1c4578bd5298328e1c17e",
+        "mapPreview/false": "4548d6840b823d55eeba5e93b81370f68e525aef07384077af33dfa57aac0b89",
+        "mapPreview/true": "e1c7f8b5174c3bf3889ecf5e3cd18f74ddc70577f9960d79e131409740753ef3",
         "requestResult/false": "695460898a05a8f2422c961b634975b6c9d4c7f0b806ee2ac77132ebb5c88b79",
         "requestResult/true": "e7604114125927bbc5457093cff6cd2f6433f2b5d76f9b9d332bc4c684529b52",
         "standard/false": "0626cde63dac8ae8f023710866ebaa78c3123216603d6c8e469da325f8959734",
@@ -90,8 +90,8 @@ describe("AdCard variants characterization", () => {
     ));
     expect(hashes).toMatchInlineSnapshot(`
       {
-        "mapPreview/": "c6b27b5859703dc21452195c34933151ea112af4eaa05bfae75eea94e74aba24",
-        "mapPreview//image.jpg": "08a45511f3f79709be55918a8c0340caa49a59957bcc33203d713ab7a7fa491f",
+        "mapPreview/": "587c35da5b2c7ba92f9d9de7a4087193c95de785d157292d96879f37778fb0a5",
+        "mapPreview//image.jpg": "e0e08309d7552e7fb69cee9d2633b2e4af2f6d5f224a0f07566b7b538f41d318",
         "standard/": "553e2a3f74900a5c5b6250cf0dd773742007380b365c0689953826f6e34a78c2",
         "standard//image.jpg": "26aa328d3439883d91a50c131118389eca3c34564fab502d3197e5c5f525a813",
       }

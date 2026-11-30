@@ -67,7 +67,7 @@ export function getApprovedRentOfficeFilterBlocks(): FilterBlock[] {
       title: "موقعیت اداری",
     },
     {
-      icon: "settings",
+      icon: "construction",
       id: "currentStatus",
       kind: "single",
       options: approvedBusinessCurrentStatusOptions,

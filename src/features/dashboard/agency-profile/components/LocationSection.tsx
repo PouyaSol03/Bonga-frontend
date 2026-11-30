@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { MapContainer, TileLayer, useMap, useMapEvents } from "react-leaflet";
+import { MapContainer, useMap, useMapEvents } from "react-leaflet";
 import { searchMapTileConfig } from "../../../search/searchMapData";
 import { Typography } from "../../../../shared/ui/Typography";
 import { Section } from "./AgencyProfileFields";
@@ -36,13 +36,6 @@ export function LocationSection({
           zoom={mapCenter.zoom}
           zoomControl={false}
         >
-          <TileLayer
-            attribution={searchMapTileConfig.attribution}
-            className={searchMapTileConfig.className}
-            maxZoom={searchMapTileConfig.maxZoom}
-            tms={searchMapTileConfig.isTms}
-            url={searchMapTileConfig.urlTemplate}
-          />
           <AgencyProfileMapController center={mapCenter} onCenterChange={onMapCenterChange} />
         </MapContainer>
 

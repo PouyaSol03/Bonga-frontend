@@ -1,6 +1,6 @@
 import "leaflet/dist/leaflet.css";
 import { useMemo } from "react";
-import { MapContainer, Marker, TileLayer } from "react-leaflet";
+import { MapContainer, Marker } from "react-leaflet";
 
 import ListIcon from "../../shared/assets/icons/ListIcon";
 import { TopBar } from "../../shared/components/TopBar";
@@ -106,14 +106,6 @@ export function AgencyDirectoryMapView({
           zoom={13}
           zoomControl={false}
         >
-          <TileLayer
-            attribution={searchMapTileConfig.attribution}
-            className={searchMapTileConfig.className}
-            maxZoom={searchMapTileConfig.maxZoom}
-            tms={searchMapTileConfig.isTms}
-            url={searchMapTileConfig.urlTemplate}
-          />
-
           <AgencyMapController center={targetCenter} onMapClick={() => onSelectAgency(null)} />
 
           {mappableItems.map((item) => {

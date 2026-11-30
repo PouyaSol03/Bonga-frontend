@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { MapContainer, Polygon, TileLayer, useMap, useMapEvents } from "react-leaflet";
+import { MapContainer, Polygon, useMap, useMapEvents } from "react-leaflet";
 import type { LatLngTuple } from "leaflet";
 import L from "leaflet";
 
@@ -17,7 +17,6 @@ import {
   type NeighborhoodDto,
 } from "../../locations/api/neighborhood.service";
 import { readStoredSelectedCity } from "../../../shared/lib/selectedCityStorage";
-import { searchMapTileConfig } from "../../search/searchMapData";
 import { getApiErrorMessage } from "../../../shared/api/api";
 import { toEnglishDigits } from "../../../shared/lib/numberUtils";
 import { Button } from "../../../shared/ui/Button";
@@ -540,13 +539,6 @@ export function CrmAgencyCreateModal({ isOpen, onClose, notify }: Props) {
                   zoom={15}
                   zoomControl={false}
                 >
-                  <TileLayer
-                    attribution={searchMapTileConfig.attribution}
-                    className={searchMapTileConfig.className}
-                    maxZoom={searchMapTileConfig.maxZoom}
-                    tms={searchMapTileConfig.isTms}
-                    url={searchMapTileConfig.urlTemplate}
-                  />
                   <AgencyMapController
                     location={mapLocation}
                     onLocationChange={(pt) => setMapLocation(pt)}

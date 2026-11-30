@@ -99,7 +99,7 @@ export function StandardAccountPage({
       ) : (
         <>
           {isLoggedIn ? (
-            <section className="bg-surface-container-lowest flex shrink-0 flex-col gap-3 px-4 pt-3 pb-3.5 [direction:rtl]" aria-label="وضعیت و نقش حساب">
+            <section className="bg-surface flex shrink-0 flex-col gap-3 px-4 pt-3 pb-3.5 [direction:rtl]" aria-label="وضعیت و نقش حساب">
               <AccountRoleSwitcher
                 authSession={authSession}
                 profile={profile}
@@ -132,7 +132,7 @@ export function StandardAccountPage({
 
           <div className="bg-surface-container h-4" />
 
-          <section className="bg-surface-container-lowest px-4 py-1">
+          <section className="bg-surface px-4 py-1">
             <ThemeToggleRow />
           </section>
 

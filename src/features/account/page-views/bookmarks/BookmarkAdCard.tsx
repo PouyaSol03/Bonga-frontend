@@ -35,13 +35,13 @@ export function BookmarkAdCard({
   } satisfies AdCardData;
 
   return (
-    <div className="bg-surface-container-lowest relative">
+    <div className="bg-surface relative">
       <AdCard ad={card} />
 
       <Button
         unstyled
         aria-label="حذف نشان"
-        className="bg-surface-container-lowest text-on-surface absolute top-6 left-6 z-10 grid h-10 w-10 place-items-center rounded-xl shadow-[0_2px_8px_rgba(26,26,26,0.16)] disabled:opacity-50"
+        className="bg-surface text-on-surface absolute top-6 left-6 z-10 grid h-10 w-10 place-items-center rounded-xl shadow-[0_2px_8px_rgba(26,26,26,0.16)] disabled:opacity-50"
         disabled={disabled || !advertiseId}
         onClick={(event) => {
           event.preventDefault();
@@ -52,7 +52,7 @@ export function BookmarkAdCard({
         }}
         type="button"
       >
-        <LinearDelete className="text-on-surface-var h-6 w-6" />
+        <LinearDelete className="text-on-surface-variant h-6 w-6" />
       </Button>
     </div>
   );

@@ -1,7 +1,7 @@
 .jalali-date-sheet {
   width: 100%;
   box-sizing: border-box;
-  background: var(--surface-container-lowest);
+  background: var(--surface);
   padding: 0 4px 4px;
   direction: rtl;
 }
@@ -22,7 +22,7 @@
   box-sizing: border-box !important;
   border: 0 !important;
   box-shadow: none !important;
-  background: var(--surface-container-lowest) !important;
+  background: var(--surface) !important;
   padding: 0 !important;
   margin: 0 !important;
 }
@@ -48,7 +48,7 @@
   box-sizing: border-box !important;
   border: 0 !important;
   box-shadow: none !important;
-  background: var(--surface-container-lowest) !important;
+  background: var(--surface) !important;
   padding: 0 !important;
   margin: 0 !important;
 }
@@ -247,7 +247,7 @@
 
 /* روز امروز */
 .jalali-date-sheet .rmdp-day-picker .rmdp-day.rmdp-today span {
-  background: var(--surface-container-lowest) !important;
+  background: var(--surface) !important;
   color: var(--primary) !important;
   border: 1.5px solid var(--primary) !important;
 }
@@ -264,7 +264,7 @@
 /* روزهای غیرفعال یا خارج از ماه جاری */
 .jalali-date-sheet .rmdp-day-picker .rmdp-day.rmdp-disabled span,
 .jalali-date-sheet .rmdp-day-picker .rmdp-day.rmdp-deactive span {
-  color: var(--outline-var) !important;
+  color: var(--on-surface-variant-low) !important;
   background: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
@@ -283,7 +283,7 @@
   bottom: 0 !important;
   left: 0 !important;
   right: 0 !important;
-  background: var(--surface-container-lowest) !important;
+  background: var(--surface) !important;
   display: flex !important;
   flex-direction: column !important;
   justify-content: space-around !important;
@@ -378,7 +378,7 @@
 /* Deactive / out-of-decade years */
 .jalali-date-sheet .rmdp-year-picker .rmdp-day.rmdp-deactive span,
 .jalali-date-sheet .rmdp-year-picker .rmdp-day.rmdp-disabled span {
-  color: var(--outline-var) !important;
+  color: var(--on-surface-variant-low) !important;
   background: transparent !important;
 }
 
@@ -411,7 +411,7 @@
 }
 
 .jalali-date-cancel {
-  background: var(--surface-container-lowest);
+  background: var(--surface);
   border: 1.5px solid var(--primary);
   color: var(--primary);
 }

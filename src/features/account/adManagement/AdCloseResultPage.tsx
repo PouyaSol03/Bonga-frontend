@@ -69,7 +69,7 @@ export function AdCloseResultPage(props?: AdCloseResultPageProps) {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
@@ -80,7 +80,7 @@ export function AdCloseResultPage(props?: AdCloseResultPageProps) {
         titleClassName="text-sm font-semibold leading-5"
       />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-4 pb-28">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-4 pb-28">
         <Typography
           as="p"
           variant="body"
@@ -107,7 +107,7 @@ export function AdCloseResultPage(props?: AdCloseResultPageProps) {
               توجه!
             </Typography>
           </div>
-          <ul className="text-on-surface-var marker:text-outline m-0 mt-2 list-disc space-y-1 pr-5 text-sm font-normal">
+          <ul className="text-on-surface-variant marker:text-on-surface-variant-low m-0 mt-2 list-disc space-y-1 pr-5 text-sm font-normal">
             <li>
               فقط در صورت انتخاب گزینه «معامله انجام شد»، از کاربر درباره نتیجه نهایی معامله استعلام
               گرفته می‌شود. نتیجه ثبت‌شده توسط کاربر در بخش «وضعیت آگهی» قابل مشاهده خواهد بود.
@@ -136,7 +136,7 @@ export function AdCloseResultPage(props?: AdCloseResultPageProps) {
                 <Button
                   unstyled
                   aria-checked={selected}
-                  className="bg-surface-container-lowest active:bg-surface-container flex h-9 w-full items-center justify-between rounded-lg p-0 text-right [direction:ltr]"
+                  className="bg-surface active:bg-surface-container flex h-9 w-full items-center justify-between rounded-lg p-0 text-right [direction:ltr]"
                   key={reason.value}
                   onClick={() => setSelectedReason(reason.value)}
                   role="radio"
@@ -159,13 +159,13 @@ export function AdCloseResultPage(props?: AdCloseResultPageProps) {
         </section>
       </main>
 
-      <footer className="bg-surface-container-lowest absolute inset-x-0 bottom-0 grid grid-cols-2 gap-3 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_12px_rgba(0,0,0,0.06)] [direction:ltr]">
+      <footer className="bg-surface absolute inset-x-0 bottom-0 grid grid-cols-2 gap-3 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_12px_rgba(0,0,0,0.06)] [direction:ltr]">
         <Button
           unstyled
           className={`inline-flex h-10 items-center justify-center rounded-lg text-sm leading-5 font-medium transition-colors ${
             selectedReason && !submitMutation.isPending
               ? "bg-primary text-on-primary active:opacity-80"
-              : "bg-surface-container-high text-outline"
+              : "bg-surface-container-high text-on-surface-variant-low"
           }`}
           disabled={!selectedReason || submitMutation.isPending}
           onClick={handleSubmit}
@@ -175,7 +175,7 @@ export function AdCloseResultPage(props?: AdCloseResultPageProps) {
         </Button>
         <Button
           unstyled
-          className="border-primary bg-surface-container-lowest text-primary active:bg-primary-container inline-flex h-10 items-center justify-center rounded-lg border text-sm leading-5 font-medium"
+          className="border-primary bg-surface text-primary active:bg-primary-container inline-flex h-10 items-center justify-center rounded-lg border text-sm leading-5 font-medium"
           onClick={goBack}
           type="button"
         >

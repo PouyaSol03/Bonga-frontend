@@ -422,8 +422,8 @@ export default meta;
 export const AdsNotificationsStory: StoryObj = {
   name: "۱. پیام‌های آگهی (۱۵ حالت فیگما)",
   render: () => (
-    <div className="bg-surface-container-lowest mx-auto flex min-h-screen w-full max-w-md flex-col font-sans [direction:rtl]">
-      <div className="border-outline-var bg-surface-container-low border-b p-4">
+    <div className="bg-surface mx-auto flex min-h-screen w-full max-w-md flex-col font-sans [direction:rtl]">
+      <div className="border-outline bg-surface-variant border-b p-4">
         <Typography
           as="h1"
           variant="title"
@@ -438,7 +438,7 @@ export const AdsNotificationsStory: StoryObj = {
           variant="body"
           size="small"
           weight="regular"
-          className="text-outline mt-1"
+          className="text-on-surface-variant-low mt-1"
         >
           استخراج دقیق از «پیام های آگهی.svg» شامل اکشن‌های مشاهده، ویرایش، تمدید، بازیابی و مشاهده
           دلیل.
@@ -467,8 +467,8 @@ export const AdsNotificationsStory: StoryObj = {
 export const TradesNotificationsStory: StoryObj = {
   name: "۲. پیام‌های معاملات (۴ حالت فیگما)",
   render: () => (
-    <div className="bg-surface-container-lowest mx-auto flex min-h-screen w-full max-w-md flex-col font-sans [direction:rtl]">
-      <div className="border-outline-var bg-surface-container-low border-b p-4">
+    <div className="bg-surface mx-auto flex min-h-screen w-full max-w-md flex-col font-sans [direction:rtl]">
+      <div className="border-outline bg-surface-variant border-b p-4">
         <Typography
           as="h1"
           variant="title"
@@ -483,7 +483,7 @@ export const TradesNotificationsStory: StoryObj = {
           variant="body"
           size="small"
           weight="regular"
-          className="text-outline mt-1"
+          className="text-on-surface-variant-low mt-1"
         >
           استخراج شده از «پیام های دسته بندی معاملات.svg» شامل دو دکمه «تایید» و «عدم تایید» و
           مشاهده معامله.
@@ -512,8 +512,8 @@ export const TradesNotificationsStory: StoryObj = {
 export const RequestsNotificationsStory: StoryObj = {
   name: "۳. اعلان‌های درخواست (۴ حالت فیگما)",
   render: () => (
-    <div className="bg-surface-container-lowest mx-auto flex min-h-screen w-full max-w-md flex-col font-sans [direction:rtl]">
-      <div className="border-outline-var bg-surface-container-low border-b p-4">
+    <div className="bg-surface mx-auto flex min-h-screen w-full max-w-md flex-col font-sans [direction:rtl]">
+      <div className="border-outline bg-surface-variant border-b p-4">
         <Typography
           as="h1"
           variant="title"
@@ -528,7 +528,7 @@ export const RequestsNotificationsStory: StoryObj = {
           variant="body"
           size="small"
           weight="regular"
-          className="text-outline mt-1"
+          className="text-on-surface-variant-low mt-1"
         >
           استخراج شده از «اعلان های درخواست.svg» با دکمه‌های مشاهده درخواست، مشاهده آگهی و مشاهده
           نتایج.
@@ -557,8 +557,8 @@ export const RequestsNotificationsStory: StoryObj = {
 export const ChatsNotificationsStory: StoryObj = {
   name: "۴. نوتیف‌های چت (۳ حالت فیگما)",
   render: () => (
-    <div className="bg-surface-container-lowest mx-auto flex min-h-screen w-full max-w-md flex-col font-sans [direction:rtl]">
-      <div className="border-outline-var bg-surface-container-low border-b p-4">
+    <div className="bg-surface mx-auto flex min-h-screen w-full max-w-md flex-col font-sans [direction:rtl]">
+      <div className="border-outline bg-surface-variant border-b p-4">
         <Typography
           as="h1"
           variant="title"
@@ -573,7 +573,7 @@ export const ChatsNotificationsStory: StoryObj = {
           variant="body"
           size="small"
           weight="regular"
-          className="text-outline mt-1"
+          className="text-on-surface-variant-low mt-1"
         >
           استخراج شده از «نوتیف های چت.svg» با دکمه «مشاهده گفتگو».
         </Typography>
@@ -601,8 +601,8 @@ export const ChatsNotificationsStory: StoryObj = {
 export const SystemNotificationsStory: StoryObj = {
   name: "۵. پیام‌های سیستمی سامانه (۱۳ حالت فیگما)",
   render: () => (
-    <div className="bg-surface-container-lowest mx-auto flex min-h-screen w-full max-w-md flex-col font-sans [direction:rtl]">
-      <div className="border-outline-var bg-surface-container-low border-b p-4">
+    <div className="bg-surface mx-auto flex min-h-screen w-full max-w-md flex-col font-sans [direction:rtl]">
+      <div className="border-outline bg-surface-variant border-b p-4">
         <Typography
           as="h1"
           variant="title"
@@ -617,7 +617,7 @@ export const SystemNotificationsStory: StoryObj = {
           variant="body"
           size="small"
           weight="regular"
-          className="text-outline mt-1"
+          className="text-on-surface-variant-low mt-1"
         >
           استخراج شده از «پیام های سیستمی سامانه.svg» شامل کپی کد تخفیف، مدیریت اعلان‌ها، قوانین،
           بروزرسانی و پشتیبانی.
@@ -646,8 +646,8 @@ export const SystemNotificationsStory: StoryObj = {
 export const AllUserNotificationsShowcase: StoryObj = {
   name: "۶. کل ۳۹ نوتیفیکیشن کاربر عادی در یکجا",
   render: () => (
-    <div className="bg-surface-container-lowest mx-auto flex min-h-screen w-full max-w-md flex-col font-sans [direction:rtl]">
-      <div className="border-outline-var bg-surface-container-low border-b p-4">
+    <div className="bg-surface mx-auto flex min-h-screen w-full max-w-md flex-col font-sans [direction:rtl]">
+      <div className="border-outline bg-surface-variant border-b p-4">
         <Typography
           as="h1"
           variant="title"
@@ -662,7 +662,7 @@ export const AllUserNotificationsShowcase: StoryObj = {
           variant="body"
           size="small"
           weight="regular"
-          className="text-outline mt-1"
+          className="text-on-surface-variant-low mt-1"
         >
           بر اساس ۵ فایل SVG دانلود شده، هماهنگ با طراحی فیگما بونگا.
         </Typography>
@@ -691,7 +691,7 @@ export const EmptyStatesComparison: StoryObj = {
   name: "۷. مقایسه حالت‌های خالی (عادی و فیلتر پیدا نشده)",
   render: () => (
     <div className="bg-surface-container mx-auto flex min-h-screen w-full max-w-md flex-col gap-6 p-4 font-sans [direction:rtl]">
-      <div className="border-outline-var bg-surface-container-lowest rounded-xl border p-4">
+      <div className="border-outline bg-surface rounded-xl border p-4">
         <Typography
           as="h3"
           variant="title"
@@ -706,16 +706,16 @@ export const EmptyStatesComparison: StoryObj = {
           variant="body"
           size="small"
           weight="regular"
-          className="text-outline mb-4"
+          className="text-on-surface-variant-low mb-4"
         >
           عنوان: «هنوز اعلانی دریافت نکرده‌اید» (title medium semibold)
         </Typography>
-        <div className="border-outline-var bg-surface-container-lowest rounded-lg border py-8">
+        <div className="border-outline bg-surface rounded-lg border py-8">
           <NotificationsEmptyState isFiltered={false} />
         </div>
       </div>
 
-      <div className="border-outline-var bg-surface-container-lowest rounded-xl border p-4">
+      <div className="border-outline bg-surface rounded-xl border p-4">
         <Typography
           as="h3"
           variant="title"
@@ -730,13 +730,13 @@ export const EmptyStatesComparison: StoryObj = {
           variant="body"
           size="small"
           weight="regular"
-          className="text-outline mb-4"
+          className="text-on-surface-variant-low mb-4"
         >
           عنوان: «اعلانی با فیلترهای انتخاب‌شده پیدا نشد» (title medium semibold)
           <br />
           توضیحات: «فیلترها را تغییر دهید یا پاک کنید.»
         </Typography>
-        <div className="border-outline-var bg-surface-container-lowest rounded-lg border py-8">
+        <div className="border-outline bg-surface rounded-lg border py-8">
           <NotificationsEmptyState isFiltered={true} />
         </div>
       </div>
@@ -750,7 +750,7 @@ export const EmptyStatesComparison: StoryObj = {
 export const NotificationManagementTypography: StoryObj = {
   name: "۸. صفحه مدیریت اعلان‌ها (تایپوگرافی body large regular)",
   render: () => (
-    <div className="bg-surface-container-lowest mx-auto flex min-h-screen w-full max-w-md flex-col font-sans [direction:rtl]">
+    <div className="bg-surface mx-auto flex min-h-screen w-full max-w-md flex-col font-sans [direction:rtl]">
       <NotificationManagementPage />
     </div>
   ),

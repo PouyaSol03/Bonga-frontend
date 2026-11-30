@@ -111,23 +111,23 @@ export function ConsultantsDirectoryPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       {directorySeo}
       <h1 className="sr-only">{seoTitle}</h1>
-      <div className="bg-surface-container-lowest shrink-0">
+      <div className="bg-surface shrink-0">
         <TopBar
-          className="bg-surface-container-lowest"
+          className="bg-surface"
           onBack={() => navigate("/home", { replace: true })}
           placement="inline"
           title="مشاورین"
         />
 
         <div className="px-4 pt-2">
-          <label className="border-outline bg-surface-container-lowest text-outline relative flex items-center rounded-xl border">
+          <label className="border-outline bg-surface text-on-surface-variant-low relative flex items-center rounded-xl border">
             <input
-              className="text-on-surface placeholder:text-outline h-full w-full rounded-[inherit] border-0 bg-transparent px-4 py-3 text-right text-base leading-6 font-normal outline-none"
+              className="text-on-surface placeholder:text-on-surface-variant-low h-full w-full rounded-[inherit] border-0 bg-transparent px-4 py-3 text-right text-base leading-6 font-normal outline-none"
               onChange={(e) => setSearch(e.target.value)}
               placeholder={searchPlaceholder}
               type="search"
@@ -138,7 +138,7 @@ export function ConsultantsDirectoryPage() {
               variant="body"
               size="medium"
               weight="regular"
-              className="text-outline absolute top-1/2 left-5 -translate-y-1/2"
+              className="text-on-surface-variant-low absolute top-1/2 left-5 -translate-y-1/2"
             >
               <SearchIcon />
             </Typography>
@@ -157,7 +157,7 @@ export function ConsultantsDirectoryPage() {
         />
       </div>
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto py-4 [-webkit-overflow-scrolling:touch]">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto py-4 [-webkit-overflow-scrolling:touch]">
         <DirectoryList
           error={activeQuery.error}
           hasNextPage={Boolean(activeQuery.hasNextPage)}

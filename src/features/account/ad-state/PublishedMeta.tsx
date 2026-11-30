@@ -34,7 +34,7 @@ export function PublishedMeta({ ad }: { ad?: Record<string, unknown> }) {
   return (
     <div className="mt-4 text-sm leading-5 font-medium">
       <MetaRow label="انتشار" value={published} />
-      <div className="border-outline-var border-t border-dashed" aria-hidden="true" />
+      <div className="border-outline border-t border-dashed" aria-hidden="true" />
       <MetaRow label="انقضا" value={expires} />
     </div>
   );
@@ -49,7 +49,7 @@ export function renderDateWithRelative(text: string) {
     const date = match1[2].trim();
     return (
       <span className="inline-flex items-center gap-1.5 [direction:rtl]">
-        <span className="text-outline text-sm font-medium">{relative}</span>
+        <span className="text-on-surface-variant-low text-sm font-medium">{relative}</span>
         <span className="text-on-surface text-sm font-medium">{date}</span>
       </span>
     );
@@ -62,7 +62,7 @@ export function renderDateWithRelative(text: string) {
     return (
       <span className="inline-flex items-center gap-1.5 [direction:rtl]">
         <span className="text-on-surface text-sm font-medium">{date}</span>
-        <span className="text-outline text-sm font-medium">{relative}</span>
+        <span className="text-on-surface-variant-low text-sm font-medium">{relative}</span>
       </span>
     );
   }
@@ -73,7 +73,7 @@ export function renderDateWithRelative(text: string) {
     text.includes("قبل") ||
     text.includes("مانده")
   ) {
-    return <span className="text-outline text-sm font-medium">{text}</span>;
+    return <span className="text-on-surface-variant-low text-sm font-medium">{text}</span>;
   }
 
   return <span className="text-on-surface text-sm font-medium">{text}</span>;
@@ -88,7 +88,7 @@ export function MetaRow({ label, value }: { label: string; value: string }) {
         variant="body"
         size="medium"
         weight="regular"
-        className="text-outline [direction:rtl]"
+        className="text-on-surface-variant-low [direction:rtl]"
       >
         {label}
       </Typography>

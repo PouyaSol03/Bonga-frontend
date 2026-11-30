@@ -296,9 +296,9 @@ export function HomePage() {
         }}
       />
       <h1 className="sr-only">سامانه هوشمند املاک نشونو برای خرید، فروش، رهن و اجاره ملک</h1>
-      <header className="bg-surface-container-lowest shrink-0">
+      <header className="bg-surface shrink-0">
         <section
-          className="bg-surface-container-lowest flex min-h-14 w-full min-w-0 items-center justify-between gap-2 px-3 py-2 [direction:ltr] min-[390px]:min-h-16 min-[390px]:px-4"
+          className="bg-surface flex min-h-14 w-full min-w-0 items-center justify-between gap-2 px-3 py-2 [direction:ltr] min-[390px]:min-h-16 min-[390px]:px-4"
           aria-label="سربرگ"
         >
           <div className="flex items-center justify-center gap-2">
@@ -312,7 +312,7 @@ export function HomePage() {
               <LinearNotification className="h-6 w-6" />
               {hasAuthSession ? (
                 <Suspense fallback={null}>
-                  <UnreadNotificationBadge className="bg-error ring-surface-container-lowest absolute top-3 right-3.5 h-2 w-2 rounded-full ring-2" />
+                  <UnreadNotificationBadge className="bg-error ring-surface absolute top-3 right-3.5 h-2 w-2 rounded-full ring-2" />
                 </Suspense>
               ) : null}
             </Button>
@@ -350,7 +350,7 @@ export function HomePage() {
 
       <main className="bg-surface-container min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-[64px] [-webkit-overflow-scrolling:touch]">
         <section
-          className="bg-surface-container-lowest flex w-full flex-col gap-5 px-4 pt-2 pb-5 min-[390px]:gap-7 min-[390px]:pb-6"
+          className="bg-surface flex w-full flex-col gap-5 px-4 pt-2 pb-5 min-[390px]:gap-7 min-[390px]:pb-6"
           aria-label="جستجوی ملک"
         >
           <label
@@ -362,14 +362,14 @@ export function HomePage() {
             }}
           >
             <input
-              className="text-on-surface placeholder:text-outline h-full w-full rounded-[inherit] border-0 bg-transparent py-0 pr-4 text-right text-sm leading-5 font-normal outline-none"
+              className="text-on-surface placeholder:text-on-surface-variant-low h-full w-full rounded-[inherit] border-0 bg-transparent py-0 pr-4 text-right text-sm leading-5 font-normal outline-none"
               type="search"
               placeholder="جستجو در آگهی‌ها"
               onFocus={() => setIsSearchOpen(true)}
               onClick={() => setIsSearchOpen(true)}
               readOnly
             />
-            <LinearSearch className="text-on-surface-var ml-3 h-6 w-6" />
+            <LinearSearch className="text-on-surface-variant ml-3 h-6 w-6" />
           </label>
 
           <div
@@ -379,7 +379,7 @@ export function HomePage() {
             {quickActions.map((item) => (
               <Button
                 unstyled
-                className="group bg-surface-container-lowest text-on-surface focus-visible:outline-primary/40 flex min-h-[58px] min-w-0 cursor-pointer flex-col items-center justify-start gap-1 rounded-xl p-1 text-xs! leading-4 font-medium! transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-3 focus-visible:outline-offset-2 active:scale-95"
+                className="group bg-surface text-on-surface focus-visible:outline-primary/40 flex min-h-[58px] min-w-0 cursor-pointer flex-col items-center justify-start gap-1 rounded-xl p-1 text-xs! leading-4 font-medium! transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] focus-visible:outline-3 focus-visible:outline-offset-2 active:scale-95"
                 key={item.label}
                 type="button"
                 onClick={() => {

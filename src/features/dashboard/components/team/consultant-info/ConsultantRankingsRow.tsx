@@ -14,9 +14,9 @@ export function ConsultantRankingsRow({
   rank?: number | null;
 }) {
   return (
-    <div className="bg-surface-container-lowest w-full px-4 py-3">
+    <div className="bg-surface w-full px-4 py-3">
       <div className="grid grid-cols-3 gap-2.5">
-        <article className="border-outline-var/40 bg-surface-container-lowest flex h-[119px] flex-col items-center justify-between rounded-2xl border p-3">
+        <article className="border-outline/40 bg-surface flex h-[119px] flex-col items-center justify-between rounded-2xl border p-3">
           <LinearRanking className="text-primary h-6 w-6" innerColor="currentColor" />
           <Typography
             as="span"
@@ -32,7 +32,7 @@ export function ConsultantRankingsRow({
             variant="label"
             size="medium"
             weight="medium"
-            className="text-outline"
+            className="text-on-surface-variant-low"
           >
             رتبه
           </Typography>
@@ -49,7 +49,7 @@ export function ConsultantRankingsRow({
           </span>
         </article>
 
-        <article className="border-outline-var/40 bg-surface-container-lowest flex h-[119px] flex-col items-center justify-between rounded-2xl border p-3">
+        <article className="border-outline/40 bg-surface flex h-[119px] flex-col items-center justify-between rounded-2xl border p-3">
           <LinearStar className="text-warning h-6 w-6" innerColor="currentColor" />
           <Typography
             as="span"
@@ -65,7 +65,7 @@ export function ConsultantRankingsRow({
             variant="label"
             size="medium"
             weight="medium"
-            className="text-outline"
+            className="text-on-surface-variant-low"
           >
             امتیاز
           </Typography>

@@ -23,7 +23,7 @@ export function StateAdAction({
 }) {
   const content = (
     <>
-      <ChevronLeftIcon className="text-on-surface-var h-6 w-6" />
+      <ChevronLeftIcon className="text-on-surface-variant h-6 w-6" />
       <Typography
         as="span"
         variant="label"
@@ -41,7 +41,7 @@ export function StateAdAction({
     return (
       <Button
         unstyled
-        className="text-on-surface-var active:bg-surface-container flex h-14 w-full items-center justify-between px-4 [direction:ltr]"
+        className="text-on-surface-variant active:bg-surface-container flex h-14 w-full items-center justify-between px-4 [direction:ltr]"
         onClick={action.onClick}
         type="button"
       >
@@ -62,7 +62,7 @@ export function StateAdAction({
 
     return (
       <Link
-        className="text-on-surface-var flex h-14 w-full items-center justify-between px-4 no-underline [direction:ltr]"
+        className="text-on-surface-variant flex h-14 w-full items-center justify-between px-4 no-underline [direction:ltr]"
         state={{
           ad: action.icon === "upgrade" && !ad ? card : ad,
           card,

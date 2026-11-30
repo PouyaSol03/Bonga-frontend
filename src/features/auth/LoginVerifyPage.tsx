@@ -260,7 +260,7 @@ export function LoginVerifyPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden"
       variant="flush"
     >
       <form className="contents" noValidate onSubmit={handleSubmit} ref={formRef}>
@@ -273,9 +273,9 @@ export function LoginVerifyPage() {
           title="ورود به حساب کاربری"
         />
 
-        <main className="bg-surface-container-lowest flex min-h-0 flex-1 flex-col overflow-y-auto pt-4">
+        <main className="bg-surface flex min-h-0 flex-1 flex-col overflow-y-auto pt-4">
           <section
-            className="bg-surface-container-lowest flex min-h-[168px] flex-1 basis-0 items-center justify-center overflow-hidden rounded-br-3xl"
+            className="bg-surface flex min-h-[168px] flex-1 basis-0 items-center justify-center overflow-hidden rounded-br-3xl"
             aria-hidden="true"
           >
             <img
@@ -306,7 +306,7 @@ export function LoginVerifyPage() {
                 variant="body"
                 size="medium"
                 weight="regular"
-                className="text-on-surface-var m-0 flex w-full flex-wrap items-center justify-start gap-1.5 text-right text-sm leading-5 font-normal min-[390px]:gap-2 min-[390px]:text-sm"
+                className="text-on-surface-variant m-0 flex w-full flex-wrap items-center justify-start gap-1.5 text-right text-sm leading-5 font-normal min-[390px]:gap-2 min-[390px]:text-sm"
               >
                 <Typography as="span" variant="body" size="medium" weight="regular">
                   کد ارسال شده به{" "}
@@ -364,15 +364,15 @@ export function LoginVerifyPage() {
                   return (
                     <div
                       key={index}
-                      className={`bg-surface-container-lowest text-on-surface flex h-14 w-full items-center justify-center rounded-xl border px-3 py-1 text-center !text-[22px] leading-none font-medium transition-colors min-[390px]:h-14 ${
+                      className={`bg-surface text-on-surface flex h-14 w-full items-center justify-center rounded-xl border px-3 py-1 text-center !text-[22px] leading-none font-medium transition-colors min-[390px]:h-14 ${
                         notice?.variant === "error"
                           ? "border-error"
                           : isActive
                             ? "border-primary shadow-[0_0_0_3px_var(--color-primary-container)]"
-                            : "border-outline-var"
+                            : "border-outline"
                       }`}
                     >
-                      {slot || <span className="text-outline text-sm font-normal">-</span>}
+                      {slot || <span className="text-on-surface-variant-low text-sm font-normal">-</span>}
                     </div>
                   );
                 })}
@@ -411,13 +411,13 @@ export function LoginVerifyPage() {
                 >
                   {isResending ? "در حال ارسال..." : "ارسال مجدد کد"}
                 </Typography>
-                <LinearArrowRight2 className="text-on-surface-var h-5 w-5" />
+                <LinearArrowRight2 className="text-on-surface-variant h-5 w-5" />
               </Button>
             )}
           </section>
         </main>
 
-        <footer className="bg-surface-container-lowest shrink-0 px-4 py-3.5 shadow-[0_-4px_16px_rgba(26,26,26,0.08)]">
+        <footer className="bg-surface shrink-0 px-4 py-3.5 shadow-[0_-4px_16px_rgba(26,26,26,0.08)]">
           <Button
             unstyled
             className="bg-primary text-on-primary focus-visible:outline-primary/40 inline-flex min-h-[42px] w-full cursor-pointer items-center justify-center rounded-[10px] px-4 py-2.5 text-sm leading-5 font-medium focus-visible:outline-3 focus-visible:outline-offset-[-3px] disabled:cursor-not-allowed disabled:opacity-60"

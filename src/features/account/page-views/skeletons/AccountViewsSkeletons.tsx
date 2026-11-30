@@ -14,7 +14,7 @@ export function ProfileFieldSkeleton() {
 
 export function AccountProfileSkeleton() {
   return (
-    <div aria-label="در حال دریافت مشخصات" className="bg-surface-container-lowest pb-24">
+    <div aria-label="در حال دریافت مشخصات" className="bg-surface pb-24">
       <section className="flex flex-col items-center px-4 pt-4">
         <AccountSkeletonBlock className="h-[100px] w-[100px] rounded-full" />
         <AccountSkeletonBlock className="mt-3 h-4 w-28" />
@@ -33,7 +33,7 @@ export function AccountProfileSkeleton() {
         <ProfileFieldSkeleton />
       </section>
 
-      <div className="bg-surface-container-lowest absolute inset-x-0 bottom-0 px-4 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgba(26,26,26,0.08)]">
+      <div className="bg-surface absolute inset-x-0 bottom-0 px-4 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgba(26,26,26,0.08)]">
         <AccountSkeletonBlock className="h-10 w-full rounded-lg" />
       </div>
     </div>
@@ -68,7 +68,7 @@ export function WalletPageSkeleton() {
         <AccountSkeletonBlock className="h-14 w-14 rounded-full" />
       </div>
 
-      <div className="border-outline-var -mx-3 border-t" />
+      <div className="border-outline -mx-3 border-t" />
 
       {/* Increase credit header */}
       <div className="flex items-center gap-2">
@@ -101,7 +101,7 @@ export function PaymentHistorySkeleton({ count = 4 }: { count?: number }) {
       {Array.from({ length: count }).map((_, index) => (
         <article
           key={index}
-          className="border-outline-var bg-surface-container-lowest flex flex-col gap-y-3 border-b p-4 text-right"
+          className="border-outline bg-surface flex flex-col gap-y-3 border-b p-4 text-right"
         >
           {Array.from({ length: 4 }).map((_, rowIndex) => (
             <div key={rowIndex} className="flex items-center justify-between gap-4 py-1.5">
@@ -120,7 +120,7 @@ export function AccountNotesSkeleton({ count = 3 }: { count?: number }) {
     <>
       {Array.from({ length: count }).map((_, index) => (
         <article
-          className="border-outline-var bg-surface-container-lowest h-[137px] border-b px-4 py-4"
+          className="border-outline bg-surface h-[137px] border-b px-4 py-4"
           key={index}
         >
           <div className="flex h-10 items-center justify-end gap-3">

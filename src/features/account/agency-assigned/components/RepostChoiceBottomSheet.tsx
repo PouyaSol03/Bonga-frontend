@@ -37,18 +37,18 @@ export function RepostChoiceBottomSheet({
           variant="body"
           size="small"
           weight="regular"
-          className="text-on-surface-var m-0 text-xs leading-5"
+          className="text-on-surface-variant m-0 text-xs leading-5"
         >
           تمایل دارید همین آگهی را به چه صورت مجدداً فعال و منتشر نمایید؟ تمامی مشخصات ثبت‌شده ملک
           حفظ می‌شود.
         </Typography>
       </div>
 
-      <div className="divide-outline-var/20 divide-y">
+      <div className="divide-outline/20 divide-y">
         <ListItem
           description="پرداخت هزینه انتشار و انتشار فوری آگهی به صورت شخصی"
           disabled={isPersonalPending}
-          leading={<LinearUserSolid aria-hidden="true" className="text-on-surface-var h-6 w-6" />}
+          leading={<LinearUserSolid aria-hidden="true" className="text-on-surface-variant h-6 w-6" />}
           onClick={onSelectPersonal}
           tabIndex={isOpen ? 0 : -1}
           title={
@@ -56,17 +56,17 @@ export function RepostChoiceBottomSheet({
               ? "در حال انتقال به پرداخت..."
               : "انتشار شخصی و مستقیم (پرداخت آنلاین)"
           }
-          trailing={<LinearArrowLeft1 aria-hidden="true" className="text-outline h-6 w-6" />}
+          trailing={<LinearArrowLeft1 aria-hidden="true" className="text-on-surface-variant-low h-6 w-6" />}
         />
 
         <ListItem
           description="ارسال و واگذاری این آگهی به آژانس املاک برای مدیریت و انتشار"
           disabled={isPersonalPending}
-          leading={<LinearBuilding2 aria-hidden="true" className="text-on-surface-var h-6 w-6" />}
+          leading={<LinearBuilding2 aria-hidden="true" className="text-on-surface-variant h-6 w-6" />}
           onClick={onSelectAgency}
           tabIndex={isOpen ? 0 : -1}
           title="ارسال و واگذاری به آژانس املاک دیگر"
-          trailing={<LinearArrowLeft1 aria-hidden="true" className="text-outline h-6 w-6" />}
+          trailing={<LinearArrowLeft1 aria-hidden="true" className="text-on-surface-variant-low h-6 w-6" />}
         />
       </div>
     </BottomSheet>

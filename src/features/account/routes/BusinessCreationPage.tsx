@@ -71,7 +71,7 @@ export function BusinessCreationPage() {
               variant="body"
               size="small"
               weight="regular"
-              className="text-on-surface-var m-0 mt-1 text-xs leading-5"
+              className="text-on-surface-variant m-0 mt-1 text-xs leading-5"
             >
               درخواست قبلی شما برای ثبت کسب‌وکار ثبت شده و در صف بررسی ادمین قرار دارد. تا زمان
               بررسی و تایید آن، امکان ایجاد کسب‌وکار جدید وجود ندارد.

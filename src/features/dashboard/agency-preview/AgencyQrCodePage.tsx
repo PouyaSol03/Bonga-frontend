@@ -99,28 +99,28 @@ export function AgencyQrCodePage() {
   }
 
   return (
-    <div className="bg-surface-container-lowest text-on-surface relative mx-auto flex h-full min-h-0 w-full max-w-[500px] flex-col overflow-hidden [direction:rtl]">
+    <div className="bg-surface text-on-surface relative mx-auto flex h-full min-h-0 w-full max-w-[500px] flex-col overflow-hidden [direction:rtl]">
       <SEO title={`${pageTitle} ${agencyName}`} />
       <TopBar
         backTo={backTo}
-        className="bg-surface-container-lowest"
+        className="bg-surface"
         contentClassName="px-2"
         title={pageTitle}
       />
 
-      <main className="bg-surface-container-lowest flex min-h-0 flex-1 items-center justify-center overflow-y-auto px-4 pb-14">
+      <main className="bg-surface flex min-h-0 flex-1 items-center justify-center overflow-y-auto px-4 pb-14">
         <AgencyQrCard agencyUrl={agencyUrl} qrLabel={agencyName} />
       </main>
 
-      <footer className="bg-surface-container-lowest absolute inset-x-0 bottom-0 px-4 pt-2 pb-[max(16px,env(safe-area-inset-bottom))]">
+      <footer className="bg-surface absolute inset-x-0 bottom-0 px-4 pt-2 pb-[max(16px,env(safe-area-inset-bottom))]">
         <Button
-          className="border-primary bg-surface-container-lowest text-primary active:bg-primary/10 flex w-full items-center justify-center gap-2 border transition-colors"
+          className="border-primary bg-surface text-primary active:bg-primary/10 flex w-full items-center justify-center gap-2 border transition-colors"
           onClick={() => void handleShareClick()}
           type="button"
           size="x-medium"
           radius="medium"
         >
-          <LinearShare className="text-on-surface-var h-5 w-5 shrink-0" />
+          <LinearShare className="text-on-surface-variant h-5 w-5 shrink-0" />
           <Typography
             as="span"
             variant="label"

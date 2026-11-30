@@ -39,7 +39,7 @@ const sectionItems = {
 
 function AboutSection({ children, description, items, title }: AboutSectionProps) {
   return (
-    <section className="border-outline-var mx-4 border-b border-dashed px-1 pt-6 pb-4 last:border-b-0 last:pb-7">
+    <section className="border-outline mx-4 border-b border-dashed px-1 pt-6 pb-4 last:border-b-0 last:pb-7">
       <Typography
         as="h2"
         variant="title"
@@ -61,13 +61,13 @@ function AboutSection({ children, description, items, title }: AboutSectionProps
       </Typography>
 
       {description ? (
-        <div className="text-on-surface-var mt-2 text-[14px] leading-[29px] font-normal">
+        <div className="text-on-surface-variant mt-2 text-[14px] leading-[29px] font-normal">
           {description}
         </div>
       ) : null}
 
       {items?.length ? (
-        <ul className="text-on-surface-var marker:text-outline m-0 mt-1 list-disc space-y-0 pr-5 text-[14px] leading-[28px] font-normal">
+        <ul className="text-on-surface-variant marker:text-on-surface-variant-low m-0 mt-1 list-disc space-y-0 pr-5 text-[14px] leading-[28px] font-normal">
           {items.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -75,7 +75,7 @@ function AboutSection({ children, description, items, title }: AboutSectionProps
       ) : null}
 
       {children ? (
-        <div className="text-on-surface-var mt-1 text-[14px] leading-[29px] font-normal">
+        <div className="text-on-surface-variant mt-1 text-[14px] leading-[29px] font-normal">
           {children}
         </div>
       ) : null}
@@ -102,7 +102,7 @@ function AboutIntroCard() {
         variant="body"
         size="medium"
         weight="regular"
-        className="text-on-surface-var m-0 pt-[8px] text-justify text-[14px] leading-[29px] font-normal"
+        className="text-on-surface-variant m-0 pt-[8px] text-justify text-[14px] leading-[29px] font-normal"
       >
         ما بیش از ۱۰ سال است که در دنیای املاک همراه خریداران، فروشندگان و آژانس‌های املاک هستیم. در
         این سال‌ها هدف ما همیشه یک چیز بوده؛ ساده‌تر کردن مسیر معامله ملک و ایجاد بستری مطمئن برای
@@ -115,7 +115,7 @@ function AboutIntroCard() {
 export function AccountAboutPage() {
   return (
     <AccountPageShell title="درباره ما">
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
         <div className="mx-auto w-full pb-1">
           <AboutIntroCard />
 

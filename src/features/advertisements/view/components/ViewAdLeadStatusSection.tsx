@@ -50,7 +50,7 @@ export function ViewAdLeadStatusSection({
   };
 
   return (
-    <section className="bg-surface-container-lowest flex flex-col gap-4 p-4">
+    <section className="bg-surface flex flex-col gap-4 p-4">
       <Typography as="h3" variant="label" size="large" weight="medium" className="text-on-surface">
         انتخاب وضعیت سرنخ
       </Typography>
@@ -71,15 +71,15 @@ export function ViewAdLeadStatusSection({
         })}
       </div>
 
-      <div className="border-surface-container bg-surface-container-lowest flex flex-col gap-4 rounded-2xl border p-4 shadow-2xs">
+      <div className="border-surface-container bg-surface flex flex-col gap-4 rounded-2xl border p-4 shadow-2xs">
         <div className="flex items-center gap-2.5">
-          <LinearCalendar className="text-on-surface-var h-5 w-5" />
+          <LinearCalendar className="text-on-surface-variant h-5 w-5" />
           <Typography
             as="span"
             variant="label"
             size="medium"
             weight="semibold"
-            className="text-on-surface-var"
+            className="text-on-surface-variant"
           >
             تاریخ و ساعت بازدید
           </Typography>
@@ -95,7 +95,7 @@ export function ViewAdLeadStatusSection({
               <button
                 type="button"
                 onClick={() => setIsDatePickerOpen(true)}
-                className="text-on-surface-var cursor-pointer p-1 transition"
+                className="text-on-surface-variant cursor-pointer p-1 transition"
                 title="انتخاب از تقویم"
               >
                 <LinearCalendar className="h-5 w-5" />
@@ -116,7 +116,7 @@ export function ViewAdLeadStatusSection({
             variant="body"
             size="small"
             weight="regular"
-            className="text-on-surface-var flex-1 text-xs leading-5"
+            className="text-on-surface-variant flex-1 text-xs leading-5"
           >
             درصورتی که بازدید را انجام دادید دکمه «بازدید شد» را بفشارید
           </Typography>
@@ -149,7 +149,7 @@ export function ViewAdLeadStatusSection({
         ariaLabel="ساعت بازدید"
         className="rounded-t-[14px]"
         contentClassName="pt-0 pb-4"
-        handleClassName="h-1 w-[42px] rounded-full bg-outline-var"
+        handleClassName="h-1 w-[42px] rounded-full bg-outline"
         heightClassName="h-auto max-h-[50svh]"
         maxHeight="50svh"
         isOpen={isTimeSheetOpen}

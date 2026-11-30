@@ -10,7 +10,7 @@ export function RankIcon() {
       height="16"
       viewBox="0 0 16 16"
       fill="none"
-      className="text-on-surface-var"
+      className="text-on-surface-variant"
       aria-hidden="true"
     >
       <g clipPath="url(#directory-rank-clip)">
@@ -36,7 +36,7 @@ export function StarIcon() {
       height="16"
       viewBox="0 0 16 16"
       fill="none"
-      className="text-on-surface-var"
+      className="text-on-surface-variant"
       aria-hidden="true"
     >
       <path

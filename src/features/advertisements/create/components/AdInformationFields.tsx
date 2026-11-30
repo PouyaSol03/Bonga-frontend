@@ -46,7 +46,7 @@ function SectionHeading({ required = false, title }: { required?: boolean; title
           </Typography>
         ) : null}
       </Typography>
-      <LinearInfoCircle className="text-on-surface-var h-6 w-6" />
+      <LinearInfoCircle className="text-on-surface-variant h-6 w-6" />
     </div>
   );
 }
@@ -115,7 +115,7 @@ function PersonalContactFields({
   phoneEnabled: boolean;
 }) {
   return (
-    <div data-field-key="contactMethods" className="border-outline-var border-t border-dashed pt-5">
+    <div data-field-key="contactMethods" className="border-outline border-t border-dashed pt-5">
       <SectionHeading required title="روش‌های ارتباطی" />
 
       <CheckRow
@@ -165,10 +165,10 @@ function AgencyContactFields({
   ownerFullName: string;
 }) {
   return (
-    <div className="border-outline-var border-t pt-5">
+    <div className="border-outline border-t pt-5">
       <SectionHeading title="روش‌های ارتباطی" />
 
-      <div className="text-outline space-y-1 text-right text-sm leading-6 font-normal">
+      <div className="text-on-surface-variant-low space-y-1 text-right text-sm leading-6 font-normal">
         <Typography as="p" variant="body" size="medium" weight="regular" className="m-0">
           شما با شماره{" "}
           <Typography
@@ -247,14 +247,14 @@ function AgencyPublisherFields({
         variant="body"
         size="large"
         weight="medium"
-        className="text-on-surface-var m-0 mb-3 text-right"
+        className="text-on-surface-variant m-0 mb-3 text-right"
       >
         منتشرکننده آگهی
       </Typography>
 
       <div className="bg-surface-container flex min-h-[84px] items-center gap-3 rounded-[16px] px-4 py-3 [direction:rtl]">
         <div
-          className={`bg-surface-container-lowest text-on-surface-var grid h-14 w-14 shrink-0 place-items-center overflow-hidden ${isConsultant ? "rounded-full" : "rounded-xl"}`}
+          className={`bg-surface text-on-surface-variant grid h-14 w-14 shrink-0 place-items-center overflow-hidden ${isConsultant ? "rounded-full" : "rounded-xl"}`}
         >
           {logoUrl ? (
             <img alt="" className="h-full w-full object-cover" src={logoUrl} />
@@ -280,7 +280,7 @@ function AgencyPublisherFields({
             variant="body"
             size="medium"
             weight="regular"
-            className="text-on-surface-var m-0 mt-1"
+            className="text-on-surface-variant m-0 mt-1"
           >
             {subtitle}
           </Typography>
@@ -456,7 +456,7 @@ export function AdInformationFields({
         />
       ) : null}
 
-      <div data-field-key="title" className="border-outline-var border-t border-dashed pt-5">
+      <div data-field-key="title" className="border-outline border-t border-dashed pt-5">
         <div className="text-on-surface mb-3 text-right text-base leading-7 font-semibold">
           عنوان آگهی{" "}
           <Typography
@@ -493,13 +493,13 @@ export function AdInformationFields({
           </Typography>
         </div>
         <label
-          className={`bg-surface-container-lowest text-on-surface focus-within:border-primary block min-h-32 w-full rounded-[12px] border px-4 py-3 text-right text-base leading-6 font-normal ${
-            errors.description ? "border-error" : "border-outline-var"
+          className={`bg-surface text-on-surface focus-within:border-primary block min-h-32 w-full rounded-[12px] border px-4 py-3 text-right text-base leading-6 font-normal ${
+            errors.description ? "border-error" : "border-outline"
           }`}
         >
           <textarea
             aria-invalid={Boolean(errors.description)}
-            className="placeholder:text-outline min-h-24 w-full resize-none border-0 bg-transparent p-0 text-right outline-none"
+            className="placeholder:text-on-surface-variant-low min-h-24 w-full resize-none border-0 bg-transparent p-0 text-right outline-none"
             maxLength={1000}
             onChange={(event) => onSetField("description", event.target.value.slice(0, 1000))}
             placeholder="اطلاعات بیشتر را وارد کنید..."

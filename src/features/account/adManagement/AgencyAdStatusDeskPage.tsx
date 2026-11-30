@@ -117,10 +117,10 @@ function UserSlashIcon({ className = "h-5 w-5" }: { className?: string }) {
 function AgencyLogo({ className = "h-12 w-12" }: { className?: string }) {
   return (
     <div
-      className={`${className} border-outline-var/60 bg-surface-container-lowest flex shrink-0 items-center justify-center rounded-xl border p-2 shadow-xs`}
+      className={`${className} border-outline/60 bg-surface flex shrink-0 items-center justify-center rounded-xl border p-2 shadow-xs`}
     >
       <svg
-        className="text-on-surface-var h-7 w-7"
+        className="text-on-surface-variant h-7 w-7"
         fill="none"
         viewBox="0 0 24 24"
         stroke="currentColor"
@@ -187,7 +187,7 @@ export function AgencyAdStatusDeskPage({
         title={pageTitle}
       />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-6">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-6">
         {/* Top section: Badge + Compact Ad Summary */}
         <section className="px-4 pt-4 pb-4" aria-label="خلاصه وضعیت آگهی">
           <div className="flex justify-start">
@@ -205,7 +205,7 @@ export function AgencyAdStatusDeskPage({
           {/* Compact Ad Card */}
           <section
             aria-label={ad.title}
-            className="border-outline-var bg-surface-container-low mt-4 flex h-[68px] items-center justify-between gap-2 rounded-2xl border px-3 py-2 shadow-[0_2px_8px_rgba(26,26,26,0.04)] [direction:ltr]"
+            className="border-outline bg-surface-variant mt-4 flex h-[68px] items-center justify-between gap-2 rounded-2xl border px-3 py-2 shadow-[0_2px_8px_rgba(26,26,26,0.04)] [direction:ltr]"
           >
             <div className="min-w-0 flex-1 text-right [direction:rtl]">
               <Typography
@@ -213,7 +213,7 @@ export function AgencyAdStatusDeskPage({
                 variant="body"
                 size="small"
                 weight="regular"
-                className="text-on-surface-var m-0 text-xs leading-4 font-normal"
+                className="text-on-surface-variant m-0 text-xs leading-4 font-normal"
               >
                 فروش مسکونی / فروش آپارتمان
               </Typography>
@@ -282,7 +282,7 @@ export function AgencyAdStatusDeskPage({
                   variant="body"
                   size="small"
                   weight="regular"
-                  className="text-on-surface-var mt-2 text-xs leading-5 font-normal"
+                  className="text-on-surface-variant mt-2 text-xs leading-5 font-normal"
                 >
                   آژانس این آگهی را به عنوان «معامله موفق» ثبت کرده است. منتظر تأیید کاربر هستیم.
                 </Typography>
@@ -317,7 +317,7 @@ export function AgencyAdStatusDeskPage({
                   variant="body"
                   size="small"
                   weight="regular"
-                  className="text-on-surface-var mt-2 text-xs leading-5 font-normal"
+                  className="text-on-surface-variant mt-2 text-xs leading-5 font-normal"
                 >
                   آژانس این آگهی را به عنوان «معامله موفق» ثبت کرده است. منتظر تأیید کاربر هستیم.
                 </Typography>
@@ -352,7 +352,7 @@ export function AgencyAdStatusDeskPage({
                   variant="body"
                   size="small"
                   weight="regular"
-                  className="text-on-surface-var mt-2 text-xs leading-5 font-normal"
+                  className="text-on-surface-variant mt-2 text-xs leading-5 font-normal"
                 >
                   آژانس این آگهی را به عنوان «معامله موفق» ثبت کرده است. منتظر تأیید کاربر هستیم.
                 </Typography>
@@ -387,7 +387,7 @@ export function AgencyAdStatusDeskPage({
                   variant="body"
                   size="small"
                   weight="regular"
-                  className="text-on-surface-var mt-2 text-xs leading-5 font-normal"
+                  className="text-on-surface-variant mt-2 text-xs leading-5 font-normal"
                 >
                   در تاریخ {dealDate} کاربر اعلام کرده است که این درخواست به معامله منجر نشده است.
                 </Typography>
@@ -395,15 +395,15 @@ export function AgencyAdStatusDeskPage({
             ) : null}
 
             {variant === "user-unconfirmed" ? (
-              <div className="border-outline-var/60 bg-surface-container-low rounded-2xl border p-4 text-right [direction:rtl]">
+              <div className="border-outline/60 bg-surface-variant rounded-2xl border p-4 text-right [direction:rtl]">
                 <div className="flex items-center gap-2">
-                  <UserClockIcon className="text-on-surface-var h-5 w-5 shrink-0" />
+                  <UserClockIcon className="text-on-surface-variant h-5 w-5 shrink-0" />
                   <Typography
                     as="h3"
                     variant="title"
                     size="small"
                     weight="semibold"
-                    className="text-on-surface-var text-sm leading-5 font-semibold"
+                    className="text-on-surface-variant text-sm leading-5 font-semibold"
                   >
                     تأیید کاربر دریافت نشد
                   </Typography>
@@ -413,7 +413,7 @@ export function AgencyAdStatusDeskPage({
                   variant="body"
                   size="small"
                   weight="regular"
-                  className="text-on-surface-var/80 mt-2 text-xs leading-5 font-normal"
+                  className="text-on-surface-variant/80 mt-2 text-xs leading-5 font-normal"
                 >
                   مهلت تأیید نتیجه به پایان رسیده و پاسخی از سوی کاربر دریافت نشده است.
                 </Typography>
@@ -421,15 +421,15 @@ export function AgencyAdStatusDeskPage({
             ) : null}
 
             {variant === "user-unresponsive" ? (
-              <div className="border-outline-var/60 bg-surface-container-low rounded-2xl border p-4 text-right [direction:rtl]">
+              <div className="border-outline/60 bg-surface-variant rounded-2xl border p-4 text-right [direction:rtl]">
                 <div className="flex items-center gap-2">
-                  <UserSlashIcon className="text-on-surface-var h-5 w-5 shrink-0" />
+                  <UserSlashIcon className="text-on-surface-variant h-5 w-5 shrink-0" />
                   <Typography
                     as="h3"
                     variant="title"
                     size="small"
                     weight="semibold"
-                    className="text-on-surface-var text-sm leading-5 font-semibold"
+                    className="text-on-surface-variant text-sm leading-5 font-semibold"
                   >
                     مشتری پاسخگو نبود!
                   </Typography>
@@ -439,7 +439,7 @@ export function AgencyAdStatusDeskPage({
                   variant="body"
                   size="small"
                   weight="regular"
-                  className="text-on-surface-var/80 mt-2 text-xs leading-5 font-normal"
+                  className="text-on-surface-variant/80 mt-2 text-xs leading-5 font-normal"
                 >
                   کاربر تا پایان مهلت تعیین‌شده، نتیجه این درخواست را ثبت نکرد.
                 </Typography>
@@ -462,7 +462,7 @@ export function AgencyAdStatusDeskPage({
             ثبت کننده آگهی
           </Typography>
 
-          <div className="border-outline-var/50 bg-surface-container-low flex h-16 items-center justify-end gap-3 rounded-2xl border px-4 text-right [direction:rtl]">
+          <div className="border-outline/50 bg-surface-variant flex h-16 items-center justify-end gap-3 rounded-2xl border px-4 text-right [direction:rtl]">
             <AgencyLogo />
             <div className="min-w-0 flex-1">
               <Typography
@@ -479,7 +479,7 @@ export function AgencyAdStatusDeskPage({
                 variant="body"
                 size="small"
                 weight="regular"
-                className="text-outline m-0 mt-0.5 text-xs leading-4 font-normal"
+                className="text-on-surface-variant-low m-0 mt-0.5 text-xs leading-4 font-normal"
               >
                 {registrarRole}
               </Typography>
@@ -496,7 +496,7 @@ export function AgencyAdStatusDeskPage({
             state={{ ad, previewFlow: "agency-allocation" }}
             to={getAdPreviewPath(adId)}
           >
-            <LinearArrowLeft1 className="text-on-surface-var h-5 w-5" />
+            <LinearArrowLeft1 className="text-on-surface-variant h-5 w-5" />
             <Typography
               as="span"
               variant="label"
@@ -504,19 +504,19 @@ export function AgencyAdStatusDeskPage({
               weight="medium"
               className="inline-flex items-center gap-2 text-base leading-6 font-medium [direction:rtl]"
             >
-              <PublishedActionIcon className="text-on-surface-var h-6 w-6" icon="preview" />
+              <PublishedActionIcon className="text-on-surface-variant h-6 w-6" icon="preview" />
               پیش‌نمایش
             </Typography>
           </Link>
 
-          <div className="bg-outline-var h-px" aria-hidden="true" />
+          <div className="bg-outline h-px" aria-hidden="true" />
 
           <Link
             className="text-on-surface flex h-[52px] w-full items-center justify-between no-underline [direction:ltr] active:bg-black/5"
             state={{ returnTo: window.location.pathname, tab: "status" }}
             to={getAdPaymentHistoryPath(adId)}
           >
-            <LinearArrowLeft1 className="text-on-surface-var h-5 w-5" />
+            <LinearArrowLeft1 className="text-on-surface-variant h-5 w-5" />
             <Typography
               as="span"
               variant="label"
@@ -524,7 +524,7 @@ export function AgencyAdStatusDeskPage({
               weight="medium"
               className="inline-flex items-center gap-2 text-base leading-6 font-medium [direction:rtl]"
             >
-              <PublishedActionIcon className="text-on-surface-var h-6 w-6" icon="history" />
+              <PublishedActionIcon className="text-on-surface-variant h-6 w-6" icon="history" />
               تاریخچه پرداخت
             </Typography>
           </Link>

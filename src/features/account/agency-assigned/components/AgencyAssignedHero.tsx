@@ -31,7 +31,7 @@ export function AgencyAssignedHero({
   publishedDateText: string;
 }) {
   return (
-    <section className="bg-surface-container-lowest px-4 pt-4 pb-4">
+    <section className="bg-surface px-4 pt-4 pb-4">
       {/* Status Badge */}
       <div className="flex justify-start">
         {isPublished && (
@@ -40,22 +40,22 @@ export function AgencyAssignedHero({
           </span>
         )}
         {isWaitForAdmin && (
-          <span className="bg-warning-container text-on-warning-container inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium">
+          <span className="bg-warning-container text-warning inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium">
             در انتظار تایید انتشار
           </span>
         )}
         {isWaitForAgency && (
-          <span className="bg-warning-container text-on-warning-container inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium">
+          <span className="bg-warning-container text-warning inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium">
             در انتظار تایید آژانس
           </span>
         )}
         {isWaitForRepost && (
-          <span className="bg-warning-container text-on-warning-container inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium">
+          <span className="bg-warning-container text-warning inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium">
             در انتظار ثبت مجدد
           </span>
         )}
         {isArchived && (
-          <span className="bg-surface-container-high text-on-surface-var inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium">
+          <span className="bg-surface-container-high text-on-surface-variant inline-flex h-10 items-center rounded-lg px-4 text-sm font-medium">
             بایگانی شده
           </span>
         )}
@@ -67,7 +67,7 @@ export function AgencyAssignedHero({
       </div>
 
       {/* Ad Summary Card: Image FIRST (on right in RTL), Infos text to the LEFT */}
-      <div className="border-surface-container-high bg-surface-container-low mt-4 flex h-[79px] items-center gap-3 rounded-2xl border px-4 [direction:rtl]">
+      <div className="border-surface-container-high bg-surface-variant mt-4 flex h-[79px] items-center gap-3 rounded-2xl border px-4 [direction:rtl]">
         {/* 1. Image first: renders on the RIGHT in RTL */}
         <div
           aria-hidden="true"
@@ -86,7 +86,7 @@ export function AgencyAssignedHero({
             variant="body"
             size="small"
             weight="regular"
-            className="text-on-surface-var m-0 truncate text-xs"
+            className="text-on-surface-variant m-0 truncate text-xs"
           >
             {categoryBreadcrumb}
           </Typography>
@@ -106,12 +106,12 @@ export function AgencyAssignedHero({
       {isPublished && (
         <div className="mt-4 text-sm leading-5 font-medium">
           <div className="flex h-11 items-center justify-between [direction:rtl]">
-            <span className="text-on-surface-var text-sm">انتشار</span>
+            <span className="text-on-surface-variant text-sm">انتشار</span>
             {renderDateWithRelative(publishedDateText)}
           </div>
-          <div className="border-outline-var/30 border-t border-dashed" />
+          <div className="border-outline/30 border-t border-dashed" />
           <div className="flex h-11 items-center justify-between [direction:rtl]">
-            <span className="text-on-surface-var text-sm">انقضا</span>
+            <span className="text-on-surface-variant text-sm">انقضا</span>
             {renderDateWithRelative(expirationDateText)}
           </div>
         </div>
@@ -125,22 +125,28 @@ export function AgencyAssignedHero({
             variant="body"
             size="medium"
             weight="regular"
-            className="text-on-surface m-0 text-sm leading-7 font-normal"
+            className="text-on-warning-container m-0 text-sm leading-7 font-normal"
           >
             این آگهی در صف بررسی سامانه قرار دارد.
           </Typography>
-          <Typography as="p" variant="body" size="medium" weight="regular">
+          <Typography
+            as="p"
+            variant="body"
+            size="medium"
+            weight="regular"
+            className="text-on-warning-container"
+          >
             پس از تایید، آگهی به صورت خودکار منتشر می‌شود.
           </Typography>
 
-          <div className="border-outline-var mt-3 border-t border-dashed pt-3">
+          <div className="border-outline mt-3 border-t border-dashed pt-3">
             <div className="flex h-6 items-center justify-between gap-4 text-xs leading-4 font-normal [direction:ltr]">
               <Typography
                 as="span"
                 variant="body"
                 size="medium"
                 weight="regular"
-                className="text-on-surface [direction:rtl]"
+                className="text-on-warning-container [direction:rtl]"
               >
                 بین ۱ تا ۶ ساعت
               </Typography>
@@ -149,7 +155,7 @@ export function AgencyAssignedHero({
                 variant="body"
                 size="medium"
                 weight="regular"
-                className="text-on-surface-var inline-flex items-center gap-2 [direction:rtl]"
+                className="text-on-warning-container/80 inline-flex items-center gap-2 [direction:rtl]"
               >
                 <LinearClock className="h-5 w-5" />
                 زمان تقریبی بررسی:

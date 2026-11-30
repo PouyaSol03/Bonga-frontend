@@ -6,7 +6,7 @@ export function CriteriaRequestsSkeleton({ count = 3 }: { count?: number }) {
       {Array.from({ length: count }).map((_, index) => (
         <article
           key={index}
-          className="bg-surface-container-lowest min-h-[148px] overflow-hidden p-4 text-right"
+          className="bg-surface min-h-[148px] overflow-hidden p-4 text-right"
         >
           <div className="flex min-h-7 items-center justify-between gap-3 [direction:ltr]">
             <div className="animate-skeleton h-6 w-12 rounded-lg" />
@@ -32,7 +32,7 @@ export function ReceivedRequestsSkeleton() {
     <div aria-label="در حال بارگذاری درخواست‌های دریافتی" aria-live="polite">
       {Array.from({ length: 3 }, (_, index) => (
         <article
-          className="border-surface-container bg-surface-container-lowest border-b-8 px-4 pt-7 pb-6"
+          className="border-surface-container bg-surface border-b-8 px-4 pt-7 pb-6"
           key={index}
         >
           <div className="flex items-start justify-between gap-4 [direction:ltr]">
@@ -70,7 +70,7 @@ export function EmptyRequestState({
 
   return (
     <section
-      className={`bg-surface-container-lowest mx-auto flex w-full flex-col items-center justify-center text-center ${
+      className={`bg-surface mx-auto flex w-full flex-col items-center justify-center text-center ${
         isAccount
           ? "min-h-[calc(100dvh-112px)] px-5 pb-10"
           : "min-h-[calc(100dvh-183px)] px-8 pb-16"
@@ -91,7 +91,7 @@ export function EmptyRequestState({
         variant="body"
         size="medium"
         weight="regular"
-        className="text-on-surface-var m-0 mt-2 max-w-[320px] text-sm font-normal"
+        className="text-on-surface-variant m-0 mt-2 max-w-[320px] text-sm font-normal"
       >
         {description}
       </Typography>

@@ -126,25 +126,25 @@ export function DashboardUrgentActionsPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative mx-auto flex h-full min-h-0 w-full max-w-[500px] flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative mx-auto flex h-full min-h-0 w-full max-w-[500px] flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
         backTo="/account/dashboard"
         backIconDirection="right"
-        className="bg-surface-container-lowest"
+        className="bg-surface"
         contentClassName="px-3"
         title="اقدامات فوری"
       />
 
       {/* Filter Bar - No dividers, uses Chip component with count badge */}
-      <div className="bg-surface-container-lowest flex items-center gap-2 px-4 py-2">
+      <div className="bg-surface flex items-center gap-2 px-4 py-2">
         <Typography
           as="span"
           variant="label"
           size="small"
           weight="medium"
-          className="text-on-surface-var whitespace-nowrap"
+          className="text-on-surface-variant whitespace-nowrap"
         >
           اولویت:
         </Typography>
@@ -165,7 +165,7 @@ export function DashboardUrgentActionsPage() {
                     "flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-bold",
                     isSelected
                       ? "bg-primary text-on-primary"
-                      : "bg-surface-container-high text-on-surface-var",
+                      : "bg-surface-container-high text-on-surface-variant",
                   )}
                 >
                   {toPersianNumber(chip.count)}
@@ -177,7 +177,7 @@ export function DashboardUrgentActionsPage() {
       </div>
 
       {/* Content List */}
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-y-auto p-4">
+      <main className="bg-surface min-h-0 flex-1 overflow-y-auto p-4">
         <div className="flex flex-col gap-3">
           {filteredItems.map((item) => {
             const styles = priorityStyles[item.priority];

@@ -108,7 +108,7 @@ export function NeighborhoodSelectionSheet(props: NeighborhoodSelectionSheetProp
             variant="body"
             size="medium"
             weight="regular"
-            className="text-outline m-0 mx-auto w-full px-2 py-3 text-center text-sm leading-6 font-normal"
+            className="text-on-surface-variant-low m-0 mx-auto w-full px-2 py-3 text-center text-sm leading-6 font-normal"
           >
             برای انتخاب محله، ابتدا شهر را انتخاب کنید.
           </Typography>
@@ -138,7 +138,7 @@ export function NeighborhoodSelectionSheet(props: NeighborhoodSelectionSheetProp
             variant="body"
             size="medium"
             weight="regular"
-            className="text-outline m-0 mx-auto w-full px-2 py-3 text-center text-sm leading-6 font-normal"
+            className="text-on-surface-variant-low m-0 mx-auto w-full px-2 py-3 text-center text-sm leading-6 font-normal"
           >
             محله‌ای برای این شهر ثبت نشده است.
           </Typography>
@@ -146,7 +146,7 @@ export function NeighborhoodSelectionSheet(props: NeighborhoodSelectionSheetProp
       </div>
 
       {mode === "multiple" ? (
-        <footer className="border-outline-var bg-surface-container-lowest shrink-0 border-t px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))]">
+        <footer className="border-outline bg-surface shrink-0 border-t px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))]">
           <Button
             unstyled
             className="bg-primary text-on-primary flex h-10 w-full items-center justify-center rounded-lg text-sm leading-5 font-medium"

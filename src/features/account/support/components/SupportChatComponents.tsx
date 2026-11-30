@@ -15,7 +15,7 @@ export function SupportMessageBubble({ message }: { message: SupportChatMessage 
         className={`max-w-[78%] min-w-[82px] px-3 py-2.5 text-right ${
           isOutgoing
             ? "bg-primary-container rounded-[10px] rounded-tr-[2px]"
-            : "border-outline-var bg-surface-container-lowest rounded-[10px] rounded-tl-[2px] border"
+            : "border-outline bg-surface rounded-[10px] rounded-tl-[2px] border"
         }`}
         dir="rtl"
       >
@@ -66,7 +66,7 @@ export function SupportMessageBubble({ message }: { message: SupportChatMessage 
 
         <div
           className={`mt-1 flex items-center gap-1 text-[10px] leading-4 ${
-            isOutgoing ? "text-primary justify-start [direction:ltr]" : "text-outline justify-end"
+            isOutgoing ? "text-primary justify-start [direction:ltr]" : "text-on-surface-variant-low justify-end"
           }`}
         >
           <Typography as="span" variant="body" size="medium" weight="regular">
@@ -87,7 +87,7 @@ export function SupportChatDateChip() {
         variant="body"
         size="small"
         weight="regular"
-        className="bg-surface-container text-outline rounded-md px-2.5 py-1 text-[10px] leading-4 font-normal"
+        className="bg-surface-container text-on-surface-variant-low rounded-md px-2.5 py-1 text-[10px] leading-4 font-normal"
       >
         امروز
       </Typography>
@@ -124,7 +124,7 @@ export function SupportChatComposer({
       <Button
         unstyled
         aria-label="افزودن فایل"
-        className="text-on-surface-var focus-visible:ring-primary/20 grid h-10 w-10 shrink-0 place-items-center rounded-full outline-none focus-visible:ring-2 active:bg-black/5 disabled:cursor-not-allowed disabled:opacity-50"
+        className="text-on-surface-variant focus-visible:ring-primary/20 grid h-10 w-10 shrink-0 place-items-center rounded-full outline-none focus-visible:ring-2 active:bg-black/5 disabled:cursor-not-allowed disabled:opacity-50"
         disabled={isSending}
         onClick={onAttachmentClick}
         type="button"
@@ -138,7 +138,7 @@ export function SupportChatComposer({
         </Typography>
         <input
           ref={inputRef}
-          className="text-on-surface placeholder:text-outline h-10 w-full border-0 bg-transparent px-2 text-right text-xs leading-5 outline-none focus:ring-0"
+          className="text-on-surface placeholder:text-on-surface-variant-low h-10 w-full border-0 bg-transparent px-2 text-right text-xs leading-5 outline-none focus:ring-0"
           dir="rtl"
           onChange={(event) => onChange(event.target.value)}
           placeholder="پیام خود را بنویسید"

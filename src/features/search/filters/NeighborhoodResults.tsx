@@ -33,7 +33,7 @@ export function NeighborhoodResults({
       variant="body"
       size="small"
       weight="regular"
-      className="text-outline m-0 mx-auto w-full px-2 py-4 text-center text-sm leading-6 font-normal"
+      className="text-on-surface-variant-low m-0 mx-auto w-full px-2 py-4 text-center text-sm leading-6 font-normal"
     >
       برای انتخاب محله، ابتدا شهر را انتخاب کنید.
     </Typography>
@@ -75,7 +75,7 @@ export function NeighborhoodResults({
           <Button
             unstyled
             aria-pressed={isSelected}
-            className="bg-surface-container-lowest text-on-surface flex min-h-[88px] w-full items-center justify-between gap-5 py-3 text-right outline-none [-webkit-tap-highlight-color:transparent]"
+            className="bg-surface text-on-surface flex min-h-[88px] w-full items-center justify-between gap-5 py-3 text-right outline-none [-webkit-tap-highlight-color:transparent]"
             key={neighborhoodId}
             onClick={() => toggleNeighborhood(neighborhood)}
             type="button"
@@ -102,7 +102,7 @@ export function NeighborhoodResults({
                   variant="body"
                   size="small"
                   weight="regular"
-                  className="text-outline mt-0.5 line-clamp-2 block text-sm leading-6 font-normal"
+                  className="text-on-surface-variant-low mt-0.5 line-clamp-2 block text-sm leading-6 font-normal"
                 >
                   {description}
                 </Typography>
@@ -121,7 +121,7 @@ export function NeighborhoodResults({
       variant="body"
       size="small"
       weight="regular"
-      className="text-outline m-0 mx-auto w-full px-2 py-4 text-center text-sm leading-6 font-normal"
+      className="text-on-surface-variant-low m-0 mx-auto w-full px-2 py-4 text-center text-sm leading-6 font-normal"
     >
       محله‌ای برای این شهر ثبت نشده است.
     </Typography>

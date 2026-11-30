@@ -6,7 +6,7 @@ export function AccountSkeletonBlock({ className = "" }: { className?: string })
 
 export function AccountHeaderSkeleton() {
   return (
-    <section className="bg-surface-container-lowest" aria-label="در حال دریافت اطلاعات حساب">
+    <section className="bg-surface" aria-label="در حال دریافت اطلاعات حساب">
       <div className="flex h-32 items-center gap-4 px-4 [direction:rtl]">
         <AccountSkeletonBlock className="h-[72px] w-[72px] shrink-0 rounded-full" />
         <div className="min-w-0 flex-1 space-y-3 text-right">
@@ -21,7 +21,7 @@ export function AccountHeaderSkeleton() {
 
 export function AccountMenuSkeleton({ count }: { count: number }) {
   return (
-    <section className="bg-surface-container-lowest" aria-label="در حال دریافت گزینه‌های حساب">
+    <section className="bg-surface" aria-label="در حال دریافت گزینه‌های حساب">
       {Array.from({ length: count }).map((_, index) => (
         <div key={index}>
           <div className="flex h-14 items-center gap-2 px-4 [direction:ltr]">

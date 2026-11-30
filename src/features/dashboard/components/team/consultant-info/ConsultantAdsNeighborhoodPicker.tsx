@@ -55,7 +55,7 @@ export function ConsultantAdsNeighborhoodPicker({
           weight="medium"
           className="text-primary flex items-center gap-1 font-medium"
         >
-          <LinearArrowLeft1 className="text-on-surface-var h-5 w-5" />
+          <LinearArrowLeft1 className="text-on-surface-variant h-5 w-5" />
           <Typography
             as="span"
             variant="label"
@@ -77,7 +77,7 @@ export function ConsultantAdsNeighborhoodPicker({
           <Typography as="span" variant="label" size="large" weight="medium">
             محله
           </Typography>
-          <LinearLocation className="text-on-surface-var h-6 w-6 shrink-0" />
+          <LinearLocation className="text-on-surface-variant h-6 w-6 shrink-0" />
         </Typography>
       </Button>
 

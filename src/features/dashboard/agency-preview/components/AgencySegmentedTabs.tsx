@@ -14,9 +14,9 @@ export function AgencySegmentedTabs({
   tabs = agencyTabs,
 }: AgencySegmentedTabsProps) {
   return (
-    <div className="bg-surface-container-lowest relative z-10 px-4 pb-4 shadow-[0_4px_12px_rgba(0,0,0,0.10)]">
+    <div className="bg-surface relative z-10 px-4 pb-4 shadow-[0_4px_12px_rgba(0,0,0,0.10)]">
       <div
-        className="border-outline bg-surface-container-lowest text-on-surface-var relative grid h-10 overflow-hidden rounded-xl border text-sm leading-5 font-semibold"
+        className="border-outline bg-surface text-on-surface-variant relative grid h-10 overflow-hidden rounded-xl border text-sm leading-5 font-semibold"
         style={{ gridTemplateColumns: `repeat(${tabs.length}, minmax(0, 1fr))` }}
       >
         {tabs.map((tab) => {
@@ -26,7 +26,7 @@ export function AgencySegmentedTabs({
             <button
               aria-pressed={isActive}
               className={`relative z-10 flex h-full cursor-pointer items-center justify-center transition-colors duration-200 ${
-                isActive ? "text-primary" : "text-on-surface-var"
+                isActive ? "text-primary" : "text-on-surface-variant"
               }`}
               key={tab.id}
               onClick={() => onChange(tab.id)}

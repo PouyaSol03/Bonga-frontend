@@ -85,7 +85,7 @@ export function AgencyUserContactBottomSheet({
     >
       <div className="flex flex-col">
         {!hasName && !hasPhone && !hasSms && !hasAddress && !hasSocial ? (
-          <div className="text-on-surface-var py-8 text-center text-sm font-medium">
+          <div className="text-on-surface-variant py-8 text-center text-sm font-medium">
             اطلاعات تماس مستقیمی برای این کاربر ثبت نشده است.
           </div>
         ) : null}
@@ -102,21 +102,21 @@ export function AgencyUserContactBottomSheet({
               >
                 {name}
               </Typography>
-              <div className="text-on-surface-var flex items-center gap-2 text-base leading-6 font-medium [direction:rtl]">
-                <LinearUserSolid className="text-on-surface-var h-6 w-6" />
+              <div className="text-on-surface-variant flex items-center gap-2 text-base leading-6 font-medium [direction:rtl]">
+                <LinearUserSolid className="text-on-surface-variant h-6 w-6" />
                 <Typography
                   as="span"
                   variant="body"
                   size="medium"
                   weight="regular"
-                  className="text-on-surface-var"
+                  className="text-on-surface-variant"
                 >
                   نام کاربر
                 </Typography>
               </div>
             </div>
             {hasPhone || hasSms || hasAddress || hasSocial ? (
-              <div className="bg-outline-var h-px" />
+              <div className="bg-outline h-px" />
             ) : null}
           </>
         ) : null}
@@ -132,23 +132,23 @@ export function AgencyUserContactBottomSheet({
                 {phoneDisplay}
               </a>
               <a
-                className="text-on-surface-var flex items-center gap-2 text-base leading-6 font-medium no-underline [direction:rtl]"
+                className="text-on-surface-variant flex items-center gap-2 text-base leading-6 font-medium no-underline [direction:rtl]"
                 href={`tel:${phoneHref}`}
                 tabIndex={isOpen ? 0 : -1}
               >
-                <LinearCall className="text-on-surface-var h-6 w-6" />
+                <LinearCall className="text-on-surface-variant h-6 w-6" />
                 <Typography
                   as="span"
                   variant="body"
                   size="medium"
                   weight="regular"
-                  className="text-on-surface-var"
+                  className="text-on-surface-variant"
                 >
                   شماره همراه
                 </Typography>
               </a>
             </div>
-            {hasSms || hasAddress || hasSocial ? <div className="bg-outline-var h-px" /> : null}
+            {hasSms || hasAddress || hasSocial ? <div className="bg-outline h-px" /> : null}
           </>
         ) : null}
 
@@ -163,36 +163,36 @@ export function AgencyUserContactBottomSheet({
                 {smsDisplay}
               </a>
               <a
-                className="text-on-surface-var flex items-center gap-2 text-base leading-6 font-medium no-underline [direction:rtl]"
+                className="text-on-surface-variant flex items-center gap-2 text-base leading-6 font-medium no-underline [direction:rtl]"
                 href={`sms:${smsHref}`}
                 tabIndex={isOpen ? 0 : -1}
               >
-                <LinearComment className="text-on-surface-var h-6 w-6" />
+                <LinearComment className="text-on-surface-variant h-6 w-6" />
                 <Typography
                   as="span"
                   variant="body"
                   size="medium"
                   weight="regular"
-                  className="text-on-surface-var"
+                  className="text-on-surface-variant"
                 >
                   پیامک
                 </Typography>
               </a>
             </div>
-            {hasAddress || hasSocial ? <div className="bg-outline-var h-px" /> : null}
+            {hasAddress || hasSocial ? <div className="bg-outline h-px" /> : null}
           </>
         ) : null}
 
         {hasAddress ? (
           <div className="py-4 text-right [direction:rtl]">
-            <div className="text-on-surface-var flex items-center gap-2 text-base leading-6 font-medium">
-              <LinearLocation className="text-on-surface-var h-6 w-6" />
+            <div className="text-on-surface-variant flex items-center gap-2 text-base leading-6 font-medium">
+              <LinearLocation className="text-on-surface-variant h-6 w-6" />
               <Typography
                 as="span"
                 variant="body"
                 size="medium"
                 weight="regular"
-                className="text-on-surface-var"
+                className="text-on-surface-variant"
               >
                 نشانی ملک
               </Typography>
@@ -216,7 +216,7 @@ export function AgencyUserContactBottomSheet({
               variant="body"
               size="medium"
               weight="regular"
-              className="text-on-surface-var mb-4 block text-sm font-medium"
+              className="text-on-surface-variant mb-4 block text-sm font-medium"
             >
               شبکه‌های اجتماعی
             </Typography>

@@ -12,7 +12,7 @@ export function NotificationActionButton({
   return (
     <Button
       unstyled
-      className="border-outline-var bg-surface-container-lowest text-on-surface focus-visible:outline-primary/40 active:bg-surface-container flex items-center gap-1 rounded-lg border px-4 py-1.5 !text-xs leading-4 !font-medium focus-visible:outline-3 focus-visible:outline-offset-2"
+      className="border-outline bg-surface text-on-surface focus-visible:outline-primary/40 active:bg-surface-container flex items-center gap-1 rounded-lg border px-4 py-1.5 !text-xs leading-4 !font-medium focus-visible:outline-3 focus-visible:outline-offset-2"
       onClick={onClick}
       type="button"
     >

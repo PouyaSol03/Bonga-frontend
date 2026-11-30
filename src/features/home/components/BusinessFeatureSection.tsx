@@ -30,7 +30,7 @@ export function BusinessFeatureSection() {
 
   return (
     <section
-      className="border-surface-container bg-surface-container-lowest border-t-[16px] px-4 pt-4 pb-4"
+      className="border-surface-container bg-surface border-t-[16px] px-4 pt-4 pb-4"
       aria-labelledby="business-feature-title"
     >
       <div className="flex items-start gap-2">
@@ -53,7 +53,7 @@ export function BusinessFeatureSection() {
             variant="body"
             size="small"
             weight="regular"
-            className="text-on-surface-var m-0"
+            className="text-on-surface-variant m-0"
           >
             مدیریت آگهی‌ها، مشتریان و معاملات در یک پنل اختصاصی برای آژانس‌ها و مشاوران املاک.
           </Typography>

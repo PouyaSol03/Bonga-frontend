@@ -5,7 +5,7 @@ import { Button } from "../../../../shared/ui/Button";
 
 export function Section({ children, title }: { children: ReactNode; title?: string }) {
   return (
-    <section className="bg-surface-container-lowest px-4 py-4">
+    <section className="bg-surface px-4 py-4">
       {title ? (
         <Typography
           as="h2"
@@ -44,18 +44,18 @@ export function Field({
         variant="body"
         size="medium"
         weight="regular"
-        className={`border-outline-var bg-surface-container-lowest focus-within:border-primary focus-within:ring-primary/10 relative flex w-full items-center rounded-xl border px-3 py-4.5 focus-within:ring-2 ${className}`}
+        className={`border-outline bg-surface focus-within:border-primary focus-within:ring-primary/10 relative flex w-full items-center rounded-xl border px-3 py-4.5 focus-within:ring-2 ${className}`}
       >
         {multiline ? (
           <textarea
-            className="text-on-surface placeholder:text-outline h-full min-w-0 flex-1 resize-none border-0 bg-transparent py-0 text-right text-sm leading-5 font-normal outline-none placeholder:text-sm"
+            className="text-on-surface placeholder:text-on-surface-variant-low h-full min-w-0 flex-1 resize-none border-0 bg-transparent py-0 text-right text-sm leading-5 font-normal outline-none placeholder:text-sm"
             onChange={(event) => onChange?.(event.target.value)}
             placeholder={placeholder}
             value={value}
           />
         ) : (
           <input
-            className="text-on-surface placeholder:text-outline h-full min-w-0 flex-1 border-0 bg-transparent py-0 text-right text-sm leading-5 font-normal outline-none placeholder:text-sm"
+            className="text-on-surface placeholder:text-on-surface-variant-low h-full min-w-0 flex-1 border-0 bg-transparent py-0 text-right text-sm leading-5 font-normal outline-none placeholder:text-sm"
             onChange={(event) => onChange?.(event.target.value)}
             placeholder={placeholder}
             type="text"
@@ -91,7 +91,7 @@ export function SelectField({
 }) {
   if (isLoading) {
     return (
-      <div className="border-outline-var bg-surface-container-lowest relative flex w-full items-center rounded-xl border px-3 py-4.5">
+      <div className="border-outline bg-surface relative flex w-full items-center rounded-xl border px-3 py-4.5">
         <div className="bg-surface-container-high h-4 w-32 animate-pulse rounded" />
       </div>
     );
@@ -100,8 +100,8 @@ export function SelectField({
   return (
     <Button
       unstyled
-      className={`bg-surface-container-lowest focus-visible:outline-primary/25 relative flex w-full items-center rounded-xl border px-3 py-4.5 text-right focus-visible:outline-3 focus-visible:outline-offset-[-3px] ${
-        value ? "border-primary" : "border-outline-var"
+      className={`bg-surface focus-visible:outline-primary/25 relative flex w-full items-center rounded-xl border px-3 py-4.5 text-right focus-visible:outline-3 focus-visible:outline-offset-[-3px] ${
+        value ? "border-primary" : "border-outline"
       }`}
       onClick={onClick}
       type="button"
@@ -112,16 +112,16 @@ export function SelectField({
         size="medium"
         weight="regular"
         className={`min-w-0 flex-1 truncate text-right text-sm leading-5 font-normal ${
-          value ? "text-on-surface" : "text-outline"
+          value ? "text-on-surface" : "text-on-surface-variant-low"
         }`}
       >
         {value ?? placeholder}
       </Typography>
-      <LinearArrowDown1 className="text-on-surface-var h-5 w-5" />
+      <LinearArrowDown1 className="text-on-surface-variant h-5 w-5" />
     </Button>
   );
 }
 
 export function Separator() {
-  return <div className="bg-outline-var my-4 h-px" />;
+  return <div className="bg-outline my-4 h-px" />;
 }

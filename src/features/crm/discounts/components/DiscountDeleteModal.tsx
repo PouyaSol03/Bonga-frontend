@@ -19,7 +19,7 @@ export function DiscountDeleteModal({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
           <motion.div
             animate={{ opacity: 1, scale: 1 }}
-            className="border-outline-var bg-surface-container-lowest w-full max-w-sm rounded-2xl border p-6 shadow-xl [direction:rtl]"
+            className="border-outline bg-surface w-full max-w-sm rounded-2xl border p-6 shadow-xl [direction:rtl]"
             exit={{ opacity: 0, scale: 0.95 }}
             initial={{ opacity: 0, scale: 0.95 }}
           >
@@ -37,7 +37,7 @@ export function DiscountDeleteModal({
               variant="body"
               size="small"
               weight="regular"
-              className="text-on-surface-var mt-2 text-sm"
+              className="text-on-surface-variant mt-2 text-sm"
             >
               آیا از حذف این کد تخفیف اطمینان دارید؟ این عملیات غیرقابل بازگشت است.
             </Typography>

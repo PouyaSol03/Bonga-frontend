@@ -126,7 +126,7 @@ export function NewAdFlowPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex h-full min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex h-full min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <FormProvider {...methods}>

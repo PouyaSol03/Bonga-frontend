@@ -110,7 +110,7 @@ export function PopularAdsSection({ cityId: _cityId }: PopularAdsSectionProps) {
 
   return (
     <section
-      className="home-content-visibility border-surface-container bg-surface-container-lowest border-t-[16px] pt-6 pb-6"
+      className="home-content-visibility border-surface-container bg-surface border-t-[16px] pt-6 pb-6"
       aria-labelledby="popular-ads-title"
       dir="rtl"
     >
@@ -134,7 +134,7 @@ export function PopularAdsSection({ cityId: _cityId }: PopularAdsSectionProps) {
             variant="body"
             size="small"
             weight="regular"
-            className="text-on-surface-var m-0"
+            className="text-on-surface-variant m-0"
           >
             محبوب‌ترین ملک‌های این هفته
           </Typography>
@@ -194,7 +194,7 @@ export function PopularAdsSection({ cityId: _cityId }: PopularAdsSectionProps) {
             variant="body"
             size="small"
             weight="regular"
-            className="text-outline m-0"
+            className="text-on-surface-variant-low m-0"
           >
             دریافت آگهی‌ها با خطا مواجه شد.
           </Typography>
@@ -218,7 +218,7 @@ export function PopularAdsSection({ cityId: _cityId }: PopularAdsSectionProps) {
           variant="body"
           size="small"
           weight="regular"
-          className="text-outline m-0 px-4 pt-6 text-center"
+          className="text-on-surface-variant-low m-0 px-4 pt-6 text-center"
         >
           آگهی‌ای برای نمایش وجود ندارد.
         </Typography>
@@ -250,7 +250,7 @@ export function PopularAdsSection({ cityId: _cityId }: PopularAdsSectionProps) {
                 aria-label={`نمایش آگهی ${index + 1}`}
                 aria-current={index === activeIndex ? "true" : undefined}
                 className={`${sizeClass} shrink-0 rounded-full transition-all duration-300 ease-out ${
-                  index === activeIndex ? "bg-on-surface-var" : "bg-on-surface-var/16"
+                  index === activeIndex ? "bg-on-surface-variant" : "bg-on-surface-variant/16"
                 }`}
                 onClick={() => scrollToAdvertisement(index)}
               />

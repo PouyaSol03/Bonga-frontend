@@ -289,7 +289,7 @@ export const NeutralPalette: StoryObj = {
         />
         <ColorSwatch
           name="Surface Low"
-          cssVar="--surface-container-low"
+          cssVar="--surface-variant"
           hex="#F5F5F5"
           description="سطح کارت‌ها و پنل‌های جانبی"
           isDarkText
@@ -303,7 +303,7 @@ export const NeutralPalette: StoryObj = {
         />
         <ColorSwatch
           name="Surface Lowest"
-          cssVar="--surface-container-lowest"
+          cssVar="--surface"
           hex="#FFFFFF"
           description="رنگ سفید خالص کارت‌ها و پس‌زمینه محتوا"
           isDarkText

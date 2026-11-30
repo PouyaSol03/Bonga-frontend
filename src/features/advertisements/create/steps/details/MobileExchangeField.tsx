@@ -17,7 +17,7 @@ export function MobileExchangeField({ values, errors, setField, onOpenExchange }
   return (
     <div
       data-field-key="exchangeTargets"
-      className="border-outline-var mt-3 rounded-2xl border p-4"
+      className="border-outline mt-3 rounded-2xl border p-4"
     >
       <div
         className={`flex items-center justify-between [direction:rtl] ${

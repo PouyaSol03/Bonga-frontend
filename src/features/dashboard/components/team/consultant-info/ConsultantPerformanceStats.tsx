@@ -13,8 +13,8 @@ export function ConsultantPerformanceStats({
   stats: { id: string; label: string; value: string }[];
 }) {
   return (
-    <article className="bg-surface-container-lowest w-full px-4 py-3.5">
-      <div className="border-outline-var flex items-center justify-between border-b pb-3">
+    <article className="bg-surface w-full px-4 py-3.5">
+      <div className="border-outline flex items-center justify-between border-b pb-3">
         <Typography
           variant="title"
           size="small"
@@ -48,7 +48,7 @@ export function ConsultantPerformanceStats({
                   variant="body"
                   size="small"
                   weight="regular"
-                  className="text-on-surface-var mt-0.5 text-xs"
+                  className="text-on-surface-variant mt-0.5 text-xs"
                 >
                   {stat.label}
                 </Typography>

@@ -17,7 +17,7 @@ export function DesktopExchangeField({ values, errors, setField, onOpenExchange 
   return (
     <div
       data-field-key="exchangeTargets"
-      className="border-outline-var rounded-[14px] border p-4"
+      className="border-outline rounded-[14px] border p-4"
     >
       <div
         className={`flex items-center justify-between text-base leading-6 font-medium [direction:rtl] ${

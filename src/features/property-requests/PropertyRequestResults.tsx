@@ -90,7 +90,7 @@ export function PropertyRequestResults({
 
   return (
     <section
-      className={`${bare ? "" : compact ? "border-outline-var border-t pt-3" : "border-outline-var bg-surface-container-lowest rounded-2xl border p-4"} ${className}`}
+      className={`${bare ? "" : compact ? "border-outline border-t pt-3" : "border-outline bg-surface rounded-2xl border p-4"} ${className}`}
       aria-label={`نتایج درخواست ${request.title}`}
     >
       {showHeading ? (
@@ -117,7 +117,7 @@ export function PropertyRequestResults({
               className={`inline-flex h-6 shrink-0 items-center rounded-md px-2 text-[11px] font-medium ${
                 visibleAds.length
                   ? "bg-tertiary/10 text-tertiary"
-                  : "bg-surface-container-high text-outline"
+                  : "bg-surface-container-high text-on-surface-variant-low"
               }`}
             >
               {visibleAds.length ? "نتیجه یافت شد" : "بدون نتیجه"}
@@ -140,7 +140,7 @@ export function PropertyRequestResults({
           </Typography>
           <Button
             unstyled
-            className="border-error/30 bg-surface-container-lowest text-error inline-flex h-8 items-center gap-1 rounded-lg border px-2 text-xs font-semibold transition"
+            className="border-error/30 bg-surface text-error inline-flex h-8 items-center gap-1 rounded-lg border px-2 text-xs font-semibold transition"
             onClick={() => void query.refetch()}
             type="button"
           >
@@ -156,7 +156,7 @@ export function PropertyRequestResults({
           variant="body"
           size="medium"
           weight="medium"
-          className="bg-surface-container-low text-outline m-0 mx-auto mt-3 w-full rounded-xl px-4 py-4 text-center text-sm leading-6 font-medium"
+          className="bg-surface-variant text-on-surface-variant-low m-0 mx-auto mt-3 w-full rounded-xl px-4 py-4 text-center text-sm leading-6 font-medium"
         >
           نتیجه ای برای این درخواست وجود ندارد
         </Typography>
@@ -164,20 +164,20 @@ export function PropertyRequestResults({
 
       {!query.isLoading && !query.isError && visibleAds.length > 0 ? (
         <div
-          className={`${showHeading ? "mt-3" : ""} bg-surface-container-low grid gap-2 ${
+          className={`${showHeading ? "mt-3" : ""} bg-surface-variant grid gap-2 ${
             compact ? "grid-cols-1" : "grid-cols-1 xl:grid-cols-2"
           }`}
         >
           {visibleAds.map((ad) => (
             <AdCard
               ad={ad}
-              className="bg-surface-container-lowest overflow-hidden"
+              className="bg-surface overflow-hidden"
               imageAction={
                 showDismissAction ? (
                   <Button
                     unstyled
                     aria-label={`حذف ${ad.title} از نتایج`}
-                    className="bg-surface-container-lowest text-on-surface-var focus-visible:outline-primary/25 active:bg-surface-container-high absolute top-2 left-2 z-3 grid h-9 w-9 place-items-center rounded-lg shadow-sm focus-visible:outline-3 focus-visible:outline-offset-[-3px]"
+                    className="bg-surface text-on-surface-variant focus-visible:outline-primary/25 active:bg-surface-container-high absolute top-2 left-2 z-3 grid h-9 w-9 place-items-center rounded-lg shadow-sm focus-visible:outline-3 focus-visible:outline-offset-[-3px]"
                     onClick={() =>
                       setDismissedAdIds((current) => {
                         const next = new Set(current);

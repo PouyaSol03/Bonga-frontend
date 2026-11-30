@@ -16,8 +16,8 @@ type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "children">
 const variantClasses: Record<IconButtonVariant, string> = {
   filled: "bg-primary text-on-primary active:opacity-80",
   outlined:
-    "border border-outline-var bg-surface-container-lowest text-on-surface-var active:bg-surface-container-high",
-  standard: "bg-transparent text-on-surface-var active:bg-surface-container-high",
+    "border border-outline bg-surface text-on-surface-variant active:bg-surface-container-high",
+  standard: "bg-transparent text-on-surface-variant active:bg-surface-container-high",
   tonal: "bg-primary-container text-primary active:bg-primary-container/60",
 };
 

@@ -51,7 +51,7 @@ export function RangeItemContent({
           variant="label"
           size="medium"
           weight="medium"
-          className="text-outline"
+          className="text-on-surface-variant-low"
         >
           ({titleUnit})
         </Typography>
@@ -62,7 +62,7 @@ export function RangeItemContent({
 
   return (
     <div>
-      <div className="text-on-surface-var mb-2 flex h-8 items-center justify-start gap-2">
+      <div className="text-on-surface-variant mb-2 flex h-8 items-center justify-start gap-2">
         {icon}
         <Typography
           as="h2"

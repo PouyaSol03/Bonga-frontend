@@ -46,7 +46,7 @@ export function DashboardTasksCard({
       className="relative w-full overflow-hidden rounded-[16px] border border-[#0048C4]/40 p-4 shadow-sm [direction:rtl]"
       style={{
         background:
-          "linear-gradient(103.5deg, rgba(0, 72, 196, 0.6) 0%, rgba(0, 32, 153, 0.6) 100%), var(--surface-container-lowest, #FFFFFF)",
+          "linear-gradient(103.5deg, rgba(0, 72, 196, 0.6) 0%, rgba(0, 32, 153, 0.6) 100%), var(--surface, #FFFFFF)",
       }}
     >
       <div className="relative z-10 flex flex-col">

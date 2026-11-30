@@ -39,7 +39,7 @@ export function CategoryFilterSection({
             variant="title"
             size="medium"
             weight="medium"
-            className="border-outline-var text-outline mb-3 border-b pb-2 text-right"
+            className="border-outline text-on-surface-variant-low mb-3 border-b pb-2 text-right"
           >
             {group.title}
           </Typography>

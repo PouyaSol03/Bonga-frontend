@@ -47,7 +47,7 @@ export function AgencyReassignBottomSheet({
       zIndexClassName="z-2000"
     >
       <div className="flex h-full flex-col [direction:rtl]">
-        <div className="border-outline-var/20 border-b p-4">
+        <div className="border-outline/20 border-b p-4">
           <SearchInputBar
             value={searchValue}
             onValueChange={(val) => setSearchValue(val)}
@@ -58,7 +58,7 @@ export function AgencyReassignBottomSheet({
 
         <div className="flex-1 space-y-3 overflow-y-auto p-4">
           {isLoading ? (
-            <div className="text-on-surface-var py-8 text-center text-xs">
+            <div className="text-on-surface-variant py-8 text-center text-xs">
               در حال بارگذاری آژانس‌ها...
             </div>
           ) : agencies.length === 0 ? (
@@ -75,12 +75,12 @@ export function AgencyReassignBottomSheet({
                   key={id}
                   onClick={() => setSelectedAgencyId(id)}
                   className={`flex cursor-pointer items-center justify-between rounded-xl border p-3 transition-all ${
-                    isSelected ? "border-primary bg-primary-container/30" : "border-outline-var/30"
+                    isSelected ? "border-primary bg-primary-container/30" : "border-outline/30"
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <div className="bg-surface-container-high text-on-surface-var flex h-10 w-10 items-center justify-center rounded-full font-bold">
-                      <LinearBuilding2 className="text-on-surface-var h-5 w-5" />
+                    <div className="bg-surface-container-high text-on-surface-variant flex h-10 w-10 items-center justify-center rounded-full font-bold">
+                      <LinearBuilding2 className="text-on-surface-variant h-5 w-5" />
                     </div>
                     <div>
                       <Typography
@@ -97,7 +97,7 @@ export function AgencyReassignBottomSheet({
                         variant="body"
                         size="small"
                         weight="regular"
-                        className="text-on-surface-var m-0 mt-0.5 text-xs"
+                        className="text-on-surface-variant m-0 mt-0.5 text-xs"
                       >
                         {String(agency.address ?? agency.location ?? "")}
                       </Typography>
@@ -110,7 +110,7 @@ export function AgencyReassignBottomSheet({
           )}
         </div>
 
-        <div className="border-outline-var/20 bg-surface-container-lowest mt-auto border-t p-4">
+        <div className="border-outline/20 bg-surface mt-auto border-t p-4">
           <Button
             fullWidth
             variant="primary"

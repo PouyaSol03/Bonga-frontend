@@ -10,7 +10,7 @@ export function DiscountFormActions({
   onClose: () => void;
 }) {
   return (
-    <div className="border-outline-var mt-6 flex justify-end gap-3 border-t pt-3">
+    <div className="border-outline mt-6 flex justify-end gap-3 border-t pt-3">
       <Button
         className="h-10 px-4"
         disabled={isPending}

@@ -16,10 +16,10 @@ export function ViewAdNotePage({
   onSave: () => void;
 }) {
   return (
-    <div className="bg-surface-container-lowest text-on-surface absolute inset-0 z-40 flex flex-col [direction:rtl]">
+    <div className="bg-surface text-on-surface absolute inset-0 z-40 flex flex-col [direction:rtl]">
       <ViewAdActionPageTopBar onBack={onClose} title="یادداشت" />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-8 pb-4">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-8 pb-4">
         <Typography
           as="p"
           variant="body"
@@ -32,14 +32,14 @@ export function ViewAdNotePage({
         <textarea
           aria-label="یادداشت شما"
           autoFocus
-          className="border-outline-var bg-surface-container-lowest text-on-surface placeholder:text-outline focus:border-primary mt-6 h-60 w-full resize-none rounded-xl border px-3 py-4 text-right text-sm leading-5 font-normal outline-none"
+          className="border-outline bg-surface text-on-surface placeholder:text-on-surface-variant-low focus:border-primary mt-6 h-60 w-full resize-none rounded-xl border px-3 py-4 text-right text-sm leading-5 font-normal outline-none"
           onChange={(event) => onChangeNote(event.target.value)}
           placeholder="یادداشت شما"
           value={noteText}
         />
       </main>
 
-      <div className="bg-surface-container-lowest shrink-0 px-4 py-3.5 shadow-[0_-4px_4px_rgba(0,0,0,0.08)]">
+      <div className="bg-surface shrink-0 px-4 py-3.5 shadow-[0_-4px_4px_rgba(0,0,0,0.08)]">
         <div className="grid grid-cols-2 gap-4 [direction:ltr]">
           <Button
             unstyled
@@ -52,7 +52,7 @@ export function ViewAdNotePage({
           </Button>
           <Button
             unstyled
-            className="border-primary bg-surface-container-lowest text-primary focus-visible:outline-primary/40 h-10 rounded-[10px] border px-4 text-sm leading-5 font-medium focus-visible:outline-3 focus-visible:outline-offset-2"
+            className="border-primary bg-surface text-primary focus-visible:outline-primary/40 h-10 rounded-[10px] border px-4 text-sm leading-5 font-medium focus-visible:outline-3 focus-visible:outline-offset-2"
             onClick={onClose}
             type="button"
           >

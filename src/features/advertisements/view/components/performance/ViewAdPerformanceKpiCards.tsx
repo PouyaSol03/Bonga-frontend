@@ -31,7 +31,7 @@ export function ViewAdPerformanceKpiCards({
     return (
       <section
         aria-label="شاخص‌های عملکرد آگهی"
-        className={`bg-surface-container-lowest w-full p-4 [direction:rtl] ${className}`}
+        className={`bg-surface w-full p-4 [direction:rtl] ${className}`}
       >
         <div className="grid grid-cols-4 gap-2">
           {[1, 2, 3, 4].map((i) => (
@@ -52,22 +52,22 @@ export function ViewAdPerformanceKpiCards({
 
   const cards = [
     {
-      icon: <LinearViewOn className="text-on-surface-var h-6 w-6" />,
+      icon: <LinearViewOn className="text-on-surface-variant h-6 w-6" />,
       label: "بازدید",
       value: viewsVal,
     },
     {
-      icon: <LinearDocumentSearch className="text-on-surface-var h-6 w-6" />,
+      icon: <LinearDocumentSearch className="text-on-surface-variant h-6 w-6" />,
       label: "نمایش",
       value: impressionsVal,
     },
     {
-      icon: <LinearCall className="text-on-surface-var h-6 w-6" />,
+      icon: <LinearCall className="text-on-surface-variant h-6 w-6" />,
       label: "تماس",
       value: callsVal,
     },
     {
-      icon: <LinearBubbleChat className="text-on-surface-var h-6 w-6" />,
+      icon: <LinearBubbleChat className="text-on-surface-variant h-6 w-6" />,
       label: "چت",
       value: chatsVal,
     },
@@ -76,13 +76,13 @@ export function ViewAdPerformanceKpiCards({
   return (
     <section
       aria-label="شاخص‌های عملکرد آگهی"
-      className={`bg-surface-container-lowest w-full p-4 [direction:rtl] ${className}`}
+      className={`bg-surface w-full p-4 [direction:rtl] ${className}`}
     >
       <div className="grid grid-cols-4 gap-2">
         {cards.map((card, idx) => (
           <div
             key={idx}
-            className="border-surface-container bg-surface-container-lowest flex h-[107px] min-w-0 flex-col items-center justify-center rounded-2xl border p-3 text-center shadow-2xs"
+            className="border-surface-container bg-surface flex h-[107px] min-w-0 flex-col items-center justify-center rounded-2xl border p-3 text-center shadow-2xs"
           >
             <div className="flex h-6 w-6 items-center justify-center">{card.icon}</div>
             <Typography
@@ -99,7 +99,7 @@ export function ViewAdPerformanceKpiCards({
               variant="label"
               size="small"
               weight="medium"
-              className="text-on-surface-var text-xs font-normal"
+              className="text-on-surface-variant text-xs font-normal"
             >
               {card.label}
             </Typography>

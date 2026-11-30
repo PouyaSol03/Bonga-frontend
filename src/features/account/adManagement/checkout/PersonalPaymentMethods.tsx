@@ -19,7 +19,7 @@ export function PersonalPaymentMethods({
   is100PercentDiscount: boolean;
 }) {
   return (
-    <section className="bg-surface-container-lowest px-4 pt-6 pb-4" aria-label="روش پرداخت">
+    <section className="bg-surface px-4 pt-6 pb-4" aria-label="روش پرداخت">
       <Typography
         as="h2"
         variant="title"
@@ -51,7 +51,7 @@ export function PersonalPaymentMethods({
         </div>
       ) : null}
 
-      <div className="border-outline-var mt-2 border-t pt-2">
+      <div className="border-outline mt-2 border-t pt-2">
         <PaymentMethodOption
           active={method === "online"}
           disabled={!gatewayAvailable}

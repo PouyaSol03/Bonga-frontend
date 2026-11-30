@@ -20,7 +20,7 @@ export function CriteriaRequestCard({
   const { hiddenCount, visibleDetails } = getCollapsedPropertyRequestDetails(request, 6);
 
   return (
-    <article className="bg-surface-container-lowest min-h-[148px] overflow-hidden p-4 text-right">
+    <article className="bg-surface min-h-[148px] overflow-hidden p-4 text-right">
       <div className="flex min-h-7 items-center justify-between gap-3 [direction:ltr]">
         <Button
           unstyled
@@ -31,7 +31,7 @@ export function CriteriaRequestCard({
           <Typography as="span" variant="label" size="medium" weight="medium">
             لغو
           </Typography>
-          <LinearCancel className="text-on-surface-var h-5 w-5" />
+          <LinearCancel className="text-on-surface-variant h-5 w-5" />
         </Button>
 
         <Button
@@ -41,7 +41,7 @@ export function CriteriaRequestCard({
           onClick={onEdit}
           type="button"
         >
-          <LinearEdit2 className="text-on-surface-var h-4 w-4" />
+          <LinearEdit2 className="text-on-surface-variant h-4 w-4" />
           <Typography
             as="span"
             variant="title"
@@ -62,7 +62,7 @@ export function CriteriaRequestCard({
               variant="label"
               size="medium"
               weight="semibold"
-              className="border-outline-var bg-surface-container-lowest text-on-surface-var inline-flex max-w-full items-center rounded-lg border text-sm leading-4 font-semibold"
+              className="border-outline bg-surface text-on-surface-variant inline-flex max-w-full items-center rounded-lg border text-sm leading-4 font-semibold"
               title={detail}
               key={detail}
             >
@@ -83,7 +83,7 @@ export function CriteriaRequestCard({
               variant="label"
               size="small"
               weight="medium"
-              className="border-outline-var bg-surface-container text-on-surface-var inline-flex h-[25px] items-center rounded-[7px] border px-2 text-[11px] leading-4 font-medium"
+              className="border-outline bg-surface-container text-on-surface-variant inline-flex h-[25px] items-center rounded-[7px] border px-2 text-[11px] leading-4 font-medium"
             >
               و {toPersianDigits(hiddenCount)} مورد بیشتر
             </Typography>

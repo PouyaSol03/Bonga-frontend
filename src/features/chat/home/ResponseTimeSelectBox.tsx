@@ -16,7 +16,7 @@ export function ResponseTimeSelectBox({
   const hasValue = Boolean(value);
 
   return (
-    <div className="border-outline-var bg-surface-container-lowest flex h-14 min-w-0 flex-1 items-center rounded-lg border px-2">
+    <div className="border-outline bg-surface flex h-14 min-w-0 flex-1 items-center rounded-lg border px-2">
       <Button
         unstyled
         className="focus-visible:outline-primary/40 flex h-full min-w-0 flex-1 items-center gap-2 px-1 text-right focus-visible:outline-3 focus-visible:outline-offset-[-2px]"
@@ -43,7 +43,7 @@ export function ResponseTimeSelectBox({
                 variant="body"
                 size="small"
                 weight="regular"
-                className="text-outline truncate text-[10px] leading-4 font-normal"
+                className="text-on-surface-variant-low truncate text-[10px] leading-4 font-normal"
               >
                 {label}
               </Typography>
@@ -63,21 +63,21 @@ export function ResponseTimeSelectBox({
               variant="body"
               size="small"
               weight="regular"
-              className="text-outline block truncate text-xs leading-4 font-normal"
+              className="text-on-surface-variant-low block truncate text-xs leading-4 font-normal"
             >
               {label}
             </Typography>
           )}
         </Typography>
 
-        {!hasValue ? <ArrowDownIcon className="text-on-surface-var h-4 w-4 shrink-0" /> : null}
+        {!hasValue ? <ArrowDownIcon className="text-on-surface-variant h-4 w-4 shrink-0" /> : null}
       </Button>
 
       {hasValue && onClear ? (
         <Button
           unstyled
           aria-label={`پاک کردن ${label}`}
-          className="text-outline focus-visible:outline-primary grid h-7 w-7 shrink-0 place-items-center rounded-full focus-visible:outline-2"
+          className="text-on-surface-variant-low focus-visible:outline-primary grid h-7 w-7 shrink-0 place-items-center rounded-full focus-visible:outline-2"
           onClick={onClear}
           type="button"
         >
@@ -86,7 +86,7 @@ export function ResponseTimeSelectBox({
             variant="body"
             size="medium"
             weight="regular"
-            className="border-outline-var grid h-5 w-5 place-items-center rounded-full border"
+            className="border-outline grid h-5 w-5 place-items-center rounded-full border"
           >
             <CloseIcon className="h-3 w-3" />
           </Typography>

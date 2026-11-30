@@ -4,80 +4,76 @@
   -webkit-forced-color-adjust: none;
   --primary: var(--primary-400);
   --on-primary: #ffffff;
-  --primary-container: var(--primary-950);
+  --primary-container: var(--primary-900);
   --on-primary-container: var(--primary-100);
 
   --secondary: var(--secondary-400);
   --on-secondary: #ffffff;
-  --secondary-container: var(--secondary-950);
+  --secondary-container: var(--secondary-900);
   --on-secondary-container: var(--secondary-100);
 
   --tertiary: var(--tertiary-400);
   --on-tertiary: #ffffff;
-  --tertiary-container: var(--tertiary-950);
+  --tertiary-container: var(--tertiary-900);
   --on-tertiary-container: var(--tertiary-100);
 
   --error: var(--error-400);
   --on-error: #ffffff;
-  --error-container: var(--error-950);
+  --error-container: var(--error-900);
   --on-error-container: var(--error-100);
 
   --warning: var(--warning-400);
   --on-warning: #ffffff;
-  --warning-container: var(--warning-950);
+  --warning-container: var(--warning-900);
   --on-warning-container: var(--warning-100);
 
-  --surface: #fafafa;
-  --on-surface: var(--neutral-100);
-  --on-surface-var: var(--neutral-300);
-  --outline: var(--neutral-500);
-  --outline-var: var(--neutral-800);
-  --surface-container-lowest: #ffffff;
-  --surface-container-low: #f5f5f5;
-  --surface-container: #f0f0f0;
-  --surface-container-high: #ebebeb;
-  --surface-container-highest: #e5e5e5;
+  --surface: #FFFFFF;
+  --on-surface: var(--netural-100);
+  --surface-variant: var(--netural-990);
+  --on-surface-variant: var(--netural-300);
+  --on-surface-variant-low: var(--netural-500);
+  --surface-container: var(--netural-950);
+  --surface-container-high: var(--netural-900);
+  --outline: var(--netural-800);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not(.theme-light-forced) {
     color-scheme: dark;
 
-    --primary: #5c8cf5;
-    --on-primary: #001b66;
-    --primary-container: #10244f;
-    --on-primary-container: #d7ddf8;
+    --primary: var(--primary-800);
+    --on-primary: var(--primary-200);
+    --primary-container: var(--primary-300);
+    --on-primary-container: var(--primary-900);
 
-    --secondary: var(--secondary-700);
-    --on-secondary: #ffffff;
-    --secondary-container: var(--secondary-200);
+    --secondary: var(--secondary-800);
+    --on-secondary: var(--secondary-200);
+    --secondary-container: var(--secondary-300);
     --on-secondary-container: var(--secondary-900);
 
-    --tertiary: #2dd489;
-    --on-tertiary: #003820;
-    --tertiary-container: #0d3824;
-    --on-tertiary-container: #c1e7d3;
+    --tertiary: var(--tertiary-800);
+    --on-tertiary: var(--tertiary-200);
+    --tertiary-container: var(--tertiary-300);
+    --on-tertiary-container: var(--tertiary-900);
 
-    --error: #ff6b5c;
-    --on-error: #450000;
-    --error-container: #421412;
-    --on-error-container: #ffcdcf;
+    --error: var(--error-800);
+    --on-error: var(--error-200);
+    --error-container: var(--error-300);
+    --on-error-container: var(--error-900);
 
-    --warning: #ffaa33;
-    --on-warning: #421c00;
-    --warning-container: #4a2c00;
-    --on-warning-container: #ffe099;
+    --warning: var(--warning-800);
+    --on-warning: var(--warning-200);
+    --warning-container: var(--warning-300);
+    --on-warning-container: var(--warning-900);
 
-    --surface: #121212;
-    --on-surface: var(--neutral-900);
-    --on-surface-var: var(--neutral-800);
-    --outline: var(--neutral-600);
-    --outline-var: #2e2e2e;
-    --surface-container-lowest: #1e1e1e;
-    --surface-container-low: #181818;
-    --surface-container: #121212;
-    --surface-container-high: #242424;
-    --surface-container-highest: #2a2a2a;
+    --surface: var(--netural-0);
+    --on-surface: var(--netural-990);
+    --surface-variant: var(--netural-100);
+    --on-surface-variant: var(--netural-900);
+    --on-surface-variant-low: var(--netural-700);
+    --surface-container: var(--netural-200);
+    --surface-container-high: var(--netural-300);
+    --outline: var(--netural-400);
   }
 }
 
@@ -91,47 +87,39 @@
 .dark {
   color-scheme: dark;
 
-  /* Primary */
-  --primary: #5c8cf5;
-  --on-primary: #001b66;
-  --primary-container: #10244f;
-  --on-primary-container: #d7ddf8;
+  --primary: var(--primary-800);
+  --on-primary: var(--primary-200);
+  --primary-container: var(--primary-300);
+  --on-primary-container: var(--primary-900);
 
-  /* Secondary */
-  --secondary: var(--secondary-700);
-  --on-secondary: #ffffff;
-  --secondary-container: var(--secondary-200);
+  --secondary: var(--secondary-800);
+  --on-secondary: var(--secondary-200);
+  --secondary-container: var(--secondary-300);
   --on-secondary-container: var(--secondary-900);
 
-  /* Tertiary (Success) */
-  --tertiary: #2dd489;
-  --on-tertiary: #003820;
-  --tertiary-container: #0d3824;
-  --on-tertiary-container: #c1e7d3;
+  --tertiary: var(--tertiary-800);
+  --on-tertiary: var(--tertiary-200);
+  --tertiary-container: var(--tertiary-300);
+  --on-tertiary-container: var(--tertiary-900);
 
-  /* Error */
-  --error: #ff6b5c;
-  --on-error: #450000;
-  --error-container: #421412;
-  --on-error-container: #ffcdcf;
+  --error: var(--error-800);
+  --on-error: var(--error-200);
+  --error-container: var(--error-300);
+  --on-error-container: var(--error-900);
 
-  /* Warning */
-  --warning: #ffaa33;
-  --on-warning: #421c00;
-  --warning-container: #4a2c00;
-  --on-warning-container: #ffe099;
+  --warning: var(--warning-800);
+  --on-warning: var(--warning-200);
+  --warning-container: var(--warning-300);
+  --on-warning-container: var(--warning-900);
 
-  /* Surfaces & Backgrounds */
-  --surface: #121212;
-  --on-surface: var(--neutral-900);
-  --on-surface-var: var(--neutral-800);
-  --outline: var(--neutral-600);
-  --outline-var: #2e2e2e;
-  --surface-container-lowest: #1e1e1e;
-  --surface-container-low: #181818;
-  --surface-container: #121212;
-  --surface-container-high: #242424;
-  --surface-container-highest: #2a2a2a;
+  --surface: var(--netural-0);
+  --on-surface: var(--netural-990);
+  --surface-variant: var(--netural-100);
+  --on-surface-variant: var(--netural-900);
+  --on-surface-variant-low: var(--netural-700);
+  --surface-container: var(--netural-200);
+  --surface-container-high: var(--netural-300);
+  --outline: var(--netural-400);
 }
 
 /* Inputs & Form controls in dark mode */
@@ -143,5 +131,5 @@
 
 .dark input::placeholder,
 .dark textarea::placeholder {
-  color: var(--outline) !important;
+  color: var(--on-surface-variant-low) !important;
 }

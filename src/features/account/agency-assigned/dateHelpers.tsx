@@ -105,7 +105,7 @@ export function renderDateWithRelative(text: string): ReactNode {
     const date = match1[2].trim();
     return (
       <span className="inline-flex items-center gap-1.5 [direction:rtl]">
-        <span className="text-outline text-sm font-medium">{relative}</span>
+        <span className="text-on-surface-variant-low text-sm font-medium">{relative}</span>
         <span className="text-on-surface text-sm font-medium">{date}</span>
       </span>
     );
@@ -118,7 +118,7 @@ export function renderDateWithRelative(text: string): ReactNode {
     return (
       <span className="inline-flex items-center gap-1.5 [direction:rtl]">
         <span className="text-on-surface text-sm font-medium">{date}</span>
-        <span className="text-outline text-sm font-medium">{relative}</span>
+        <span className="text-on-surface-variant-low text-sm font-medium">{relative}</span>
       </span>
     );
   }
@@ -129,7 +129,7 @@ export function renderDateWithRelative(text: string): ReactNode {
     text.includes("قبل") ||
     text.includes("مانده")
   ) {
-    return <span className="text-outline text-sm font-medium">{text}</span>;
+    return <span className="text-on-surface-variant-low text-sm font-medium">{text}</span>;
   }
 
   return <span className="text-on-surface text-sm font-medium">{text}</span>;

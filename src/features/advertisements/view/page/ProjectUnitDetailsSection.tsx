@@ -20,7 +20,7 @@ export function ProjectUnitDetailsSection({
         {displayedVariants.map((variant) => (
           <div
             key={variant.id}
-            className="border-outline-var bg-surface-container-lowest rounded-2xl border p-4 [direction:rtl]"
+            className="border-outline bg-surface rounded-2xl border p-4 [direction:rtl]"
           >
             <Typography
               as="h3"
@@ -39,7 +39,7 @@ export function ProjectUnitDetailsSection({
                   variant="label"
                   size="medium"
                   weight="medium"
-                  className="text-on-surface-var shrink-0 pt-1 text-sm font-medium"
+                  className="text-on-surface-variant shrink-0 pt-1 text-sm font-medium"
                 >
                   موجود در طبقات:
                 </Typography>
@@ -57,7 +57,7 @@ export function ProjectUnitDetailsSection({
             ) : null}
 
             {variant.floors.length > 0 && (variant.roomLabel || variant.positions.length > 0) ? (
-              <div className="border-outline-var my-3.5 border-b border-dashed" />
+              <div className="border-outline my-3.5 border-b border-dashed" />
             ) : null}
 
             {variant.roomLabel ? (
@@ -67,7 +67,7 @@ export function ProjectUnitDetailsSection({
                   variant="label"
                   size="medium"
                   weight="medium"
-                  className="text-on-surface-var shrink-0 text-sm font-medium"
+                  className="text-on-surface-variant shrink-0 text-sm font-medium"
                 >
                   تنوع اتاق:
                 </Typography>
@@ -78,7 +78,7 @@ export function ProjectUnitDetailsSection({
             ) : null}
 
             {variant.roomLabel && variant.positions.length > 0 ? (
-              <div className="border-outline-var my-3.5 border-b border-dashed" />
+              <div className="border-outline my-3.5 border-b border-dashed" />
             ) : null}
 
             {variant.positions.length > 0 ? (
@@ -88,7 +88,7 @@ export function ProjectUnitDetailsSection({
                   variant="label"
                   size="medium"
                   weight="medium"
-                  className="text-on-surface-var shrink-0 text-sm font-medium"
+                  className="text-on-surface-variant shrink-0 text-sm font-medium"
                 >
                   تنوع موقعیت:
                 </Typography>

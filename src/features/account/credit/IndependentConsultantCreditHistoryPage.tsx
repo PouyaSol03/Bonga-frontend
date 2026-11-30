@@ -198,7 +198,7 @@ export function IndependentConsultantCreditHistoryPage() {
               variant="body"
               size="medium"
               weight="medium"
-              className="text-outline m-0"
+              className="text-on-surface-variant-low m-0"
             >
               تراکنشی برای بسته یا پنل یافت نشد.
             </Typography>
@@ -231,7 +231,7 @@ function PaymentHistoryCard({
 }) {
   return (
     <section
-      className="bg-surface-container-lowest mb-2 flex h-[224px] flex-col justify-between px-4 py-4 last:mb-0"
+      className="bg-surface mb-2 flex h-[224px] flex-col justify-between px-4 py-4 last:mb-0"
       ref={ref}
     >
       <PaymentHistoryRow

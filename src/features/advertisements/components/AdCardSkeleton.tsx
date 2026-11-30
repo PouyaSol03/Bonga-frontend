@@ -13,7 +13,7 @@ export function AdCardSkeleton({
     return (
       <article
         aria-hidden="true"
-        className={`bg-surface-container-lowest w-full overflow-hidden rounded-none p-4 [direction:rtl] ${className}`}
+        className={`bg-surface w-full overflow-hidden rounded-none p-4 [direction:rtl] ${className}`}
       >
         {/* Header: Thumbnail + Content */}
         <div className="flex items-center gap-3 [direction:rtl]">
@@ -37,7 +37,7 @@ export function AdCardSkeleton({
         </div>
 
         {/* Divider */}
-        <div className="bg-outline-variant h-[1px] w-full" />
+        <div className="bg-outline h-[1px] w-full" />
 
         {/* Actions Row */}
         <div className="flex items-center justify-between pt-4 [direction:rtl]">
@@ -71,7 +71,7 @@ export function AdCardSkeleton({
     return (
       <article
         aria-hidden="true"
-        className={`bg-surface-container-lowest h-[216px] w-[min(360px,calc(100vw-28px))] shrink-0 overflow-hidden rounded-2xl p-3 shadow-[0_4px_16px_rgba(0,0,0,0.10)] ${className}`}
+        className={`bg-surface h-[216px] w-[min(360px,calc(100vw-28px))] shrink-0 overflow-hidden rounded-2xl p-3 shadow-[0_4px_16px_rgba(0,0,0,0.10)] ${className}`}
       >
         <div className="animate-skeleton h-[112px] w-full rounded-xl" />
         <div className="animate-skeleton mt-2 h-5 w-32 rounded-full" />
@@ -89,7 +89,7 @@ export function AdCardSkeleton({
     return (
       <article
         aria-hidden="true"
-        className={`bg-surface-container-lowest w-full overflow-hidden rounded-none p-4 [direction:rtl] ${className}`}
+        className={`bg-surface w-full overflow-hidden rounded-none p-4 [direction:rtl] ${className}`}
       >
         {/* Top allocation countdown badge */}
         <div className="animate-skeleton h-9 w-full rounded-xl" />
@@ -124,10 +124,10 @@ export function AdCardSkeleton({
   return (
     <article
       aria-hidden="true"
-      className={`bg-surface-container-lowest relative flex flex-col px-4 py-4 text-right [direction:rtl] ${className}`}
+      className={`bg-surface relative flex flex-col px-4 py-4 text-right [direction:rtl] ${className}`}
     >
       {showDeleteButton ? (
-        <div className="bg-surface-container-lowest/90 absolute top-6 left-6 z-10 h-10 w-10 rounded-xl p-2 shadow-[0_2px_8px_rgba(26,26,26,0.12)]">
+        <div className="bg-surface/90 absolute top-6 left-6 z-10 h-10 w-10 rounded-xl p-2 shadow-[0_2px_8px_rgba(26,26,26,0.12)]">
           <div className="animate-skeleton h-full w-full rounded-lg" />
         </div>
       ) : null}
@@ -149,7 +149,7 @@ export function AdCardSkeleton({
         <div className="animate-skeleton h-4 w-20 rounded-md" />
       </div>
 
-      <div className="border-outline-var mt-3 flex items-center justify-between border-t pt-2.5">
+      <div className="border-outline mt-3 flex items-center justify-between border-t pt-2.5">
         <div className="animate-skeleton h-3.5 w-28 rounded-md" />
         <div className="animate-skeleton h-3.5 w-20 rounded-md" />
       </div>

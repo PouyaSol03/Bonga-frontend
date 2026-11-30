@@ -53,7 +53,7 @@
 .search-map-dot {
   width: 14px;
   height: 14px;
-  border: 1.5px solid var(--surface-container-lowest);
+  border: 1.5px solid var(--surface);
   border-radius: 999px;
   background: var(--primary);
   box-sizing: border-box;
@@ -136,7 +136,7 @@
   padding: 2px 6px;
   border: 1.5px solid var(--primary);
   border-radius: 999px 999px 0 999px;
-  background: var(--surface-container-lowest);
+  background: var(--surface);
   color: var(--primary);
   font-size: 10px;
   font-weight: 600;
@@ -174,7 +174,7 @@
   width: 28px;
   height: 28px;
   place-items: center;
-  border: 3px solid var(--surface-container-lowest);
+  border: 3px solid var(--surface);
   border-radius: 999px;
   background: var(--primary);
   box-shadow:
@@ -186,7 +186,7 @@
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  background: var(--surface-container-lowest);
+  background: var(--surface);
 }
 
 @keyframes search-map-cluster-enter {
@@ -222,7 +222,7 @@
   cursor: pointer;
   background: var(--primary);
   color: var(--on-primary);
-  border: 1.5px solid var(--surface-container-lowest);
+  border: 1.5px solid var(--surface);
 }
 
 @media (prefers-reduced-motion: no-preference) {

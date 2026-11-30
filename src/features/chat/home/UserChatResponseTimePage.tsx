@@ -31,20 +31,20 @@ export function UserChatResponseTimePage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
         backLabel="بازگشت به چت‌ها"
         backTo="/chat"
-        className="border-outline-var border-b"
+        className="border-outline border-b"
         contentClassName="px-0"
         heightClassName="h-[60px]"
         title="ساعت پاسخگویی"
         titleClassName="text-base font-semibold leading-6"
       />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-y-auto pb-28">
+      <main className="bg-surface min-h-0 flex-1 overflow-y-auto pb-28">
         <section className="text-on-surface px-4 pt-5 pb-4 text-right text-xs leading-5 font-normal">
           <Typography as="p" variant="body" size="medium" weight="regular">
             ساعت پاسخگویی خود را در چت مشخص کنید.
@@ -84,7 +84,7 @@ export function UserChatResponseTimePage() {
           >
             روزهای هفته
           </Typography>
-          <ChevronLeftIcon className="text-on-surface-var h-4 w-4 shrink-0" />
+          <ChevronLeftIcon className="text-on-surface-variant h-4 w-4 shrink-0" />
         </Button>
 
         {selectedDays.length ? (
@@ -110,13 +110,13 @@ export function UserChatResponseTimePage() {
             variant="body"
             size="small"
             weight="regular"
-            className="text-outline px-4 pb-4 text-[11px] leading-4"
+            className="text-on-surface-variant-low px-4 pb-4 text-[11px] leading-4"
           >
             با ثبت بدون انتخاب روز، ساعت پاسخگویی پاک می‌شود.
           </Typography>
         )}
 
-        <section className="border-outline-var border-t px-4 pt-5">
+        <section className="border-outline border-t px-4 pt-5">
           <Typography
             as="h2"
             variant="title"
@@ -143,7 +143,7 @@ export function UserChatResponseTimePage() {
         </section>
       </main>
 
-      <footer className="bg-surface-container-lowest absolute inset-x-0 bottom-0 z-20 px-4 pt-3 pb-4 shadow-[0_-8px_22px_rgba(0,0,0,0.05)]">
+      <footer className="bg-surface absolute inset-x-0 bottom-0 z-20 px-4 pt-3 pb-4 shadow-[0_-8px_22px_rgba(0,0,0,0.05)]">
         <Button
           unstyled
           className="bg-primary focus-visible:outline-primary/40 h-11 w-full rounded-lg text-sm leading-5 font-semibold text-white focus-visible:outline-3 focus-visible:outline-offset-2 active:opacity-90 disabled:cursor-wait disabled:opacity-60"

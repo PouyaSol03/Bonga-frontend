@@ -7,12 +7,12 @@ import { SUPPORT_CHAT_PATH, SupportMenuItem, supportItems } from "../accountSupp
 export function AccountSupportPage() {
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden"
       variant="flush"
     >
       <TopBar backTo="/account" title="پشتیبانی" />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-y-auto">
+      <main className="bg-surface min-h-0 flex-1 overflow-y-auto">
         <nav aria-label="گزینه‌های پشتیبانی" className="w-full">
           {supportItems.map((item, index) => (
             <SupportMenuItem

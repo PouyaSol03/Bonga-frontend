@@ -51,7 +51,7 @@ export function AdCardBody({
           variant="body"
           size="medium"
           weight="regular"
-          className="text-outline truncate"
+          className="text-on-surface-variant-low truncate"
         >
           {ad.timeAndLocation}
         </Typography>

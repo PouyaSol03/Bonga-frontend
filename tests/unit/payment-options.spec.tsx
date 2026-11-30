@@ -69,7 +69,7 @@ describe("payment method option", () => {
       onClick: () => {},
     };
     expect(renderToStaticMarkup(React.createElement(PaymentMethodOption, props))).toContain(
-      "text-outline",
+      "text-on-surface-variant-low",
     );
     expect(
       renderToStaticMarkup(

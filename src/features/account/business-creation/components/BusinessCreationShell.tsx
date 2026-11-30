@@ -11,14 +11,14 @@ export function BusinessCreationShell({
 }) {
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar backTo="/account" title="ایجاد کسب و کار" />
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto pt-4 pb-4 [-webkit-overflow-scrolling:touch]">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto pt-4 pb-4 [-webkit-overflow-scrolling:touch]">
         {children}
       </main>
-      <div className="bg-surface-container-lowest relative z-20 shrink-0 shadow-sm">
+      <div className="bg-surface relative z-20 shrink-0 shadow-sm">
         {bottomBar}
       </div>
     </PageFrame>

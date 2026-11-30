@@ -95,8 +95,8 @@ export function IndependentConsultantBadgesGuidePage() {
 
 function BadgeGuideSection({ badge }: { badge: BadgeGuide }) {
   return (
-    <section className="bg-surface-container-lowest p-4">
-      <div className="border-outline-var from-on-surface/40 to-on-surface/0 flex h-22 items-center justify-center gap-4 rounded-2xl border bg-linear-to-b">
+    <section className="bg-surface p-4">
+      <div className="border-outline from-on-surface/40 to-on-surface/0 flex h-22 items-center justify-center gap-4 rounded-2xl border bg-linear-to-b">
         <img alt="" className="h-14 w-14 object-contain" src={badge.image} />
         <Typography
           as="h2"
@@ -212,7 +212,7 @@ function LevelStars({ count }: { count: number }) {
       {[0, 1, 2].map((star) => (
         <svg
           aria-hidden="true"
-          className={`h-3 w-3 ${star < count ? "text-warning" : "text-outline-var"}`}
+          className={`h-3 w-3 ${star < count ? "text-warning" : "text-outline"}`}
           fill="currentColor"
           key={star}
           viewBox="0 0 12 12"

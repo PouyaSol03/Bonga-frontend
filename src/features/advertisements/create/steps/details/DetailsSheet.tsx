@@ -27,8 +27,8 @@ export function DetailsSheet({
       }
       handleClassName={
         sheet?.kind === "exchange"
-          ? "h-1 w-[56px] rounded-full bg-outline-var"
-          : "h-1 w-[42px] rounded-full bg-outline-var"
+          ? "h-1 w-[56px] rounded-full bg-outline"
+          : "h-1 w-[42px] rounded-full bg-outline"
       }
       headerButtonAriaLabel="بازگشت"
       headerClassName={sheet?.kind === "exchange" ? "!gap-0 !px-2" : ""}

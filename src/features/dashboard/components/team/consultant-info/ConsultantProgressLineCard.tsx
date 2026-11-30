@@ -23,7 +23,7 @@ export function ConsultantProgressLineCard({
   const [selectedMonth, setSelectedMonth] = useState<string | null>(null);
 
   return (
-    <article className="bg-surface-container-lowest w-full p-4">
+    <article className="bg-surface w-full p-4">
       <div className="mb-4 grid gap-1">
         <div className="flex items-center justify-between">
           <Typography
@@ -45,7 +45,7 @@ export function ConsultantProgressLineCard({
               <option value="year">در سال</option>
               <option value="month">در ماه</option>
             </select>
-            <ChevronDownIcon className="text-on-surface-var pointer-events-none absolute left-1.5 h-3.5 w-3.5" />
+            <ChevronDownIcon className="text-on-surface-variant pointer-events-none absolute left-1.5 h-3.5 w-3.5" />
           </label>
         </div>
         {increasePercent !== undefined && data.length > 0 ? (
@@ -82,7 +82,7 @@ export function ConsultantProgressLineCard({
             <LineChart data={data} margin={{ bottom: 20, left: -20, right: 15, top: 45 }}>
               <CartesianGrid
                 horizontal
-                stroke="var(--outline-var)"
+                stroke="var(--on-surface-variant-low)"
                 strokeDasharray="4 5"
                 vertical={false}
               />
@@ -141,7 +141,7 @@ export function ConsultantProgressLineCard({
                           />
                           <text
                             dominantBaseline="middle"
-                            fill="var(--surface-container-lowest)"
+                            fill="var(--surface)"
                             fontSize="11"
                             fontWeight="600"
                             textAnchor="middle"
@@ -155,7 +155,7 @@ export function ConsultantProgressLineCard({
                       <circle
                         cx={cx}
                         cy={cy}
-                        fill={isSelected ? "var(--primary-400)" : "var(--surface-container-lowest)"}
+                        fill={isSelected ? "var(--primary-400)" : "var(--surface)"}
                         onClick={() => setSelectedMonth(payload.month ?? null)}
                         r={isSelected ? 6 : 4.5}
                         stroke="var(--primary-400)"
@@ -181,7 +181,7 @@ export function ConsultantProgressLineCard({
             variant="body"
             size="small"
             weight="medium"
-            className="text-outline"
+            className="text-on-surface-variant-low"
           >
             داده‌ای برای این بازه ثبت نشده است.
           </Typography>

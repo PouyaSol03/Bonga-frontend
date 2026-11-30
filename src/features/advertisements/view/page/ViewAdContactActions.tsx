@@ -41,8 +41,8 @@ export function ViewAdContactActions({
 }: Props) {
   if (isOwnAd && !(isPreview && (useAgencyAllocationPreview || showAgencyOwnerContact))) {
     return (
-      <div className="bg-surface-container-lowest shrink-0 px-4 py-3 shadow-[0_-4px_8px_rgba(0,0,0,0.08)]">
-        <div className="bg-surface-container text-outline rounded-[10px] px-4 py-3 text-center text-sm leading-5 font-medium">
+      <div className="bg-surface shrink-0 px-4 py-3 shadow-[0_-4px_8px_rgba(0,0,0,0.08)]">
+        <div className="bg-surface-container text-on-surface-variant-low rounded-[10px] px-4 py-3 text-center text-sm leading-5 font-medium">
           آگهی متعلق به شماست
         </div>
       </div>
@@ -53,7 +53,7 @@ export function ViewAdContactActions({
     <>
       {isPreview && !isPersonalPreview ? (
         useAgencyAllocationPreview ? (
-          <div className="bg-surface-container-lowest shrink-0 px-4 py-3 shadow-[0_-4px_8px_rgba(0,0,0,0.08)]">
+          <div className="bg-surface shrink-0 px-4 py-3 shadow-[0_-4px_8px_rgba(0,0,0,0.08)]">
             <div className="flex gap-4 [direction:ltr]">
               <Button
                 unstyled
@@ -65,7 +65,7 @@ export function ViewAdContactActions({
               </Button>
               <Button
                 unstyled
-                className="border-primary bg-surface-container-lowest text-primary focus-visible:outline-primary/40 flex flex-1 items-center justify-center gap-2 rounded-xl border py-2 text-sm font-medium focus-visible:outline-3 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+                className="border-primary bg-surface text-primary focus-visible:outline-primary/40 flex flex-1 items-center justify-center gap-2 rounded-xl border py-2 text-sm font-medium focus-visible:outline-3 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
                 disabled={isChatPending}
                 onClick={onOpenChat}
                 type="button"
@@ -84,7 +84,7 @@ export function ViewAdContactActions({
             </div>
           </div>
         ) : showAgencyOwnerContact ? (
-          <div className="bg-surface-container-lowest shrink-0 px-4 py-3 shadow-[0_-4px_8px_rgba(0,0,0,0.08)]">
+          <div className="bg-surface shrink-0 px-4 py-3 shadow-[0_-4px_8px_rgba(0,0,0,0.08)]">
             <Button
               unstyled
               className="bg-primary text-on-primary focus-visible:outline-primary/40 h-10 w-full rounded-[12px] text-sm! font-medium! focus-visible:outline-3 focus-visible:outline-offset-2"
@@ -96,7 +96,7 @@ export function ViewAdContactActions({
           </div>
         ) : null
       ) : (
-        <div className="bg-surface-container-lowest shrink-0 px-4 py-3 shadow-[0_-4px_8px_rgba(0,0,0,0.08)]">
+        <div className="bg-surface shrink-0 px-4 py-3 shadow-[0_-4px_8px_rgba(0,0,0,0.08)]">
           {contactActionCount > 0 ? (
             <div className={`grid ${contactActionsGridClassName} gap-4 [direction:ltr]`}>
               {hasContactSheetData ? (
@@ -112,7 +112,7 @@ export function ViewAdContactActions({
               {hasChatContact ? (
                 <Button
                   unstyled
-                  className="border-primary bg-surface-container-lowest text-primary focus-visible:outline-primary/40 flex flex-1 items-center justify-center gap-2 rounded-xl border py-2 text-sm font-medium focus-visible:outline-3 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
+                  className="border-primary bg-surface text-primary focus-visible:outline-primary/40 flex flex-1 items-center justify-center gap-2 rounded-xl border py-2 text-sm font-medium focus-visible:outline-3 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-60"
                   disabled={isChatPending}
                   onClick={onOpenChat}
                   type="button"
@@ -131,7 +131,7 @@ export function ViewAdContactActions({
               ) : null}
             </div>
           ) : (
-            <div className="bg-surface-container text-outline rounded-[10px] px-4 py-3 text-center text-sm leading-5 font-medium">
+            <div className="bg-surface-container text-on-surface-variant-low rounded-[10px] px-4 py-3 text-center text-sm leading-5 font-medium">
               {isOwnAd || !usesPublicAdPresentation
                 ? "آگهی متعلق به شماست"
                 : "راه ارتباطی برای این آگهی ثبت نشده است."}

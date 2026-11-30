@@ -56,7 +56,7 @@ export function IndependentConsultantAdStatisticsDetailsPage() {
       />
 
       <main className="bg-surface-container min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
-        <section className="bg-surface-container-lowest h-[104px] px-4 py-4" aria-label={ad.title}>
+        <section className="bg-surface h-[104px] px-4 py-4" aria-label={ad.title}>
           <div className="flex h-[72px] items-center justify-between gap-4 [direction:ltr]">
             <div className="min-w-0 flex-1 text-right [direction:rtl]">
               <Typography
@@ -73,7 +73,7 @@ export function IndependentConsultantAdStatisticsDetailsPage() {
                 variant="body"
                 size="small"
                 weight="regular"
-                className="text-outline m-0 mt-2 text-xs leading-4 font-normal"
+                className="text-on-surface-variant-low m-0 mt-2 text-xs leading-4 font-normal"
               >
                 {ad.timeAndLocation}
               </Typography>
@@ -104,7 +104,7 @@ export function IndependentConsultantAdStatisticsDetailsPage() {
 
 function StatisticsChart({ label, title, value }: { label: string; title: string; value: string }) {
   return (
-    <section className="bg-surface-container-low h-[283px] px-4 py-4" aria-label={title}>
+    <section className="bg-surface-variant h-[283px] px-4 py-4" aria-label={title}>
       <div className="flex h-12 items-center justify-end [direction:ltr]">
         <Typography
           as="h2"
@@ -113,7 +113,7 @@ function StatisticsChart({ label, title, value }: { label: string; title: string
           weight="medium"
           className="m-0 inline-flex items-center gap-2 text-base leading-6 font-medium [direction:rtl]"
         >
-          <TrendIcon className="text-on-surface-var h-6 w-6" />
+          <TrendIcon className="text-on-surface-variant h-6 w-6" />
           {title}
         </Typography>
       </div>
@@ -125,7 +125,7 @@ function StatisticsChart({ label, title, value }: { label: string; title: string
             variant="body"
             size="medium"
             weight="regular"
-            className="text-on-surface-var text-sm leading-5 font-normal"
+            className="text-on-surface-variant text-sm leading-5 font-normal"
           >
             {label}
           </Typography>
@@ -133,13 +133,13 @@ function StatisticsChart({ label, title, value }: { label: string; title: string
             {value}
           </strong>
         </div>
-        <div className="border-outline-var mx-auto mt-2 flex h-[155px] w-full items-center justify-center border-b text-center">
+        <div className="border-outline mx-auto mt-2 flex h-[155px] w-full items-center justify-center border-b text-center">
           <Typography
             as="p"
             variant="body"
             size="small"
             weight="regular"
-            className="text-outline m-0 text-xs"
+            className="text-on-surface-variant-low m-0 text-xs"
           >
             داده نموداری از سرور دریافت نشده است.
           </Typography>

@@ -14,7 +14,7 @@ export function ViewAdLeadProfileCard({ lead }: ViewAdLeadProfileCardProps) {
   return (
     <section
       aria-label={`اطلاعات سرنخ ${lead.name}`}
-      className="bg-surface-container-lowest w-full p-4 text-right [direction:rtl]"
+      className="bg-surface w-full p-4 text-right [direction:rtl]"
     >
       <div className="flex items-start gap-2">
         <div className="flex gap-3">
@@ -22,7 +22,7 @@ export function ViewAdLeadProfileCard({ lead }: ViewAdLeadProfileCardProps) {
             <img
               src={lead.avatarUrl}
               alt={lead.name}
-              className="bg-surface-container border-outline-variant h-14 w-14 shrink-0 rounded-full border object-cover"
+              className="bg-surface-container border-outline h-14 w-14 shrink-0 rounded-full border object-cover"
               onError={(e) => {
                 (e.target as HTMLElement).style.display = "none";
               }}
@@ -52,14 +52,14 @@ export function ViewAdLeadProfileCard({ lead }: ViewAdLeadProfileCardProps) {
               variant="body"
               size="small"
               weight="medium"
-              className="text-outline mt-2"
+              className="text-on-surface-variant-low mt-2"
             >
               {toPersianDigits(lead.phone)}
             </Typography>
 
             <div className="mt-2 flex items-center gap-2">
               <span className="border-surface-container inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5">
-                <LinearCall className="text-outline h-4 w-4" />
+                <LinearCall className="text-on-surface-variant-low h-4 w-4" />
                 <Typography
                   as="span"
                   variant="body"
@@ -72,7 +72,7 @@ export function ViewAdLeadProfileCard({ lead }: ViewAdLeadProfileCardProps) {
               </span>
 
               <span className="border-surface-container inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5">
-                <LinearChat className="text-outline h-4 w-4" />
+                <LinearChat className="text-on-surface-variant-low h-4 w-4" />
                 <Typography
                   as="span"
                   variant="body"
@@ -102,13 +102,13 @@ export function ViewAdLeadProfileCard({ lead }: ViewAdLeadProfileCardProps) {
 
           {lead.date && (
             <div className="mt-2 flex items-center gap-1">
-              <LinearCalendar className="text-outline h-4 w-4" />
+              <LinearCalendar className="text-on-surface-variant-low h-4 w-4" />
               <Typography
                 as="span"
                 variant="body"
                 size="small"
                 weight="medium"
-                className="text-outline"
+                className="text-on-surface-variant-low"
               >
                 {lead.date}
               </Typography>
@@ -117,13 +117,13 @@ export function ViewAdLeadProfileCard({ lead }: ViewAdLeadProfileCardProps) {
 
           {lead.time && (
             <div className="mt-2 flex items-center gap-1">
-              <LinearClock className="text-outline h-4 w-4" />
+              <LinearClock className="text-on-surface-variant-low h-4 w-4" />
               <Typography
                 as="span"
                 variant="body"
                 size="small"
                 weight="medium"
-                className="text-outline"
+                className="text-on-surface-variant-low"
               >
                 {toPersianDigits(lead.time)}
               </Typography>

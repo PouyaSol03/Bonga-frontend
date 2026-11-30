@@ -142,30 +142,30 @@ export function ProjectSpecsSection({
         </div>
       </Section>
 
-      <section className="border-surface-container bg-surface-container-lowest border-b-[10px] p-4 text-right [direction:rtl] last:border-b-0">
+      <section className="border-surface-container bg-surface border-b-[10px] p-4 text-right [direction:rtl] last:border-b-0">
         <button
           className="flex w-full items-center justify-between transition active:opacity-70"
           onClick={onOpenProjectDetails}
           type="button"
         >
           <div className="flex items-center gap-2">
-            <LinearBuilding className="text-on-surface-var h-6 w-6" />
+            <LinearBuilding className="text-on-surface-variant h-6 w-6" />
             <Typography variant="label" size="large" weight="medium" className="text-on-surface">
               جزییات پروژه
             </Typography>
           </div>
 
-          <div className="border-outline-var text-on-surface-var flex items-center gap-1 rounded-xl border px-3 py-1.5">
+          <div className="border-outline text-on-surface-variant flex items-center gap-1 rounded-xl border px-3 py-1.5">
             <Typography
               as="span"
               variant="label"
               size="medium"
               weight="medium"
-              className="text-on-surface-var"
+              className="text-on-surface-variant"
             >
               انتخاب
             </Typography>
-            <LinearArrowLeft2 className="text-on-surface-var h-4 w-4" />
+            <LinearArrowLeft2 className="text-on-surface-variant h-4 w-4" />
           </div>
         </button>
 

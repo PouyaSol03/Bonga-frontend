@@ -57,7 +57,7 @@ export function JalaliDatePickerSheet({
       panelPaddingClassName="p-0"
       showBackButton
       showHandle
-      handleClassName="h-1 w-10 rounded-full bg-outline-var"
+      handleClassName="h-1 w-10 rounded-full bg-outline"
       showHeader
       showHeaderDivider={false}
       title={title}

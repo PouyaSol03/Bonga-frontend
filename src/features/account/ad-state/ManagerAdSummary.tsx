@@ -21,7 +21,7 @@ export function ManagerAdSummary({ ad, card }: { ad?: Record<string, unknown>; c
           variant="body"
           size="small"
           weight="regular"
-          className="text-on-surface-var m-0 truncate text-xs leading-4 font-normal"
+          className="text-on-surface-variant m-0 truncate text-xs leading-4 font-normal"
         >
           {subtitle}
         </Typography>

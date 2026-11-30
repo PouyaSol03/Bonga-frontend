@@ -91,7 +91,7 @@ export function PersonalAdStatePage({
 
       <main className="bg-surface-container flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto">
         <section
-          className="bg-surface-container-lowest shrink-0 px-4 pt-4 pb-4"
+          className="bg-surface shrink-0 px-4 pt-4 pb-4"
           aria-label={card.title}
         >
           <div className="flex justify-start">
@@ -129,7 +129,7 @@ export function PersonalAdStatePage({
         <div className="bg-surface-container h-2 shrink-0" aria-hidden="true" />
 
         <section
-          className="bg-surface-container-lowest min-h-[300px] flex-1 shrink-0"
+          className="bg-surface min-h-[300px] flex-1 shrink-0"
           aria-label="عملیات آگهی"
         >
           {actions.map((action, index) => (

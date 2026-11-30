@@ -31,16 +31,16 @@ describe("AdCard variants characterization", () => {
     ));
     expect(hashes).toMatchInlineSnapshot(`
       {
-        "carousel/false": "46792247701b3b8445ab319ab5efd1037325fb36d360987b025cf96c3be86664",
-        "carousel/true": "df7b4ce6c8bf5054fdc59abea2e758c648599ed4ef3a884f5be1fce937d93182",
-        "dashboard/false": "fb84456e75206bb33fbe546c777a54273c93ac6f8f0108c61872d28a17f2c981",
-        "dashboard/true": "73ccf8d77ae0d2f0a1651ca1288eecfbe832bf03bf3d99848aeafd46ec1dca8f",
-        "mapPreview/false": "4548d6840b823d55eeba5e93b81370f68e525aef07384077af33dfa57aac0b89",
-        "mapPreview/true": "e1c7f8b5174c3bf3889ecf5e3cd18f74ddc70577f9960d79e131409740753ef3",
-        "requestResult/false": "695460898a05a8f2422c961b634975b6c9d4c7f0b806ee2ac77132ebb5c88b79",
-        "requestResult/true": "e7604114125927bbc5457093cff6cd2f6433f2b5d76f9b9d332bc4c684529b52",
-        "standard/false": "0626cde63dac8ae8f023710866ebaa78c3123216603d6c8e469da325f8959734",
-        "standard/true": "0b387ee544fcfd478cbd1876d4127849f0ab43486343c444fa23215df0df2258",
+        "carousel/false": "e63606e7f1f15c364c2d88d98918d6227387a7376da77e7a7208da05ddbc2894",
+        "carousel/true": "9d2256992159664c6590d518a711a4f481ca55a8c29d5c15bf7337524764e0aa",
+        "dashboard/false": "04f7e0c31197750af5be4dd0c128b66244d733fa87e32e13ceb33ab1c565504d",
+        "dashboard/true": "36307ec065afda88209696a941e779f4a78227e491ce47525ac51331f22099fd",
+        "mapPreview/false": "c9d372ef52066c351fbee8df1f948b347992a14873c754790f640c2fc6c39562",
+        "mapPreview/true": "6e89fe958844217ff5d2eebae0dcbd29ab799a565f2422365c7cdc094dd8e98f",
+        "requestResult/false": "3e45440045e5933691c19ca1a6cb465af5d9ad38b9f62569d3477650363281d7",
+        "requestResult/true": "7918a2ba1ed1f168f7e278b6e5ec58e212cd079c91c74357ef643fbc5e849b15",
+        "standard/false": "4122e339217b62adb6ec66d6347e6ae6080508e8fd5a3f3158f9afbdcc2b52a0",
+        "standard/true": "83eeac80d8118ed773ae922e6bf3ba9312554de8567b328096650b1f7bed0f71",
       }
     `);
   });
@@ -57,26 +57,26 @@ describe("AdCard variants characterization", () => {
     }));
     expect(hashes).toMatchInlineSnapshot(`
       {
-        "-1": "9c1d4100bf9fa0105b81e7d8940b85d445169b34d03b21a8872e11d16103f308",
-        "-2": "e7c0987c4da9b03194af2b057e7070d00184223ee7588dbf83784aa1b4e28af3",
-        "-3": "b348df049ba5237b2941e07113584c6ba9b8a026e1e847bef92d05c06187575c",
-        "-5": "1937d5bbb7c1f3b7a0644b6e0e9fb4b880ce235c2b68a07cfae2e62a73169523",
-        "0": "59e9f5dc3d844a2231b2ea59ccbd33c61c59687f188f4d344b61b4f812b5c443",
-        "1": "65dcac9fa06c0f65d5a76dda4fa9d16c16bd66934d1e9ba7c1c738f66e95e130",
-        "2": "53ae0cc3839e75365430194e1b70e6162ab29ed4348846a4999bb59305b2e5dd",
-        "3": "a157edd78b85ca5cc8ee7310c6c809b53016d6d5045f90a1aed747e812957f39",
-        "accepted": "64cf3f1b98a2f7f754c0a720be0bdfaa53a63a37bc8a8643dfda551a24b94df8",
-        "draft": "520e4bacc5761b81fc3da6c65d790bce0a48d4fc1a21740a309a17be7576e7ae",
-        "incomplete": "532e2e0573b1e9a93a0265573431513c0765ccf8d77e9481402f58022ea80d48",
-        "pending": "c9c312dcdf1e06c7e0a9fa66d632457b06153183a3afdaabb07c51c372d359f0",
-        "publish": "50e0991efb1965e6f0c46b387b5f383b64d731fae888a4b1af2406cf86910b15",
-        "rejected payment": "b7388516c3a0017214932afd1b30d1cfaa539abefaa5e2ddef19d445ca9925fb",
-        "unknown": "83a3354dbe37f9f6c52134025970f8ae2b59d3298fa129f267073dd06f0fee23",
-        "تاييد شده": "8e0fa59791d68e0eca26832fff9d5051b69cd4e55b382cda97c6c5fc432172f2",
-        "در انتظار پرداخت": "db0a28e900e3cdfc4b66f22c6863da3822dce4fcf9f48dec89a31b6476a63833",
-        "رد شده": "395f338979c1505c5887c79d50a67f2dc63900efbb2384120ca6424f996daab7",
-        "غیر‌فعال": "83bb2248d87fda0d549c6f6d8a2a722bdc35ffd38b9e882e6e86645cb7c7aa0a",
-        "نیمه‌کاره": "d4f45aa04d32b33136ca8dc78d597fe0bc6626894552188457c7eef2fcf07124",
+        "-1": "9f4419a22224273b3c54cf43614cd3bb273338ee18389eae2f71e1d5ac5cc242",
+        "-2": "763fc1947fb8d84dc3377408c72a22c4b59be0691e9176fb918be2bbc22d8cb8",
+        "-3": "82904aae163a6eb4d65284f03420023ebecde0423c8ec619eceaa71e0ee75ea9",
+        "-5": "455bf53c6a0801714516fc788df76b9ba3a06f9ed737da7907ff6cd0837a42b5",
+        "0": "62b20a1d1abce3ec99c92a9dd240ac70815c371926b4bc4731029a96b5335dd8",
+        "1": "ef0bb596da2e2695c76b5fc1008009d24176c7f407c93dba8806b83263d7ffea",
+        "2": "50f9be3f6a573fbae128555cdd4a521b46c6877bff41b1270b2820f71b129907",
+        "3": "617fb74949a7f0fa1391d1cf03cc299c2179d88153694125df8a4ddd20508e57",
+        "accepted": "27d8cd9be8c538bcf1a675fce3090adff9ebb75e09abf13bdf9fcb3949f31fe4",
+        "draft": "41168d56aa415be34fb534da2b637a3c98d3604502a3eed07df34b63d20256e7",
+        "incomplete": "528c5d4e0fb3b8e645202e85bd1aceffcfdcb96d68e2c40c7e781bc53055ef2d",
+        "pending": "97da01c8f787c47356f847ececc02016d4638eb9e532d0af5f33ac4d55c2a153",
+        "publish": "72c66a8339e767dc55f94cfe0de012291620ac5b82f984ccfa2aabf452195cb5",
+        "rejected payment": "9245f601611b0e50674ae9a1a1f5dc2045d865902416ee93f501cd3b2e7ddf09",
+        "unknown": "8a151d84ba54d946a73e6c34f80f9dfdc66be77f8b24440bb2728bb9029ef445",
+        "تاييد شده": "29c2791bd25c491201189dfcc76890933e7eda61a4f0504677ea79ee5be2f4bb",
+        "در انتظار پرداخت": "3019684ef08e904d1f8afc7e65a7b4584062653d51793726b589f64a6d7544db",
+        "رد شده": "096a8c751a65c47849bfd83b6e8d44dc01646d60683ee89a60249c1b3d8684fe",
+        "غیر‌فعال": "d73c98f60924d845ccdf204e2546d4066e3b8271432d047b98ee1a4fdcb31192",
+        "نیمه‌کاره": "b36c02428009084e93982dc47a98a784aef1810a7130010e480e4cdcbfdfa9fe",
       }
     `);
   });
@@ -90,10 +90,10 @@ describe("AdCard variants characterization", () => {
     ));
     expect(hashes).toMatchInlineSnapshot(`
       {
-        "mapPreview/": "587c35da5b2c7ba92f9d9de7a4087193c95de785d157292d96879f37778fb0a5",
-        "mapPreview//image.jpg": "e0e08309d7552e7fb69cee9d2633b2e4af2f6d5f224a0f07566b7b538f41d318",
-        "standard/": "553e2a3f74900a5c5b6250cf0dd773742007380b365c0689953826f6e34a78c2",
-        "standard//image.jpg": "26aa328d3439883d91a50c131118389eca3c34564fab502d3197e5c5f525a813",
+        "mapPreview/": "68028f682d1113ac70e7433ec868d95261479df9f7fbe53e6f7b4c2ba3bc5cf9",
+        "mapPreview//image.jpg": "c5bcc3eee38ce2d2f467b48579a91af7b10ac0ed2fe1e07273630eb0524d1416",
+        "standard/": "75200e7600bdea2463467bd17e2221e6ff93bf9b6e7dc4d2c55525750f53cbae",
+        "standard//image.jpg": "19564b0c7ce6fe30d2c3dda99f369ab91d8205eef978758a481518decfae5b2f",
       }
     `);
   });

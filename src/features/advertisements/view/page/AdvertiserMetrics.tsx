@@ -13,10 +13,10 @@ export function AdvertiserMetrics({
 
   if (agencyStyle) {
     return (
-      <div className="text-on-surface-var mx-auto mt-4 flex items-center justify-center gap-4 [direction:rtl]">
+      <div className="text-on-surface-variant mx-auto mt-4 flex items-center justify-center gap-4 [direction:rtl]">
         {preview.ratingScore ? (
           <div className="flex items-center gap-1 [direction:rtl]">
-            <ViewAdIcon className="text-on-surface-var h-4 w-4" name="star" />
+            <ViewAdIcon className="text-on-surface-variant h-4 w-4" name="star" />
             <Typography as="span" variant="body" size="small" weight="medium">
               امتیاز
             </Typography>
@@ -33,12 +33,12 @@ export function AdvertiserMetrics({
         ) : null}
 
         {preview.ratingScore && preview.rank ? (
-          <div className="bg-outline-var h-5 w-px rounded-full" />
+          <div className="bg-outline h-5 w-px rounded-full" />
         ) : null}
 
         {preview.rank ? (
           <div className="flex items-center gap-1 [direction:rtl]">
-            <ViewAdIcon className="text-on-surface-var h-4 w-4" name="ranking" />
+            <ViewAdIcon className="text-on-surface-variant h-4 w-4" name="ranking" />
             <Typography as="span" variant="body" size="small" weight="medium">
               رتبه
             </Typography>
@@ -58,7 +58,7 @@ export function AdvertiserMetrics({
   }
 
   return (
-    <div className="text-on-surface-var mx-auto mt-4 flex max-w-[220px] items-center justify-between text-xs leading-4 font-medium [direction:ltr]">
+    <div className="text-on-surface-variant mx-auto mt-4 flex max-w-[220px] items-center justify-between text-xs leading-4 font-medium [direction:ltr]">
       {preview.ratingScore ? (
         <div className="flex items-center gap-1">
           <Typography
@@ -83,7 +83,7 @@ export function AdvertiserMetrics({
       ) : (
         <span />
       )}
-      {preview.ratingScore && preview.rank ? <div className="bg-outline-var h-4 w-px" /> : null}
+      {preview.ratingScore && preview.rank ? <div className="bg-outline h-4 w-px" /> : null}
       {preview.rank ? (
         <div className="flex items-center gap-1">
           <Typography

@@ -81,7 +81,7 @@ export function AgencyContactBottomSheet({
 
       {hasMap ? (
         <div
-          className={`${contactRowCount ? "mt-4" : "mt-2"} bg-surface-container-low overflow-hidden rounded-2xl`}
+          className={`${contactRowCount ? "mt-4" : "mt-2"} bg-surface-variant overflow-hidden rounded-2xl`}
         >
           <AgencyMiniMap lat={contactInfo.lat as number} lng={contactInfo.lng as number} />
         </div>
@@ -94,7 +94,7 @@ export function AgencyContactBottomSheet({
             variant="label"
             size="medium"
             weight="medium"
-            className="text-on-surface-var m-0 text-right text-sm leading-5 font-medium"
+            className="text-on-surface-variant m-0 text-right text-sm leading-5 font-medium"
           >
             شبکه‌های اجتماعی
           </Typography>
@@ -121,7 +121,7 @@ export function AgencyContactBottomSheet({
           variant="body"
           size="medium"
           weight="regular"
-          className="text-outline m-0 py-6 text-center text-sm"
+          className="text-on-surface-variant-low m-0 py-6 text-center text-sm"
         >
           اطلاعات تماسی ثبت نشده است.
         </Typography>

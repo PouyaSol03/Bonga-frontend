@@ -109,14 +109,14 @@ export function AddConsultantPage() {
       />
 
       <main className="min-h-0 flex-1 overflow-y-auto pb-14">
-        <div className="bg-surface-container-lowest px-4 pt-4 pb-2.5">
+        <div className="bg-surface px-4 pt-4 pb-2.5">
           <TextField
             onChange={(event) => {
               setSearchValue(event.target.value);
               setSelectedAgentId(null);
             }}
             placeholder="شماره تلفن مشاور مورد نظر را وارد کنید"
-            trailingSlot={<LinearSearch className="text-outline h-6 w-6" />}
+            trailingSlot={<LinearSearch className="text-on-surface-variant-low h-6 w-6" />}
             type="search"
             value={searchValue}
           />
@@ -126,16 +126,16 @@ export function AddConsultantPage() {
             variant="body"
             size="medium"
             weight="regular"
-            className="text-outline m-0 mt-3 flex items-start gap-1 text-right text-sm"
+            className="text-on-surface-variant-low m-0 mt-3 flex items-start gap-1 text-right text-sm"
           >
-            <LinearInfoCircle className="text-on-surface-var mt-0.5 h-4 w-4 shrink-0" />
+            <LinearInfoCircle className="text-on-surface-variant mt-0.5 h-4 w-4 shrink-0" />
             <Typography as="span" variant="body" size="medium" weight="regular">
               برای یافتن مشاور، لازم است قبلاً به عنوان مشاور مستقل در سایت فعالیت کرده باشد.
             </Typography>
           </Typography>
         </div>
 
-        <div className="bg-surface-container-lowest">
+        <div className="bg-surface">
           <AddConsultantSearchResults
             hasSearch={hasSearch}
             isLoading={publicAgentsQuery.isLoading}
@@ -154,7 +154,7 @@ export function AddConsultantPage() {
         </div>
       </main>
 
-      <div className="bg-surface-container-lowest absolute inset-x-0 bottom-0 px-4 pt-3 pb-[max(8px,env(safe-area-inset-bottom))] shadow-sm">
+      <div className="bg-surface absolute inset-x-0 bottom-0 px-4 pt-3 pb-[max(8px,env(safe-area-inset-bottom))] shadow-sm">
         <Button
           fullWidth
           leadingIcon={

@@ -38,12 +38,12 @@ export function AccountSupportRequestsPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden"
       variant="flush"
     >
       <TopBar
         backTo={SUPPORT_PATH}
-        className="border-outline-var border-b"
+        className="border-outline border-b"
         heightClassName="h-[52px]"
 
         reserveStartSpace
@@ -54,7 +54,7 @@ export function AccountSupportRequestsPage() {
       <SupportRequestTabs activeFilter={activeFilter} onChange={setActiveFilter} />
 
       <main
-        className={`bg-surface-container-lowest flex min-h-0 flex-1 flex-col overflow-y-auto px-3 pb-[76px] ${
+        className={`bg-surface flex min-h-0 flex-1 flex-col overflow-y-auto px-3 pb-[76px] ${
           requests.length === 0 ? "pt-0" : "pt-3"
         }`}
       >
@@ -64,7 +64,7 @@ export function AccountSupportRequestsPage() {
             variant="body"
             size="medium"
             weight="regular"
-            className="text-outline w-full py-16 text-center text-sm"
+            className="text-on-surface-variant-low w-full py-16 text-center text-sm"
           >
             در حال دریافت درخواست‌ها...
           </Typography>
@@ -87,7 +87,7 @@ export function AccountSupportRequestsPage() {
         )}
       </main>
 
-      <div className="bg-surface-container-lowest absolute inset-x-0 bottom-0 z-20 px-3 pt-2 pb-2.5">
+      <div className="bg-surface absolute inset-x-0 bottom-0 z-20 px-3 pt-2 pb-2.5">
         <Link
           className="bg-primary text-on-primary focus-visible:ring-primary/20 flex h-10 w-full items-center justify-center gap-2 rounded-lg px-4 text-sm leading-5 font-semibold no-underline outline-none focus-visible:ring-3 active:opacity-80"
           to={NEW_REQUEST_PATH}

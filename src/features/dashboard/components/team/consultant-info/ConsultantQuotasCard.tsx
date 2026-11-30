@@ -32,12 +32,12 @@ const QUOTA_CONFIG = [
 
 export function ConsultantQuotasCard({ consultant }: { consultant: TeamConsultant }) {
   return (
-    <article className="bg-surface-container-lowest w-full px-4 py-2">
+    <article className="bg-surface w-full px-4 py-2">
       {QUOTA_CONFIG.map(({ icon: Icon, iconBgClass, label, key, defaultVal }, index) => {
         const val = consultant[key] ?? defaultVal;
         return (
           <Fragment key={key}>
-            {index > 0 && <div className="bg-outline-var/40 my-1.5 h-px w-full" />}
+            {index > 0 && <div className="bg-outline/40 my-1.5 h-px w-full" />}
             <div className="flex items-center justify-between py-2">
               <div className="flex items-center gap-4">
                 <div
@@ -50,7 +50,7 @@ export function ConsultantQuotasCard({ consultant }: { consultant: TeamConsultan
                   variant="label"
                   size="large"
                   weight="medium"
-                  className="text-on-surface-var"
+                  className="text-on-surface-variant"
                 >
                   {label}
                 </Typography>

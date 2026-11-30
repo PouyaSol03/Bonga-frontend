@@ -28,8 +28,8 @@ export function ConsultantPerformanceActivitiesList({
   selectedFilter: ActivityFilterType;
 }) {
   return (
-    <article className="bg-surface-container-lowest w-full px-4 py-3.5">
-      <div className="border-outline-var flex items-center justify-between border-b pb-3">
+    <article className="bg-surface w-full px-4 py-3.5">
+      <div className="border-outline flex items-center justify-between border-b pb-3">
         <Typography
           variant="title"
           size="small"
@@ -58,7 +58,7 @@ export function ConsultantPerformanceActivitiesList({
       </div>
 
       {isLoading ? (
-        <div className="divide-outline-var divide-y">
+        <div className="divide-outline divide-y">
           {Array.from({ length: 3 }).map((_, index) => (
             <div key={index} className="flex items-center justify-between py-3">
               <div className="flex items-center gap-3">
@@ -73,7 +73,7 @@ export function ConsultantPerformanceActivitiesList({
           ))}
         </div>
       ) : activities.length > 0 ? (
-        <div className="divide-outline-var divide-y">
+        <div className="divide-outline divide-y">
           {activities.map((act) => (
             <div key={act.id} className="flex items-center justify-between py-3">
               <div className="flex items-center gap-3">
@@ -91,7 +91,7 @@ export function ConsultantPerformanceActivitiesList({
                     variant="body"
                     size="small"
                     weight="regular"
-                    className="text-on-surface-var mt-0.5 text-xs"
+                    className="text-on-surface-variant mt-0.5 text-xs"
                   >
                     {act.subtitle}
                   </Typography>
@@ -101,7 +101,7 @@ export function ConsultantPerformanceActivitiesList({
                 variant="body"
                 size="small"
                 weight="regular"
-                className="text-on-surface-var shrink-0 text-xs"
+                className="text-on-surface-variant shrink-0 text-xs"
               >
                 {act.timeAgo}
               </Typography>
@@ -110,7 +110,7 @@ export function ConsultantPerformanceActivitiesList({
         </div>
       ) : (
         <div className="flex flex-col items-center justify-center py-10 text-center">
-          <Typography variant="body" size="small" weight="medium" className="text-outline">
+          <Typography variant="body" size="small" weight="medium" className="text-on-surface-variant-low">
             فعالیتی برای این فیلتر ثبت نشده است.
           </Typography>
         </div>

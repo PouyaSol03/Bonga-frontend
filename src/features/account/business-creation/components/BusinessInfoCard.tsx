@@ -15,7 +15,7 @@ export function BusinessInfoCard({
   const Icon = card.Icon;
 
   return (
-    <article className="bg-surface-container-lowest px-4 pt-6 pb-5 text-right">
+    <article className="bg-surface px-4 pt-6 pb-5 text-right">
       <div className="flex items-start gap-2.5">
         <Typography
           as="span"
@@ -41,7 +41,7 @@ export function BusinessInfoCard({
             variant="body"
             size="small"
             weight="regular"
-            className="text-on-surface-var m-0"
+            className="text-on-surface-variant m-0"
           >
             {card.subtitle}
           </Typography>

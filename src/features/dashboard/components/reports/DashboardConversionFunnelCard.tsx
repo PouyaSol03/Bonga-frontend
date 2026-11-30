@@ -92,7 +92,7 @@ export function DashboardConversionFunnelCard({
   const currentStages = stages && stages.length > 0 ? stages : [];
 
   return (
-    <section className="bg-surface-container-lowest w-full p-4 [direction:rtl]">
+    <section className="bg-surface w-full p-4 [direction:rtl]">
       <Typography
         as="h2"
         variant="title"
@@ -158,7 +158,7 @@ export function DashboardConversionFunnelCard({
                     variant="body"
                     size="small"
                     weight="regular"
-                    className="text-on-surface-var"
+                    className="text-on-surface-variant"
                   >
                     {st.label}
                   </Typography>
@@ -174,7 +174,7 @@ export function DashboardConversionFunnelCard({
                     className={`text-xs ${
                       st.isValueGreen
                         ? "text-tertiary font-bold"
-                        : "text-on-surface-var font-medium"
+                        : "text-on-surface-variant font-medium"
                     }`}
                   >
                     {displayValue}

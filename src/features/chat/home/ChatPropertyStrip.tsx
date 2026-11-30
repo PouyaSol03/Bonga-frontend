@@ -16,7 +16,7 @@ export function ChatPropertyStrip({ thread }: { thread?: ChatThread }) {
   const imageUrl = readImageUrl(advertise);
   const content = (
     <section className="bg-surface-container flex h-[52px] shrink-0 items-center gap-2 px-4 text-right [direction:rtl]">
-      <div className="bg-primary-container/20 text-outline relative grid h-10 w-[54px] shrink-0 place-items-center overflow-hidden rounded-md">
+      <div className="bg-primary-container/20 text-on-surface-variant-low relative grid h-10 w-[54px] shrink-0 place-items-center overflow-hidden rounded-md">
         <LinearImage className="h-5 w-5" aria-hidden="true" />
         {imageUrl ? (
           <img

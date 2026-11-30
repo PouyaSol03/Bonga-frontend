@@ -13,7 +13,7 @@ export function AgentProfileSkeleton({ desktop = false }: { desktop?: boolean })
             <div className="bg-surface-container-high h-12 w-full rounded-xl" />
           </div>
         </div>
-        <div className="bg-outline-var h-px" />
+        <div className="bg-outline h-px" />
         <div className="space-y-4">
           <div className="bg-surface-container-high h-5 w-28 rounded" />
           <div className="grid grid-cols-2 gap-4">
@@ -39,7 +39,7 @@ export function AgentProfileSkeleton({ desktop = false }: { desktop?: boolean })
       className="min-h-0 flex-1 space-y-3 overflow-x-hidden overflow-y-auto pb-24 [direction:rtl]"
       aria-label="در حال بارگذاری مشخصات مشاور"
     >
-      <section className="bg-surface-container-lowest p-4">
+      <section className="bg-surface p-4">
         <div className="flex items-center justify-between gap-4">
           <div className="animate-skeleton bg-surface-container-high h-24 w-24 shrink-0 rounded-full" />
           <div className="flex-1 space-y-2">
@@ -52,20 +52,20 @@ export function AgentProfileSkeleton({ desktop = false }: { desktop?: boolean })
         </div>
       </section>
 
-      <section className="bg-surface-container-lowest space-y-3 p-4">
+      <section className="bg-surface space-y-3 p-4">
         <div className="animate-skeleton bg-surface-container-high h-5 w-24 rounded" />
         <div className="animate-skeleton bg-surface-container-high h-14 w-full rounded-xl" />
         <div className="animate-skeleton bg-surface-container-high h-14 w-full rounded-xl" />
       </section>
 
-      <section className="bg-surface-container-lowest space-y-3 p-4">
+      <section className="bg-surface space-y-3 p-4">
         <div className="animate-skeleton bg-surface-container-high h-5 w-32 rounded" />
         <div className="animate-skeleton bg-surface-container-high h-14 w-full rounded-xl" />
         <div className="animate-skeleton bg-surface-container-high h-14 w-full rounded-xl" />
         <div className="animate-skeleton bg-surface-container-high h-14 w-full rounded-xl" />
       </section>
 
-      <section className="bg-surface-container-lowest space-y-3 p-4">
+      <section className="bg-surface space-y-3 p-4">
         <div className="animate-skeleton bg-surface-container-high h-5 w-28 rounded" />
         <div className="animate-skeleton bg-surface-container-high h-14 w-full rounded-xl" />
       </section>

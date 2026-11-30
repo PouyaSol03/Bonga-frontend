@@ -30,7 +30,7 @@ export function QuickAreaRangeField({
       }}
     >
       <FormTextField
-        className={`[&_input]:placeholder:text-outline w-full ${active ? "[&>span]:border-2" : ""}`}
+        className={`[&_input]:placeholder:text-on-surface-variant-low w-full ${active ? "[&>span]:border-2" : ""}`}
         forceHighlight={active}
         forceLabel={active}
         inputRef={inputRef}
@@ -44,7 +44,7 @@ export function QuickAreaRangeField({
         trailingSlot={
           <LinearArrowDown1
             aria-hidden="true"
-            className={`h-5 w-5 shrink-0 ${active ? "text-outline" : "text-on-surface-var"}`}
+            className={`h-5 w-5 shrink-0 ${active ? "text-on-surface-variant-low" : "text-on-surface-variant"}`}
           />
         }
         value={displayedValue}

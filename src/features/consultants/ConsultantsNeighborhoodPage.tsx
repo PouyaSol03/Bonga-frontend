@@ -47,7 +47,7 @@ function NeighborhoodListSkeleton() {
     <div className="px-4">
       {Array.from({ length: 7 }, (_, index) => (
         <div
-          className="border-outline-var flex min-h-[88px] animate-pulse items-center justify-between gap-5 border-b py-3"
+          className="border-outline flex min-h-[88px] animate-pulse items-center justify-between gap-5 border-b py-3"
           key={index}
         >
           <div className="min-w-0 flex-1 space-y-3">
@@ -97,7 +97,7 @@ export function ConsultantsNeighborhoodPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
@@ -109,9 +109,9 @@ export function ConsultantsNeighborhoodPage() {
         placement="inline"
       />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-3 [-webkit-overflow-scrolling:touch]">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-3 [-webkit-overflow-scrolling:touch]">
         {!cityId ? (
-          <div className="text-outline mx-auto flex min-h-[320px] w-full items-center justify-center px-8 text-center text-sm leading-7">
+          <div className="text-on-surface-variant-low mx-auto flex min-h-[320px] w-full items-center justify-center px-8 text-center text-sm leading-7">
             ابتدا شهر خود را از صفحه خانه انتخاب کنید.
           </div>
         ) : neighborhoodsQuery.isLoading ? (
@@ -165,7 +165,7 @@ export function ConsultantsNeighborhoodPage() {
                         variant="body"
                         size="medium"
                         weight="regular"
-                        className="text-outline mt-0.5 line-clamp-2 block text-sm leading-6 font-normal"
+                        className="text-on-surface-variant-low mt-0.5 line-clamp-2 block text-sm leading-6 font-normal"
                       >
                         {description}
                       </Typography>
@@ -179,10 +179,10 @@ export function ConsultantsNeighborhoodPage() {
         )}
       </main>
 
-      <footer className="border-outline-var bg-surface-container-lowest shrink-0 border-t px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom,0px))]">
+      <footer className="border-outline bg-surface shrink-0 border-t px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom,0px))]">
         <Button
           unstyled
-          className="bg-primary text-on-primary disabled:bg-surface-container-high disabled:text-outline h-12 w-full rounded-xl text-base font-semibold active:opacity-80"
+          className="bg-primary text-on-primary disabled:bg-surface-container-high disabled:text-on-surface-variant-low h-12 w-full rounded-xl text-base font-semibold active:opacity-80"
           disabled={!selectedNeighborhood}
           onClick={confirmSelection}
           type="button"

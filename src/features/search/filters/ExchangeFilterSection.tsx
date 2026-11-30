@@ -33,11 +33,11 @@ export function ExchangeFilterSection({
 
   return (
     <section
-      className="border-surface-container bg-surface-container-lowest relative scroll-mt-4 border-b-8 px-4 pt-4 pb-2"
+      className="border-surface-container bg-surface relative scroll-mt-4 border-b-8 px-4 pt-4 pb-2"
       data-filter-section={sectionId}
       dir="rtl"
     >
-      <div className="text-on-surface-var flex h-6 items-center justify-start gap-2">
+      <div className="text-on-surface-variant flex h-6 items-center justify-start gap-2">
         {icon}
         <Typography
           as="h2"

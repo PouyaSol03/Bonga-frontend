@@ -15,11 +15,11 @@ export function BusinessHero({
   const navigate = useNavigate();
 
   return (
-    <section className="bg-surface-container-lowest mx-4 rounded-[24px] px-6 pt-7 pb-6 shadow-sm">
+    <section className="bg-surface mx-4 rounded-[24px] px-6 pt-7 pb-6 shadow-sm">
       <div className="relative overflow-hidden pb-1 text-right">
         <div
           aria-hidden="true"
-          className="absolute bottom-2 left-1 h-8 w-44 [background-image:radial-gradient(var(--outline-var)_1.4px,transparent_1.4px)] [background-size:8px_8px] opacity-80"
+          className="absolute bottom-2 left-1 h-8 w-44 [background-image:radial-gradient(var(--on-surface-variant-low)_1.4px,transparent_1.4px)] [background-size:8px_8px] opacity-80"
         />
         <Typography
           as="p"
@@ -57,7 +57,7 @@ export function BusinessHero({
       {showInfoButton && infoType ? (
         <Button
           unstyled
-          className="border-primary bg-surface-container-lowest text-primary mt-4 flex h-10 w-full items-center justify-center gap-3 rounded-lg border px-3"
+          className="border-primary bg-surface text-primary mt-4 flex h-10 w-full items-center justify-center gap-3 rounded-lg border px-3"
           onClick={() => navigate(getBusinessInfoPath(infoType))}
           type="button"
         >

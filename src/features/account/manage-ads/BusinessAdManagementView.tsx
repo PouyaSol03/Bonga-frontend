@@ -81,17 +81,17 @@ export function BusinessAdManagementView() {
         centerClassName="px-0"
         centerSlot={
           isSearching ? (
-            <div className="border-outline bg-surface-container-lowest flex h-10 w-full items-center rounded-xl border px-3 [direction:rtl]">
+            <div className="border-outline bg-surface flex h-10 w-full items-center rounded-xl border px-3 [direction:rtl]">
               <input
                 autoFocus
-                className="text-on-surface placeholder:text-outline min-w-0 flex-1 border-0 bg-transparent p-0 text-right text-sm font-normal outline-none"
+                className="text-on-surface placeholder:text-on-surface-variant-low min-w-0 flex-1 border-0 bg-transparent p-0 text-right text-sm font-normal outline-none"
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="جستجو در آگهی‌ها..."
                 type="search"
                 value={searchQuery}
               />
               {searchQuery ? (
-                <Button unstyled aria-label="پاک کردن" className="text-outline grid h-6 w-6 shrink-0 place-items-center" onClick={() => setSearchQuery("")} type="button">
+                <Button unstyled aria-label="پاک کردن" className="text-on-surface-variant-low grid h-6 w-6 shrink-0 place-items-center" onClick={() => setSearchQuery("")} type="button">
                   <LinearCancelCircle className="h-5 w-5" />
                 </Button>
               ) : null}
@@ -119,22 +119,22 @@ export function BusinessAdManagementView() {
 
       {canAccessAssignments ? (
         <section className="bg-surface-container shrink-0 px-4 py-2" aria-label="بخش‌های مدیریت آگهی">
-          <div className="border-outline bg-surface-container-lowest grid h-10 grid-cols-2 overflow-hidden rounded-xl border [direction:rtl]">
-            <Button unstyled className={`text-base leading-6 font-medium ${activeTab === "active" ? "bg-primary-container text-primary font-semibold" : "text-on-surface-var"}`} onClick={() => setActiveTab("active")} type="button">
+          <div className="border-outline bg-surface grid h-10 grid-cols-2 overflow-hidden rounded-xl border [direction:rtl]">
+            <Button unstyled className={`text-base leading-6 font-medium ${activeTab === "active" ? "bg-primary-container text-primary font-semibold" : "text-on-surface-variant"}`} onClick={() => setActiveTab("active")} type="button">
               آگهی‌ها
             </Button>
-            <Button unstyled className={`text-base leading-6 font-medium ${activeTab === "status" ? "bg-primary-container text-primary font-semibold" : "text-on-surface-var"}`} onClick={() => setActiveTab("status")} type="button">
+            <Button unstyled className={`text-base leading-6 font-medium ${activeTab === "status" ? "bg-primary-container text-primary font-semibold" : "text-on-surface-variant"}`} onClick={() => setActiveTab("status")} type="button">
               تخصیصی‌ها
             </Button>
           </div>
         </section>
       ) : null}
 
-      <section aria-label="فیلترهای مدیریت آگهی" className={`bg-surface-container-lowest flex h-14 shrink-0 items-center px-4 [direction:ltr] ${assignedTab || isConsultant ? "justify-end" : "justify-between"}`}>
+      <section aria-label="فیلترهای مدیریت آگهی" className={`bg-surface flex h-14 shrink-0 items-center px-4 [direction:ltr] ${assignedTab || isConsultant ? "justify-end" : "justify-between"}`}>
         {!assignedTab && !isConsultant ? (
           <div className="flex items-center gap-2 [direction:rtl]">
-            <Typography as="span" variant="body" size="medium" weight="regular" className="bg-outline-var h-6 w-px" aria-hidden="true" />
-            <Typography as="span" variant="label" size="medium" weight="medium" className="text-on-surface-var text-sm leading-5 font-medium">
+            <Typography as="span" variant="body" size="medium" weight="regular" className="bg-outline h-6 w-px" aria-hidden="true" />
+            <Typography as="span" variant="label" size="medium" weight="medium" className="text-on-surface-variant text-sm leading-5 font-medium">
               آگهی من
             </Typography>
             <SwitchButton ariaLabel="نمایش آگهی‌های من" checked={showMineOnly} onChange={setShowMineOnly} />
@@ -142,18 +142,18 @@ export function BusinessAdManagementView() {
         ) : null}
 
         <Link
-          className={`relative inline-flex items-center gap-1 rounded-lg border p-2 text-sm font-normal no-underline ${activeFiltersPresent ? "border-primary bg-primary-container text-primary" : "border-outline-var bg-surface-container-lowest text-on-surface-var"}`}
+          className={`relative inline-flex items-center gap-1 rounded-lg border p-2 text-sm font-normal no-underline ${activeFiltersPresent ? "border-primary bg-primary-container text-primary" : "border-outline bg-surface text-on-surface-variant"}`}
           state={{ filters: scopedFilters, onlyMine: assignedTab || isConsultant ? false : showMineOnly, tab: activeTab }}
           to={adManagementPaths.filter}
         >
           <Typography as="span" variant="body" size="medium" weight="regular">{filterLabel}</Typography>
           <LinearFilterHorizontal className="h-5 w-5" />
-          {activeFiltersPresent ? <span className="bg-primary ring-surface-container-lowest absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full ring-2" /> : null}
+          {activeFiltersPresent ? <span className="bg-primary ring-surface absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full ring-2" /> : null}
         </Link>
       </section>
 
       {activeFiltersPresent ? (
-        <section className="bg-surface-container-lowest flex shrink-0 gap-2 overflow-x-auto px-4 pb-3 [direction:rtl]">
+        <section className="bg-surface flex shrink-0 gap-2 overflow-x-auto px-4 pb-3 [direction:rtl]">
           {scopedFilters.neighborhoods.map((n) => <span key={n.id} className="border-primary bg-primary-container text-primary inline-flex h-8 shrink-0 items-center rounded-lg border px-2 text-xs font-medium">{n.name}</span>)}
           {scopedFilters.transaction ? <span className="border-primary bg-primary-container text-primary inline-flex h-8 shrink-0 items-center rounded-lg border px-2 text-xs font-medium">{getTransactionLabel(scopedFilters.transaction)}</span> : null}
           {getFilterPropertyTypes(scopedFilters).map((pt) => <span key={pt} className="border-primary bg-primary-container text-primary inline-flex h-8 shrink-0 items-center rounded-lg border px-2 text-xs font-medium">{adManagementPropertyTypeLabels[pt]}</span>)}
@@ -162,13 +162,13 @@ export function BusinessAdManagementView() {
         </section>
       ) : null}
 
-      <main className={`flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto ${(assignedTab ? !assignmentsQuery.isLoading && !assignmentsQuery.isError && assignedAdvertisements.length === 0 : !adsQuery.isLoading && !adsQuery.isError && activeAdvertisements.length === 0) ? "bg-surface-container-lowest" : "bg-surface-container pb-4"}`}>
-        <div className={(assignedTab ? !assignmentsQuery.isLoading && !assignmentsQuery.isError && assignedAdvertisements.length === 0 : !adsQuery.isLoading && !adsQuery.isError && activeAdvertisements.length === 0) ? "bg-surface-container-lowest flex min-h-0 flex-1 flex-col" : assignedTab ? "space-y-3 pb-4" : "space-y-2"}>
+      <main className={`flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto ${(assignedTab ? !assignmentsQuery.isLoading && !assignmentsQuery.isError && assignedAdvertisements.length === 0 : !adsQuery.isLoading && !adsQuery.isError && activeAdvertisements.length === 0) ? "bg-surface" : "bg-surface-container pb-4"}`}>
+        <div className={(assignedTab ? !assignmentsQuery.isLoading && !assignmentsQuery.isError && assignedAdvertisements.length === 0 : !adsQuery.isLoading && !adsQuery.isError && activeAdvertisements.length === 0) ? "bg-surface flex min-h-0 flex-1 flex-col" : assignedTab ? "space-y-3 pb-4" : "space-y-2"}>
           {assignedTab ? (
             assignmentsQuery.isLoading ? (
               <>{Array.from({ length: 3 }).map((_, i) => <AdCardSkeleton key={i} variant="assigned" />)}</>
             ) : assignmentsQuery.isError ? (
-              <div className="bg-surface-container-lowest text-outline mx-4 rounded-2xl px-4 py-8 text-center text-sm leading-6">دریافت آگهی‌های تخصیصی با خطا مواجه شد.</div>
+              <div className="bg-surface text-on-surface-variant-low mx-4 rounded-2xl px-4 py-8 text-center text-sm leading-6">دریافت آگهی‌های تخصیصی با خطا مواجه شد.</div>
             ) : assignedAdvertisements.length > 0 ? (
               assignedAdvertisements.map(({ ad, assignment }, i) => (
                 <AssignedConsultantAdCard ad={ad} assignment={assignment} countdown={getAssignmentCountdown(assignment)} key={assignment.id} loadMoreRef={i === preloadIndex ? loadMoreRef : undefined} />
@@ -179,7 +179,7 @@ export function BusinessAdManagementView() {
           ) : adsQuery.isLoading ? (
             <>{Array.from({ length: 3 }).map((_, i) => <AdCardSkeleton key={i} variant="management" />)}</>
           ) : adsQuery.isError ? (
-            <div className="bg-surface-container-lowest text-outline mx-4 rounded-2xl px-4 py-8 text-center text-sm leading-6">دریافت آگهی‌ها با خطا مواجه شد.</div>
+            <div className="bg-surface text-on-surface-variant-low mx-4 rounded-2xl px-4 py-8 text-center text-sm leading-6">دریافت آگهی‌ها با خطا مواجه شد.</div>
           ) : activeAdvertisements.length > 0 ? (
             activeAdvertisements.map(({ card, sourceAd, statusInfo }, i) => {
               const isIncomplete = statusInfo.key === "incomplete";

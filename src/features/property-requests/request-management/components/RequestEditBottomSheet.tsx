@@ -35,7 +35,7 @@ export function RequestEditBottomSheet({
         <input
           aria-label="نام درخواست"
           autoFocus
-          className="border-primary bg-surface-container-lowest text-on-surface placeholder:text-outline focus:ring-primary/20 h-14 w-full rounded-xl border-2 px-3 text-right text-base leading-6 font-normal transition outline-none focus:ring-3"
+          className="border-primary bg-surface text-on-surface placeholder:text-on-surface-variant-low focus:ring-primary/20 h-14 w-full rounded-xl border-2 px-3 text-right text-base leading-6 font-normal transition outline-none focus:ring-3"
           onChange={(event) => onValueChange(event.target.value)}
           placeholder="نام درخواست"
           type="text"
@@ -45,7 +45,7 @@ export function RequestEditBottomSheet({
         <div className="grid grid-cols-2 gap-4">
           <Button
             unstyled
-            className="border-primary bg-surface-container-lowest text-primary focus-visible:outline-primary/40 active:bg-surface-container h-10 rounded-xl border text-sm leading-5 font-semibold transition focus-visible:outline-3 focus-visible:outline-offset-[-3px]"
+            className="border-primary bg-surface text-primary focus-visible:outline-primary/40 active:bg-surface-container h-10 rounded-xl border text-sm leading-5 font-semibold transition focus-visible:outline-3 focus-visible:outline-offset-[-3px]"
             onClick={onClose}
             type="button"
           >

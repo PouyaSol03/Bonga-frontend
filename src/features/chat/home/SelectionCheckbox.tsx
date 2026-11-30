@@ -29,7 +29,7 @@ export function SelectionCheckbox({
         className={`grid h-[18px] w-[18px] place-items-center rounded border ${
           isSelected
             ? "border-primary bg-primary text-white"
-            : "border-outline bg-surface-container-lowest text-transparent"
+            : "border-outline bg-surface text-transparent"
         }`}
       >
         <CheckIcon className="h-[14px] w-[14px]" />

@@ -46,13 +46,13 @@ export function RequestResultsTab({
   return (
     <div
       className={
-        showResultsEmpty ? "bg-surface-container-lowest" : "bg-surface-container space-y-2"
+        showResultsEmpty ? "bg-surface" : "bg-surface-container space-y-2"
       }
     >
       {filteredRequests.map((request) => (
         <PropertyRequestResults
           bare
-          className="bg-surface-container-lowest pb-5"
+          className="bg-surface pb-5"
           compact
           hideWhenEmpty
           key={request.id}

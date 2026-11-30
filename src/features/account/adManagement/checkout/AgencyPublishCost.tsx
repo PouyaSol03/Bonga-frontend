@@ -32,13 +32,13 @@ export function AgencyPublishCost({ publishCostLabel }: { publishCostLabel: stri
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface-var m-0 mt-3 text-right text-sm leading-6 font-normal"
+          className="text-on-surface-variant m-0 mt-3 text-right text-sm leading-6 font-normal"
         >
           برای ثبت آگهی، باید هزینه انتشار را پرداخت کنید.
         </Typography>
       </div>
 
-      <div className="border-outline-var/40 mx-4 border-t" />
+      <div className="border-outline/40 mx-4 border-t" />
     </>
   );
 }

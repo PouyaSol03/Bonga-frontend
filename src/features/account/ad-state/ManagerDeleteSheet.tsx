@@ -50,7 +50,7 @@ export function ManagerDeleteSheet({
           </Button>
           <Button
             unstyled
-            className="border-outline-var bg-surface text-on-surface active:bg-surface-container inline-flex h-11 flex-1 items-center justify-center rounded-xl border text-sm font-medium"
+            className="border-outline bg-surface text-on-surface active:bg-surface-container inline-flex h-11 flex-1 items-center justify-center rounded-xl border text-sm font-medium"
             disabled={isDeleting}
             onClick={() => setIsDeleteDialogOpen(false)}
             type="button"

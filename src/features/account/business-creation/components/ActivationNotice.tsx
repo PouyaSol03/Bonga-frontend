@@ -34,7 +34,7 @@ export function ActivationNotice({
             <Button
               unstyled
               aria-label="بستن پیام"
-              className="text-on-surface-var active:bg-surface-container grid h-6 w-6 shrink-0 place-items-center rounded-full"
+              className="text-on-surface-variant active:bg-surface-container grid h-6 w-6 shrink-0 place-items-center rounded-full"
               onClick={onClose}
               type="button"
             >

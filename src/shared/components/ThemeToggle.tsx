@@ -58,7 +58,7 @@ export function ThemeToggleRow() {
       </div>
 
       <div
-        className="border-outline-var bg-surface-container inline-flex rounded-lg border p-0.5"
+        className="border-outline bg-surface-container inline-flex rounded-lg border p-0.5"
         dir="rtl"
       >
         {options.map((opt) => {
@@ -70,8 +70,8 @@ export function ThemeToggleRow() {
               onClick={() => setTheme(opt.id)}
               className={`rounded-md px-3 py-1 text-xs font-semibold transition-all ${
                 isSelected
-                  ? "bg-surface-container-lowest text-primary shadow-sm"
-                  : "text-on-surface-var"
+                  ? "bg-surface text-primary shadow-sm"
+                  : "text-on-surface-variant"
               }`}
               type="button"
             >

@@ -14,13 +14,13 @@ export function DiscountStatsCards({
 }) {
   return (
     <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
-      <div className="border-outline-var bg-surface-container-lowest rounded-2xl border p-4">
+      <div className="border-outline bg-surface rounded-2xl border p-4">
         <Typography
           as="span"
           variant="label"
           size="small"
           weight="medium"
-          className="text-on-surface-var"
+          className="text-on-surface-variant"
         >
           کل کدهای تخفیف
         </Typography>
@@ -29,13 +29,13 @@ export function DiscountStatsCards({
         </div>
       </div>
 
-      <div className="border-outline-var bg-surface-container-lowest rounded-2xl border p-4">
+      <div className="border-outline bg-surface rounded-2xl border p-4">
         <Typography
           as="span"
           variant="label"
           size="small"
           weight="medium"
-          className="text-on-surface-var"
+          className="text-on-surface-variant"
         >
           کدهای فعال
         </Typography>
@@ -44,13 +44,13 @@ export function DiscountStatsCards({
         </div>
       </div>
 
-      <div className="border-outline-var bg-surface-container-lowest rounded-2xl border p-4">
+      <div className="border-outline bg-surface rounded-2xl border p-4">
         <Typography
           as="span"
           variant="label"
           size="small"
           weight="medium"
-          className="text-on-surface-var"
+          className="text-on-surface-variant"
         >
           کدهای تخفیف ۱۰۰٪
         </Typography>
@@ -59,13 +59,13 @@ export function DiscountStatsCards({
         </div>
       </div>
 
-      <div className="border-outline-var bg-surface-container-lowest rounded-2xl border p-4">
+      <div className="border-outline bg-surface rounded-2xl border p-4">
         <Typography
           as="span"
           variant="label"
           size="small"
           weight="medium"
-          className="text-on-surface-var"
+          className="text-on-surface-variant"
         >
           مجموع دفعات استفاده
         </Typography>

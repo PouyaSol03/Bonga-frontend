@@ -25,16 +25,16 @@ export function AgencyAdvertiserCard({ preview }: { preview: AdvertiserPreview }
   };
 
   return (
-    <section className="border-surface-container bg-surface-container-lowest border-t-8 text-center">
+    <section className="border-surface-container bg-surface border-t-8 text-center">
       <Link
         className="active:bg-surface-container focus-visible:outline-inset focus-visible:outline-primary/40 block px-4 pt-4 pb-3 text-inherit no-underline transition focus-visible:outline-3"
         to={preview.href}
       >
-        <div className="bg-surface-container-lowest mx-auto grid h-20 w-20 place-items-center overflow-hidden rounded-lg">
+        <div className="bg-surface mx-auto grid h-20 w-20 place-items-center overflow-hidden rounded-lg">
           {logoUrl ? (
             <img alt={preview.name} className="h-full w-full object-contain" src={logoUrl} />
           ) : (
-            <div className="border-outline-var bg-surface-container-lowest grid h-full w-full place-items-center rounded-lg border">
+            <div className="border-outline bg-surface grid h-full w-full place-items-center rounded-lg border">
               <Typography as="span" variant="headline" size="small" className="text-warning">
                 {initial}
               </Typography>
@@ -47,14 +47,14 @@ export function AgencyAdvertiserCard({ preview }: { preview: AdvertiserPreview }
           variant="title"
           size="medium"
           weight="medium"
-          className="text-on-surface-var mt-2"
+          className="text-on-surface-variant mt-2"
         >
           {preview.name}
         </Typography>
 
         {location ? (
           <div className="mt-1 flex items-center justify-center gap-1">
-            <ViewAdIcon className="text-on-surface-var h-4 w-4" name="location" />
+            <ViewAdIcon className="text-on-surface-variant h-4 w-4" name="location" />
             <Typography
               as="span"
               variant="body"

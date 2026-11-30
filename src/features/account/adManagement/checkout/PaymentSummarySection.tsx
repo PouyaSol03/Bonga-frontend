@@ -8,7 +8,7 @@ export function PaymentSummarySection({
 }: Pick<ApiPaymentCheckoutProps, "totalPrice" | "payableAmount">) {
   const discount = Math.max(totalPrice - payableAmount, 0);
   return (
-    <section className="bg-surface-container-lowest mt-2 px-4 pt-5 pb-6" aria-label="خلاصه پرداخت">
+    <section className="bg-surface mt-2 px-4 pt-5 pb-6" aria-label="خلاصه پرداخت">
       <Typography
         as="h2"
         variant="title"
@@ -20,7 +20,7 @@ export function PaymentSummarySection({
       </Typography>
       <SummaryRow label="قیمت" value={formatTariffToman(totalPrice)} />
       <SummaryRow label="تخفیف" value={formatTariffToman(discount)} />
-      <div className="border-outline-var my-4 border-t border-dashed" aria-hidden="true" />
+      <div className="border-outline my-4 border-t border-dashed" aria-hidden="true" />
       <SummaryRow
         iconClassName="h-6 w-6 text-primary"
         label="جمع پرداختی"

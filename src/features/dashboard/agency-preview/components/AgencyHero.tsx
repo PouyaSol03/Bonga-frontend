@@ -22,7 +22,7 @@ export function AgencyHero({
   levelSlug,
 }: AgencyHeroProps) {
   return (
-    <section className="bg-surface-container-lowest px-4 pt-3 pb-4 text-center">
+    <section className="bg-surface px-4 pt-3 pb-4 text-center">
       {agencyLogo ? (
         <img
           alt={agencyName}
@@ -30,7 +30,7 @@ export function AgencyHero({
           src={agencyLogo}
         />
       ) : (
-        <div className="bg-surface-container text-outline mx-auto grid h-19 w-19 place-items-center rounded-full">
+        <div className="bg-surface-container text-on-surface-variant-low mx-auto grid h-19 w-19 place-items-center rounded-full">
           <LinearBuilding2 className="h-10 w-10" />
         </div>
       )}
@@ -39,14 +39,14 @@ export function AgencyHero({
         variant="title"
         size="large"
         weight="semibold"
-        className="text-on-surface-var m-0 mt-2"
+        className="text-on-surface-variant m-0 mt-2"
       >
         {agencyName}
       </Typography>
       <div className="mt-1 flex flex-wrap items-center justify-center gap-2">
         {agencyLocation ? (
-          <div className="bg-surface-container-high text-on-surface-var inline-flex items-center gap-1 rounded-full px-2 py-0.5">
-            <LinearLocation className="text-on-surface-var h-4 w-4" />
+          <div className="bg-surface-container-high text-on-surface-variant inline-flex items-center gap-1 rounded-full px-2 py-0.5">
+            <LinearLocation className="text-on-surface-variant h-4 w-4" />
             <Typography variant="body" size="small" weight="medium">
               {agencyLocation}
             </Typography>
@@ -65,7 +65,7 @@ export function AgencyHero({
         ) : null}
       </div>
 
-      <div className="text-on-surface-var mt-4 flex items-center">
+      <div className="text-on-surface-variant mt-4 flex items-center">
         {agencyStats.map((item, index) => (
           <div className="contents" key={item.label}>
             <div className="grid flex-1 gap-1 text-center">
@@ -89,7 +89,7 @@ export function AgencyHero({
               </Typography>
             </div>
             {index < agencyStats.length - 1 ? (
-              <div aria-hidden="true" className="bg-outline-var h-7 w-px shrink-0" />
+              <div aria-hidden="true" className="bg-outline h-7 w-px shrink-0" />
             ) : null}
           </div>
         ))}

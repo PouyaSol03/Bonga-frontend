@@ -89,7 +89,7 @@ function StatisticsTodayToggle() {
 
 function StatisticsAdCard({ ad, sourceAd }: { ad: StatisticsAd; sourceAd: AdvertisementItem }) {
   return (
-    <article className="bg-surface-container-lowest h-[284px] px-4 py-4">
+    <article className="bg-surface h-[284px] px-4 py-4">
       <div className="flex h-[72px] items-center justify-between gap-4 [direction:ltr]">
         <div className="min-w-0 flex-1 text-right [direction:rtl]">
           <Typography
@@ -106,7 +106,7 @@ function StatisticsAdCard({ ad, sourceAd }: { ad: StatisticsAd; sourceAd: Advert
             variant="body"
             size="small"
             weight="regular"
-            className="text-outline m-0 mt-2 text-xs leading-4 font-normal"
+            className="text-on-surface-variant-low m-0 mt-2 text-xs leading-4 font-normal"
           >
             {ad.timeAndLocation}
           </Typography>
@@ -195,7 +195,7 @@ function StatisticsMetric({
   value: string;
 }) {
   return (
-    <div className="text-on-surface-var flex flex-col items-center">
+    <div className="text-on-surface-variant flex flex-col items-center">
       <StatisticsIcon className="h-6 w-6" icon={icon} />
       <strong className="text-on-surface mt-1 text-base leading-6 font-semibold">{value}</strong>
       <Typography
@@ -230,7 +230,7 @@ function readStatistic(ad: unknown, keys: string[]) {
 
 function StatisticsNotice({ text }: { text: string }) {
   return (
-    <div className="bg-surface-container-lowest text-outline flex min-h-0 flex-1 items-center justify-center px-4 text-center text-xs font-medium">
+    <div className="bg-surface text-on-surface-variant-low flex min-h-0 flex-1 items-center justify-center px-4 text-center text-xs font-medium">
       {text}
     </div>
   );

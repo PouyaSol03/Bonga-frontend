@@ -34,7 +34,7 @@ export function CategorySelectionScreen({
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden"
       variant="flush"
     >
       <div className="bg-surface-container shrink-0">
@@ -63,7 +63,7 @@ export function CategorySelectionScreen({
         </div>
       </div>
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-0">
+      <main className="bg-surface min-h-0 flex-1 overflow-y-auto px-4 pt-4 pb-0">
         {categoryGroupsByTransaction[draftTransaction].map((group) => (
           <section key={group.title} className="mb-6 last:mb-0">
             <Typography
@@ -71,7 +71,7 @@ export function CategorySelectionScreen({
               variant="title"
               size="medium"
               weight="medium"
-              className="border-outline-var text-outline mb-4 border-b pb-2 text-right text-base font-medium"
+              className="border-outline text-on-surface-variant-low mb-4 border-b pb-2 text-right text-base font-medium"
             >
               {group.title}
             </Typography>
@@ -91,7 +91,7 @@ export function CategorySelectionScreen({
         ))}
       </main>
 
-      <footer className="bg-surface-container-lowest shrink-0 px-4 py-3 shadow-[0_-4px_10px_rgba(26,26,26,0.04)]">
+      <footer className="bg-surface shrink-0 px-4 py-3 shadow-[0_-4px_10px_rgba(26,26,26,0.04)]">
         <Button
           unstyled
           className="bg-primary text-on-primary flex h-11 w-full items-center justify-center rounded-lg text-sm font-medium disabled:cursor-not-allowed disabled:opacity-50"

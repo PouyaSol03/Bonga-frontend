@@ -103,7 +103,7 @@ export function AgencyNeighborhoodSelectionPage() {
 
   return (
     <div
-      className="bg-surface-container-lowest text-on-surface relative flex h-full min-h-0 flex-1 flex-col overflow-hidden"
+      className="bg-surface text-on-surface relative flex h-full min-h-0 flex-1 flex-col overflow-hidden"
       dir="rtl"
     >
       <header
@@ -112,7 +112,7 @@ export function AgencyNeighborhoodSelectionPage() {
         <div className="flex h-14 items-end gap-2 pr-2 pl-4 [direction:ltr]">
           <SearchInputBar
             aria-label="جستجو محله"
-            containerClassName="h-12 flex-1 border-outline px-4 [&_input::placeholder]:text-outline"
+            containerClassName="h-12 flex-1 border-outline px-4 [&_input::placeholder]:text-on-surface-variant-low"
             onValueChange={setQuery}
             placeholder="جستجو محله"
             showSearchIcon={false}
@@ -155,14 +155,14 @@ export function AgencyNeighborhoodSelectionPage() {
         ) : null}
       </header>
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto pt-2 pb-[68px] [-webkit-overflow-scrolling:touch]">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto pt-2 pb-[68px] [-webkit-overflow-scrolling:touch]">
         {!cityId ? (
           <Typography
             as="p"
             variant="body"
             size="medium"
             weight="regular"
-            className="text-outline mx-auto flex min-h-[320px] w-full items-center justify-center px-8 text-center"
+            className="text-on-surface-variant-low mx-auto flex min-h-[320px] w-full items-center justify-center px-8 text-center"
           >
             ابتدا شهر خود را از صفحه خانه انتخاب کنید.
           </Typography>
@@ -199,7 +199,7 @@ export function AgencyNeighborhoodSelectionPage() {
               variant="body"
               size="medium"
               weight="regular"
-              className="text-outline m-0 mx-auto w-full px-8 py-10 text-center"
+              className="text-on-surface-variant-low m-0 mx-auto w-full px-8 py-10 text-center"
             >
               محله‌ای برای این شهر ثبت نشده است.
             </Typography>
@@ -241,7 +241,7 @@ export function AgencyNeighborhoodSelectionPage() {
                         variant="body"
                         size="medium"
                         weight="regular"
-                        className="text-outline mt-1 line-clamp-2 block text-right"
+                        className="text-on-surface-variant-low mt-1 line-clamp-2 block text-right"
                       >
                         {description}
                       </Typography>
@@ -254,7 +254,7 @@ export function AgencyNeighborhoodSelectionPage() {
         )}
       </main>
 
-      <footer className="bg-surface-container-lowest absolute inset-x-0 bottom-0 z-20 h-[68px] px-4 py-[14px] shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
+      <footer className="bg-surface absolute inset-x-0 bottom-0 z-20 h-[68px] px-4 py-[14px] shadow-[0_-4px_16px_rgba(0,0,0,0.08)]">
         <Button fullWidth onClick={handleConfirm} size="x-medium" type="button" variant="primary">
           تایید
         </Button>

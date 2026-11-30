@@ -33,7 +33,7 @@ export function ManagerPublisherPickerPage({
     <section
       aria-label="تغییر منتشرکننده"
       aria-modal="true"
-      className="bg-surface-container-lowest text-on-surface fixed inset-y-0 left-1/2 z-[1200] flex w-full max-w-[500px] -translate-x-1/2 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface fixed inset-y-0 left-1/2 z-[1200] flex w-full max-w-[500px] -translate-x-1/2 flex-col overflow-hidden [direction:rtl]"
       role="dialog"
     >
       <TopBar
@@ -46,10 +46,10 @@ export function ManagerPublisherPickerPage({
         titleClassName="text-center text-sm font-semibold leading-5"
       />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-y-auto px-4 pt-3 pb-24">
+      <main className="bg-surface min-h-0 flex-1 overflow-y-auto px-4 pt-3 pb-24">
         <SearchInputBar
           aria-label="جستجوی مشاور"
-          containerClassName="rounded-lg border-outline-var"
+          containerClassName="rounded-lg border-outline"
           inputClassName="text-xs leading-5"
           onClear={() => setSearchValue("")}
           onValueChange={setSearchValue}
@@ -70,7 +70,7 @@ export function ManagerPublisherPickerPage({
                 <Button
                   unstyled
                   aria-checked={selected}
-                  className="bg-surface-container-lowest active:bg-surface-container flex w-full items-center justify-between gap-3 rounded-lg px-4 py-2 text-right [direction:ltr]"
+                  className="bg-surface active:bg-surface-container flex w-full items-center justify-between gap-3 rounded-lg px-4 py-2 text-right [direction:ltr]"
                   key={publisher.id}
                   onClick={() => setDraftPublisherId(publisher.id)}
                   role="radio"
@@ -102,7 +102,7 @@ export function ManagerPublisherPickerPage({
         </div>
       </main>
 
-      <footer className="bg-surface-container-lowest absolute inset-x-0 bottom-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+      <footer className="bg-surface absolute inset-x-0 bottom-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
         <Button
           unstyled
           className="bg-primary text-on-primary inline-flex h-10 w-full items-center justify-center rounded-lg text-sm leading-5 font-medium active:opacity-90"

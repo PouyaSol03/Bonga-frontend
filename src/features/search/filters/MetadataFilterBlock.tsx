@@ -45,7 +45,7 @@ export function MetadataFilterBlock({
 
     case "adFlags":
       return (
-        <section className="bg-surface-container-lowest px-4 pb-2" dir="rtl">
+        <section className="bg-surface px-4 pb-2" dir="rtl">
           <CheckboxRow
             bottomFilter
             checked={filters.featured}

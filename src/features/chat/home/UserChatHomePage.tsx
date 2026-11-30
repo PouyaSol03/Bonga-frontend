@@ -128,7 +128,7 @@ export function UserChatHomePage() {
   return (
     <TopBarNavigationLayout
       activeKey="chat"
-      contentClassName="flex flex-col bg-surface-container-lowest"
+      contentClassName="flex flex-col bg-surface"
       fixedAfterTopBar={
         <FilterTabs
           activeFilter={activeFilter}
@@ -136,7 +136,7 @@ export function UserChatHomePage() {
           showSupportFilter={showSupportFilter}
         />
       }
-      frameClassName="relative bg-outline-var text-on-surface [direction:rtl]"
+      frameClassName="relative bg-outline text-on-surface [direction:rtl]"
       overlay={
         <ChatMenuBottomSheet
           isOpen={isMenuOpen}
@@ -186,7 +186,7 @@ export function UserChatHomePage() {
             variant="body"
             size="medium"
             weight="regular"
-            className="text-outline mx-auto flex min-h-0 w-full flex-1 items-center justify-center px-4 text-center text-sm"
+            className="text-on-surface-variant-low mx-auto flex min-h-0 w-full flex-1 items-center justify-center px-4 text-center text-sm"
           >
             هنوز گفتگویی ندارید.
           </Typography>

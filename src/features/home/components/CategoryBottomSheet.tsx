@@ -92,7 +92,7 @@ export function CategoryBottomSheet({
         <Button
           unstyled
           aria-label="بازگشت"
-          className="text-on-surface-var grid h-10 w-10 shrink-0 place-items-center bg-transparent outline-none focus:bg-transparent focus:outline-none focus-visible:bg-transparent focus-visible:outline-none active:bg-transparent"
+          className="text-on-surface-variant grid h-10 w-10 shrink-0 place-items-center bg-transparent outline-none focus:bg-transparent focus:outline-none focus-visible:bg-transparent focus-visible:outline-none active:bg-transparent"
           onClick={handleBack}
           type="button"
         >
@@ -120,7 +120,7 @@ export function CategoryBottomSheet({
             <div className="relative" key={option.label}>
               <Button
                 unstyled
-                className="bg-surface-container-lowest flex h-[72px] w-full items-center gap-3 px-4 text-right outline-none focus:outline-none focus-visible:outline-none"
+                className="bg-surface flex h-[72px] w-full items-center gap-3 px-4 text-right outline-none focus:outline-none focus-visible:outline-none"
                 data-category-sheet-row={option.label}
                 tabIndex={isOpen ? 0 : -1}
                 onClick={() => {
@@ -144,13 +144,13 @@ export function CategoryBottomSheet({
                   {displayLabel}
                 </Typography>
 
-                <span className="text-on-surface-var grid h-6 w-6 shrink-0 place-items-center">
+                <span className="text-on-surface-variant grid h-6 w-6 shrink-0 place-items-center">
                   <LinearArrowLeft1 className="h-6 w-6" />
                 </span>
               </Button>
 
               {index < options.length - 1 ? (
-                <div className="bg-outline-var absolute inset-x-4 bottom-0 h-px" />
+                <div className="bg-outline absolute inset-x-4 bottom-0 h-px" />
               ) : null}
             </div>
           );

@@ -37,7 +37,7 @@ export function AgentProfileMobileForm({
     <>
       <main className="min-h-0 flex-1 space-y-2 overflow-x-hidden overflow-y-auto pb-24">
         {isLoading ? (
-          <div className="bg-surface-container-lowest text-outline px-4 py-3 text-center text-sm font-medium">
+          <div className="bg-surface text-on-surface-variant-low px-4 py-3 text-center text-sm font-medium">
             در حال دریافت اطلاعات مشاور...
           </div>
         ) : null}
@@ -102,7 +102,7 @@ export function AgentProfileMobileForm({
         />
       </main>
 
-      <footer className="border-outline-var bg-surface-container-lowest absolute inset-x-0 bottom-0 z-10 border-t px-4 pt-3 pb-[max(8px,env(safe-area-inset-bottom))]">
+      <footer className="border-outline bg-surface absolute inset-x-0 bottom-0 z-10 border-t px-4 pt-3 pb-[max(8px,env(safe-area-inset-bottom))]">
         <Button
           unstyled
           className="bg-primary text-on-primary h-10 w-full rounded-lg text-sm font-medium disabled:opacity-60"

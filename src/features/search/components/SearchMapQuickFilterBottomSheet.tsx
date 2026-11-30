@@ -39,7 +39,7 @@ export function SearchMapQuickFilterBottomSheet(props: SearchMapQuickFilterBotto
           : ""
       }`}
       contentClassName="flex min-h-0 flex-1 flex-col"
-      handleClassName={isAreaSheet ? "h-1 w-[56px] rounded-full bg-outline-var" : undefined}
+      handleClassName={isAreaSheet ? "h-1 w-[56px] rounded-full bg-outline" : undefined}
       heightClassName={
         isAreaSheet
           ? isAreaValueListOpen
@@ -138,8 +138,8 @@ export function SearchMapQuickFilterBottomSheet(props: SearchMapQuickFilterBotto
       </div>
 
       <footer
-        className={`bg-surface-container-lowest shrink-0 px-4 ${
-          isAreaSheet ? "pt-0 pb-3" : "border-outline-var border-t py-3"
+        className={`bg-surface shrink-0 px-4 ${
+          isAreaSheet ? "pt-0 pb-3" : "border-outline border-t py-3"
         }`}
       >
         <Button

@@ -21,7 +21,7 @@ export function SupportChatCard({
   return (
     <article
       aria-pressed={isBulkDeleteMode ? isSelected : undefined}
-      className={`relative shrink-0 text-right ${isHighlighted ? "bg-primary-container/20" : "bg-surface-container-lowest"}`}
+      className={`relative shrink-0 text-right ${isHighlighted ? "bg-primary-container/20" : "bg-surface"}`}
       onClick={isBulkDeleteMode ? () => onToggleSelected(chatId) : undefined}
       onKeyDown={
         isBulkDeleteMode
@@ -36,10 +36,10 @@ export function SupportChatCard({
       role={isBulkDeleteMode ? "button" : undefined}
       tabIndex={isBulkDeleteMode ? 0 : undefined}
     >
-      <div className="border-outline-var flex items-start gap-2 border-b p-4 [direction:ltr]">
+      <div className="border-outline flex items-start gap-2 border-b p-4 [direction:ltr]">
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-4 [direction:ltr]">
-            <div className="text-outline flex shrink-0 items-center gap-2 text-xs leading-4 font-normal">
+            <div className="text-on-surface-variant-low flex shrink-0 items-center gap-2 text-xs leading-4 font-normal">
               <Typography as="span" variant="body" size="medium" weight="regular">
                 {displayItem.date}
               </Typography>

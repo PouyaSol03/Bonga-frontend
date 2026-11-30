@@ -23,7 +23,7 @@ export function BusinessTypeCard({
       className={`flex h-[76px] w-full items-center rounded-2xl border px-4 text-right transition-colors ${
         isSelected
           ? "border-primary bg-primary-container text-primary"
-          : "border-outline-var bg-surface-container-lowest text-on-surface-var"
+          : "border-outline bg-surface text-on-surface-variant"
       }`}
       onClick={onClick}
       type="button"
@@ -31,7 +31,7 @@ export function BusinessTypeCard({
       <ChoiceIndicator checked={isSelected} className="h-[18px] w-[18px]" type="radio" />
       <span
         aria-hidden="true"
-        className={`mx-4 h-10 w-px shrink-0 ${isSelected ? "bg-primary-container" : "bg-outline-var"}`}
+        className={`mx-4 h-10 w-px shrink-0 ${isSelected ? "bg-primary-container" : "bg-outline"}`}
       />
       <span className="flex min-w-0 flex-1 items-center gap-2">
         {icon}

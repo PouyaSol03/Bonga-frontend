@@ -54,7 +54,7 @@ export function CrmDiscountsViews({ notify, refreshNonce }: ViewProps) {
             variant="body"
             size="small"
             weight="regular"
-            className="text-on-surface-var mt-1"
+            className="text-on-surface-variant mt-1"
           >
             تعریف کدهای تخفیف درصدی و ۱۰۰٪ و تخصیص به سرویس‌های آگهی، بسته و پنل
           </Typography>

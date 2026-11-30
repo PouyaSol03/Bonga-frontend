@@ -37,7 +37,7 @@ function ReportRadio({
         size="medium"
         weight="regular"
         aria-hidden="true"
-        className={`grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full border ${checked ? "border-primary bg-primary" : "border-outline bg-surface-container-lowest"}`}
+        className={`grid h-4.5 w-4.5 shrink-0 place-items-center rounded-full border ${checked ? "border-primary bg-primary" : "border-outline bg-surface"}`}
       >
         {checked ? (
           <Typography
@@ -104,10 +104,10 @@ export function ViewAdViolationReportPage({
   };
 
   return (
-    <div className="bg-surface-container-lowest text-on-surface absolute inset-0 z-40 flex flex-col [direction:rtl]">
+    <div className="bg-surface text-on-surface absolute inset-0 z-40 flex flex-col [direction:rtl]">
       <ViewAdActionPageTopBar onBack={onClose} title="گزارش تخلف آگهی" />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pt-5 pb-4">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pt-5 pb-4">
         {isLoading ? (
           <div className="space-y-4 pt-2">
             {Array.from({ length: 6 }).map((_, index) => (
@@ -121,13 +121,13 @@ export function ViewAdViolationReportPage({
               variant="body"
               size="medium"
               weight="medium"
-              className="text-on-surface-var m-0 text-sm leading-6 font-medium"
+              className="text-on-surface-variant m-0 text-sm leading-6 font-medium"
             >
               {errorMessage}
             </Typography>
             <Button
               unstyled
-              className="border-primary bg-surface-container-lowest text-primary h-10 rounded-[10px] border px-5 text-sm leading-5 font-medium"
+              className="border-primary bg-surface text-primary h-10 rounded-[10px] border px-5 text-sm leading-5 font-medium"
               onClick={onRetry}
               type="button"
             >
@@ -141,7 +141,7 @@ export function ViewAdViolationReportPage({
               variant="body"
               size="medium"
               weight="medium"
-              className="text-on-surface-var m-0 text-sm leading-6 font-medium"
+              className="text-on-surface-variant m-0 text-sm leading-6 font-medium"
             >
               دلیلی برای گزارش تخلف دریافت نشد.
             </Typography>
@@ -165,7 +165,7 @@ export function ViewAdViolationReportPage({
             {shouldShowDescription ? (
               <textarea
                 aria-label="توضیح گزارش"
-                className="border-outline-var bg-surface-container-lowest text-on-surface placeholder:text-outline focus:border-primary mt-4 h-[104px] w-full resize-none rounded-lg border px-3 py-3 text-right text-sm leading-5 font-normal outline-none"
+                className="border-outline bg-surface text-on-surface placeholder:text-on-surface-variant-low focus:border-primary mt-4 h-[104px] w-full resize-none rounded-lg border px-3 py-3 text-right text-sm leading-5 font-normal outline-none"
                 onChange={(event) => {
                   setDescription(event.target.value);
                   setValidationMessage("");

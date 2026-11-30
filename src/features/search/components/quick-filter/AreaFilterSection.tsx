@@ -41,7 +41,7 @@ export function AreaFilterSection({
   return (
     <div className="flex h-full min-h-0 flex-col" dir="rtl">
       <div className="text-on-surface flex items-center gap-2">
-        <LinearRuler aria-hidden="true" className="text-on-surface-var h-6 w-6 shrink-0" />
+        <LinearRuler aria-hidden="true" className="text-on-surface-variant h-6 w-6 shrink-0" />
         <Typography as="span" variant="title" size="medium" weight="medium">
           متراژ
         </Typography>
@@ -50,7 +50,7 @@ export function AreaFilterSection({
           variant="label"
           size="medium"
           weight="medium"
-          className="text-outline"
+          className="text-on-surface-variant-low"
         >
           (متر)
         </Typography>
@@ -87,7 +87,7 @@ export function AreaFilterSection({
         {activeAreaBound ? (
           <motion.div
             animate={{ opacity: 1 }}
-            className="border-outline-var mt-4 flex min-h-0 flex-1 flex-col border-t pt-[17px]"
+            className="border-outline mt-4 flex min-h-0 flex-1 flex-col border-t pt-[17px]"
             exit={{ opacity: 0 }}
             initial={shouldReduceMotion ? false : { opacity: 0 }}
             key="area-value-list"
@@ -97,7 +97,7 @@ export function AreaFilterSection({
           >
             <Button
               unstyled
-              className="bg-surface-container-lowest text-on-surface flex h-[72px] w-full shrink-0 items-center justify-center px-2 text-center"
+              className="bg-surface text-on-surface flex h-[72px] w-full shrink-0 items-center justify-center px-2 text-center"
               onClick={() => onCustomAreaBoundChange(activeAreaBound)}
               type="button"
             >
@@ -113,7 +113,7 @@ export function AreaFilterSection({
                 return (
                   <Button
                     unstyled
-                    className="bg-surface-container-lowest text-on-surface flex h-[72px] w-full shrink-0 items-center justify-center px-2 text-center"
+                    className="bg-surface text-on-surface flex h-[72px] w-full shrink-0 items-center justify-center px-2 text-center"
                     key={option}
                     onClick={() => {
                       if (activeAreaBound === "minimum") {

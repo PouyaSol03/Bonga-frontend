@@ -36,20 +36,16 @@
   /* Surface */
   --color-surface: var(--surface);
   --color-on-surface: var(--on-surface);
-  --color-on-surface-var: var(--on-surface-var);
-  --color-on-surface-variant: var(--on-surface-var);
+  --color-surface-variant: var(--surface-variant);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-on-surface-variant-low: var(--on-surface-variant-low);
 
   /* Outline */
   --color-outline: var(--outline);
-  --color-outline-var: var(--outline-var);
-  --color-outline-variant: var(--outline-var);
 
   /* Surface containers */
-  --color-surface-container-lowest: var(--surface-container-lowest);
-  --color-surface-container-low: var(--surface-container-low);
   --color-surface-container: var(--surface-container);
   --color-surface-container-high: var(--surface-container-high);
-  --color-surface-container-highest: var(--surface-container-highest);
 }
 
 @font-face {
@@ -671,7 +667,7 @@ input[type="search"]::-webkit-search-results-decoration {
   background: linear-gradient(
     90deg,
     var(--surface-container-high) 0%,
-    var(--surface-container-low) 50%,
+    var(--surface-variant) 50%,
     var(--surface-container-high) 100%
   );
   background-size: 200% 100%;

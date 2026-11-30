@@ -9,9 +9,9 @@ interface AgencyQrCardProps {
 export function AgencyQrCard({ agencyUrl, qrLabel }: AgencyQrCardProps) {
   return (
     <section className="flex w-full flex-col items-center justify-center text-center">
-      <div className="bg-surface-container-lowest relative h-[240px] w-[240px] overflow-hidden">
+      <div className="bg-surface relative h-[240px] w-[240px] overflow-hidden">
         <QRCodeSVG
-          bgColor="var(--surface-container-lowest)"
+          bgColor="var(--surface)"
           className="block h-[240px] w-[240px]"
           fgColor="var(--on-surface)"
           level="M"

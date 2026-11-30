@@ -56,7 +56,7 @@ function SearchMapFloatingActionsComponent({
         <Button
           unstyled
           className={`focus-visible:outline-primary/40 flex items-center justify-center rounded-xl p-2 shadow-[0_6px_18px_rgba(26,26,26,0.18)] focus-visible:outline-[3px] focus-visible:outline-offset-2 ${
-            isLocated ? "bg-primary text-on-primary" : "bg-surface-container-lowest text-on-surface"
+            isLocated ? "bg-primary text-on-primary" : "bg-surface text-on-surface"
           }`}
           type="button"
           aria-label="موقعیت من"
@@ -67,7 +67,7 @@ function SearchMapFloatingActionsComponent({
         >
           <Typography as="span" variant="body" size="medium" weight="regular">
             <LinearGps
-              className={`h-5 w-5 ${isLocated ? "text-on-primary" : "text-on-surface-var"}`}
+              className={`h-5 w-5 ${isLocated ? "text-on-primary" : "text-on-surface-variant"}`}
             />
           </Typography>
         </Button>
@@ -76,7 +76,7 @@ function SearchMapFloatingActionsComponent({
           unstyled
           aria-pressed={isDrawing}
           className={`focus-visible:outline-primary/40 flex items-center justify-center rounded-xl p-2 shadow-[0_6px_18px_rgba(26,26,26,0.18)] focus-visible:outline-[3px] focus-visible:outline-offset-2 ${
-            isDrawing ? "bg-primary text-on-primary" : "bg-surface-container-lowest text-on-surface"
+            isDrawing ? "bg-primary text-on-primary" : "bg-surface text-on-surface"
           }`}
           type="button"
           aria-label="انتخاب محدوده روی نقشه"
@@ -85,7 +85,7 @@ function SearchMapFloatingActionsComponent({
         >
           <Typography as="span" variant="body" size="medium" weight="regular">
             <LinearHandDraw
-              className={`h-5 w-5 ${isDrawing ? "text-on-primary" : "text-on-surface-var"}`}
+              className={`h-5 w-5 ${isDrawing ? "text-on-primary" : "text-on-surface-variant"}`}
             />
           </Typography>
         </Button>

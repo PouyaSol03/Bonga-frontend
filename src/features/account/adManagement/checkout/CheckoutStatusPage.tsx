@@ -17,7 +17,7 @@ export function CheckoutStatusPage({
 }) {
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar backTo={backTo} title={title} />
@@ -27,7 +27,7 @@ export function CheckoutStatusPage({
           variant="body"
           size="medium"
           weight="medium"
-          className="text-on-surface-var m-0 text-sm leading-6 font-medium"
+          className="text-on-surface-variant m-0 text-sm leading-6 font-medium"
         >
           {message}
         </Typography>

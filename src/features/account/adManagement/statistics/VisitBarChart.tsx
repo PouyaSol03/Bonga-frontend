@@ -57,7 +57,7 @@ export function VisitBarChart({ chart, mode }: { chart: ChartConfig; mode: "mana
 
   return (
     <section
-      className={`${isUserMode ? "bg-surface-container-lowest" : "bg-surface-container-low h-[283px] px-4 py-4"}`}
+      className={`${isUserMode ? "bg-surface" : "bg-surface-variant h-[283px] px-4 py-4"}`}
       aria-label={chart.title}
     >
       <div className="flex h-12 items-center justify-between [direction:ltr]">
@@ -73,12 +73,12 @@ export function VisitBarChart({ chart, mode }: { chart: ChartConfig; mode: "mana
           weight="semibold"
           className="text-on-surface m-0 inline-flex items-center gap-2 text-base leading-6 font-semibold [direction:rtl]"
         >
-          <LinearAnalytics className="text-on-surface-var h-6 w-6" />
+          <LinearAnalytics className="text-on-surface-variant h-6 w-6" />
           {chart.title}
           <Button
             unstyled
             aria-label={`توضیحات ${chart.title}`}
-            className="text-on-surface-var focus-visible:outline-primary/20 grid h-4 w-4 place-items-center rounded-full transition-colors focus-visible:outline-3 focus-visible:outline-offset-2"
+            className="text-on-surface-variant focus-visible:outline-primary/20 grid h-4 w-4 place-items-center rounded-full transition-colors focus-visible:outline-3 focus-visible:outline-offset-2"
             onClick={() => setIsInfoSheetOpen(true)}
             type="button"
           >
@@ -94,7 +94,7 @@ export function VisitBarChart({ chart, mode }: { chart: ChartConfig; mode: "mana
             variant="body"
             size="medium"
             weight="regular"
-            className="text-on-surface-var text-sm leading-5 font-normal"
+            className="text-on-surface-variant text-sm leading-5 font-normal"
           >
             {chart.label}
           </Typography>
@@ -103,13 +103,13 @@ export function VisitBarChart({ chart, mode }: { chart: ChartConfig; mode: "mana
 
         <div className={`${isUserMode ? "mt-3 h-[190px]" : "mt-2 h-[155px]"} [direction:ltr]`}>
           {visibleChartData.length === 0 ? (
-            <div className="border-outline-var flex h-full items-center justify-center border-b px-6 text-center [direction:rtl]">
+            <div className="border-outline flex h-full items-center justify-center border-b px-6 text-center [direction:rtl]">
               <Typography
                 as="p"
                 variant="body"
                 size="small"
                 weight="regular"
-                className="text-outline m-0 text-xs"
+                className="text-on-surface-variant-low m-0 text-xs"
               >
                 داده نموداری از سرور دریافت نشده است.
               </Typography>
@@ -122,19 +122,19 @@ export function VisitBarChart({ chart, mode }: { chart: ChartConfig; mode: "mana
                 margin={{ bottom: 0, left: 0, right: 0, top: 38 }}
                 style={{ outline: "none" }}
               >
-                <CartesianGrid stroke="var(--outline-var)" strokeDasharray="4 4" vertical={false} />
+                <CartesianGrid stroke="var(--on-surface-variant-low)" strokeDasharray="4 4" vertical={false} />
                 <XAxis
-                  axisLine={{ stroke: "var(--outline-var)" }}
+                  axisLine={{ stroke: "var(--on-surface-variant-low)" }}
                   dataKey="date"
                   height={24}
                   interval={0}
-                  tick={{ fill: "var(--on-surface-var)", fontSize: 12 }}
+                  tick={{ fill: "var(--on-surface-variant)", fontSize: 12 }}
                   tickLine={false}
                 />
                 <YAxis
                   axisLine={false}
                   domain={[0, 100]}
-                  tick={{ fill: "var(--outline)", fontSize: 12 }}
+                  tick={{ fill: "var(--on-surface-variant-low)", fontSize: 12 }}
                   tickFormatter={createYAxisTickFormatter(chart.yAxisLabels)}
                   tickLine={false}
                   ticks={createYAxisTicks(chart.yAxisLabels)}

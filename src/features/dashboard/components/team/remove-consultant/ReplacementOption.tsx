@@ -35,7 +35,7 @@ export function ReplacementOption({
       className={`flex h-[76px] w-full items-center gap-3 rounded-xl border px-3 text-right transition ${
         isSelected
           ? "border-primary bg-primary-container"
-          : "border-outline-var bg-surface-container-lowest"
+          : "border-outline bg-surface"
       }`}
       onClick={onSelect}
       type="button"
@@ -69,7 +69,7 @@ export function ReplacementOption({
             variant="label"
             size="small"
             weight="medium"
-            className="text-outline block truncate text-xs font-medium"
+            className="text-on-surface-variant-low block truncate text-xs font-medium"
           >
             {target.kind === "agency" ? target.subtitle : target.consultant.phone}
           </Typography>

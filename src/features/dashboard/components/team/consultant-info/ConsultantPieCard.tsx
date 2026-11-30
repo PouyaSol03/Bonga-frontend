@@ -50,7 +50,7 @@ function PieLegendItem({ color, label, value }: { color: string; label: string; 
         variant="label"
         size="medium"
         weight="medium"
-        className="text-on-surface-var inline-flex items-center gap-1.5 text-sm leading-5 font-medium"
+        className="text-on-surface-variant inline-flex items-center gap-1.5 text-sm leading-5 font-medium"
       >
         <Typography
           as="span"
@@ -117,7 +117,7 @@ export function ConsultantPieCard({
   }, [selectedIndex]);
 
   return (
-    <article className="bg-surface-container-lowest w-full p-4">
+    <article className="bg-surface w-full p-4">
       <div className="mb-7 grid gap-3">
         <div className="flex items-center justify-between">
           <Typography
@@ -139,7 +139,7 @@ export function ConsultantPieCard({
               <option value="month">در ماه</option>
               <option value="year">در سال</option>
             </select>
-            <ChevronDownIcon className="text-on-surface-var pointer-events-none absolute left-1.5 h-3.5 w-3.5" />
+            <ChevronDownIcon className="text-on-surface-variant pointer-events-none absolute left-1.5 h-3.5 w-3.5" />
           </label>
         </div>
         <div className="flex items-center justify-start gap-2">
@@ -164,7 +164,7 @@ export function ConsultantPieCard({
               variant="body"
               size="medium"
               weight="regular"
-              className="text-outline text-sm font-normal"
+              className="text-on-surface-variant-low text-sm font-normal"
             >
               {card.subtitle}
             </Typography>
@@ -205,7 +205,7 @@ export function ConsultantPieCard({
                 className="absolute z-20 grid place-items-center rounded-lg text-center text-xs leading-4 font-semibold shadow-md"
                 style={{
                   backgroundColor: "var(--neutral-300)",
-                  color: "var(--surface-container-lowest)",
+                  color: "var(--surface)",
                   height: pieTooltipHeight,
                   left: selectedGeometry.tooltipLeft,
                   top: selectedGeometry.tooltipTop,
@@ -258,7 +258,7 @@ export function ConsultantPieCard({
             variant="body"
             size="small"
             weight="medium"
-            className="text-outline"
+            className="text-on-surface-variant-low"
           >
             داده‌ای برای این بازه ثبت نشده است.
           </Typography>

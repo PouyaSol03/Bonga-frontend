@@ -32,11 +32,11 @@ export function DiscountFormModal({
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
           <motion.div
             animate={{ opacity: 1, scale: 1 }}
-            className="border-outline-var bg-surface-container-lowest w-full max-w-lg rounded-2xl border p-6 shadow-xl [direction:rtl]"
+            className="border-outline bg-surface w-full max-w-lg rounded-2xl border p-6 shadow-xl [direction:rtl]"
             exit={{ opacity: 0, scale: 0.95 }}
             initial={{ opacity: 0, scale: 0.95 }}
           >
-            <div className="border-outline-var flex items-center justify-between border-b pb-4">
+            <div className="border-outline flex items-center justify-between border-b pb-4">
               <Typography
                 as="h3"
                 variant="title"
@@ -47,7 +47,7 @@ export function DiscountFormModal({
                 {editingItem ? "ویرایش کد تخفیف" : "افزودن کد تخفیف جدید"}
               </Typography>
               <button
-                className="text-on-surface-var hover:bg-surface-container rounded-lg p-1"
+                className="text-on-surface-variant hover:bg-surface-container rounded-lg p-1"
                 onClick={onClose}
                 type="button"
               >
@@ -57,7 +57,7 @@ export function DiscountFormModal({
 
             <form className="mt-5 space-y-4" onSubmit={onSubmit}>
               <div>
-                <label className="text-on-surface-var mb-1.5 block text-xs font-semibold">
+                <label className="text-on-surface-variant mb-1.5 block text-xs font-semibold">
                   کد تخفیف <span className="text-error">*</span>
                 </label>
                 <input
@@ -73,14 +73,14 @@ export function DiscountFormModal({
                   required
                   value={draft.code}
                 />
-                <span className="text-on-surface-var text-[11px]">
+                <span className="text-on-surface-variant text-[11px]">
                   کد تخفیف به صورت خودکار به حروف بزرگ تبدیل می‌شود.
                 </span>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-on-surface-var mb-1.5 block text-xs font-semibold">
+                  <label className="text-on-surface-variant mb-1.5 block text-xs font-semibold">
                     درصد تخفیف (۱ تا ۱۰۰) <span className="text-error">*</span>
                   </label>
                   <input
@@ -104,7 +104,7 @@ export function DiscountFormModal({
                 </div>
 
                 <div>
-                  <label className="text-on-surface-var mb-1.5 block text-xs font-semibold">
+                  <label className="text-on-surface-variant mb-1.5 block text-xs font-semibold">
                     سقف تخفیف (تومان) - اختیاری
                   </label>
                   <input
@@ -127,7 +127,7 @@ export function DiscountFormModal({
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="text-on-surface-var mb-1.5 block text-xs font-semibold">
+                  <label className="text-on-surface-variant mb-1.5 block text-xs font-semibold">
                     حداکثر تعداد دفعات استفاده
                   </label>
                   <input
@@ -142,7 +142,7 @@ export function DiscountFormModal({
                 </div>
 
                 <div>
-                  <label className="text-on-surface-var mb-1.5 block text-xs font-semibold">
+                  <label className="text-on-surface-variant mb-1.5 block text-xs font-semibold">
                     تاریخ انقضا
                   </label>
                   <input
@@ -156,7 +156,7 @@ export function DiscountFormModal({
               </div>
 
               <div>
-                <label className="text-on-surface-var mb-1.5 block text-xs font-semibold">
+                <label className="text-on-surface-variant mb-1.5 block text-xs font-semibold">
                   توضیحات یا یادداشت ادمین
                 </label>
                 <input
@@ -167,7 +167,7 @@ export function DiscountFormModal({
                 />
               </div>
 
-              <div className="border-outline-var flex items-center justify-between rounded-xl border p-3">
+              <div className="border-outline flex items-center justify-between rounded-xl border p-3">
                 <span className="text-on-surface text-xs font-medium">
                   کد تخفیف هم‌اکنون فعال باشد
                 </span>

@@ -68,7 +68,7 @@ export function NeighborhoodPickerBottomSheet({
           <Button
             unstyled
             aria-label="بازگشت"
-            className="text-on-surface-var grid h-10 w-10 shrink-0 place-items-center"
+            className="text-on-surface-variant grid h-10 w-10 shrink-0 place-items-center"
             onClick={onClose}
             type="button"
           >
@@ -98,7 +98,7 @@ export function NeighborhoodPickerBottomSheet({
             variant="body"
             size="medium"
             weight="regular"
-            className="text-outline m-0 mx-auto w-full px-2 py-3 text-center text-sm leading-6 font-normal"
+            className="text-on-surface-variant-low m-0 mx-auto w-full px-2 py-3 text-center text-sm leading-6 font-normal"
           >
             برای انتخاب محله، ابتدا شهر را انتخاب کنید.
           </Typography>
@@ -114,7 +114,7 @@ export function NeighborhoodPickerBottomSheet({
                 <Button
                   unstyled
                   aria-pressed={isSelected}
-                  className="bg-surface-container-lowest active:bg-primary-container/20 flex min-h-[72px] w-full items-center justify-between gap-4 rounded-[10px] py-2 pr-0 pl-3 text-right transition-colors [direction:ltr]"
+                  className="bg-surface active:bg-primary-container/20 flex min-h-[72px] w-full items-center justify-between gap-4 rounded-[10px] py-2 pr-0 pl-3 text-right transition-colors [direction:ltr]"
                   key={neighborhoodId}
                   onClick={() => onToggle(neighborhood)}
                   type="button"
@@ -141,7 +141,7 @@ export function NeighborhoodPickerBottomSheet({
                       variant="body"
                       size="small"
                       weight="regular"
-                      className="text-outline mt-1 line-clamp-2 block text-xs leading-5 font-normal"
+                      className="text-on-surface-variant-low mt-1 line-clamp-2 block text-xs leading-5 font-normal"
                     >
                       {getNeighborhoodHierarchyDescription(neighborhood) ||
                         cityName ||
@@ -160,14 +160,14 @@ export function NeighborhoodPickerBottomSheet({
             variant="body"
             size="medium"
             weight="regular"
-            className="text-outline m-0 mx-auto w-full px-2 py-3 text-center text-sm leading-6 font-normal"
+            className="text-on-surface-variant-low m-0 mx-auto w-full px-2 py-3 text-center text-sm leading-6 font-normal"
           >
             محله‌ای برای این شهر ثبت نشده است.
           </Typography>
         )}
       </div>
 
-      <footer className="bg-surface-container-lowest shrink-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-6px_16px_rgba(26,26,26,0.06)]">
+      <footer className="bg-surface shrink-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-6px_16px_rgba(26,26,26,0.06)]">
         <Button
           unstyled
           className="bg-primary text-on-primary flex h-10 w-full items-center justify-center rounded-lg text-sm leading-5 font-medium"

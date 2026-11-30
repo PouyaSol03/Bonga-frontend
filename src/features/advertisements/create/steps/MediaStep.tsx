@@ -288,7 +288,7 @@ export function MediaStep({
         className={
           desktop
             ? "bg-surface-container min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-6 py-5 [&>section]:mx-auto [&>section]:mb-5 [&>section]:max-w-[1120px]"
-            : "bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-3"
+            : "bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-3"
         }
         dir="rtl"
       >

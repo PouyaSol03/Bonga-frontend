@@ -148,7 +148,7 @@ export function ConsultantEditForm({
         ) : null}
       </main>
 
-      <div className="bg-surface-container-lowest absolute inset-x-0 bottom-0 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-sm">
+      <div className="bg-surface absolute inset-x-0 bottom-0 px-4 pt-3 pb-[max(12px,env(safe-area-inset-bottom))] shadow-sm">
         <Button
           fullWidth
           loading={updateConsultantMutation.isPending}

@@ -22,21 +22,21 @@ export function AgencyAssignedActions({
   onStopPublish: () => void;
 }) {
   return (
-    <section className="bg-surface-container-lowest px-4">
-      <div className="divide-outline-var/20 divide-y">
+    <section className="bg-surface px-4">
+      <div className="divide-outline/20 divide-y">
         {/* Action 1: پیش‌نمایش */}
         <button
           type="button"
           onClick={onPreview}
-          className="active:bg-surface-container-low flex h-14 w-full items-center justify-between text-right transition-colors [direction:rtl]"
+          className="active:bg-surface-variant flex h-14 w-full items-center justify-between text-right transition-colors [direction:rtl]"
         >
           <div className="flex items-center gap-3">
-            <LinearPreview className="text-on-surface-var h-6 w-6" />
+            <LinearPreview className="text-on-surface-variant h-6 w-6" />
             <Typography variant="label" size="large" weight="medium" className="text-on-surface">
               پیش‌نمایش
             </Typography>
           </div>
-          <LinearArrowLeft1 className="text-outline h-6 w-6" />
+          <LinearArrowLeft1 className="text-on-surface-variant-low h-6 w-6" />
         </button>
 
         {/* Action: ویرایش */}
@@ -44,10 +44,10 @@ export function AgencyAssignedActions({
           <button
             type="button"
             onClick={onEdit}
-            className="active:bg-surface-container-low flex h-14 w-full items-center justify-between text-right transition-colors [direction:rtl]"
+            className="active:bg-surface-variant flex h-14 w-full items-center justify-between text-right transition-colors [direction:rtl]"
           >
             <div className="flex items-center gap-3">
-              <LinearEdit2 className="text-on-surface-var h-6 w-6" />
+              <LinearEdit2 className="text-on-surface-variant h-6 w-6" />
               <Typography
                 variant="label"
                 size="large"
@@ -57,7 +57,7 @@ export function AgencyAssignedActions({
                 ویرایش
               </Typography>
             </div>
-            <LinearArrowLeft1 className="text-outline h-6 w-6" />
+            <LinearArrowLeft1 className="text-on-surface-variant-low h-6 w-6" />
           </button>
         )}
 
@@ -66,10 +66,10 @@ export function AgencyAssignedActions({
           <button
             type="button"
             onClick={onStopPublish}
-            className="active:bg-surface-container-low flex h-14 w-full items-center justify-between text-right transition-colors [direction:rtl]"
+            className="active:bg-surface-variant flex h-14 w-full items-center justify-between text-right transition-colors [direction:rtl]"
           >
             <div className="flex items-center gap-3">
-              <LinearCancel className="text-on-surface-var h-6 w-6" />
+              <LinearCancel className="text-on-surface-variant h-6 w-6" />
               <Typography
                 variant="label"
                 size="large"
@@ -79,7 +79,7 @@ export function AgencyAssignedActions({
                 درخواست توقف انتشار
               </Typography>
             </div>
-            <LinearArrowLeft1 className="text-outline h-6 w-6" />
+            <LinearArrowLeft1 className="text-on-surface-variant-low h-6 w-6" />
           </button>
         )}
 
@@ -88,10 +88,10 @@ export function AgencyAssignedActions({
           <button
             type="button"
             onClick={onCancelAssignment}
-            className="active:bg-surface-container-low flex h-14 w-full items-center justify-between text-right transition-colors [direction:rtl]"
+            className="active:bg-surface-variant flex h-14 w-full items-center justify-between text-right transition-colors [direction:rtl]"
           >
             <div className="flex items-center gap-3">
-              <LinearCancel className="text-on-surface-var h-6 w-6" />
+              <LinearCancel className="text-on-surface-variant h-6 w-6" />
               <Typography
                 variant="label"
                 size="large"
@@ -101,7 +101,7 @@ export function AgencyAssignedActions({
                 لغو واگذاری آگهی به آژانس
               </Typography>
             </div>
-            <LinearArrowLeft1 className="text-outline h-6 w-6" />
+            <LinearArrowLeft1 className="text-on-surface-variant-low h-6 w-6" />
           </button>
         )}
       </div>

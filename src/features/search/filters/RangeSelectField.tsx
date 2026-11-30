@@ -40,7 +40,7 @@ export function RangeSelectField({
     <div className="min-w-0 flex-1">
       <Button
         unstyled
-        className="border-outline-var bg-surface-container-lowest flex h-12 w-full items-center justify-between rounded-xl border px-3 text-sm leading-5 font-normal [direction:ltr]"
+        className="border-outline bg-surface flex h-12 w-full items-center justify-between rounded-xl border px-3 text-sm leading-5 font-normal [direction:ltr]"
         onClick={() => setIsOpen(true)}
         type="button"
       >
@@ -50,7 +50,7 @@ export function RangeSelectField({
           variant="body"
           size="medium"
           weight="regular"
-          className={`min-w-0 truncate text-right [direction:rtl] ${displayValue ? "text-on-surface" : "text-outline"}`}
+          className={`min-w-0 truncate text-right [direction:rtl] ${displayValue ? "text-on-surface" : "text-on-surface-variant-low"}`}
         >
           {displayValue || label}
         </Typography>
@@ -122,7 +122,7 @@ export function RangeSelectField({
                   className={`flex h-12 w-full items-center justify-center rounded-[10px] px-2 text-center text-sm leading-5 font-medium ${
                     selected
                       ? "bg-primary-container text-primary"
-                      : "bg-surface-container-lowest text-on-surface"
+                      : "bg-surface text-on-surface"
                   }`}
                   key={option}
                   onClick={() => {

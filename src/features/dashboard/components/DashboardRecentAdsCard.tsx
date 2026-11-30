@@ -58,7 +58,7 @@ export function DashboardRecentAdsCard({
   };
 
   return (
-    <section className="bg-surface-container-lowest w-full rounded-[16px] p-4 shadow-sm [direction:rtl]">
+    <section className="bg-surface w-full rounded-[16px] p-4 shadow-sm [direction:rtl]">
       {/* Header */}
       <div className="mb-4 flex items-center justify-between">
         <Typography
@@ -95,7 +95,7 @@ export function DashboardRecentAdsCard({
             variant="body"
             size="medium"
             weight="medium"
-            className="text-on-surface-var text-sm"
+            className="text-on-surface-variant text-sm"
           >
             آگهی اخیری برای نمایش وجود ندارد
           </Typography>
@@ -129,7 +129,7 @@ export function DashboardRecentAdsCard({
                   onClick={() => scrollToSlide(idx)}
                   aria-label={`اسلاید ${idx + 1}`}
                   className={`h-1.5 cursor-pointer rounded-full border-none p-0 transition-all duration-300 ${
-                    idx === activeIndex ? "bg-on-surface w-4" : "bg-surface-container-highest w-1.5"
+                    idx === activeIndex ? "bg-on-surface w-4" : "bg-surface-container-high w-1.5"
                   }`}
                 />
               ))}

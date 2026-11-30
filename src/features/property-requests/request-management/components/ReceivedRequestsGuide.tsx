@@ -5,13 +5,13 @@ import { Typography } from "../../../../shared/ui/Typography";
 
 export function ReceivedRequestsGuide({ onClose }: { onClose: () => void }) {
   return (
-    <section className="border-surface-container bg-surface-container-lowest border-b-8 px-4 py-4">
+    <section className="border-surface-container bg-surface border-b-8 px-4 py-4">
       <div className="bg-primary-container text-primary rounded-2xl px-4 pt-5 pb-4">
         <div className="flex items-center justify-between [direction:ltr]">
           <Button
             unstyled
             aria-label="بستن راهنما"
-            className="text-on-surface-var focus-visible:outline-primary/40 active:bg-surface-container-lowest/60 grid h-8 w-8 place-items-center rounded-full transition focus-visible:outline-3 focus-visible:outline-offset-[-3px]"
+            className="text-on-surface-variant focus-visible:outline-primary/40 active:bg-surface/60 grid h-8 w-8 place-items-center rounded-full transition focus-visible:outline-3 focus-visible:outline-offset-[-3px]"
             onClick={onClose}
             type="button"
           >

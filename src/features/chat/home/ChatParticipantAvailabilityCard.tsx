@@ -34,7 +34,7 @@ export function ChatParticipantAvailabilityCard({ availability }: { availability
             variant="body"
             size="medium"
             weight="regular"
-            className="text-on-surface-var"
+            className="text-on-surface-variant"
           >
             روزهای هفته:
           </Typography>
@@ -54,7 +54,7 @@ export function ChatParticipantAvailabilityCard({ availability }: { availability
             variant="body"
             size="medium"
             weight="regular"
-            className="text-on-surface-var"
+            className="text-on-surface-variant"
           >
             ساعت:
           </Typography>

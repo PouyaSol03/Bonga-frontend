@@ -42,11 +42,11 @@ export function SearchMapGeofenceControls({
         </div>
       ) : null}
 
-      <footer className="border-outline-var bg-surface-container pointer-events-auto absolute inset-x-0 bottom-0 h-16 border-t px-4 py-3 shadow-[0_-2px_10px_rgba(26,26,26,0.06)]">
+      <footer className="border-outline bg-surface-container pointer-events-auto absolute inset-x-0 bottom-0 h-16 border-t px-4 py-3 shadow-[0_-2px_10px_rgba(26,26,26,0.06)]">
         <div className="grid h-10 grid-cols-2 gap-4">
           <Button
             unstyled
-            className="border-primary bg-surface-container-lowest text-primary focus-visible:outline-primary/25 h-10 rounded-[10px] border px-4 text-sm leading-5 font-medium transition-colors focus-visible:outline-[3px] focus-visible:outline-offset-2"
+            className="border-primary bg-surface text-primary focus-visible:outline-primary/25 h-10 rounded-[10px] border px-4 text-sm leading-5 font-medium transition-colors focus-visible:outline-[3px] focus-visible:outline-offset-2"
             type="button"
             onClick={onDelete}
           >

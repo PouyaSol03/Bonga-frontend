@@ -66,7 +66,7 @@ export function RegisteredMoreFeatures({
           {hiddenMoreFeatureCount > 0 ? (
             <Button
               unstyled
-              className="text-outline active:text-primary mt-3 flex h-8 items-center justify-start gap-1.5 text-sm leading-5 font-normal"
+              className="text-on-surface-variant-low active:text-primary mt-3 flex h-8 items-center justify-start gap-1.5 text-sm leading-5 font-normal"
               onClick={() => setShowRegisteredMoreFeatures((current) => !current)}
               type="button"
             >

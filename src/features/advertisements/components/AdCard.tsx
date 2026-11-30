@@ -86,7 +86,7 @@ export function AdCard({
             ? "flex min-w-0 flex-col gap-4 text-right"
             : isCarousel
               ? "flex min-w-0 flex-col text-right [direction:rtl]"
-              : "bg-surface-container-lowest flex flex-col px-4 py-4 text-right [direction:rtl]"
+              : "bg-surface flex flex-col px-4 py-4 text-right [direction:rtl]"
         }
       >
         <AdCardImage

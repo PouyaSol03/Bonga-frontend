@@ -19,14 +19,14 @@ export function DetailInfoSectionBlock({
 
   return (
     <section
-      className={`bg-surface-container-lowest px-4 ${separated ? "border-surface-container border-t-8" : ""}`}
+      className={`bg-surface px-4 ${separated ? "border-surface-container border-t-8" : ""}`}
     >
       <div className="py-4">
-        <Typography variant="label" size="medium" weight="medium" className="text-outline">
+        <Typography variant="label" size="medium" weight="medium" className="text-on-surface-variant-low">
           {section.title}
         </Typography>
       </div>
-      <div aria-hidden="true" className="bg-outline-var h-px w-full" />
+      <div aria-hidden="true" className="bg-outline h-px w-full" />
 
       {section.ratingBanner ? (
         <div className="pt-4">

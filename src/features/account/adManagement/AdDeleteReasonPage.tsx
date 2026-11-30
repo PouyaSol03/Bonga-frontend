@@ -73,7 +73,7 @@ export function AdDeleteReasonPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
@@ -88,7 +88,7 @@ export function AdDeleteReasonPage() {
         title="حذف آگهی"
       />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-24">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-24">
         {errorMessage ? (
           <div className="bg-error-container/20 text-error mx-4 mt-4 rounded-lg p-3 text-sm">
             {errorMessage}
@@ -131,7 +131,7 @@ export function AdDeleteReasonPage() {
         </fieldset>
       </main>
 
-      <div className="bg-surface-container-lowest absolute inset-x-0 bottom-0 px-3 pt-3 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgba(26,26,26,0.08)]">
+      <div className="bg-surface absolute inset-x-0 bottom-0 px-3 pt-3 pb-[max(0.5rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgba(26,26,26,0.08)]">
         <Button
           unstyled
           className="bg-primary text-on-primary h-10 w-full rounded-lg text-sm leading-5 font-medium disabled:opacity-50"

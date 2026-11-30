@@ -49,7 +49,7 @@ export function ConsultantAvatar({
       variant="body"
       size="medium"
       weight="regular"
-      className={`${sizeClassName} bg-surface-container-high text-outline grid shrink-0 place-items-center overflow-hidden rounded-full`}
+      className={`${sizeClassName} bg-surface-container-high text-on-surface-variant-low grid shrink-0 place-items-center overflow-hidden rounded-full`}
     >
       {showAvatar ? (
         <img
@@ -68,7 +68,7 @@ export function ConsultantAvatar({
 
 export function ConsultantProfilePill({ consultant }: { consultant: TeamConsultant }) {
   return (
-    <div className="border-outline-var bg-surface-container-lowest mt-4 flex items-center gap-3 rounded-2xl border px-4 py-2">
+    <div className="border-outline bg-surface mt-4 flex items-center gap-3 rounded-2xl border px-4 py-2">
       <ConsultantAvatar consultant={consultant} sizeClassName="h-14 w-14" />
       <div className="flex flex-col justify-center">
         <Typography

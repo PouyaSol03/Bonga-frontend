@@ -19,7 +19,7 @@ export function BottomNavigationUnreadChatBadge({
       size="small"
       weight="medium"
       aria-hidden="true"
-      className="bg-error ring-surface-container-lowest absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full ring-2"
+      className="bg-error ring-surface absolute -top-0.5 -right-0.5 h-2.5 w-2.5 rounded-full ring-2"
     />
   );
 }

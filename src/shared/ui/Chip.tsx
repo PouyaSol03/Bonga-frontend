@@ -63,9 +63,9 @@ export function Chip({
         "inline-flex min-w-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] border p-2 text-sm leading-5 font-medium transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform [direction:rtl] active:scale-[0.97] active:duration-100",
         selected
           ? "border-primary bg-primary/16 text-primary"
-          : "border-outline-var bg-surface-container-lowest text-on-surface",
+          : "border-outline bg-surface text-on-surface",
         focusRing,
-        "disabled:border-outline-var/50 disabled:bg-surface-container disabled:text-outline disabled:pointer-events-none disabled:cursor-not-allowed disabled:active:scale-100",
+        "disabled:border-outline/50 disabled:bg-surface-container disabled:text-on-surface-variant-low disabled:pointer-events-none disabled:cursor-not-allowed disabled:active:scale-100",
         className,
       )}
       type={type}

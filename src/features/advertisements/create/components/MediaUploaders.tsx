@@ -169,7 +169,7 @@ export function PhotoUploader({ onChange }: { onChange?: () => void } = {}) {
           variant="label"
           size="small"
           weight="medium"
-          className="text-outline text-xs"
+          className="text-on-surface-variant-low text-xs"
         >
           ({photos.length} از {MAX_PHOTO_COUNT} عکس)
         </Typography>
@@ -191,7 +191,7 @@ export function PhotoUploader({ onChange }: { onChange?: () => void } = {}) {
         {!isMaxReached ? (
           <Button
             unstyled
-            className="border-primary bg-surface-container-lowest text-primary flex h-28 w-28 shrink-0 flex-col items-center justify-center gap-2 rounded-[12px] border"
+            className="border-primary bg-surface text-primary flex h-28 w-28 shrink-0 flex-col items-center justify-center gap-2 rounded-[12px] border"
             onClick={() => inputRef.current?.click()}
             type="button"
           >
@@ -233,14 +233,14 @@ export function PhotoUploader({ onChange }: { onChange?: () => void } = {}) {
               src={photo.previewUrl}
             />
 
-            <div className="photo-fallback-icon text-outline grid hidden h-full w-full place-items-center">
+            <div className="photo-fallback-icon text-on-surface-variant-low grid hidden h-full w-full place-items-center">
               <LinearImage className="h-8 w-8" />
             </div>
 
             <Button
               unstyled
               aria-label="حذف عکس"
-              className="bg-surface-container-lowest text-on-surface-var absolute top-1 left-1 grid h-6 w-6 place-items-center rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.18)]"
+              className="bg-surface text-on-surface-variant absolute top-1 left-1 grid h-6 w-6 place-items-center rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.18)]"
               onClick={(e) => {
                 e.stopPropagation();
                 removePhoto(photo.id);
@@ -343,7 +343,7 @@ export function VideoUploader({ onChange }: { onChange?: () => void } = {}) {
       {!video ? (
         <Button
           unstyled
-          className="border-primary bg-surface-container-lowest text-primary mb-4 flex w-full items-center justify-between rounded-[10px] border p-4 px-4 leading-5 font-medium"
+          className="border-primary bg-surface text-primary mb-4 flex w-full items-center justify-between rounded-[10px] border p-4 px-4 leading-5 font-medium"
           onClick={() => inputRef.current?.click()}
           type="button"
         >
@@ -365,7 +365,7 @@ export function VideoUploader({ onChange }: { onChange?: () => void } = {}) {
           </svg>
         </Button>
       ) : (
-        <div className="border-outline-var bg-surface-container-lowest rounded-[10px] border px-4 py-6">
+        <div className="border-outline bg-surface rounded-[10px] border px-4 py-6">
           <div className="flex items-center justify-between gap-3 [direction:ltr]">
             <Button
               unstyled
@@ -374,7 +374,7 @@ export function VideoUploader({ onChange }: { onChange?: () => void } = {}) {
               onClick={removeVideo}
               type="button"
             >
-              <LinearCancelCircle aria-hidden="true" className="text-on-surface-var h-6 w-6" />
+              <LinearCancelCircle aria-hidden="true" className="text-on-surface-variant h-6 w-6" />
             </Button>
 
             <div className="min-w-0 flex-1 text-right [direction:rtl]">
@@ -382,7 +382,7 @@ export function VideoUploader({ onChange }: { onChange?: () => void } = {}) {
                 {isUploading ? "در حال آپلود..." : video.name}
               </div>
 
-              <div className="text-outline text-xs leading-4">{formatFileSize(video.size)}</div>
+              <div className="text-on-surface-variant-low text-xs leading-4">{formatFileSize(video.size)}</div>
 
               {isUploading ? (
                 <div className="bg-surface-container-high mt-1 h-1.5 overflow-hidden rounded-full">

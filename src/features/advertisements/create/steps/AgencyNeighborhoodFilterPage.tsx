@@ -50,14 +50,14 @@ export function AgencyNeighborhoodFilterPage({
 }) {
   return (
     <div
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-1 flex-col overflow-hidden"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-1 flex-col overflow-hidden"
       dir="rtl"
     >
       <header className="bg-surface-container flex h-[88px] shrink-0 items-center gap-3 px-4">
         <Button
           unstyled
           aria-label="بازگشت"
-          className="text-on-surface-var active:bg-surface-container-high grid h-11 w-9 shrink-0 place-items-center"
+          className="text-on-surface-variant active:bg-surface-container-high grid h-11 w-9 shrink-0 place-items-center"
           onClick={onBack}
           type="button"
         >
@@ -78,14 +78,14 @@ export function AgencyNeighborhoodFilterPage({
 
       <main className="min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-24 [-webkit-overflow-scrolling:touch]">
         {!citySelected ? (
-          <div className="text-outline mx-auto flex min-h-[320px] w-full items-center justify-center px-8 text-center text-sm leading-7">
+          <div className="text-on-surface-variant-low mx-auto flex min-h-[320px] w-full items-center justify-center px-8 text-center text-sm leading-7">
             ابتدا شهر خود را از صفحه خانه انتخاب کنید.
           </div>
         ) : isLoading ? (
           <div className="px-4 py-3">
             {Array.from({ length: 7 }, (_, index) => (
               <div
-                className="border-outline-var flex min-h-[92px] animate-pulse items-center justify-between gap-5 border-b py-4"
+                className="border-outline flex min-h-[92px] animate-pulse items-center justify-between gap-5 border-b py-4"
                 key={index}
               >
                 <div className="min-w-0 flex-1 space-y-3">
@@ -120,7 +120,7 @@ export function AgencyNeighborhoodFilterPage({
               return (
                 <Button
                   unstyled
-                  className="border-outline-var active:bg-surface-container flex min-h-[104px] w-full items-center justify-between gap-5 border-b py-4 text-right"
+                  className="border-outline active:bg-surface-container flex min-h-[104px] w-full items-center justify-between gap-5 border-b py-4 text-right"
                   key={id}
                   onClick={() => onSelect(item)}
                   type="button"
@@ -141,7 +141,7 @@ export function AgencyNeighborhoodFilterPage({
                         variant="body"
                         size="medium"
                         weight="regular"
-                        className="text-outline mt-1 line-clamp-2 block text-sm leading-6 font-normal"
+                        className="text-on-surface-variant-low mt-1 line-clamp-2 block text-sm leading-6 font-normal"
                       >
                         {description}
                       </Typography>
@@ -155,10 +155,10 @@ export function AgencyNeighborhoodFilterPage({
         )}
       </main>
 
-      <footer className="border-outline-var bg-surface-container-lowest absolute inset-x-0 bottom-0 z-20 flex h-[76px] items-center border-t px-4">
+      <footer className="border-outline bg-surface absolute inset-x-0 bottom-0 z-20 flex h-[76px] items-center border-t px-4">
         <Button
           unstyled
-          className="bg-primary text-on-primary disabled:bg-surface-container-high disabled:text-outline h-12 w-full rounded-xl text-base font-semibold active:opacity-90"
+          className="bg-primary text-on-primary disabled:bg-surface-container-high disabled:text-on-surface-variant-low h-12 w-full rounded-xl text-base font-semibold active:opacity-90"
           disabled={!selectedId}
           onClick={onConfirm}
           type="button"

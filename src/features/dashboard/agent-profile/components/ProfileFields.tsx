@@ -3,7 +3,7 @@ import { Typography } from "../../../../shared/ui/Typography";
 
 export function Section({ children, title }: { children: ReactNode; title?: string }) {
   return (
-    <section className="bg-surface-container-lowest px-4 py-4">
+    <section className="bg-surface px-4 py-4">
       {title ? (
         <Typography
           as="h2"
@@ -38,10 +38,10 @@ export function Field({
         variant="body"
         size="medium"
         weight="regular"
-        className="border-outline-var bg-surface-container-lowest focus-within:border-primary focus-within:ring-primary/10 relative flex w-full items-center rounded-xl border px-3 py-4.5 focus-within:ring-2"
+        className="border-outline bg-surface focus-within:border-primary focus-within:ring-primary/10 relative flex w-full items-center rounded-xl border px-3 py-4.5 focus-within:ring-2"
       >
         <input
-          className={`text-on-surface placeholder:text-outline h-full min-w-0 flex-1 border-0 bg-transparent py-0 text-right text-sm leading-5 font-normal outline-none placeholder:text-sm ${icon ? "pl-9" : ""}`}
+          className={`text-on-surface placeholder:text-on-surface-variant-low h-full min-w-0 flex-1 border-0 bg-transparent py-0 text-right text-sm leading-5 font-normal outline-none placeholder:text-sm ${icon ? "pl-9" : ""}`}
           onChange={(event) => onChange(event.target.value)}
           placeholder={placeholder}
           type="text"
@@ -97,7 +97,7 @@ export function DesktopField({
         className="relative block"
       >
         <input
-          className={`border-outline-var bg-surface-container-lowest text-on-surface placeholder:text-outline focus:border-primary focus:ring-primary/10 h-[60px] w-full rounded-xl border py-0 text-right text-sm leading-5 font-normal transition outline-none focus:ring-2 ${icon ? "pr-5 pl-12" : "px-5"}`}
+          className={`border-outline bg-surface text-on-surface placeholder:text-on-surface-variant-low focus:border-primary focus:ring-primary/10 h-[60px] w-full rounded-xl border py-0 text-right text-sm leading-5 font-normal transition outline-none focus:ring-2 ${icon ? "pr-5 pl-12" : "px-5"}`}
           onChange={(event) => onChange(event.target.value)}
           placeholder={placeholder}
           type="text"
@@ -128,7 +128,7 @@ export function DesktopSectionTitle({ icon, title }: { icon?: ReactNode; title: 
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface-var"
+          className="text-on-surface-variant"
         >
           {icon}
         </Typography>
@@ -161,5 +161,5 @@ export function FieldError({ message }: { message: string }) {
 }
 
 export function Separator() {
-  return <div className="bg-outline-var my-4 h-px" />;
+  return <div className="bg-outline my-4 h-px" />;
 }

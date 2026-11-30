@@ -68,7 +68,7 @@ export function AgencyAssignedTimelineSection({
   submitResultStatus,
 }: TimelineSectionProps) {
   return (
-    <section className="bg-surface-container-lowest flex-1 px-4 pt-6 pb-8">
+    <section className="bg-surface flex-1 px-4 pt-6 pb-8">
       <Typography
         as="h3"
         variant="title"
@@ -94,11 +94,11 @@ export function AgencyAssignedTimelineSection({
       />
 
       {isHistoryLoading ? (
-        <div className="text-on-surface-var py-8 text-center text-xs">
+        <div className="text-on-surface-variant py-8 text-center text-xs">
           در حال دریافت آخرین تغییرات...
         </div>
       ) : historyData && historyData.length > 0 ? (
-        <div className="divide-outline-var/20 divide-y">
+        <div className="divide-outline/20 divide-y">
           {historyData.map((item, index) => (
             <TimelineItem
               key={`${item.action}-${item.created_at}-${index}`}
@@ -108,11 +108,11 @@ export function AgencyAssignedTimelineSection({
           ))}
         </div>
       ) : historyData && historyData.length === 0 ? (
-        <div className="text-on-surface-var py-8 text-center text-xs">
+        <div className="text-on-surface-variant py-8 text-center text-xs">
           تغییری برای این آگهی ثبت نشده است.
         </div>
       ) : (
-        <div className="divide-outline-var/20 divide-y">
+        <div className="divide-outline/20 divide-y">
           <TimelineFallbackList
             agencyName={agencyName}
             effectiveDeletedVariant={effectiveDeletedVariant}

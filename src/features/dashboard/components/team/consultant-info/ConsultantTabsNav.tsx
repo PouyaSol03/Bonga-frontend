@@ -19,7 +19,7 @@ export function ConsultantTabsNav({
   onTabChange: (tab: TabKey) => void;
 }) {
   return (
-    <div className="border-outline-variant/60 bg-surface-container-lowest relative z-10 flex h-[72px] w-full items-stretch border-b shadow-xs">
+    <div className="border-outline/60 bg-surface relative z-10 flex h-[72px] w-full items-stretch border-b shadow-xs">
       {TABS.map(({ id, label, Icon }) => {
         const isActive = activeTab === id;
         return (
@@ -28,7 +28,7 @@ export function ConsultantTabsNav({
             type="button"
             onClick={() => onTabChange(id)}
             className={`relative flex flex-1 flex-col items-center justify-center gap-1 transition-colors duration-200 ${
-              isActive ? "text-primary" : "text-outline"
+              isActive ? "text-primary" : "text-on-surface-variant-low"
             }`}
           >
             <Icon className="h-5 w-5" />
@@ -37,7 +37,7 @@ export function ConsultantTabsNav({
               variant="label"
               size="medium"
               weight="medium"
-              className={isActive ? "text-primary" : "text-outline"}
+              className={isActive ? "text-primary" : "text-on-surface-variant-low"}
             >
               {label}
             </Typography>

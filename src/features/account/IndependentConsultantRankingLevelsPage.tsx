@@ -33,7 +33,7 @@ const consultantLevels = [
 export function IndependentConsultantRankingLevelsPage() {
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
@@ -42,8 +42,8 @@ export function IndependentConsultantRankingLevelsPage() {
         title="سطح پیشرفت مشاور"
       />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
-        <div className="border-outline-var text-on-surface-var grid h-12 grid-cols-3 items-center border-b text-base leading-6 font-normal [direction:rtl]">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
+        <div className="border-outline text-on-surface-variant grid h-12 grid-cols-3 items-center border-b text-base leading-6 font-normal [direction:rtl]">
           <Typography
             as="span"
             variant="body"
@@ -82,7 +82,7 @@ export function IndependentConsultantRankingLevelsPage() {
 
 function LevelTableRow({ level }: { level: (typeof consultantLevels)[number] }) {
   return (
-    <div className="border-outline-var grid h-[89px] grid-cols-3 items-center border-b text-sm leading-5 [direction:rtl] last:border-b-0">
+    <div className="border-outline grid h-[89px] grid-cols-3 items-center border-b text-sm leading-5 [direction:rtl] last:border-b-0">
       <strong className="text-on-surface pr-4 text-right text-sm font-semibold">
         {level.points}
       </strong>

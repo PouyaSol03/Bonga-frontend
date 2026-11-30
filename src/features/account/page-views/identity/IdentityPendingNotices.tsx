@@ -37,7 +37,7 @@ export function IdentityPendingNotices({
               variant="body"
               size="small"
               weight="regular"
-              className="text-on-surface-var m-0 mt-1 text-xs leading-5"
+              className="text-on-surface-variant m-0 mt-1 text-xs leading-5"
             >
               برای ثبت و اعتبارسنجی کد ملی، لازم است ابتدا با شماره همراه خود وارد حساب کاربری شوید.
             </Typography>
@@ -108,7 +108,7 @@ export function IdentityPendingNotices({
               variant="body"
               size="small"
               weight="regular"
-              className="text-on-surface-var m-0 mt-1.5 text-xs leading-5"
+              className="text-on-surface-variant m-0 mt-1.5 text-xs leading-5"
             >
               کد ملی شما ({initialNationalnumber}) با موفقیت ثبت شده و در انتظار بررسی و تایید توسط
               ادمین است.

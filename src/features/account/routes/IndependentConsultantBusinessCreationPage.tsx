@@ -77,7 +77,7 @@ export function IndependentConsultantBusinessCreationPage() {
           <div>
             <RequiredLabel>نام و نام خانوادگی مشاور</RequiredLabel>
             <input
-              className="border-outline-var bg-surface-container-lowest text-on-surface placeholder:text-outline focus:border-primary mt-2 h-14 w-full rounded-xl border px-4 text-right text-base leading-6 font-normal outline-none"
+              className="border-outline bg-surface text-on-surface placeholder:text-on-surface-variant-low focus:border-primary mt-2 h-14 w-full rounded-xl border px-4 text-right text-base leading-6 font-normal outline-none"
               onChange={(event) => setFullName(event.target.value)}
               placeholder="مثال: املاک نوروزیان"
               value={fullName}
@@ -87,7 +87,7 @@ export function IndependentConsultantBusinessCreationPage() {
           <div>
             <RequiredLabel>شماره همراه</RequiredLabel>
             <input
-              className="border-outline-var bg-surface-container-lowest text-on-surface placeholder:text-outline focus:border-primary mt-2 h-14 w-full rounded-xl border px-4 text-right text-base leading-6 font-normal outline-none"
+              className="border-outline bg-surface text-on-surface placeholder:text-on-surface-variant-low focus:border-primary mt-2 h-14 w-full rounded-xl border px-4 text-right text-base leading-6 font-normal outline-none"
               inputMode="tel"
               onChange={(event) => setMobile(event.target.value)}
               placeholder="مثال: ۰۹۱۵۵۲۱۴۰۶۲"

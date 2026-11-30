@@ -17,7 +17,7 @@ export function ChartRangeControls({
         unstyled
         aria-label="بازه قبلی"
         className={`grid h-12 w-12 place-items-center ${
-          offset >= maxOffset ? "text-outline-var" : "text-on-surface-var"
+          offset >= maxOffset ? "text-outline" : "text-on-surface-variant"
         }`}
         disabled={offset >= maxOffset}
         onClick={() => setOffset((current) => Math.min(current + 1, maxOffset))}
@@ -29,7 +29,7 @@ export function ChartRangeControls({
         unstyled
         aria-label="بازه بعدی"
         className={`grid h-12 w-12 place-items-center ${
-          offset === 0 ? "text-outline-var" : "text-on-surface-var"
+          offset === 0 ? "text-outline" : "text-on-surface-variant"
         }`}
         disabled={offset === 0}
         onClick={() => setOffset((current) => Math.max(current - 1, 0))}
@@ -67,7 +67,7 @@ export function SelectedVisitBarLabel({
   return (
     <g aria-hidden="true" pointerEvents="none">
       <rect
-        fill="var(--on-surface-var)"
+        fill="var(--on-surface-variant)"
         height={labelHeight}
         rx={6}
         width={labelWidth}
@@ -76,12 +76,12 @@ export function SelectedVisitBarLabel({
       />
       <path
         d={`M ${centerX - 5} ${labelY + labelHeight - 1} L ${centerX} ${labelY + labelHeight + 6} L ${centerX + 5} ${labelY + labelHeight - 1} Z`}
-        fill="var(--on-surface-var)"
+        fill="var(--on-surface-variant)"
       />
       <text
         direction="rtl"
         dominantBaseline="middle"
-        fill="var(--surface-container-lowest)"
+        fill="var(--surface)"
         fontSize="12"
         fontWeight="500"
         textAnchor="middle"

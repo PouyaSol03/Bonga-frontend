@@ -43,7 +43,7 @@ export function RequestRequestsTab({
       className={
         requests.length > 0
           ? "bg-surface-container space-y-2"
-          : "bg-surface-container-lowest"
+          : "bg-surface"
       }
     >
       {requests.map((request) => (

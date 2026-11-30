@@ -22,12 +22,12 @@ export function NeedsEditNotice({
         variant="body"
         size="medium"
         weight="regular"
-        className="text-on-surface m-0 text-sm leading-7 font-normal"
+        className="text-on-warning-container m-0 text-sm leading-7 font-normal"
       >
         برای انتشار مجدد آگهی، لطفا موارد زیر را اصلاح کنید.
       </Typography>
 
-      <div className="border-warning bg-surface-container-lowest mt-3 rounded-lg border px-3 py-3">
+      <div className="border-warning bg-surface mt-3 rounded-lg border px-3 py-3">
         <div className="text-warning flex items-center justify-start gap-2">
           <AlertIcon className="h-5 w-5 shrink-0" />
           <Typography
@@ -41,7 +41,7 @@ export function NeedsEditNotice({
           </Typography>
         </div>
 
-        <ul className="text-on-surface marker:text-outline m-0 mt-2 list-disc space-y-2 pr-5 text-xs leading-6 font-normal">
+        <ul className="text-on-surface marker:text-on-surface-variant-low m-0 mt-2 list-disc space-y-2 pr-5 text-xs leading-6 font-normal">
           {readModerationReasons(ad).map((reason) => (
             <li key={reason}>{reason}</li>
           ))}

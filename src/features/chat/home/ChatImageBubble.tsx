@@ -23,7 +23,7 @@ export function ChatImageBubble({
         className={`max-w-[220px] rounded-lg p-1.5 text-right ${
           isOutgoing
             ? "bg-primary-container/20 rounded-tr-none"
-            : "border-outline-var bg-surface-container-lowest rounded-tl-none border"
+            : "border-outline bg-surface rounded-tl-none border"
         }`}
         dir="rtl"
       >
@@ -36,14 +36,14 @@ export function ChatImageBubble({
         </a>
         <div
           className={`mt-1 flex items-center gap-1 px-1 text-[10px] leading-4 [direction:ltr] ${
-            isOutgoing ? "text-primary justify-end" : "text-outline justify-start"
+            isOutgoing ? "text-primary justify-end" : "text-on-surface-variant-low justify-start"
           }`}
         >
           <Typography as="span" variant="body" size="medium" weight="regular">
             {time}
           </Typography>
           {isOutgoing ? (
-            <DoubleTickIcon className={`h-3.5 w-3.5 ${isRead ? "text-primary" : "text-outline"}`} />
+            <DoubleTickIcon className={`h-3.5 w-3.5 ${isRead ? "text-primary" : "text-on-surface-variant-low"}`} />
           ) : null}
         </div>
       </div>

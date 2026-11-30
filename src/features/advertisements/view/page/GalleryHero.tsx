@@ -93,7 +93,7 @@ export function GalleryHero({
                     }}
                     src={item.src}
                   />
-                  <div className="gallery-fallback-icon text-outline grid hidden aspect-[328/219] w-full place-items-center">
+                  <div className="gallery-fallback-icon text-on-surface-variant-low grid hidden aspect-[328/219] w-full place-items-center">
                     <LinearImage className="h-12 w-12" />
                   </div>
                 </Button>
@@ -153,13 +153,13 @@ export function GalleryHero({
       </div>
       {imagesNotBelongToAd ? (
         <div className="mt-2.5 flex items-center gap-1.5 px-1 [direction:rtl]">
-          <LinearInfoCircle className="text-outline h-4 w-4 shrink-0" />
+          <LinearInfoCircle className="text-on-surface-variant-low h-4 w-4 shrink-0" />
           <Typography
             as="span"
             variant="body"
             size="small"
             weight="regular"
-            className="text-outline"
+            className="text-on-surface-variant-low"
           >
             عکس‌ها متعلق به این آگهی نیست
           </Typography>

@@ -75,7 +75,7 @@ export function DashboardQuickAccessGrid({
           <Link
             key={action.id}
             to={action.to}
-            className="bg-surface-container-lowest flex flex-1 flex-col items-center justify-center gap-2 rounded-[12px] py-2 no-underline shadow-sm transition active:scale-95"
+            className="bg-surface flex flex-1 flex-col items-center justify-center gap-2 rounded-[12px] py-2 no-underline shadow-sm transition active:scale-95"
           >
             <Icon className="text-primary h-6 w-6" />
             <Typography

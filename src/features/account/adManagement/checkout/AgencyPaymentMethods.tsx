@@ -62,7 +62,7 @@ export function AgencyPaymentMethods({
               byConsultantAvailable ? "ارسال آگهی برای انتشار توسط مشاور" : "این روش در دسترس نیست"
             }
           />
-          {!onlyShowByConsultant ? <div className="border-outline-var/40 mx-4 border-t" /> : null}
+          {!onlyShowByConsultant ? <div className="border-outline/40 mx-4 border-t" /> : null}
         </>
       ) : null}
 
@@ -88,7 +88,7 @@ export function AgencyPaymentMethods({
             </div>
           ) : null}
 
-          <div className="border-outline-var/40 mx-4 border-t" />
+          <div className="border-outline/40 mx-4 border-t" />
         </>
       ) : null}
 
@@ -116,7 +116,7 @@ export function AgencyPaymentMethods({
             </div>
           ) : null}
 
-          <div className="border-outline-var/40 mx-4 border-t" />
+          <div className="border-outline/40 mx-4 border-t" />
 
           <PaymentMethodOption
             active={method === "gateway"}

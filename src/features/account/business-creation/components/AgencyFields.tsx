@@ -34,7 +34,7 @@ export function AgencyFields({
         <RequiredLabel>نام آژانس املاک</RequiredLabel>
         <input
           aria-invalid={Boolean(agencyNameError)}
-          className={`bg-surface-container-lowest text-on-surface placeholder:text-outline focus:border-primary mt-2 h-14 w-full rounded-xl border px-4 text-right text-base leading-6 font-normal outline-none ${agencyNameError ? "border-error" : "border-outline-var"}`}
+          className={`bg-surface text-on-surface placeholder:text-on-surface-variant-low focus:border-primary mt-2 h-14 w-full rounded-xl border px-4 text-right text-base leading-6 font-normal outline-none ${agencyNameError ? "border-error" : "border-outline"}`}
           onChange={(event) => setAgencyName(event.target.value)}
           placeholder="مثال: املاک نوروزیان"
           value={agencyName}

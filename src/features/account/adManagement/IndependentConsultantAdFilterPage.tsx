@@ -54,7 +54,7 @@ export function IndependentConsultantAdFilterPage() {
       <main className="bg-surface-container min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-6 [-webkit-overflow-scrolling:touch]">
         {!f.isAssignedTab && !isConsultant ? (
           <section
-            className="bg-surface-container-lowest flex items-center justify-between p-4"
+            className="bg-surface flex items-center justify-between p-4"
             aria-label="نمایش آگهی من"
           >
             <Typography
@@ -85,7 +85,7 @@ export function IndependentConsultantAdFilterPage() {
 
         {!f.isAssignedTab ? (
           <section
-            className="bg-surface-container-lowest mt-2 space-y-6 px-4 py-6"
+            className="bg-surface mt-2 space-y-6 px-4 py-6"
             aria-label="فیلترهای تکمیلی"
           >
             <SingleSelectField
@@ -100,7 +100,7 @@ export function IndependentConsultantAdFilterPage() {
         ) : null}
       </main>
 
-      <footer className="bg-surface-container-lowest shrink-0 px-4 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgba(26,26,26,0.08)]">
+      <footer className="bg-surface shrink-0 px-4 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgba(26,26,26,0.08)]">
         <div className="grid grid-cols-2 gap-4 [direction:ltr]">
           <Link
             className="bg-primary text-on-primary inline-flex h-10 items-center justify-center rounded-lg text-sm leading-5 font-medium no-underline"
@@ -111,7 +111,7 @@ export function IndependentConsultantAdFilterPage() {
           </Link>
           <Button
             unstyled
-            className="border-primary bg-surface-container-lowest text-primary h-10 rounded-lg border text-sm leading-5 font-medium"
+            className="border-primary bg-surface text-primary h-10 rounded-lg border text-sm leading-5 font-medium"
             onClick={f.resetFilters}
             type="button"
           >

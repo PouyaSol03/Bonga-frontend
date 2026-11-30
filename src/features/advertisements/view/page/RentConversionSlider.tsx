@@ -19,17 +19,17 @@ export function RentConversionSlider({
         {Array.from({ length: 28 }).map((_, i) => (
           <span
             key={i}
-            className="bg-surface-container-lowest/70 h-1 w-1 shrink-0 rounded-full"
+            className="bg-surface/70 h-1 w-1 shrink-0 rounded-full"
           />
         ))}
       </div>
 
       <div
         aria-hidden="true"
-        className="border-outline-var bg-surface-container-lowest text-on-surface pointer-events-none absolute top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-1 rounded-lg border px-3 py-1 text-xs font-semibold shadow-[0_2px_8px_rgba(0,0,0,0.12)]"
+        className="border-outline bg-surface text-on-surface pointer-events-none absolute top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-1 rounded-lg border px-3 py-1 text-xs font-semibold shadow-[0_2px_8px_rgba(0,0,0,0.12)]"
         style={{ left: `${12 + sliderPercent * 0.76}%` }}
       >
-        <LinearArrowLeft1 className="text-on-surface-var h-4 w-4" />
+        <LinearArrowLeft1 className="text-on-surface-variant h-4 w-4" />
         <Typography
           as="span"
           variant="label"
@@ -39,7 +39,7 @@ export function RentConversionSlider({
         >
           تبدیل
         </Typography>
-        <LinearArrowRight1 className="text-on-surface-var h-4 w-4" />
+        <LinearArrowRight1 className="text-on-surface-variant h-4 w-4" />
       </div>
 
       <input

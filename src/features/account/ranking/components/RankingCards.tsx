@@ -15,7 +15,7 @@ export function LevelSummaryCard({
   return (
     <Link
       aria-label="سطح پیشرفت مشاور"
-      className="bg-surface-container-lowest text-on-surface flex h-20 items-center justify-between rounded-2xl px-4 no-underline [direction:ltr]"
+      className="bg-surface text-on-surface flex h-20 items-center justify-between rounded-2xl px-4 no-underline [direction:ltr]"
       to="/account/ranking/levels"
     >
       <div className="h-12 w-[232px]">
@@ -26,7 +26,7 @@ export function LevelSummaryCard({
             variant="label"
             size="medium"
             weight="medium"
-            className="text-on-surface-var text-sm font-medium [direction:rtl]"
+            className="text-on-surface-variant text-sm font-medium [direction:rtl]"
           >
             {levelTitle}
           </Typography>
@@ -37,7 +37,7 @@ export function LevelSummaryCard({
             variant="body"
             size="small"
             weight="regular"
-            className="text-outline [direction:rtl]"
+            className="text-on-surface-variant-low [direction:rtl]"
           >
             امتیاز فعلی
           </Typography>
@@ -70,7 +70,7 @@ export function MetricSummaryCard({
 }) {
   return (
     <section
-      className="bg-surface-container-lowest flex h-20 items-center justify-end gap-x-4 rounded-2xl px-4 [direction:ltr]"
+      className="bg-surface flex h-20 items-center justify-end gap-x-4 rounded-2xl px-4 [direction:ltr]"
       aria-label={label}
     >
       <div className="h-12 w-[232px] flex-1">
@@ -83,7 +83,7 @@ export function MetricSummaryCard({
             variant="label"
             size="medium"
             weight="medium"
-            className="text-on-surface-var text-sm font-medium [direction:rtl]"
+            className="text-on-surface-variant text-sm font-medium [direction:rtl]"
           >
             {label}
           </Typography>
@@ -94,7 +94,7 @@ export function MetricSummaryCard({
             variant="body"
             size="small"
             weight="regular"
-            className="text-outline [direction:rtl]"
+            className="text-on-surface-variant-low [direction:rtl]"
           >
             اطلاعات مقایسه‌ای از سرور دریافت نشده است
           </Typography>

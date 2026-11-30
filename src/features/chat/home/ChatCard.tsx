@@ -28,9 +28,9 @@ export const ChatCard = memo(function ChatCard({
 
   const cardClassName = `relative shrink-0 overflow-visible border-b px-4 text-right ${
     isBulkDeleteMode
-      ? "h-[147px] border-outline-var pb-[19px] pt-5"
-      : "h-[140px] border-outline-var py-4"
-  } ${isHighlighted ? "bg-primary-container/20" : "bg-surface-container-lowest"}`;
+      ? "h-[147px] border-outline pb-[19px] pt-5"
+      : "h-[140px] border-outline py-4"
+  } ${isHighlighted ? "bg-primary-container/20" : "bg-surface"}`;
 
   const advertiseCardContent = (
     <article
@@ -57,7 +57,7 @@ export const ChatCard = memo(function ChatCard({
       >
         <div className={isBulkDeleteMode ? "min-w-0 flex-1" : "w-full min-w-0"}>
           <div className="flex h-5 items-center justify-between [direction:ltr]">
-            <div className="text-outline flex items-center gap-2 text-xs leading-4 font-normal">
+            <div className="text-on-surface-variant-low flex items-center gap-2 text-xs leading-4 font-normal">
               <Typography as="span" variant="body" size="medium" weight="regular">
                 {displayItem.date}
               </Typography>
@@ -92,7 +92,7 @@ export const ChatCard = memo(function ChatCard({
               variant="body"
               size="small"
               weight="regular"
-              className="text-on-surface-var mt-3 line-clamp-1 text-right text-xs leading-4 font-normal"
+              className="text-on-surface-variant mt-3 line-clamp-1 text-right text-xs leading-4 font-normal"
             >
               {displayItem.message}
             </Typography>
@@ -110,7 +110,7 @@ export const ChatCard = memo(function ChatCard({
           variant="body"
           size="small"
           weight="regular"
-          className="text-on-surface-var mt-3 line-clamp-1 text-right text-xs leading-4 font-normal"
+          className="text-on-surface-variant mt-3 line-clamp-1 text-right text-xs leading-4 font-normal"
         >
           {displayItem.message}
         </Typography>
@@ -124,7 +124,7 @@ export const ChatCard = memo(function ChatCard({
               variant="body"
               size="small"
               weight="regular"
-              className="text-outline min-w-0 truncate text-xs leading-4 font-normal"
+              className="text-on-surface-variant-low min-w-0 truncate text-xs leading-4 font-normal"
             >
               {displayItem.adCategory}
             </Typography>
@@ -144,7 +144,7 @@ export const ChatCard = memo(function ChatCard({
             {displayItem.adTitle}
           </div>
         </div>
-        <div className="bg-primary-container/20 text-outline relative grid h-12 w-[72px] shrink-0 place-items-center overflow-hidden rounded">
+        <div className="bg-primary-container/20 text-on-surface-variant-low relative grid h-12 w-[72px] shrink-0 place-items-center overflow-hidden rounded">
           <LinearImage className="h-6 w-6" aria-hidden="true" />
           {displayItem.imageUrl ? (
             <img

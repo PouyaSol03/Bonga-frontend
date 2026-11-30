@@ -41,7 +41,7 @@ export function DetailsOwner() {
   if (values.targetOwnerType && values.targetOwnerId) {
     return (
       <Section icon="personal-card.svg" title="مالک آگهی در پنل مدیریت">
-        <div className="flex items-center justify-between rounded-xl border border-outline-var/40 bg-surface-container px-4 py-3">
+        <div className="flex items-center justify-between rounded-xl border border-outline/40 bg-surface-container px-4 py-3">
           <div className="flex items-center gap-2">
             <span className="rounded-md bg-primary-container px-2.5 py-1 text-xs font-bold text-on-primary-container">
               {values.targetOwnerType === "agency" ? "آژانس املاک" : "کاربر عادی"}
@@ -49,7 +49,7 @@ export function DetailsOwner() {
             {targetOwnerName ? (
               <span className="text-sm font-semibold text-on-surface">{targetOwnerName}</span>
             ) : null}
-            <span className="text-xs text-outline" dir="ltr">
+            <span className="text-xs text-on-surface-variant-low" dir="ltr">
               ({values.targetOwnerId})
             </span>
           </div>
@@ -62,12 +62,12 @@ export function DetailsOwner() {
     <Section icon="personal-card.svg" title="انتخاب مالک آگهی (پنل مدیریت)">
       <div className="flex flex-col gap-4">
         <div
-          className="border-outline-var grid h-11 grid-cols-2 overflow-hidden rounded-xl border"
+          className="border-outline grid h-11 grid-cols-2 overflow-hidden rounded-xl border"
           dir="ltr"
         >
           <Button
             unstyled
-            className={`text-sm font-bold transition ${values.targetOwnerType === "agency" ? "bg-primary text-on-primary" : "bg-surface-container-lowest text-on-surface-var"}`}
+            className={`text-sm font-bold transition ${values.targetOwnerType === "agency" ? "bg-primary text-on-primary" : "bg-surface text-on-surface-variant"}`}
             onClick={() => setValue("targetOwnerType", "agency")}
             type="button"
           >
@@ -75,7 +75,7 @@ export function DetailsOwner() {
           </Button>
           <Button
             unstyled
-            className={`border-outline-var border-r text-sm font-bold transition ${values.targetOwnerType === "user" ? "bg-primary text-on-primary" : "bg-surface-container-lowest text-on-surface-var"}`}
+            className={`border-outline border-r text-sm font-bold transition ${values.targetOwnerType === "user" ? "bg-primary text-on-primary" : "bg-surface text-on-surface-variant"}`}
             onClick={() => setValue("targetOwnerType", "user")}
             type="button"
           >

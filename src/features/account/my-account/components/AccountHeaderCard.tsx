@@ -26,7 +26,7 @@ export function AccountHeaderCard({ avatarUrl, name, mobile }: AccountHeaderCard
           <AccountProfileAvatar
             avatarUrl={avatarUrl}
             className="h-[72px] w-[72px] rounded-full ring-[3.5px] ring-white shadow-xs overflow-hidden"
-            iconClassName="h-8 w-8 text-outline"
+            iconClassName="h-8 w-8 text-on-surface-variant-low"
             label={name || "کاربر"}
           />
         </div>
@@ -48,7 +48,7 @@ export function AccountHeaderCard({ avatarUrl, name, mobile }: AccountHeaderCard
               variant="label"
               size="medium"
               weight="medium"
-              className="m-0 mt-1 text-[#706563] dark:text-outline text-right [direction:ltr]"
+              className="m-0 mt-1 text-[#706563] dark:text-on-surface-variant-low text-right [direction:ltr]"
             >
               {formattedMobile}
             </Typography>

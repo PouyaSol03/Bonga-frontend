@@ -9,7 +9,7 @@ export function DiscountServiceCheckboxes({
   toggleService: (service: CrmDiscountServiceType) => void;
 }) {
   return (
-    <div className="border-outline-var bg-surface-container-low rounded-xl border p-3.5">
+    <div className="border-outline bg-surface-variant rounded-xl border p-3.5">
       <label className="text-on-surface mb-2 block text-xs font-semibold">
         سرویس‌های مجاز برای این کد تخفیف <span className="text-error">*</span>
       </label>
@@ -21,7 +21,7 @@ export function DiscountServiceCheckboxes({
               className={`flex cursor-pointer items-center gap-2 rounded-lg border p-2.5 text-xs font-medium transition ${
                 isChecked
                   ? "border-primary bg-primary/5 text-primary font-bold"
-                  : "border-outline-var bg-surface-container-lowest text-on-surface-var"
+                  : "border-outline bg-surface text-on-surface-variant"
               }`}
               key={service}
             >

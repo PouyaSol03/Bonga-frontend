@@ -54,7 +54,7 @@ export function BusinessFormPage({
         <div className="grid grid-cols-2 gap-4 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom,0px))]">
           <Button
             unstyled
-            className="border-primary bg-surface-container-lowest text-primary inline-flex h-10 items-center justify-center gap-2 rounded-[10px] border px-4 text-sm leading-5 font-semibold"
+            className="border-primary bg-surface text-primary inline-flex h-10 items-center justify-center gap-2 rounded-[10px] border px-4 text-sm leading-5 font-semibold"
             onClick={() => navigate("/account/business/create")}
             type="button"
           >
@@ -122,7 +122,7 @@ export function BusinessFormPage({
             variant="body"
             size="medium"
             weight="regular"
-            className="text-on-surface-var m-0 text-sm leading-6 font-normal"
+            className="text-on-surface-variant m-0 text-sm leading-6 font-normal"
           >
             با ثبت‌نام در کسب‌وکار ایران شناسا{" "}
             <Link className="text-primary font-semibold underline" to="/account/about">

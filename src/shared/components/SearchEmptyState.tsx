@@ -39,7 +39,7 @@ export function SearchEmptyState({
         variant="body"
         size="medium"
         weight="regular"
-        className="text-on-surface-var m-0 mt-2 max-w-[320px] text-sm leading-6 font-normal"
+        className="text-on-surface-variant m-0 mt-2 max-w-[320px] text-sm leading-6 font-normal"
       >
         {description}
       </Typography>

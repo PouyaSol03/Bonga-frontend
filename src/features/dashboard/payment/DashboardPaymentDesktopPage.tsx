@@ -63,8 +63,8 @@ export function DashboardPaymentDesktopPage({
   }
 
   return (
-    <div dir="rtl" className="bg-surface-container-lowest rounded-xl p-6">
-      <div className="border-outline-var mb-6 flex items-center justify-between border-b border-dashed pb-5">
+    <div dir="rtl" className="bg-surface rounded-xl p-6">
+      <div className="border-outline mb-6 flex items-center justify-between border-b border-dashed pb-5">
         <div className="flex items-center gap-2">
           <Typography
             as="span"

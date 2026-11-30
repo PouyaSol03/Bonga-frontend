@@ -36,7 +36,7 @@ export function UserAdVisitStatisticsView({
 }) {
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
@@ -46,17 +46,17 @@ export function UserAdVisitStatisticsView({
         title="آمار بازدید"
       />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-[92px]">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-[92px]">
         {isLoading ? <InlineNotice text="در حال دریافت آمار آگهی..." /> : null}
         {isError ? <ErrorNotice onRetry={onRetry} /> : null}
 
-        <section className="bg-surface-container-lowest p-4" aria-label="آمار بازدید">
+        <section className="bg-surface p-4" aria-label="آمار بازدید">
           <VisitBarChart chart={chart} mode="user" />
         </section>
 
         <div className="bg-surface-container h-2" aria-hidden="true" />
 
-        <section className="bg-surface-container-lowest flex min-h-[292px] flex-col px-7 pt-8 pb-8">
+        <section className="bg-surface flex min-h-[292px] flex-col px-7 pt-8 pb-8">
           <Typography
             as="h2"
             variant="headline"
@@ -75,7 +75,7 @@ export function UserAdVisitStatisticsView({
             variant="body"
             size="medium"
             weight="medium"
-            className="text-on-surface-var m-0 mt-2"
+            className="text-on-surface-variant m-0 mt-2"
           >
             با بسته‌های{" "}
             <Typography
@@ -102,7 +102,7 @@ export function UserAdVisitStatisticsView({
         </section>
       </main>
 
-      <footer className="bg-surface-container-lowest absolute inset-x-0 bottom-0 px-4 pt-3 pb-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+      <footer className="bg-surface absolute inset-x-0 bottom-0 px-4 pt-3 pb-3 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
         <Link
           className="bg-primary text-on-primary flex h-14 w-full items-center justify-between rounded-xl px-5 text-base leading-6 font-medium no-underline shadow-md [direction:ltr]"
           state={{

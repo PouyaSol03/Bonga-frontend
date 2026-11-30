@@ -23,7 +23,7 @@ export function AccountNotificationButton() {
           size="medium"
           weight="regular"
           aria-hidden="true"
-          className="bg-error ring-surface-container-lowest absolute top-2 right-2 h-2.5 w-2.5 rounded-full ring-2"
+          className="bg-error ring-surface absolute top-2 right-2 h-2.5 w-2.5 rounded-full ring-2"
         />
       ) : null}
     </Link>

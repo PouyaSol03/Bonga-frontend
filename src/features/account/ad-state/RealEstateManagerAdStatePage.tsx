@@ -133,7 +133,7 @@ export function RealEstateManagerAdStatePage({
                 ) : null}
 
                 <section
-                  className="bg-surface-container-lowest min-h-[244px]"
+                  className="bg-surface min-h-[244px]"
                   aria-label="عملیات آگهی"
                 >
                   {managerActions.map((action, index) => (

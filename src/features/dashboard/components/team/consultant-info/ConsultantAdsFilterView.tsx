@@ -60,16 +60,16 @@ export function ConsultantAdsFilterView({
       />
 
       <main className="bg-surface-container min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-6 [-webkit-overflow-scrolling:touch]">
-        <section className="bg-surface-container-lowest mt-2 px-4">
+        <section className="bg-surface mt-2 px-4">
           <ConsultantAdsNeighborhoodPicker
             onChange={(neighborhoods) => setFilters((prev) => ({ ...prev, neighborhoods }))}
             selectedNeighborhoods={filters.neighborhoods}
           />
         </section>
 
-        <section className="bg-surface-container-lowest mt-2 p-4">
+        <section className="bg-surface mt-2 p-4">
           <div className="flex items-center justify-start gap-2">
-            <LinearApartment className="text-on-surface-var h-6 w-6 shrink-0" />
+            <LinearApartment className="text-on-surface-variant h-6 w-6 shrink-0" />
             <Typography
               as="p"
               variant="label"
@@ -94,7 +94,7 @@ export function ConsultantAdsFilterView({
                   className={`flex h-10 items-center justify-center rounded-[10px] border transition-colors ${
                     isSelected
                       ? "border-primary bg-primary/10 text-primary"
-                      : "bg-surface-container-lowest text-on-surface border-[#CCCCCC]"
+                      : "bg-surface text-on-surface border-[#CCCCCC]"
                   }`}
                 >
                   <Typography variant="label" size="medium" weight="medium">
@@ -114,7 +114,7 @@ export function ConsultantAdsFilterView({
           />
         </section>
 
-        <section className="bg-surface-container-lowest mt-2 px-4 py-6">
+        <section className="bg-surface mt-2 px-4 py-6">
           <ConsultantAdsStatusSheet
             onChange={(status) => setFilters((prev) => ({ ...prev, status }))}
             value={filters.status}
@@ -122,7 +122,7 @@ export function ConsultantAdsFilterView({
         </section>
       </main>
 
-      <footer className="bg-surface-container-lowest shrink-0 px-4 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgba(26,26,26,0.08)]">
+      <footer className="bg-surface shrink-0 px-4 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgba(26,26,26,0.08)]">
         <div className="grid grid-cols-2 gap-4 [direction:ltr]">
           <Button
             variant="primary"

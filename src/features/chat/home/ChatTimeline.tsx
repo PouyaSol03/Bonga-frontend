@@ -26,7 +26,7 @@ export function ChatTimeline({
                 variant="body"
                 size="small"
                 weight="regular"
-                className="text-outline py-6 text-center text-xs"
+                className="text-on-surface-variant-low py-6 text-center text-xs"
               >
                 در حال دریافت پیام‌ها...
               </Typography>
@@ -40,7 +40,7 @@ export function ChatTimeline({
                   variant="body"
                   size="small"
                   weight="regular"
-                  className="text-outline mx-auto w-full py-6 text-center text-xs"
+                  className="text-on-surface-variant-low mx-auto w-full py-6 text-center text-xs"
                 >
                   هنوز پیامی در این گفتگو ثبت نشده است.
                 </Typography>

@@ -43,19 +43,19 @@ export function WaitForAgencyNotice({
         variant="body"
         size="small"
         weight="regular"
-        className="text-on-surface-var m-0 mt-2 text-xs leading-5"
+        className="text-on-warning-container m-0 mt-2 text-xs leading-5"
       >
         آگهی شما با موفقیت برای این آژانس ارسال شده است. مهلت بررسی آژانس حداکثر ۲۴ ساعت است. در
         صورت تمایل می‌توانید پیش از تایید آژانس، با آژانس ارتباط بگیرید یا واگذاری را لغو کنید.
       </Typography>
 
-      <div className="border-outline-var text-outline mt-3 flex items-center justify-between border-t border-dashed pt-3 text-xs [direction:ltr]">
+      <div className="border-outline text-on-warning-container/80 mt-3 flex items-center justify-between border-t border-dashed pt-3 text-xs [direction:ltr]">
         <Typography
           as="span"
           variant="body"
           size="small"
           weight="medium"
-          className="text-on-surface [direction:rtl]"
+          className="text-on-warning-container [direction:rtl]"
         >
           {deadlineRemaining}
         </Typography>

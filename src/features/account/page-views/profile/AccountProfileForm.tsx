@@ -70,21 +70,21 @@ export function AccountProfileForm({
 
       <section className="space-y-6 px-4 pt-4">
         <TextField
-          className={`placeholder:text-outline text-sm ${form.name ? "text-on-surface" : "text-outline"}`}
+          className={`placeholder:text-on-surface-variant-low text-sm ${form.name ? "text-on-surface" : "text-on-surface-variant-low"}`}
           label="نام خود را وارد کنید"
           placeholder="نام خود را وارد کنید"
           value={form.name}
           onChange={(event) => setForm((current) => ({ ...current, name: event.target.value }))}
         />
         <TextField
-          className={`placeholder:text-outline text-sm ${form.family ? "text-on-surface" : "text-outline"}`}
+          className={`placeholder:text-on-surface-variant-low text-sm ${form.family ? "text-on-surface" : "text-on-surface-variant-low"}`}
           label="نام خانوادگی خود را وارد کنید"
           placeholder="نام خانوادگی خود را وارد کنید"
           value={form.family}
           onChange={(event) => setForm((current) => ({ ...current, family: event.target.value }))}
         />
         <TextField
-          className={`placeholder:text-outline text-sm ${form.email ? "text-on-surface" : "text-outline"}`}
+          className={`placeholder:text-on-surface-variant-low text-sm ${form.email ? "text-on-surface" : "text-on-surface-variant-low"}`}
           label="پست الکترونیکی"
           placeholder="پست الکترونیکی"
           value={form.email}
@@ -92,7 +92,7 @@ export function AccountProfileForm({
         />
       </section>
 
-      <div className="bg-surface-container-lowest absolute inset-x-0 bottom-0 px-4 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgba(26,26,26,0.08)]">
+      <div className="bg-surface absolute inset-x-0 bottom-0 px-4 pt-4 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-8px_24px_rgba(26,26,26,0.08)]">
         <Button
           unstyled
           className="bg-primary text-on-primary h-10 w-full rounded-lg text-sm leading-5 font-medium disabled:opacity-50"

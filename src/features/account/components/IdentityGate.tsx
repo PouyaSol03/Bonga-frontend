@@ -22,11 +22,11 @@ function IdentityRequiredPage({ title }: { title: string }) {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar backTo="/account" title={title} />
-      <main className="bg-surface-container-lowest flex min-h-0 flex-1 flex-col items-center justify-center px-6 pb-20 text-center">
+      <main className="bg-surface flex min-h-0 flex-1 flex-col items-center justify-center px-6 pb-20 text-center">
         <IdentityRequiredIcon />
         <Typography
           as="h2"
@@ -42,7 +42,7 @@ function IdentityRequiredPage({ title }: { title: string }) {
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface-var m-0 mt-2 max-w-[310px] text-sm leading-6 font-normal"
+          className="text-on-surface-variant m-0 mt-2 max-w-[310px] text-sm leading-6 font-normal"
         >
           برای دسترسی به این بخش، ابتدا باید احراز هویت خود را تکمیل کنید. احراز هویت به افزایش
           امنیت حساب کاربری و فعال‌سازی امکانات سامانه کمک می‌کند.

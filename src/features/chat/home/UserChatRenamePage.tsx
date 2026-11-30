@@ -41,20 +41,20 @@ export function UserChatRenamePage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
         backLabel="بازگشت به چت‌ها"
         backTo="/chat"
-        className="border-outline-var border-b"
+        className="border-outline border-b"
         contentClassName="px-1"
         heightClassName="h-[60px]"
         title="تغییر نام چت"
         titleClassName="font-semibold"
       />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-y-auto p-4">
+      <main className="bg-surface min-h-0 flex-1 overflow-y-auto p-4">
         <section className="text-right">
           <label className="text-on-surface block font-semibold" htmlFor="chat-display-name">
             نام و نام خانوادگی
@@ -64,14 +64,14 @@ export function UserChatRenamePage() {
             variant="body"
             size="medium"
             weight="regular"
-            className="text-outline mt-1 mb-3 text-sm font-normal"
+            className="text-on-surface-variant-low mt-1 mb-3 text-sm font-normal"
           >
             کاربران در چت شما را با این نام می‌بینند
           </Typography>
           <input
             autoComplete="name"
-            className={`bg-surface-container-lowest text-on-surface placeholder:text-outline focus:border-primary focus:ring-primary/20 w-full rounded-xl border px-3 py-3.75 text-right text-sm leading-5 font-normal outline-none focus:ring-2 ${
-              errorMessage ? "border-error" : "border-outline-var"
+            className={`bg-surface text-on-surface placeholder:text-on-surface-variant-low focus:border-primary focus:ring-primary/20 w-full rounded-xl border px-3 py-3.75 text-right text-sm leading-5 font-normal outline-none focus:ring-2 ${
+              errorMessage ? "border-error" : "border-outline"
             }`}
             id="chat-display-name"
             maxLength={80}
@@ -87,7 +87,7 @@ export function UserChatRenamePage() {
             variant="body"
             size="small"
             weight="regular"
-            className="text-outline mt-2 text-[11px] leading-4"
+            className="text-on-surface-variant-low mt-2 text-[11px] leading-4"
           >
             برای نمایش نام و نام خانوادگی اصلی، این فیلد را خالی ذخیره کنید.
           </Typography>
@@ -105,7 +105,7 @@ export function UserChatRenamePage() {
         </section>
       </main>
 
-      <footer className="bg-surface-container-lowest absolute inset-x-0 bottom-0 z-20 px-4 pt-3 pb-4 shadow-[0_-8px_22px_rgba(0,0,0,0.05)]">
+      <footer className="bg-surface absolute inset-x-0 bottom-0 z-20 px-4 pt-3 pb-4 shadow-[0_-8px_22px_rgba(0,0,0,0.05)]">
         <div className="flex gap-3 [direction:rtl]">
           <Button
             unstyled
@@ -118,7 +118,7 @@ export function UserChatRenamePage() {
           </Button>
           <Button
             unstyled
-            className="border-primary bg-surface-container-lowest text-primary focus-visible:outline-primary/40 active:bg-primary-container/10 h-11 min-w-0 flex-1 rounded-lg border text-xs leading-5 font-semibold focus-visible:outline-3 focus-visible:outline-offset-2"
+            className="border-primary bg-surface text-primary focus-visible:outline-primary/40 active:bg-primary-container/10 h-11 min-w-0 flex-1 rounded-lg border text-xs leading-5 font-semibold focus-visible:outline-3 focus-visible:outline-offset-2"
             onClick={() => navigate("/chat", { replace: true })}
             type="button"
           >

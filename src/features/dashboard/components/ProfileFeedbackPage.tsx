@@ -38,7 +38,7 @@ function FeedbackIconButton({
       unstyled
       aria-label={type === "positive" ? "بازخورد مثبت" : "بازخورد منفی"}
       className={`focus-visible:outline-primary/40 grid h-10 w-10 place-items-center rounded-full focus-visible:outline-3 focus-visible:outline-offset-2 ${
-        active ? activeClassName : "text-outline-var bg-transparent"
+        active ? activeClassName : "text-outline bg-transparent"
       }`}
       onClick={onClick}
       type="button"
@@ -128,10 +128,10 @@ export function ProfileFeedbackPage({
   const isSubmitting = submitMutation.isPending;
 
   return (
-    <div className="bg-surface-container-lowest text-on-surface absolute inset-0 z-40 flex flex-col [direction:rtl]">
+    <div className="bg-surface text-on-surface absolute inset-0 z-40 flex flex-col [direction:rtl]">
       <ViewAdActionPageTopBar onBack={onClose} title="ثبت بازخورد" />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-2">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-2">
         {isLoading ? (
           <div className="flex flex-col gap-3 py-6">
             {Array.from({ length: 5 }).map((_, i) => (
@@ -146,11 +146,11 @@ export function ProfileFeedbackPage({
             خطا در دریافت معیارهای بازخورد. لطفاً بعداً تلاش کنید.
           </div>
         ) : items.length === 0 ? (
-          <div className="text-on-surface-var py-8 text-center text-sm">
+          <div className="text-on-surface-variant py-8 text-center text-sm">
             معیاری برای ثبت بازخورد یافت نشد.
           </div>
         ) : (
-          <div className="divide-outline-var divide-y">
+          <div className="divide-outline divide-y">
             {items
               .filter((item) => item.is_active)
               .sort((a, b) => a.sort_order - b.sort_order)

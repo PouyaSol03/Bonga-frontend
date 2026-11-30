@@ -42,7 +42,7 @@ function AccountProfileAvatarInner({
       <div
         className={`${
           showAvatar ? "bg-surface-container" : "bg-surface"
-        } text-outline grid h-full w-full place-items-center overflow-hidden rounded-full`}
+        } text-on-surface-variant-low grid h-full w-full place-items-center overflow-hidden rounded-full`}
       >
         {showAvatar ? (
           <img

@@ -16,7 +16,7 @@ export function ConsultantActivityCard({
 }) {
   const resolvedRequests = activeRequests !== undefined ? activeRequests : calls;
   return (
-    <article className="bg-surface-container-lowest w-full px-4 py-2">
+    <article className="bg-surface w-full px-4 py-2">
       <div className="flex items-center justify-between py-5">
         <Typography
           as="span"
@@ -39,7 +39,7 @@ export function ConsultantActivityCard({
       </div>
       {recentAds !== undefined ? (
         <>
-          <div className="bg-outline-var/40 h-px w-full" />
+          <div className="bg-outline/40 h-px w-full" />
           <div className="flex items-center justify-between py-5">
             <Typography
               as="span"
@@ -64,7 +64,7 @@ export function ConsultantActivityCard({
       ) : null}
       {views !== undefined ? (
         <>
-          <div className="bg-outline-var/40 h-px w-full" />
+          <div className="bg-outline/40 h-px w-full" />
           <div className="flex items-center justify-between py-5">
             <Typography
               as="span"
@@ -87,7 +87,7 @@ export function ConsultantActivityCard({
           </div>
         </>
       ) : null}
-      <div className="bg-outline-var/40 h-px w-full" />
+      <div className="bg-outline/40 h-px w-full" />
       <div className="flex items-center justify-between py-5">
         <Typography
           as="span"

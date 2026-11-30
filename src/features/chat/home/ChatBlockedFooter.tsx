@@ -11,7 +11,7 @@ export function ChatBlockedFooter({
   onUnblock: () => void;
 }) {
   return (
-    <footer className="bg-surface-container-lowest shrink-0 px-4 pt-2 pb-4">
+    <footer className="bg-surface shrink-0 px-4 pt-2 pb-4">
       <div className="bg-surface-container flex min-h-[52px] items-center justify-between gap-3 rounded-full p-1 [direction:ltr]">
         {blockedMe ? (
           <Typography
@@ -19,7 +19,7 @@ export function ChatBlockedFooter({
             variant="body"
             size="medium"
             weight="regular"
-            className="text-outline min-w-0 flex-1 px-3 text-right text-sm leading-5 font-normal"
+            className="text-on-surface-variant-low min-w-0 flex-1 px-3 text-right text-sm leading-5 font-normal"
             dir="rtl"
           >
             این کاربر شما را مسدود کرده است
@@ -40,7 +40,7 @@ export function ChatBlockedFooter({
               variant="body"
               size="medium"
               weight="regular"
-              className="text-outline min-w-0 flex-1 px-2 text-right text-sm leading-5 font-normal"
+              className="text-on-surface-variant-low min-w-0 flex-1 px-2 text-right text-sm leading-5 font-normal"
               dir="rtl"
             >
               این کاربر را مسدود کرده اید

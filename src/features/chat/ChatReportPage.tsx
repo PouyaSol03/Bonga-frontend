@@ -98,7 +98,7 @@ export function ChatReportPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
@@ -110,7 +110,7 @@ export function ChatReportPage() {
         titleClassName="text-base font-semibold leading-6"
       />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-y-auto px-4 pt-3 pb-24">
+      <main className="bg-surface min-h-0 flex-1 overflow-y-auto px-4 pt-3 pb-24">
         <div role="radiogroup" aria-label="دلیل گزارش تخلف">
           {reportReasons.map((reason) => {
             const checked = reason.id === selectedReasonId;
@@ -119,7 +119,7 @@ export function ChatReportPage() {
               <Button
                 unstyled
                 aria-checked={checked}
-                className="bg-surface-container-lowest focus-visible:outline-inset focus-visible:outline-primary/40 flex h-16 w-full items-center justify-between gap-4 px-5 text-right focus-visible:outline-3"
+                className="bg-surface focus-visible:outline-inset focus-visible:outline-primary/40 flex h-16 w-full items-center justify-between gap-4 px-5 text-right focus-visible:outline-3"
                 key={reason.id}
                 onClick={() => {
                   setSelectedReasonId(reason.id);
@@ -146,7 +146,7 @@ export function ChatReportPage() {
 
         <textarea
           aria-label="یادداشت شما"
-          className="border-outline-var bg-surface-container-lowest text-on-surface placeholder:text-outline focus:border-primary focus:ring-primary/10 mt-4 h-[121px] w-full resize-none rounded-xl border p-4 text-right text-sm leading-6 font-normal outline-none focus:ring-2"
+          className="border-outline bg-surface text-on-surface placeholder:text-on-surface-variant-low focus:border-primary focus:ring-primary/10 mt-4 h-[121px] w-full resize-none rounded-xl border p-4 text-right text-sm leading-6 font-normal outline-none focus:ring-2"
           maxLength={500}
           onChange={(event) => {
             setDescription(event.target.value);
@@ -182,7 +182,7 @@ export function ChatReportPage() {
         ) : null}
       </main>
 
-      <footer className="bg-surface-container-lowest absolute inset-x-0 bottom-0 flex h-16 items-center gap-4 px-4 shadow-[0_-4px_16px_rgba(26,26,26,0.08)] [direction:ltr]">
+      <footer className="bg-surface absolute inset-x-0 bottom-0 flex h-16 items-center gap-4 px-4 shadow-[0_-4px_16px_rgba(26,26,26,0.08)] [direction:ltr]">
         <Button
           unstyled
           className="bg-primary text-on-primary h-10 min-w-0 flex-1 rounded-[10px] text-sm leading-5 font-semibold disabled:cursor-not-allowed disabled:opacity-50"
@@ -194,7 +194,7 @@ export function ChatReportPage() {
         </Button>
         <Button
           unstyled
-          className="border-primary bg-surface-container-lowest text-primary h-10 min-w-0 flex-1 rounded-[10px] border text-sm leading-5 font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+          className="border-primary bg-surface text-primary h-10 min-w-0 flex-1 rounded-[10px] border text-sm leading-5 font-semibold disabled:cursor-not-allowed disabled:opacity-50"
           disabled={reportMutation.isPending}
           onClick={() => navigate(returnPath, { replace: true })}
           type="button"

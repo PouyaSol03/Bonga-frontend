@@ -29,10 +29,10 @@ export function QuotaStepper({
       >
         {label}
       </Typography>
-      <div className="border-outline-var bg-surface-container-lowest mt-3 grid h-14 grid-cols-[80px_1fr_80px] overflow-hidden rounded-xl border transition-colors">
+      <div className="border-outline bg-surface mt-3 grid h-14 grid-cols-[80px_1fr_80px] overflow-hidden rounded-xl border transition-colors">
         <Button
           unstyled
-          className="border-outline-var bg-surface-container text-on-surface-var grid place-items-center border-r text-2xl font-normal disabled:cursor-not-allowed disabled:opacity-40"
+          className="border-outline bg-surface-container text-on-surface-variant grid place-items-center border-r text-2xl font-normal disabled:cursor-not-allowed disabled:opacity-40"
           disabled={value <= 0}
           onClick={() => setValue((current) => Math.max(0, current - 1))}
           type="button"
@@ -53,7 +53,7 @@ export function QuotaStepper({
         />
         <Button
           unstyled
-          className="border-outline-var bg-surface-container text-on-surface-var grid place-items-center border-l text-2xl font-normal disabled:cursor-not-allowed disabled:opacity-40"
+          className="border-outline bg-surface-container text-on-surface-variant grid place-items-center border-l text-2xl font-normal disabled:cursor-not-allowed disabled:opacity-40"
           disabled={max !== undefined && value >= max}
           onClick={() =>
             setValue((current) => (max !== undefined ? Math.min(max, current + 1) : current + 1))
@@ -68,7 +68,7 @@ export function QuotaStepper({
         variant="body"
         size="small"
         weight="medium"
-        className="text-outline m-0 mt-2 pr-3 text-xs leading-5 font-medium"
+        className="text-on-surface-variant-low m-0 mt-2 pr-3 text-xs leading-5 font-medium"
       >
         <Typography as="span" variant="body" size="medium" weight="regular">
           باقیمانده سهمیه آژانس:{" "}

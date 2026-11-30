@@ -71,42 +71,42 @@ export const AllVariantsShowcase: Story = {
   name: "تمام ۸ واریانت دکمه",
   render: () => (
     <div className="grid grid-cols-1 gap-4 p-2 sm:grid-cols-2 lg:grid-cols-4">
-      <div className="border-outline-var bg-surface-container-lowest flex flex-col gap-2 rounded-xl border p-4">
-        <span className="text-on-surface-var text-xs font-bold">Primary (اصلی برند)</span>
+      <div className="border-outline bg-surface flex flex-col gap-2 rounded-xl border p-4">
+        <span className="text-on-surface-variant text-xs font-bold">Primary (اصلی برند)</span>
         <Button variant="primary">ثبت و ادامه</Button>
       </div>
-      <div className="border-outline-var bg-surface-container-lowest flex flex-col gap-2 rounded-xl border p-4">
-        <span className="text-on-surface-var text-xs font-bold">Secondary (حاشیه‌دار آبی)</span>
+      <div className="border-outline bg-surface flex flex-col gap-2 rounded-xl border p-4">
+        <span className="text-on-surface-variant text-xs font-bold">Secondary (حاشیه‌دار آبی)</span>
         <Button variant="secondary">انصراف و بازگشت</Button>
       </div>
-      <div className="border-outline-var bg-surface-container-lowest flex flex-col gap-2 rounded-xl border p-4">
-        <span className="text-on-surface-var text-xs font-bold">Danger (حذف و اقدام خطرناک)</span>
+      <div className="border-outline bg-surface flex flex-col gap-2 rounded-xl border p-4">
+        <span className="text-on-surface-variant text-xs font-bold">Danger (حذف و اقدام خطرناک)</span>
         <Button variant="danger" leadingIcon={<LinearCancelCircle className="h-5 w-5" />}>
           حذف آگهی
         </Button>
       </div>
-      <div className="border-outline-var bg-surface-container-lowest flex flex-col gap-2 rounded-xl border p-4">
-        <span className="text-on-surface-var text-xs font-bold">
+      <div className="border-outline bg-surface flex flex-col gap-2 rounded-xl border p-4">
+        <span className="text-on-surface-variant text-xs font-bold">
           Neutral Outline (حاشیه خاکستری)
         </span>
         <Button variant="neutral-outline" leadingIcon={<LinearEdit className="h-5 w-5" />}>
           ویرایش مشخصات
         </Button>
       </div>
-      <div className="border-outline-var bg-surface-container-lowest flex flex-col gap-2 rounded-xl border p-4">
-        <span className="text-on-surface-var text-xs font-bold">Neutral (پس‌زمینه خنثی)</span>
+      <div className="border-outline bg-surface flex flex-col gap-2 rounded-xl border p-4">
+        <span className="text-on-surface-variant text-xs font-bold">Neutral (پس‌زمینه خنثی)</span>
         <Button variant="neutral">ذخیره موقت</Button>
       </div>
-      <div className="border-outline-var bg-surface-container-lowest flex flex-col gap-2 rounded-xl border p-4">
-        <span className="text-on-surface-var text-xs font-bold">Ghost (شیشه‌ای آبی)</span>
+      <div className="border-outline bg-surface flex flex-col gap-2 rounded-xl border p-4">
+        <span className="text-on-surface-variant text-xs font-bold">Ghost (شیشه‌ای آبی)</span>
         <Button variant="ghost">مشاهده جزئیات</Button>
       </div>
-      <div className="border-outline-var bg-surface-container-lowest flex flex-col gap-2 rounded-xl border p-4">
-        <span className="text-on-surface-var text-xs font-bold">Neutral Text (متن خاکستری)</span>
+      <div className="border-outline bg-surface flex flex-col gap-2 rounded-xl border p-4">
+        <span className="text-on-surface-variant text-xs font-bold">Neutral Text (متن خاکستری)</span>
         <Button variant="neutral-text">رد کردن این مرحله</Button>
       </div>
-      <div className="border-outline-var bg-surface-container-lowest flex flex-col gap-2 rounded-xl border p-4">
-        <span className="text-on-surface-var text-xs font-bold">Text (متن آبی خالص)</span>
+      <div className="border-outline bg-surface flex flex-col gap-2 rounded-xl border p-4">
+        <span className="text-on-surface-variant text-xs font-bold">Text (متن آبی خالص)</span>
         <Button variant="text">قوانین و مقررات</Button>
       </div>
     </div>
@@ -116,8 +116,8 @@ export const AllVariantsShowcase: Story = {
 export const SizesComparison: Story = {
   name: "مقایسه اندازه‌ها (Sizes)",
   render: () => (
-    <div className="bg-surface-container-lowest border-outline-var flex flex-col gap-6 rounded-xl border p-4">
-      <div className="border-outline-var flex items-center justify-between gap-4 border-b pb-4">
+    <div className="bg-surface border-outline flex flex-col gap-6 rounded-xl border p-4">
+      <div className="border-outline flex items-center justify-between gap-4 border-b pb-4">
         <div className="text-on-surface text-sm font-bold">
           Medium (56px) - دکمه‌های اقدام اصلی صفحات و فرم‌های ثبت
         </div>
@@ -125,7 +125,7 @@ export const SizesComparison: Story = {
           تایید و پرداخت
         </Button>
       </div>
-      <div className="border-outline-var flex items-center justify-between gap-4 border-b pb-4">
+      <div className="border-outline flex items-center justify-between gap-4 border-b pb-4">
         <div className="text-on-surface text-sm font-bold">
           X-Medium (40px) - دکمه‌های کارت‌ها، اکشن‌بارها و مودال‌ها
         </div>
@@ -148,11 +148,11 @@ export const SizesComparison: Story = {
 export const TactileFeedbackDemo: Story = {
   name: "دموی انیمیشن فشردگی لمسی (Tactile Tap Scale)",
   render: () => (
-    <div className="bg-surface-container-lowest border-outline-var flex flex-col gap-4 rounded-xl border p-6 text-center">
+    <div className="bg-surface border-outline flex flex-col gap-4 rounded-xl border p-6 text-center">
       <h3 className="text-on-surface text-base font-bold">
         بر روی دکمه‌های زیر کلیک کنید یا نگه دارید:
       </h3>
-      <p className="text-on-surface-var text-sm">
+      <p className="text-on-surface-variant text-sm">
         انیمیشن انقباض لمسی نرم (`active:scale-[0.97]`) با نرخ پاسخ‌دهی ۷۵ میلی‌ثانیه فیدبک طبیعی
         ایجاد می‌کند.
       </p>
@@ -174,7 +174,7 @@ export const TactileFeedbackDemo: Story = {
 export const LoadingAndDisabledStates: Story = {
   name: "حالت‌های لودینگ و غیرفعال",
   render: () => (
-    <div className="bg-surface-container-lowest border-outline-var flex flex-wrap gap-4 rounded-xl border p-4">
+    <div className="bg-surface border-outline flex flex-wrap gap-4 rounded-xl border p-4">
       <Button loading variant="primary">
         در حال ارسال اطلاعات...
       </Button>
@@ -194,7 +194,7 @@ export const LoadingAndDisabledStates: Story = {
 export const DialogActionPair: Story = {
   name: "جفت دکمه‌های تایید و انصراف مودال",
   render: () => (
-    <div className="bg-surface-container-lowest border-outline-var flex max-w-md items-center gap-3 rounded-xl border p-4">
+    <div className="bg-surface border-outline flex max-w-md items-center gap-3 rounded-xl border p-4">
       <Button fullWidth variant="primary" trailingIcon={<LinearArrowLeft1 className="h-5 w-5" />}>
         تایید و ادامه
       </Button>

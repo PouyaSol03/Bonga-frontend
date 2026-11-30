@@ -68,24 +68,24 @@ export function Section({
     <section
       className={
         desktop
-          ? "border-outline-var bg-surface-container-lowest rounded-xl border p-4 text-right shadow-[0_6px_20px_rgba(30,50,80,0.04)] [direction:rtl]"
-          : "border-surface-container bg-surface-container-lowest border-b-[10px] p-4 text-right [direction:rtl] last:border-b-0"
+          ? "border-outline bg-surface rounded-xl border p-4 text-right shadow-[0_6px_20px_rgba(30,50,80,0.04)] [direction:rtl]"
+          : "border-surface-container bg-surface border-b-[10px] p-4 text-right [direction:rtl] last:border-b-0"
       }
     >
       <div className="mb-4 flex items-center justify-between gap-3">
         <div className="flex min-w-0 items-center gap-2">
           {icon === "image.svg" || icon === "image" ? (
-            <LinearImage className="text-on-surface-var h-6 w-6" />
+            <LinearImage className="text-on-surface-variant h-6 w-6" />
           ) : icon === "money.svg" || icon === "money" ? (
-            <LinearMoney className="text-on-surface-var h-6 w-6" />
+            <LinearMoney className="text-on-surface-variant h-6 w-6" />
           ) : icon === "location.svg" || icon === "location" ? (
-            <LinearLocation className="text-on-surface-var h-6 w-6" />
+            <LinearLocation className="text-on-surface-variant h-6 w-6" />
           ) : icon === "tempreture.svg" || icon === "temperature.svg" || icon === "temperature" ? (
-            <LinearTemperature className="text-on-surface-var h-6 w-6" />
+            <LinearTemperature className="text-on-surface-variant h-6 w-6" />
           ) : icon === "features.svg" || icon === "facilities" || icon === "settings" ? (
-            <LinearSettingBuilding className="text-on-surface-var h-6 w-6" />
+            <LinearSettingBuilding className="text-on-surface-variant h-6 w-6" />
           ) : (
-            <LinearInformation className="text-on-surface-var h-6 w-6" />
+            <LinearInformation className="text-on-surface-variant h-6 w-6" />
           )}
 
           <Typography variant="label" size="large" weight="medium" className="text-on-surface">
@@ -94,7 +94,7 @@ export function Section({
         </div>
 
         {warning ? (
-          <LinearInfoCircle className="text-on-surface-var h-6 w-6" />
+          <LinearInfoCircle className="text-on-surface-variant h-6 w-6" />
         ) : (
           <Typography
             as="span"
@@ -116,7 +116,7 @@ function ClearFieldButton({ onClick }: { onClick: () => void }) {
     <Button
       unstyled
       aria-label="پاک کردن"
-      className="text-on-surface-var active:bg-surface-container-high grid h-6 w-6 shrink-0 place-items-center rounded-full opacity-40 transition-colors duration-150"
+      className="text-on-surface-variant active:bg-surface-container-high grid h-6 w-6 shrink-0 place-items-center rounded-full opacity-40 transition-colors duration-150"
       onClick={(event) => {
         event.preventDefault();
         event.stopPropagation();
@@ -250,7 +250,7 @@ export function LocationBox({
       placeholder="تعیین مکان"
       value={value}
       leadingSlot={
-        <LinearArrowLeft1 aria-hidden="true" className="text-on-surface-var h-5 w-5 shrink-0" />
+        <LinearArrowLeft1 aria-hidden="true" className="text-on-surface-variant h-5 w-5 shrink-0" />
       }
     />
   );
@@ -295,7 +295,7 @@ export function Chip({
         <FeaturesIcons
           feature={item.label}
           selected={selected}
-          className={cn("h-5 w-5 shrink-0 object-contain", selected ? "text-primary" : "text-on-surface-var")}
+          className={cn("h-5 w-5 shrink-0 object-contain", selected ? "text-primary" : "text-on-surface-variant")}
         />
       }
       onClick={onClick}
@@ -341,7 +341,7 @@ export function Toggle({
   return (
     <div
       ref={rowRef}
-      className="border-outline-var flex cursor-pointer items-center justify-between border-t py-5 select-none [direction:ltr]"
+      className="border-outline flex cursor-pointer items-center justify-between border-t py-5 select-none [direction:ltr]"
       onClick={() => handleToggle(!checked)}
     >
       <div onClick={(e) => e.stopPropagation()}>
@@ -349,7 +349,7 @@ export function Toggle({
       </div>
 
       <div className="flex gap-2">
-        <LinearInfoCircle className="text-on-surface-var h-6 w-6" />
+        <LinearInfoCircle className="text-on-surface-variant h-6 w-6" />
         <Typography
           as="span"
           variant="title"
@@ -381,8 +381,8 @@ export function Footer({
     <footer
       className={
         desktop
-          ? "border-outline-var bg-surface-container-lowest flex shrink-0 justify-end gap-3 border-t px-6 py-4 [direction:ltr]"
-          : "bg-surface-container-lowest grid shrink-0 grid-cols-2 gap-3 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_0_rgba(26,26,26,0.08)] [direction:ltr]"
+          ? "border-outline bg-surface flex shrink-0 justify-end gap-3 border-t px-6 py-4 [direction:ltr]"
+          : "bg-surface grid shrink-0 grid-cols-2 gap-3 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_0_rgba(26,26,26,0.08)] [direction:ltr]"
       }
     >
       <Button
@@ -489,8 +489,8 @@ export function MoreFeaturesFooter({
     <footer
       className={
         desktop
-          ? "border-outline-var bg-surface-container-lowest flex shrink-0 justify-end gap-3 border-t px-6 py-4 [direction:ltr]"
-          : "bg-surface-container-lowest grid shrink-0 grid-cols-2 gap-3 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_0_rgba(26,26,26,0.08)] [direction:ltr]"
+          ? "border-outline bg-surface flex shrink-0 justify-end gap-3 border-t px-6 py-4 [direction:ltr]"
+          : "bg-surface grid shrink-0 grid-cols-2 gap-3 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_0_rgba(26,26,26,0.08)] [direction:ltr]"
       }
     >
       <Button className={desktop ? "w-48" : ""} fullWidth={!desktop} onClick={onConfirm}>

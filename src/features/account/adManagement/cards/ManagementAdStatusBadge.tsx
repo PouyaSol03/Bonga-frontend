@@ -18,7 +18,7 @@ export const ManagementAdStatusBadge: React.FC<Props> = ({
   const statusInfo = source ? getMyAdStatusInfo(source) : undefined;
   const key = (statusKey || statusInfo?.key || "published") as MyAdStatusKey;
   const displayLabel = label || statusInfo?.label || "منتشر شده";
-  const badgeClass = myAdStatusConfig[key]?.badgeClassName || "bg-surface-container text-outline";
+  const badgeClass = myAdStatusConfig[key]?.badgeClassName || "bg-surface-container text-on-surface-variant-low";
 
   return (
     <Typography

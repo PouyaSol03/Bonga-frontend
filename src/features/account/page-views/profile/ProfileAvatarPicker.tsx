@@ -45,7 +45,7 @@ export function ProfileAvatarPicker({
 
   return (
     <section className="flex flex-col items-center px-4 pt-4">
-      <div className="text-outline relative grid h-[100px] w-[100px] place-items-center overflow-visible">
+      <div className="text-on-surface-variant-low relative grid h-[100px] w-[100px] place-items-center overflow-visible">
         <Typography
           as="span"
           variant="body"
@@ -56,13 +56,13 @@ export function ProfileAvatarPicker({
           {avatarSrc ? (
             <img alt="تصویر پروفایل" className="h-full w-full object-cover" src={avatarSrc} />
           ) : (
-            <UserIcon className="text-outline h-10 w-10" />
+            <UserIcon className="text-on-surface-variant-low h-10 w-10" />
           )}
         </Typography>
 
         <label
           aria-label="ویرایش تصویر"
-          className="border-surface-container-lowest bg-primary text-on-primary absolute -bottom-1 -left-1 z-10 grid h-9 w-9 cursor-pointer place-items-center rounded-full border-4"
+          className="border-surface bg-primary text-on-primary absolute -bottom-1 -left-1 z-10 grid h-9 w-9 cursor-pointer place-items-center rounded-full border-4"
           htmlFor="profile-avatar-upload"
         >
           <EditIcon className="h-4 w-4" />

@@ -70,7 +70,7 @@ export function ConsultantAdsNeighborhoodSheet({
           <Button
             unstyled
             aria-label="بازگشت"
-            className="text-on-surface-var grid h-10 w-10 shrink-0 place-items-center"
+            className="text-on-surface-variant grid h-10 w-10 shrink-0 place-items-center"
             onClick={onClose}
             type="button"
           >
@@ -85,7 +85,7 @@ export function ConsultantAdsNeighborhoodSheet({
             variant="body"
             size="medium"
             weight="regular"
-            className="text-outline py-3 text-center"
+            className="text-on-surface-variant-low py-3 text-center"
           >
             برای انتخاب محله، ابتدا شهر را انتخاب کنید.
           </Typography>
@@ -103,7 +103,7 @@ export function ConsultantAdsNeighborhoodSheet({
                 <Button
                   unstyled
                   aria-pressed={isSelected}
-                  className="bg-surface-container-lowest active:bg-primary-container/20 flex min-h-[56px] w-full items-center justify-between gap-4 rounded-[10px] py-2 pr-2 pl-3 text-right transition-colors [direction:ltr]"
+                  className="bg-surface active:bg-primary-container/20 flex min-h-[56px] w-full items-center justify-between gap-4 rounded-[10px] py-2 pr-2 pl-3 text-right transition-colors [direction:ltr]"
                   key={id}
                   onClick={() => onToggle(item)}
                   type="button"
@@ -122,7 +122,7 @@ export function ConsultantAdsNeighborhoodSheet({
                       variant="body"
                       size="small"
                       weight="regular"
-                      className="text-outline mt-0.5 block truncate"
+                      className="text-on-surface-variant-low mt-0.5 block truncate"
                     >
                       {getNeighborhoodHierarchyDescription(item) ||
                         selectedCity?.name ||
@@ -138,7 +138,7 @@ export function ConsultantAdsNeighborhoodSheet({
         )}
       </div>
 
-      <footer className="bg-surface-container-lowest shrink-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-6px_16px_rgba(26,26,26,0.06)]">
+      <footer className="bg-surface shrink-0 px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-6px_16px_rgba(26,26,26,0.06)]">
         <Button
           variant="primary"
           size="x-medium"

@@ -30,7 +30,7 @@ export function WaitForStopNotice({
         variant="body"
         size="small"
         weight="regular"
-        className="text-on-surface m-0 mt-2 text-xs leading-5"
+        className="text-on-warning-container m-0 mt-2 text-xs leading-5"
       >
         درخواست توقف انتشار این آگهی برای آژانس ارسال شده و آگهی پس از بررسی آژانس از حالت انتشار
         خارج خواهد شد.
@@ -38,7 +38,7 @@ export function WaitForStopNotice({
 
       <Button
         unstyled
-        className="border-outline-var bg-surface text-on-surface active:bg-surface-container mt-3 inline-flex h-9 w-full items-center justify-center rounded-lg border text-xs font-medium disabled:opacity-50"
+        className="border-outline bg-surface text-on-surface active:bg-surface-container mt-3 inline-flex h-9 w-full items-center justify-center rounded-lg border text-xs font-medium disabled:opacity-50"
         disabled={isPending}
         onClick={onCancelStop}
         type="button"

@@ -101,7 +101,7 @@ function ConversionSummaryCard({
           variant="label"
           size="small"
           weight="medium"
-          className="text-on-surface-var mt-2"
+          className="text-on-surface-variant mt-2"
         >
           {formatted.unit}
         </Typography>
@@ -262,7 +262,7 @@ export function RentPriceConversion({
   };
 
   return (
-    <div className="border-outline-var mt-5 border-t pt-1">
+    <div className="border-outline mt-5 border-t pt-1">
       <div
         ref={rowRef}
         className={`flex h-16 items-center justify-between [direction:ltr] ${
@@ -319,7 +319,7 @@ export function RentPriceConversion({
                 variant="label"
                 size="medium"
                 weight="medium"
-                className="text-on-surface-var"
+                className="text-on-surface-variant"
               >
                 رهن{" "}
                 <span className="text-tertiary">{formatMoney(conversion.convertedMortgage)}</span>
@@ -329,7 +329,7 @@ export function RentPriceConversion({
                 variant="label"
                 size="medium"
                 weight="medium"
-                className="text-on-surface-var"
+                className="text-on-surface-variant"
               >
                 اجاره <span className="text-warning">{formatMoney(conversion.convertedRent)}</span>
               </Typography>
@@ -345,14 +345,14 @@ export function RentPriceConversion({
                   className="bg-tertiary absolute top-0 right-0 bottom-0"
                   style={{ width: `${100 - conversion.positionPercent}%` }}
                 />
-                <div className="border-surface-container-lowest absolute top-1/2 right-0 left-0 -translate-y-1/2 border-t-2 border-dashed" />
+                <div className="border-surface absolute top-1/2 right-0 left-0 -translate-y-1/2 border-t-2 border-dashed" />
               </div>
 
-              <div className="border-surface-container-lowest bg-warning absolute top-1/2 left-0 z-10 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2">
-                <span className="bg-surface-container-lowest absolute top-1/2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full" />
+              <div className="border-surface bg-warning absolute top-1/2 left-0 z-10 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2">
+                <span className="bg-surface absolute top-1/2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full" />
               </div>
-              <div className="border-surface-container-lowest bg-tertiary absolute top-1/2 right-0 z-10 h-5 w-5 translate-x-1/2 -translate-y-1/2 rounded-full border-2">
-                <span className="bg-surface-container-lowest absolute top-1/2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full" />
+              <div className="border-surface bg-tertiary absolute top-1/2 right-0 z-10 h-5 w-5 translate-x-1/2 -translate-y-1/2 rounded-full border-2">
+                <span className="bg-surface absolute top-1/2 left-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full" />
               </div>
 
               {/* 5 invisible magnetic snap points */}
@@ -375,7 +375,7 @@ export function RentPriceConversion({
               {hasPrice ? (
                 <div
                   aria-hidden="true"
-                  className="border-outline-var bg-surface-container-lowest text-on-surface-var pointer-events-none absolute top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-1 rounded-lg border px-4 py-1.5 shadow-[0_2px_8px_rgba(26,26,26,0.08)]"
+                  className="border-outline bg-surface text-on-surface-variant pointer-events-none absolute top-1/2 z-10 flex -translate-x-1/2 -translate-y-1/2 items-center justify-center gap-1 rounded-lg border px-4 py-1.5 shadow-[0_2px_8px_rgba(26,26,26,0.08)]"
                   style={{ left: `${12 + conversion.positionPercent * 0.76}%` }}
                 >
                   <LinearArrowLeft1 className="h-4 w-4" />

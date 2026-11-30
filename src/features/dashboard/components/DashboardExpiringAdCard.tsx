@@ -24,7 +24,7 @@ export function DashboardExpiringAdCard({ ad }: DashboardExpiringAdCardProps) {
   return (
     <Link
       to={targetLink}
-      className="bg-surface-container-lowest border-outline-variant flex flex-col justify-between rounded-[12px] border p-4 transition-transform [direction:rtl] active:scale-[0.99]"
+      className="bg-surface border-outline flex flex-col justify-between rounded-[12px] border p-4 transition-transform [direction:rtl] active:scale-[0.99]"
     >
       {/* Top row: Image + Title + Subtitle + Arrow */}
       <div className="flex items-center justify-between gap-3">
@@ -49,25 +49,25 @@ export function DashboardExpiringAdCard({ ad }: DashboardExpiringAdCardProps) {
             >
               {ad.title}
             </Typography>
-            <div className="text-on-surface-var mt-1 flex items-center gap-1.5 text-xs">
+            <div className="text-on-surface-variant mt-1 flex items-center gap-1.5 text-xs">
               <Typography
                 as="span"
                 variant="label"
                 size="small"
                 weight="medium"
-                className="text-on-surface-var text-xs"
+                className="text-on-surface-variant text-xs"
               >
                 {ad.agencyOrConsultant}
               </Typography>
               {ad.roleTitle && (
                 <>
-                  <span className="bg-outline-variant h-2 w-[1px]" />
+                  <span className="bg-outline h-2 w-[1px]" />
                   <Typography
                     as="span"
                     variant="label"
                     size="small"
                     weight="medium"
-                    className="text-on-surface-var text-xs"
+                    className="text-on-surface-variant text-xs"
                   >
                     {ad.roleTitle}
                   </Typography>
@@ -77,11 +77,11 @@ export function DashboardExpiringAdCard({ ad }: DashboardExpiringAdCardProps) {
           </div>
         </div>
 
-        <LinearArrowLeft1 className="text-on-surface-var h-4 w-4 shrink-0" />
+        <LinearArrowLeft1 className="text-on-surface-variant h-4 w-4 shrink-0" />
       </div>
 
       {/* Dashed Divider */}
-      <div className="border-outline-variant my-3 border-t border-dashed" />
+      <div className="border-outline my-3 border-t border-dashed" />
 
       {/* Bottom row: Expiry label (right) + Time remaining (left) */}
       <div className="flex items-center justify-between">
@@ -90,7 +90,7 @@ export function DashboardExpiringAdCard({ ad }: DashboardExpiringAdCardProps) {
           variant="label"
           size="small"
           weight="medium"
-          className="text-on-surface-var text-xs"
+          className="text-on-surface-variant text-xs"
         >
           انقضا
         </Typography>

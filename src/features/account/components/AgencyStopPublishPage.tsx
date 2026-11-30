@@ -59,7 +59,7 @@ export function AgencyStopPublishPage(props?: AgencyStopPublishPageProps) {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative mx-auto flex h-full min-h-0 w-full max-w-[500px] flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative mx-auto flex h-full min-h-0 w-full max-w-[500px] flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar backTo={returnTo} className="[&_a]:text-on-surface" title="درخواست توقف انتشار" />
@@ -80,7 +80,7 @@ export function AgencyStopPublishPage(props?: AgencyStopPublishPageProps) {
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface-var m-0 mt-2"
+          className="text-on-surface-variant m-0 mt-2"
         >
           درخواست شما برای آژانس ارسال می‌شود و پس از بررسی، نتیجه به شما اطلاع داده خواهد شد.
         </Typography>
@@ -93,7 +93,7 @@ export function AgencyStopPublishPage(props?: AgencyStopPublishPageProps) {
           </Typography>
         </div>
 
-        <div className="border-outline-var/30 my-4 border-t border-dashed" />
+        <div className="border-outline/30 my-4 border-t border-dashed" />
 
         <Typography
           as="h3"
@@ -132,7 +132,7 @@ export function AgencyStopPublishPage(props?: AgencyStopPublishPageProps) {
         {selectedReason === "other" ? (
           <div className="mt-3">
             <textarea
-              className="border-outline-var bg-surface text-on-surface placeholder:text-outline focus:border-primary w-full rounded-xl border p-3 text-sm focus:outline-none"
+              className="border-outline bg-surface text-on-surface placeholder:text-on-surface-variant-low focus:border-primary w-full rounded-xl border p-3 text-sm focus:outline-none"
               placeholder="لطفاً دلیل خود را بنویسید (اختیاری)..."
               rows={3}
               value={customDescription}
@@ -143,7 +143,7 @@ export function AgencyStopPublishPage(props?: AgencyStopPublishPageProps) {
       </main>
 
       {/* Fixed footer: Primary button on left, outline on right */}
-      <footer className="border-outline-var/20 bg-surface-container-lowest absolute inset-x-0 bottom-0 mx-auto grid w-full max-w-[500px] grid-cols-2 gap-3 border-t px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_12px_rgba(0,0,0,0.06)] [direction:ltr]">
+      <footer className="border-outline/20 bg-surface absolute inset-x-0 bottom-0 mx-auto grid w-full max-w-[500px] grid-cols-2 gap-3 border-t px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_12px_rgba(0,0,0,0.06)] [direction:ltr]">
         <Button
           fullWidth
           variant="primary"

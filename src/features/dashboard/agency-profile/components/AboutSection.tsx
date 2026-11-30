@@ -17,11 +17,11 @@ export function AboutSection({
         type="button"
         disabled
       >
-        <LinearAiContent className="text-on-surface-var h-4 w-4" />
+        <LinearAiContent className="text-on-surface-variant h-4 w-4" />
         تولید با هوش مصنوعی
       </Button>
       <textarea
-        className="border-outline-var bg-surface-container-lowest text-on-surface placeholder:text-outline focus:border-primary focus:ring-primary/10 mt-3 h-24 w-full resize-none rounded-xl border px-3 py-3 text-right text-sm leading-5 font-normal outline-none focus:ring-2"
+        className="border-outline bg-surface text-on-surface placeholder:text-on-surface-variant-low focus:border-primary focus:ring-primary/10 mt-3 h-24 w-full resize-none rounded-xl border px-3 py-3 text-right text-sm leading-5 font-normal outline-none focus:ring-2"
         onChange={(event) => onAboutUsChange(event.target.value)}
         placeholder="یک توضیح درباره آژانس خود بنویس"
         value={aboutUs}

@@ -31,7 +31,7 @@ export function DailyHotelRoomEditor({
       className={
         desktop
           ? "bg-surface-container fixed inset-0 z-[70] flex flex-col"
-          : "bg-surface-container-lowest fixed inset-y-0 left-1/2 z-[70] flex w-full max-w-[500px] -translate-x-1/2 flex-col overflow-hidden"
+          : "bg-surface fixed inset-y-0 left-1/2 z-[70] flex w-full max-w-[500px] -translate-x-1/2 flex-col overflow-hidden"
       }
       dir="rtl"
     >
@@ -39,7 +39,7 @@ export function DailyHotelRoomEditor({
         className={
           desktop
             ? "bg-surface-container mx-auto flex h-full w-full max-w-[1440px] flex-col overflow-hidden"
-            : "bg-surface-container-lowest flex h-full w-full flex-col overflow-hidden"
+            : "bg-surface flex h-full w-full flex-col overflow-hidden"
         }
       >
         <TopBar onBack={onClose} placement="inline" title={draftRoom.label} />
@@ -48,14 +48,14 @@ export function DailyHotelRoomEditor({
           className={
             desktop
               ? "bg-surface-container min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-6 py-5"
-              : "bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 py-6"
+              : "bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 py-6"
           }
           dir="rtl"
         >
           <div
             className={
               desktop
-                ? "border-outline-var bg-surface-container-lowest mx-auto grid max-w-[1120px] grid-cols-2 gap-5 rounded-xl border p-6 shadow-[0_6px_20px_rgba(30,50,80,0.04)]"
+                ? "border-outline bg-surface mx-auto grid max-w-[1120px] grid-cols-2 gap-5 rounded-xl border p-6 shadow-[0_6px_20px_rgba(30,50,80,0.04)]"
                 : "space-y-4"
             }
           >
@@ -139,7 +139,7 @@ export function DailyHotelRoomEditor({
           ariaLabel={sheet?.title ?? "انتخاب"}
           className="rounded-t-[14px]"
           contentClassName="pt-0 pb-6"
-          handleClassName="bg-outline-var h-1 w-[42px] rounded-full"
+          handleClassName="bg-outline h-1 w-[42px] rounded-full"
           heightClassName="h-auto max-h-[50svh]"
           maxHeight="50svh"
           isOpen={Boolean(sheet)}

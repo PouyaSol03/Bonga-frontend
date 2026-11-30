@@ -49,7 +49,7 @@ export function AccountBusinessSuccessSheet({
         >
           حساب شما با موفقیت ثبت شد
         </Typography>
-        <div className="text-on-surface-var mt-2 flex flex-col gap-2.5 space-y-1 text-right text-sm leading-5 font-normal">
+        <div className="text-on-surface-variant mt-2 flex flex-col gap-2.5 space-y-1 text-right text-sm leading-5 font-normal">
           <Typography
             as="p"
             variant="body"

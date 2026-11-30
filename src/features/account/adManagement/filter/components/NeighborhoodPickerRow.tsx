@@ -55,7 +55,7 @@ export function NeighborhoodPickerRow({
   };
 
   return (
-    <section className="bg-surface-container-lowest mt-2 p-4" aria-label="محله">
+    <section className="bg-surface mt-2 p-4" aria-label="محله">
       <Button
         unstyled
         className="flex w-full items-center justify-between gap-4 text-right [direction:ltr]"
@@ -84,7 +84,7 @@ export function NeighborhoodPickerRow({
           <Typography as="span" variant="label" size="large" weight="medium">
             محله
           </Typography>
-          <LinearLocation className="text-on-surface-var h-6 w-6 shrink-0" />
+          <LinearLocation className="text-on-surface-variant h-6 w-6 shrink-0" />
         </Typography>
       </Button>
 

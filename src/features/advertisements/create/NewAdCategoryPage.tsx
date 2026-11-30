@@ -179,13 +179,13 @@ function TransactionSelector({
     <div
       className={
         desktop
-          ? "border-outline-var bg-surface-container-lowest border-b px-6 py-4"
+          ? "border-outline bg-surface border-b px-6 py-4"
           : "bg-surface-container px-4 pb-4"
       }
     >
       <div
         aria-label="نوع معامله"
-        className={`border-outline bg-surface-container-lowest relative grid grid-cols-3 overflow-hidden border [direction:rtl] ${desktop ? "mx-auto max-w-[720px] rounded-xl" : "rounded-[17px]"}`}
+        className={`border-outline bg-surface relative grid grid-cols-3 overflow-hidden border [direction:rtl] ${desktop ? "mx-auto max-w-[720px] rounded-xl" : "rounded-[17px]"}`}
         role="tablist"
       >
         <motion.div
@@ -253,12 +253,12 @@ function CategoryOptionSection({
     <section
       className={
         desktop
-          ? "border-outline-var bg-surface-container-lowest rounded-xl border p-6 shadow-[0_6px_20px_rgba(30,50,80,0.04)]"
-          : "bg-surface-container-lowest p-4"
+          ? "border-outline bg-surface rounded-xl border p-6 shadow-[0_6px_20px_rgba(30,50,80,0.04)]"
+          : "bg-surface p-4"
       }
     >
-      <div className="border-outline-var border-b pb-2">
-        <Typography as="p" variant="label" size="large" weight="medium" className="text-outline">
+      <div className="border-outline border-b pb-2">
+        <Typography as="p" variant="label" size="large" weight="medium" className="text-on-surface-variant-low">
           {section.title}
         </Typography>
       </div>
@@ -290,15 +290,15 @@ function NextActionBar({
     <footer
       className={
         desktop
-          ? "border-outline-var bg-surface-container-lowest relative z-20 flex shrink-0 justify-end border-t px-6 py-4"
-          : "bg-surface-container-lowest relative z-20 shrink-0 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_0_rgba(26,26,26,0.08)]"
+          ? "border-outline bg-surface relative z-20 flex shrink-0 justify-end border-t px-6 py-4"
+          : "bg-surface relative z-20 shrink-0 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_0_rgba(26,26,26,0.08)]"
       }
     >
       <Button
         unstyled
         className={`${desktop ? "h-12 w-48" : "w-full py-2"} focus-visible:outline-primary/25 rounded-[10px] text-lg leading-7 font-medium focus-visible:outline-3 focus-visible:outline-offset-2 ${
           disabled
-            ? "bg-surface-container-high text-outline"
+            ? "bg-surface-container-high text-on-surface-variant-low"
             : "bg-primary text-on-primary active:opacity-90"
         }`}
         disabled={disabled}
@@ -351,7 +351,7 @@ export function NewAdCategoryPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex h-full min-h-0 flex-col overflow-hidden text-right [direction:rtl]"
+      className="bg-surface text-on-surface relative flex h-full min-h-0 flex-col overflow-hidden text-right [direction:rtl]"
       variant="flush"
     >
       <PageHeader title={activeConfig.pageTitle} />
@@ -362,7 +362,7 @@ export function NewAdCategoryPage() {
         onChange={(type) => setActiveType(type)}
       />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto">
         <div className="contents">
           {activeConfig.sections.map((section) => (
             <CategoryOptionSection

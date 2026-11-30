@@ -12,7 +12,7 @@ export function ManagerAdStatusSection({ ad, card, statusInfo }: {
   statusInfo: ReturnType<typeof getMyAdStatusInfo>;
 }) {
   return (
-    <section className="bg-surface-container-lowest px-4 pt-4 pb-4" aria-label={card.title}>
+    <section className="bg-surface px-4 pt-4 pb-4" aria-label={card.title}>
       <div className="flex justify-start">
         <Typography
           as="span"

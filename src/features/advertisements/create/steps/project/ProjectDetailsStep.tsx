@@ -68,7 +68,7 @@ function MultiSelectRow({
   onRemove: (value: string) => void;
 }) {
   return (
-    <div className="border-outline-var border-b">
+    <div className="border-outline border-b">
       <div className="flex items-center justify-between py-3.5">
         <Typography
           as="span"
@@ -82,7 +82,7 @@ function MultiSelectRow({
 
         <Button
           unstyled
-          className="border-outline-var bg-surface-container-lowest text-on-surface-var flex h-9 items-center gap-1 rounded-[10px] border px-3"
+          className="border-outline bg-surface text-on-surface-variant flex h-9 items-center gap-1 rounded-[10px] border px-3"
           onClick={onOpen}
           type="button"
         >
@@ -134,7 +134,7 @@ function ProjectDetailCard({
   };
 
   return (
-    <div className="border-outline-var border-b pb-5 last:border-b-0">
+    <div className="border-outline border-b pb-5 last:border-b-0">
       <Button
         unstyled
         aria-expanded={isOpen}
@@ -151,7 +151,7 @@ function ProjectDetailCard({
         >
           {meterageValue ? (
             <>
-              <span className="text-on-surface-var">متراژ</span>{" "}
+              <span className="text-on-surface-variant">متراژ</span>{" "}
               <span>{meterageValue} متر</span>
             </>
           ) : (
@@ -160,7 +160,7 @@ function ProjectDetailCard({
         </Typography>
         <LinearArrowDown1
           aria-hidden="true"
-          className={`text-on-surface-var h-4 w-4 shrink-0 transition-transform duration-200 ${
+          className={`text-on-surface-variant h-4 w-4 shrink-0 transition-transform duration-200 ${
             isOpen ? "" : "rotate-180"
           }`}
         />
@@ -168,7 +168,7 @@ function ProjectDetailCard({
 
       {isOpen && (
         <div className="pt-2">
-          <div className="border-outline-var border-b pb-4">
+          <div className="border-outline border-b pb-4">
             <InputBox
               numeric
               onChange={(value) => setItemField("meterage", value)}
@@ -222,7 +222,7 @@ function ProjectDetailCard({
           <div className="pt-4">
             <Button
               unstyled
-              className="border-error bg-surface-container-lowest text-error flex h-11 w-full items-center justify-center gap-2 rounded-[10px] border text-sm leading-5 font-medium"
+              className="border-error bg-surface text-error flex h-11 w-full items-center justify-center gap-2 rounded-[10px] border text-sm leading-5 font-medium"
               onClick={onRemove}
               type="button"
             >
@@ -278,7 +278,7 @@ export function ProjectDetailsStep({ onBack }: { onBack: () => void }) {
         className={
           desktop
             ? "bg-surface-container min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-6 py-5"
-            : "bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-4 pb-3"
+            : "bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-4 pb-3"
         }
         dir="rtl"
       >
@@ -306,14 +306,14 @@ export function ProjectDetailsStep({ onBack }: { onBack: () => void }) {
       <footer
         className={
           desktop
-            ? "border-outline-var bg-surface-container-lowest flex justify-end gap-3 border-t px-6 py-4"
-            : "bg-surface-container-lowest grid grid-cols-2 gap-3 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_0_rgba(0,0,0,0.08)]"
+            ? "border-outline bg-surface flex justify-end gap-3 border-t px-6 py-4"
+            : "bg-surface grid grid-cols-2 gap-3 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom,0px))] shadow-[0_-4px_16px_0_rgba(0,0,0,0.08)]"
         }
         dir="rtl"
       >
         <Button
           unstyled
-          className={`border-primary bg-surface-container-lowest text-primary flex h-12 items-center justify-center gap-1.5 rounded-[12px] border text-base leading-6 font-medium ${desktop ? "w-44" : ""}`}
+          className={`border-primary bg-surface text-primary flex h-12 items-center justify-center gap-1.5 rounded-[12px] border text-base leading-6 font-medium ${desktop ? "w-44" : ""}`}
           onClick={() => append(createProjectDetailItem())}
           type="button"
         >
@@ -335,7 +335,7 @@ export function ProjectDetailsStep({ onBack }: { onBack: () => void }) {
         ariaLabel={sheet?.title ?? "انتخاب"}
         className="rounded-t-[14px]"
         contentClassName="pt-0 pb-6"
-        handleClassName="h-1 w-[42px] rounded-full bg-outline-var"
+        handleClassName="h-1 w-[42px] rounded-full bg-outline"
         heightClassName="h-auto max-h-[50svh]"
         maxHeight="50svh"
         isOpen={Boolean(sheet)}
@@ -357,7 +357,7 @@ export function ProjectDetailsStep({ onBack }: { onBack: () => void }) {
             return (
               <Button
                 unstyled
-                className="bg-surface-container-lowest text-on-surface flex h-12 w-full items-center justify-between px-5 text-sm leading-5 font-normal"
+                className="bg-surface text-on-surface flex h-12 w-full items-center justify-between px-5 text-sm leading-5 font-normal"
                 key={option}
                 onClick={() => toggleSheetValue(option)}
                 type="button"
@@ -373,7 +373,7 @@ export function ProjectDetailsStep({ onBack }: { onBack: () => void }) {
                   className={`grid h-4 w-4 place-items-center rounded-[3px] border ${
                     checked
                       ? "border-primary bg-primary text-on-primary"
-                      : "border-outline bg-surface-container-lowest text-transparent"
+                      : "border-outline bg-surface text-transparent"
                   }`}
                 >
                   <svg aria-hidden="true" className="h-3 w-3" fill="none" viewBox="0 0 12 12">

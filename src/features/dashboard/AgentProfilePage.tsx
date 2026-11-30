@@ -46,12 +46,12 @@ export function AgentProfilePage() {
   return (
     <>
       {desktop ? (
-        <div className="bg-surface-container-lowest text-on-surface min-h-full rounded-xl px-6 pt-6 pb-12 [direction:rtl]">
+        <div className="bg-surface text-on-surface min-h-full rounded-xl px-6 pt-6 pb-12 [direction:rtl]">
           {formContent}
         </div>
       ) : (
         <PageFrame
-          className="bg-surface-container-low text-on-surface relative mx-auto flex min-h-0 max-w-[500px] flex-col overflow-hidden [direction:rtl]"
+          className="bg-surface-variant text-on-surface relative mx-auto flex min-h-0 max-w-[500px] flex-col overflow-hidden [direction:rtl]"
           variant="flush"
         >
           <TopBar

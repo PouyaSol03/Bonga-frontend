@@ -17,10 +17,10 @@ export function FeatureIcon({
     selected === true
       ? "text-primary"
       : selected === false
-        ? "text-on-surface-var"
+        ? "text-on-surface-variant"
         : className.includes("text-")
           ? ""
-          : "text-on-surface-var";
+          : "text-on-surface-variant";
   const resolvedClassName = cn(colorClass, className);
 
   if (src) {

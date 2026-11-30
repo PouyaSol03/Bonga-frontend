@@ -108,7 +108,7 @@ export function DailyHotelRoomsSection() {
           const summary = buildRoomSummary(room);
 
           return (
-            <div className="border-outline-var border-b py-4 last:border-b-0 last:pb-0" key={room.id}>
+            <div className="border-outline border-b py-4 last:border-b-0 last:pb-0" key={room.id}>
               <div className="flex items-center justify-between gap-3">
                 <Button
                   unstyled
@@ -122,7 +122,7 @@ export function DailyHotelRoomsSection() {
                 <Button
                   unstyled
                   aria-label={room.label}
-                  className="text-on-surface-var active:bg-surface-container-high grid h-9 w-9 shrink-0 place-items-center rounded-full"
+                  className="text-on-surface-variant active:bg-surface-container-high grid h-9 w-9 shrink-0 place-items-center rounded-full"
                   onClick={() => openEditor(room.id)}
                   type="button"
                 >
@@ -135,7 +135,7 @@ export function DailyHotelRoomsSection() {
                   <Button
                     unstyled
                     aria-label={`حذف اطلاعات ${room.label}`}
-                    className="text-on-surface-var mt-1 grid h-6 w-6 shrink-0 place-items-center"
+                    className="text-on-surface-variant mt-1 grid h-6 w-6 shrink-0 place-items-center"
                     onClick={() => resetRoom(room.id)}
                     type="button"
                   >
@@ -149,7 +149,7 @@ export function DailyHotelRoomsSection() {
                         variant="label"
                         size="medium"
                         weight="medium"
-                        className="border-outline-var bg-surface-container-lowest text-on-surface-var flex min-h-9 items-center rounded-[7px] border px-3 py-1 text-sm leading-5 font-medium"
+                        className="border-outline bg-surface text-on-surface-variant flex min-h-9 items-center rounded-[7px] border px-3 py-1 text-sm leading-5 font-medium"
                         key={item}
                       >
                         {item}

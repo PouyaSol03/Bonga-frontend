@@ -28,7 +28,7 @@ export function EmptyAccountState({
         variant="body"
         size="medium"
         weight="regular"
-        className="text-on-surface-var m-0 mt-2 max-w-[290px] text-sm leading-6 font-normal"
+        className="text-on-surface-variant m-0 mt-2 max-w-[290px] text-sm leading-6 font-normal"
       >
         {description}
       </Typography>
@@ -87,7 +87,7 @@ export function AccountMyAdsEmptyState({
         variant="body"
         size="medium"
         weight="regular"
-        className="text-on-surface-var m-0 mt-2"
+        className="text-on-surface-variant m-0 mt-2"
       >
         {description}
       </Typography>

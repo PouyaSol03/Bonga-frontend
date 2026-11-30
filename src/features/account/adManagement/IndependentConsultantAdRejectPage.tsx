@@ -112,7 +112,7 @@ export function IndependentConsultantAdRejectPage(props?: IndependentConsultantA
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <TopBar
@@ -125,7 +125,7 @@ export function IndependentConsultantAdRejectPage(props?: IndependentConsultantA
         titleClassName="text-base font-semibold leading-6"
       />
 
-      <main className="bg-surface-container-lowest min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-4">
+      <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-4">
         <section aria-labelledby="reject-confirmation-title">
           <Typography
             as="h2"
@@ -142,7 +142,7 @@ export function IndependentConsultantAdRejectPage(props?: IndependentConsultantA
             variant="body"
             size="medium"
             weight="regular"
-            className="text-outline m-0 mt-2 text-right"
+            className="text-on-surface-variant-low m-0 mt-2 text-right"
           >
             با انجام این کار، درخواست کاربر رد شده و به او اطلاع‌رسانی خواهد شد.
           </Typography>
@@ -150,7 +150,7 @@ export function IndependentConsultantAdRejectPage(props?: IndependentConsultantA
 
         <div
           aria-hidden="true"
-          className="border-outline-var mt-4 h-px w-full border-t border-dashed"
+          className="border-outline mt-4 h-px w-full border-t border-dashed"
         />
 
         <section className="pt-4" aria-labelledby="reject-reason-title">
@@ -200,7 +200,7 @@ export function IndependentConsultantAdRejectPage(props?: IndependentConsultantA
         </section>
       </main>
 
-      <footer className="bg-surface-container-lowest flex h-[68px] shrink-0 items-center gap-4 px-4 py-[14px] shadow-[0_-4px_16px_rgba(26,26,26,0.08)] [direction:ltr]">
+      <footer className="bg-surface flex h-[68px] shrink-0 items-center gap-4 px-4 py-[14px] shadow-[0_-4px_16px_rgba(26,26,26,0.08)] [direction:ltr]">
         <Button
           unstyled
           className="border-primary bg-primary text-on-primary inline-flex h-10 min-w-0 flex-1 items-center justify-center rounded-[10px] border px-4 transition-colors active:opacity-80 disabled:cursor-not-allowed"
@@ -220,7 +220,7 @@ export function IndependentConsultantAdRejectPage(props?: IndependentConsultantA
         </Button>
         <Button
           unstyled
-          className="border-primary bg-surface-container-lowest text-primary active:bg-primary-container inline-flex h-10 min-w-0 flex-1 items-center justify-center rounded-[10px] border px-4 transition-colors"
+          className="border-primary bg-surface text-primary active:bg-primary-container inline-flex h-10 min-w-0 flex-1 items-center justify-center rounded-[10px] border px-4 transition-colors"
           onClick={navigateBackToReview}
           type="button"
         >

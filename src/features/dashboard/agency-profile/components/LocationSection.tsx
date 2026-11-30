@@ -23,11 +23,11 @@ export function LocationSection({
       >
         برای تعیین موقعیت بر روی نقشه لمس کنید:
       </Typography>
-      <div className="bg-surface-container-low relative mt-3 h-[220px] w-full overflow-hidden rounded-xl">
+      <div className="bg-surface-variant relative mt-3 h-[220px] w-full overflow-hidden rounded-xl">
         <MapContainer
           attributionControl={false}
           center={[mapCenter.lat, mapCenter.lng]}
-          className="bg-surface-container-low z-0 h-full w-full"
+          className="bg-surface-variant z-0 h-full w-full"
           maxZoom={searchMapTileConfig.maxZoom}
           minZoom={searchMapTileConfig.minZoom}
           preferCanvas
@@ -55,7 +55,7 @@ export function LocationSection({
             variant="label"
             size="small"
             weight="medium"
-            className="bg-surface-container-lowest/95 text-on-surface-var rounded-lg px-2.5 py-1 text-xs leading-5 font-medium shadow-sm"
+            className="bg-surface/95 text-on-surface-variant rounded-lg px-2.5 py-1 text-xs leading-5 font-medium shadow-sm"
           >
             {mapCenter.lat.toFixed(5)}, {mapCenter.lng.toFixed(5)}
           </Typography>

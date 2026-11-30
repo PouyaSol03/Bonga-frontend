@@ -3,7 +3,7 @@ import { Button } from "../../../../shared/ui/Button";
 
 export function InlineNotice({ text }: { text: string }) {
   return (
-    <div className="bg-surface-container-lowest text-outline px-4 py-3 text-center text-xs leading-5 font-medium">
+    <div className="bg-surface text-on-surface-variant-low px-4 py-3 text-center text-xs leading-5 font-medium">
       {text}
     </div>
   );

@@ -51,7 +51,7 @@ function AgencySummary({ item }: { item: AgencyDirectoryMapItem }) {
           weight="regular"
           className="flex items-center gap-1.5"
         >
-          <LinearStar className="text-on-surface-var h-4 w-4" />
+          <LinearStar className="text-on-surface-variant h-4 w-4" />
           <Typography as="span" variant="body" size="medium" weight="regular">
             امتیاز
           </Typography>
@@ -64,7 +64,7 @@ function AgencySummary({ item }: { item: AgencyDirectoryMapItem }) {
           weight="regular"
           className="flex items-center gap-1.5"
         >
-          <LinearRanking className="text-on-surface-var h-4 w-4" />
+          <LinearRanking className="text-on-surface-variant h-4 w-4" />
           <Typography as="span" variant="body" size="medium" weight="regular">
             رتبه
           </Typography>
@@ -85,7 +85,7 @@ export function AgencyDirectoryCard({
   return (
     <Button
       unstyled
-      className="border-outline-var bg-surface-container-lowest active:bg-surface-container absolute inset-x-4 bottom-4 z-[500] flex min-h-[104px] items-center gap-4 rounded-2xl border p-4 text-right shadow-[0_-4px_16px_rgba(26,26,26,0.08)]"
+      className="border-outline bg-surface active:bg-surface-container absolute inset-x-4 bottom-4 z-[500] flex min-h-[104px] items-center gap-4 rounded-2xl border p-4 text-right shadow-[0_-4px_16px_rgba(26,26,26,0.08)]"
       dir="rtl"
       onClick={onClick}
       type="button"
@@ -107,7 +107,7 @@ export function AgencySelectionCard({
 }) {
   return (
     <div
-      className="bg-surface-container-lowest absolute inset-x-0 bottom-[76px] z-[500] rounded-t-[22px] px-4 pt-4 pb-3 shadow-[0_-8px_26px_rgba(26,26,26,0.08)]"
+      className="bg-surface absolute inset-x-0 bottom-[76px] z-[500] rounded-t-[22px] px-4 pt-4 pb-3 shadow-[0_-8px_26px_rgba(26,26,26,0.08)]"
       dir="rtl"
     >
       <Typography
@@ -116,14 +116,14 @@ export function AgencySelectionCard({
         size="medium"
         weight="regular"
         aria-hidden="true"
-        className="bg-outline-var mx-auto mb-3 block h-1 w-[42px] rounded-full"
+        className="bg-outline mx-auto mb-3 block h-1 w-[42px] rounded-full"
       />
       <article className="border-primary bg-primary-container/20 flex flex-col gap-y-2 rounded-2xl border-2 p-4">
         <div className="flex gap-4">
           <AgencyImage item={item} />
           <AgencySummary item={item} />
         </div>
-        <div className="bg-outline-var h-px" />
+        <div className="bg-outline h-px" />
         <div className="flex items-center justify-between gap-3">
           <Typography
             as="span"
@@ -139,7 +139,7 @@ export function AgencySelectionCard({
           </Typography>
           <Button
             unstyled
-            className="border-primary bg-surface-container-lowest/50 text-primary active:bg-surface-container-lowest flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5"
+            className="border-primary bg-surface/50 text-primary active:bg-surface flex items-center justify-center gap-2 rounded-xl border px-4 py-2.5"
             onClick={onOpen}
             type="button"
           >
@@ -169,12 +169,12 @@ export function AgencyMapSelectionFooter({
 }) {
   return (
     <footer
-      className="border-outline-var bg-surface-container-lowest absolute inset-x-0 bottom-0 z-[550] flex h-[76px] items-center gap-3 border-t px-4"
+      className="border-outline bg-surface absolute inset-x-0 bottom-0 z-[550] flex h-[76px] items-center gap-3 border-t px-4"
       dir="rtl"
     >
       <Button
         unstyled
-        className="border-outline-var bg-surface-container-lowest text-on-surface active:bg-surface-container flex h-12 w-[104px] shrink-0 items-center justify-center gap-2 rounded-xl border text-base font-semibold"
+        className="border-outline bg-surface text-on-surface active:bg-surface-container flex h-12 w-[104px] shrink-0 items-center justify-center gap-2 rounded-xl border text-base font-semibold"
         onClick={onOpenList}
         type="button"
       >
@@ -185,7 +185,7 @@ export function AgencyMapSelectionFooter({
       </Button>
       <Button
         unstyled
-        className="bg-primary text-on-primary disabled:bg-surface-container-high disabled:text-outline h-12 min-w-0 flex-1 rounded-xl px-4 text-base font-semibold active:opacity-80"
+        className="bg-primary text-on-primary disabled:bg-surface-container-high disabled:text-on-surface-variant-low h-12 min-w-0 flex-1 rounded-xl px-4 text-base font-semibold active:opacity-80"
         disabled={confirmDisabled}
         onClick={onConfirm}
         type="button"

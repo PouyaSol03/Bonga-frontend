@@ -121,7 +121,7 @@ export function UserChatDetailPage() {
 
   return (
     <PageFrame
-      className="bg-surface-container-lowest text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+      className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
       variant="flush"
     >
       <ChatDetailHeader
@@ -130,11 +130,11 @@ export function UserChatDetailPage() {
       />
       <ChatPropertyStrip thread={chatThread} />
 
-      <div className="bg-surface-container-lowest relative min-h-0 flex-1">
+      <div className="bg-surface relative min-h-0 flex-1">
         <main
           ref={chatScrollRef}
           onScroll={updateScrollShadow}
-          className={`bg-surface-container-lowest h-full overflow-y-auto px-4 pt-4 ${isChatBlocked ? "pb-[84px]" : "pb-[92px]"}`}
+          className={`bg-surface h-full overflow-y-auto px-4 pt-4 ${isChatBlocked ? "pb-[84px]" : "pb-[92px]"}`}
         >
           <ChatParticipantAvailabilityCard availability={chatThread?.participant?.availability} />
 
@@ -156,7 +156,7 @@ export function UserChatDetailPage() {
 
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[15px] bg-[linear-gradient(180deg,transparent_0%,var(--color-surface-container-lowest)_100%)]"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-[15px] bg-[linear-gradient(180deg,transparent_0%,var(--color-surface)_100%)]"
       />
 
       <div className="absolute inset-x-0 bottom-0 z-30">

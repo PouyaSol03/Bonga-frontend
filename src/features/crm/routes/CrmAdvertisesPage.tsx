@@ -16,6 +16,8 @@ import {
   getCrmAdvertiseEditState,
 } from "../crmAdvertiseNavigation";
 import { AdCard } from "../../advertisements/components/AdCard";
+import { crmSessionRoleSlugs } from "../layout/navigation";
+import { SUPER_ADMIN } from "../../../shared/constants/roles.constants";
 import { SearchEmptyState } from "../../../shared/components/SearchEmptyState";
 import LinearEdit2 from "../../../shared/icons/LinearEdit2";
 import LinearCheckmark from "../../../shared/icons/LinearCheckmark";
@@ -93,7 +95,9 @@ export function CrmAdvertisesPage({ notify, refreshNonce }: CrmRoutePageProps) {
   });
   const pendingCount = pendingAdsCountQuery.data ?? 0;
 
+  const isSuperAdmin = crmSessionRoleSlugs().includes(SUPER_ADMIN);
   const agenciesQuery = useQuery({
+    enabled: isSuperAdmin,
     queryFn: () => listCrmAgencies(),
     queryKey: ["crm", "agencies", "lookup"],
     staleTime: 60_000,

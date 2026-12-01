@@ -95,7 +95,7 @@ export async function validateDiscountCode(input: {
   const { client, isFinanceContext } = getCrmFinanceClient();
   if (isFinanceContext) {
     return client
-      .post("crm-finance/discount-codes/validate", { json: input })
+      .post("panel/crm-finance/discount-codes/validate", { json: input })
       .json<ValidateDiscountCodeResult>();
   }
   return publicApi

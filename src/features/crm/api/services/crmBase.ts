@@ -14,7 +14,7 @@ export function getCrmRoleClient(targetRole: AuthRoleSlug, contextPrefix: string
   return {
     client: apiV2,
     isRoleContext: useContext,
-    prefix: useContext ? contextPrefix : "crm-admin",
+    prefix: useContext ? `panel/${contextPrefix}` : "panel/crm-admin",
   };
 }
 

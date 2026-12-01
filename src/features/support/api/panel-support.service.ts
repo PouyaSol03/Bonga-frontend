@@ -14,7 +14,7 @@ function getSupportClient() {
   const useCrmSupport = roles.includes(SUPPORT) && !roles.includes(SUPER_ADMIN);
   return {
     client: apiV2,
-    prefix: useCrmSupport ? "crm-support/support" : "crm-admin/support",
+    prefix: useCrmSupport ? "panel/crm-support/support" : "panel/crm-admin/support",
   };
 }
 import type { ChatThread } from "../../chat/api/chat.service";

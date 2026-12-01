@@ -26,12 +26,12 @@ export type CrmSubNeighborhoodPayload = {
 };
 
 export async function listCrmCategories() {
-  return normalizeRows(await api.get("crm-admin/category/list").json<unknown>());
+  return normalizeRows(await api.get("panel/crm-admin/category/list").json<unknown>());
 }
 
 export function saveCrmCategory(id: string | null, payload: CrmRecord) {
   return api
-    .post(id ? `crm-admin/category/update/${id}` : "crm-admin/category/create", {
+    .post(id ? `panel/crm-admin/category/update/${id}` : "panel/crm-admin/category/create", {
       json: payload,
     })
     .json<unknown>();
@@ -46,21 +46,21 @@ export async function listCrmCities(filters: CrmCityFilters = {}) {
 
   return normalizeRows(
     await api
-      .get("crm-admin/city/list", { searchParams: compactSearchParams(searchParams) })
+      .get("panel/crm-admin/city/list", { searchParams: compactSearchParams(searchParams) })
       .json<unknown>(),
   );
 }
 
 export function saveCrmCity(id: string | null, payload: CrmRecord) {
   return api
-    .post(id ? `crm-admin/city/update/${id}` : "crm-admin/city/create", {
+    .post(id ? `panel/crm-admin/city/update/${id}` : "panel/crm-admin/city/create", {
       json: payload,
     })
     .json<unknown>();
 }
 
 export function deleteCrmCity(id: string) {
-  return api.delete(`crm-admin/city/delete/${id}`).json<unknown>();
+  return api.delete(`panel/crm-admin/city/delete/${id}`).json<unknown>();
 }
 
 export async function listCrmNeighborhoods(filters: CrmNeighborhoodFilters) {
@@ -72,27 +72,27 @@ export async function listCrmNeighborhoods(filters: CrmNeighborhoodFilters) {
 
   return normalizeRows(
     await api
-      .get("crm-admin/neighborhood/list", { searchParams: compactSearchParams(searchParams) })
+      .get("panel/crm-admin/neighborhood/list", { searchParams: compactSearchParams(searchParams) })
       .json<unknown>(),
   );
 }
 
 export function saveCrmNeighborhood(id: string | null, payload: CrmRecord) {
   return api
-    .post(id ? `crm-admin/neighborhood/update/${id}` : "crm-admin/neighborhood/create", {
+    .post(id ? `panel/crm-admin/neighborhood/update/${id}` : "panel/crm-admin/neighborhood/create", {
       json: payload,
     })
     .json<unknown>();
 }
 
 export function deleteCrmNeighborhood(id: string) {
-  return api.delete(`crm-admin/neighborhood/delete/${id}`).json<unknown>();
+  return api.delete(`panel/crm-admin/neighborhood/delete/${id}`).json<unknown>();
 }
 
 export async function listCrmSubNeighborhoods(filters: CrmSubNeighborhoodFilters) {
   return normalizeRows(
     await api
-      .get("crm-admin/neighborhood/sub-neighborhood/list", {
+      .get("panel/crm-admin/neighborhood/sub-neighborhood/list", {
         searchParams: compactSearchParams({
           neighborhood_id: Number(filters.neighborhoodId),
           q: filters.q?.trim(),
@@ -112,7 +112,7 @@ function subNeighborhoodRequestBody(payload: CrmSubNeighborhoodPayload) {
 
 export function createCrmSubNeighborhood(payload: CrmSubNeighborhoodPayload) {
   return api
-    .post("crm-admin/neighborhood/sub-neighborhood/create", {
+    .post("panel/crm-admin/neighborhood/sub-neighborhood/create", {
       json: subNeighborhoodRequestBody(payload),
     })
     .json<unknown>();
@@ -120,12 +120,12 @@ export function createCrmSubNeighborhood(payload: CrmSubNeighborhoodPayload) {
 
 export function updateCrmSubNeighborhood(id: string, payload: CrmSubNeighborhoodPayload) {
   return api
-    .post(`crm-admin/neighborhood/sub-neighborhood/update/${id}`, {
+    .post(`panel/crm-admin/neighborhood/sub-neighborhood/update/${id}`, {
       json: subNeighborhoodRequestBody(payload),
     })
     .json<unknown>();
 }
 
 export function deleteCrmSubNeighborhood(id: string) {
-  return api.delete(`crm-admin/neighborhood/sub-neighborhood/delete/${id}`).json<unknown>();
+  return api.delete(`panel/crm-admin/neighborhood/sub-neighborhood/delete/${id}`).json<unknown>();
 }

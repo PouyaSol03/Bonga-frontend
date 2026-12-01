@@ -18,7 +18,7 @@ export function DashboardNotificationsCard({
   const notificationList = Array.isArray(items) ? items : [];
 
   return (
-    <section className="bg-surface w-full rounded-[16px] p-4 shadow-sm [direction:rtl]">
+    <section className="bg-surface mt-0.5 w-full rounded-[16px] p-4 shadow-sm [direction:rtl]">
       {/* Header */}
       <div className="mb-3 flex items-center justify-between">
         <Typography
@@ -54,7 +54,7 @@ export function DashboardNotificationsCard({
               if (actionPath) {
                 navigate(actionPath);
               } else {
-                navigate("/notifications");
+                navigate("/notifications?from=dashboard");
               }
             };
 

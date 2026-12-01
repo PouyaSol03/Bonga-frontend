@@ -10,7 +10,7 @@ export function AgencyBadgeBanner(props: AgencyBadgeBannerProps) {
   const level = getAgencyRankingLevel({ levelTitle: props.badgeName });
   return (
     <DashboardBadgeBanner
-      categoryLabel="سطح آژانس"
+      categoryLabel="نشان آژانس"
       badgeName={props.badgeName ?? level.title}
       imageSrc={props.imageSrc ?? level.image}
       to="/account/dashboard/ranking?from=dashboard"

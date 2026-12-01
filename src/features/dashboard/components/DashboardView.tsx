@@ -1,6 +1,5 @@
 import { useEffect, useMemo } from "react";
-import { DashboardTasksCard, type DashboardTaskItem } from "./DashboardTasksCard";
-import { DashboardQuickAccessGrid, type DashboardRole } from "./DashboardQuickAccessGrid";
+import { type DashboardRole } from "./DashboardQuickAccessGrid";
 import { DashboardBadgeBanner } from "./DashboardBadgeBanner";
 import { DashboardCreditsCard, type DashboardCreditItem } from "./DashboardCreditsCard";
 import { DashboardUrgentActionsCard } from "./DashboardUrgentActionsCard";
@@ -55,7 +54,6 @@ export function DashboardView({
   const isManager = role === "REAL_ESTATE_MANAGER";
   const isAgencyConsultant =
     role === "REAL_ESTATE_CONSULTANT" || (role as string) === "agency-consultant";
-  const isAssigned = isAgencyConsultant;
   const persona: DashboardRolePersona = isManager
     ? "agency"
     : isAgencyConsultant
@@ -116,49 +114,7 @@ export function DashboardView({
     }));
   }, [notificationsQuery.data]);
 
-  const taskItems: DashboardTaskItem[] | undefined =
-    tasksQuery.data?.items && tasksQuery.data.items.length > 0
-      ? tasksQuery.data.items
-      : dashboard?.tasks
-        ? dashboard.tasks
-        : dashboard?.workSummary
-          ? [
-              {
-                id: "pendingReview",
-                count: dashboard.workSummary.pendingReview,
-                label: "در انتظار بررسی",
-                to: "/account/manage-ads",
-              },
-              {
-                id: "publishedAdvertises",
-                count: dashboard.workSummary.publishedAdvertises,
-                label: isAssigned ? "آگهی تخصیصی" : "آگهی تخصصی",
-                to: "/account/manage-ads",
-              },
-              {
-                id: "rejected",
-                count: dashboard.workSummary.rejected,
-                label: "رد شده",
-                to: "/account/manage-ads",
-              },
-              {
-                id: "createdAdvertises",
-                count: dashboard.workSummary.createdAdvertises,
-                label: "کل آگهی‌های ثبت شده",
-                to: "/account/manage-ads",
-              },
-            ]
-          : undefined;
 
-  const totalTasks =
-    tasksQuery.data?.totalCount ??
-    (dashboard?.tasks
-      ? dashboard.tasks.reduce((sum, item) => sum + item.count, 0)
-      : dashboard?.workSummary
-        ? dashboard.workSummary.pendingReview +
-          dashboard.workSummary.publishedAdvertises +
-          dashboard.workSummary.rejected
-        : undefined);
 
   const activeBalances = creditsQuery.data?.balances ?? dashboard?.balances;
   const activeDeltas = creditsQuery.data?.balanceDeltas ?? dashboard?.balanceDeltas;
@@ -267,18 +223,18 @@ export function DashboardView({
 
   return (
     <div className="bg-surface-container min-h-full pb-6 [direction:rtl]">
-      {/* Main Content Sections - Agent Dashboard UI Layout */}
+      {/* Main Content Sections */}
       <main className="mx-auto flex flex-col gap-3.5 px-4 pt-3">
-        {/* 1. Tasks Gradient Card */}
-        <DashboardTasksCard role={role} items={taskItems} totalCount={totalTasks} />
+        {/* 1. Credits Card */}
+        <DashboardCreditsCard items={creditItems} />
 
-        {/* 2. Quick Access Row */}
-        <DashboardQuickAccessGrid role={role} />
+        {/* 2. Urgent Actions */}
+        <DashboardUrgentActionsCard items={urgentActions} />
 
         {/* 3. Badge Banner */}
         <DashboardBadgeBanner
           categoryLabel={
-            rankingBadgeQuery.data?.categoryLabel || (isManager ? "سطح آژانس" : "سطح مشاور")
+            rankingBadgeQuery.data?.categoryLabel || (isManager ? "نشان آژانس" : "سطح مشاور")
           }
           badgeName={displayBadgeName}
           imageSrc={levelAsset.image}
@@ -293,27 +249,24 @@ export function DashboardView({
           }
         />
 
-        {/* 4. Credits Card */}
-        <DashboardCreditsCard items={creditItems} />
-
-        {/* 5. Urgent Actions */}
-        <DashboardUrgentActionsCard items={urgentActions} />
-
-        {/* 6. Notifications */}
-        <DashboardNotificationsCard items={notificationItems} />
-
-        {/* 7. Reports Teaser */}
+        {/* 4. Reports Teaser */}
         <DashboardReportsTeaserCard
           onViewReports={onViewReports}
-          subtitle={
-            reportsTeaserQuery.data?.totalViews
-              ? `${toPersianNumber(reportsTeaserQuery.data.totalViews)} بازدید در این ماه`
-              : "تحلیل عملکرد آگهی‌ها و مشاورین"
-          }
+          subtitle="تحلیل عملکرد آگهی‌ها و مشاورین"
         />
 
-        {/* 8. Recent Ads Card */}
-        <DashboardRecentAdsCard ads={recentAds} isLoading={recentAdsApiQuery.isLoading} />
+        {/* 5. Notifications */}
+        <DashboardNotificationsCard
+          items={notificationItems}
+          viewAllTo="/notifications?from=dashboard"
+        />
+
+        {/* 6. Recent Ads Card */}
+        <DashboardRecentAdsCard
+          ads={recentAds}
+          isLoading={recentAdsApiQuery.isLoading}
+          viewAllTo="/account/manage-ads?from=dashboard"
+        />
       </main>
     </div>
   );

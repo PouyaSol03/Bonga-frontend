@@ -257,12 +257,12 @@ export function DashboardViewsBarChartCard({
                   tickLine={false}
                 />
                 <YAxis
+                  allowDecimals={false}
                   axisLine={false}
-                  domain={[0, 500]}
+                  domain={[0, "auto"]}
                   tick={{ fontSize: 9, fill: "var(--on-surface-variant, #808080)" }}
                   tickFormatter={(v) => toPersianNumber(v)}
                   tickLine={false}
-                  ticks={[0, 100, 200, 300, 400, 500]}
                 />
                 <Bar
                   barSize={8}

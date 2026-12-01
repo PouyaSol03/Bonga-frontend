@@ -16,6 +16,10 @@ vi.mock("../../src/shared/api/api", () => ({
     post: postMock,
     get: vi.fn(),
   },
+  apiV2: {
+    post: postMock,
+    get: vi.fn(),
+  },
 }));
 
 describe("CRM Advertises Pagination", () => {
@@ -53,7 +57,7 @@ describe("CRM Advertises Pagination", () => {
       trackCode: "1234",
     });
 
-    expect(postMock).toHaveBeenCalledWith("panel/advertise/list", {
+    expect(postMock).toHaveBeenCalledWith("panel/crm-admin/advertise/list", {
       json: {
         page: 3,
         per_page: 24,

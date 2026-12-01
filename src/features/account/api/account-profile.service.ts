@@ -16,8 +16,22 @@ function normalizeProfileRoleSlug(value: unknown): AuthRoleSlug | null {
   if (typeof value !== "string") return null;
 
   const normalized = value.trim().toLowerCase().replace(/_/g, "-");
-  if (normalized === "superadmin" || normalized === "super admin" || normalized === "super-admin") {
+  if (
+    normalized === "superadmin" ||
+    normalized === "super admin" ||
+    normalized === "super-admin" ||
+    normalized === "crm-admin"
+  ) {
     return "super-admin";
+  }
+  if (normalized === "support" || normalized === "crm-support") {
+    return "crm_support";
+  }
+  if (normalized === "crm-ad-manager" || normalized === "crm-advertise") {
+    return "crm_advertise_manager";
+  }
+  if (normalized === "crm-finance") {
+    return "crm_finance_manager";
   }
 
   const slug = value.trim().toLowerCase().replace(/-/g, "_") as AuthRoleSlug;
@@ -78,6 +92,8 @@ function syncStoredRolesFromProfile(response: unknown, profile: UserProfile): vo
         acc.type === "superadmin"
       ) {
         slug = "super-admin";
+      } else {
+        slug = normalizeProfileRoleSlug(acc.role_slug ?? acc.context ?? acc.type);
       }
 
       if (slug && !rolesFromAccounts.some((r) => r.slug === slug)) {
@@ -90,10 +106,20 @@ function syncStoredRolesFromProfile(response: unknown, profile: UserProfile): vo
     });
   }
 
-  const rawRoles = candidates.find(Array.isArray);
-  const roles: AuthRole[] = rolesFromAccounts.length > 0 ? rolesFromAccounts : [];
+  const roleArrays = [
+    responseRecord.roles,
+    responseRecord.role_slugs,
+    responseUser?.roles,
+    responseUser?.role_slugs,
+    responseData?.roles,
+    responseData?.role_slugs,
+    profile.roles,
+    profile.role_slugs,
+  ].filter(Array.isArray) as unknown[][];
 
-  if (roles.length === 0 && Array.isArray(rawRoles)) {
+  const roles: AuthRole[] = [...rolesFromAccounts];
+
+  for (const rawRoles of roleArrays) {
     rawRoles
       .map((role, index): AuthRole | null => {
         const record = role && typeof role === "object" ? (role as Record<string, unknown>) : null;
@@ -115,6 +141,8 @@ function syncStoredRolesFromProfile(response: unknown, profile: UserProfile): vo
         }
       });
   }
+
+  void candidates;
 
   if (!roles.length) return;
 

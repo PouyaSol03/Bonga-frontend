@@ -32,7 +32,9 @@ export function normalizeAuthRoleSlug(value: unknown): AuthRoleSlug {
     normalized === "superadmin" ||
     normalized === "super admin" ||
     normalized === "super-admin" ||
-    normalized === "super_admin"
+    normalized === "super_admin" ||
+    normalized === "crm-admin" ||
+    normalized === "crm_admin"
   ) {
     return "super-admin";
   }
@@ -59,8 +61,17 @@ export function normalizeAuthRoleSlug(value: unknown): AuthRoleSlug {
     return "crm_support";
   }
 
-  if (normalized === "crm_ad_manager" || normalized === "crm-ad-manager") {
+  if (
+    normalized === "crm_ad_manager" ||
+    normalized === "crm-ad-manager" ||
+    normalized === "crm_advertise" ||
+    normalized === "crm-advertise"
+  ) {
     return "crm_advertise_manager";
+  }
+
+  if (normalized === "crm_finance" || normalized === "crm-finance") {
+    return "crm_finance_manager";
   }
 
   const underscored = normalized.replace(/-/g, "_");

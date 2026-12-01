@@ -8,13 +8,38 @@ import {
   SUPPORT,
 } from "../../../../shared/constants/roles.constants";
 
-export function getCrmRoleClient(targetRole: AuthRoleSlug, contextPrefix: string) {
+export function resolveCrmContextPrefix(preferredRole?: AuthRoleSlug): string {
+  const roles = crmSessionRoleSlugs();
+  if (roles.includes(SUPER_ADMIN)) return "panel/crm-admin";
+  if (preferredRole === CRM_FINANCE_MANAGER && roles.includes(CRM_FINANCE_MANAGER)) {
+    return "panel/crm-finance";
+  }
+  if (preferredRole === CRM_ADVERTISE_MANAGER && roles.includes(CRM_ADVERTISE_MANAGER)) {
+    return "panel/crm-advertise";
+  }
+  if (preferredRole === SUPPORT && roles.includes(SUPPORT)) {
+    return "panel/crm-support";
+  }
+  if (roles.includes(CRM_FINANCE_MANAGER)) return "panel/crm-finance";
+  if (roles.includes(CRM_ADVERTISE_MANAGER)) return "panel/crm-advertise";
+  if (roles.includes(SUPPORT)) return "panel/crm-support";
+  return "panel/crm-admin";
+}
+
+export function getCrmRoleClient(targetRole: AuthRoleSlug, _contextPrefix: string) {
   const roles = crmSessionRoleSlugs();
   const useContext = roles.includes(targetRole) && !roles.includes(SUPER_ADMIN);
   return {
     client: apiV2,
     isRoleContext: useContext,
-    prefix: useContext ? `panel/${contextPrefix}` : "panel/crm-admin",
+    prefix: resolveCrmContextPrefix(targetRole),
+  };
+}
+
+export function getCrmAdminClient() {
+  return {
+    client: apiV2,
+    prefix: resolveCrmContextPrefix(),
   };
 }
 

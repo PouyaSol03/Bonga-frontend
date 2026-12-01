@@ -11,10 +11,19 @@ function getSupportClient() {
         ...session.roles.map((r) => normalizeAuthRoleSlug(r.slug ?? r.name)),
       ]
     : [];
-  const useCrmSupport = roles.includes(SUPPORT) && !roles.includes(SUPER_ADMIN);
+  const isSuperAdmin = roles.includes(SUPER_ADMIN);
+  const context = isSuperAdmin
+    ? "crm-admin"
+    : roles.includes(SUPPORT)
+      ? "crm-support"
+      : roles.includes("crm_advertise_manager")
+        ? "crm-advertise"
+        : roles.includes("crm_finance_manager")
+          ? "crm-finance"
+          : "crm-support";
   return {
     client: apiV2,
-    prefix: useCrmSupport ? "panel/crm-support/support" : "panel/crm-admin/support",
+    prefix: `panel/${context}/support`,
   };
 }
 import type { ChatThread } from "../../chat/api/chat.service";

@@ -204,7 +204,7 @@ function TransactionSelector({
               unstyled
               aria-selected={isActive}
               className={`focus-visible:outline-inset focus-visible:outline-primary/25 relative min-w-0 py-2 text-center text-base leading-7 font-medium transition-colors duration-200 focus-visible:outline-3 ${
-                isActive ? "text-on-primary-container font-semibold" : "text-on-surface"
+                isActive ? "text-primary font-semibold" : "text-on-surface"
               }`}
               key={type}
               onClick={() => onChange(type)}

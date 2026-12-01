@@ -1,5 +1,5 @@
-import { api, type ApiQueryParams } from "../../../../shared/api/api";
-import { compactSearchParams, normalizeRows, type CrmRecord } from "./crmBase";
+import { apiV2 as api, type ApiQueryParams } from "../../../../shared/api/api";
+import { compactSearchParams, getCrmAdvertiseClient, normalizeRows, type CrmRecord } from "./crmBase";
 
 export type CrmConsultantType = "independent" | "dependent";
 export type CrmConsultantStatus = "pending" | "accept" | "reject";
@@ -38,7 +38,7 @@ export type CrmAgencyReviewStatus = "accept" | "reject";
 export async function listCrmAgents(filters: CrmAgentFilters = {}) {
   return normalizeRows(
     await api
-      .get("panel/consultant/list", {
+      .get("crm-admin/consultant/list", {
         searchParams: compactSearchParams({
           type: filters.type,
           status: filters.status,
@@ -53,11 +53,11 @@ export async function listCrmAgents(filters: CrmAgentFilters = {}) {
 }
 
 export function createCrmConsultant(payload: CrmConsultantPayload) {
-  return api.post("panel/consultant", { json: payload }).json<unknown>();
+  return api.post("crm-admin/consultant", { json: payload }).json<unknown>();
 }
 
 export function updateCrmConsultant(id: string, payload: Partial<CrmConsultantPayload>) {
-  return api.patch(`panel/consultant/${encodeURIComponent(id)}`, { json: payload }).json<unknown>();
+  return api.patch(`crm-admin/consultant/${encodeURIComponent(id)}`, { json: payload }).json<unknown>();
 }
 
 export async function listCrmAgencyAgents(agencyId: string) {
@@ -80,7 +80,7 @@ export async function listCrmUsers(filters: CrmUserFilters = {}) {
 
   return normalizeRows(
     await api
-      .get("panel/user/list", { searchParams: compactSearchParams(searchParams) })
+      .get("crm-admin/user/list", { searchParams: compactSearchParams(searchParams) })
       .json<unknown>(),
   );
 }
@@ -98,7 +98,8 @@ export function createCrmUser(payload: CreateCrmUserPayload) {
     family: payload.family.trim(),
   };
 
-  return api.post("panel/user/create", { json: body }).json<unknown>();
+  const { client, prefix } = getCrmAdvertiseClient();
+  return client.post(`${prefix}/user/create`, { json: body }).json<unknown>();
 }
 
 export function saveCrmUser(id: string | null, payload: CrmRecord) {
@@ -111,14 +112,14 @@ export function saveCrmUser(id: string | null, payload: CrmRecord) {
   }
 
   return api
-    .post(`panel/user/update/${id}`, {
+    .post(`crm-admin/user/update/${id}`, {
       json: payload,
     })
     .json<unknown>();
 }
 
 export function toggleCrmUserStatus(id: string) {
-  return api.get(`panel/user/status/${id}`).json<unknown>();
+  return api.get(`crm-admin/user/status/${id}`).json<unknown>();
 }
 
 export function updateCrmUserAuthorization(
@@ -126,11 +127,11 @@ export function updateCrmUserAuthorization(
   status: "accept" | "reject" | "toggle",
   reason?: string,
 ) {
-  return api.post(`panel/user/authorize/${id}`, { json: { reason, status } }).json<unknown>();
+  return api.post(`crm-admin/user/authorize/${id}`, { json: { reason, status } }).json<unknown>();
 }
 
 export function chargeCrmUserBalance(id: string | number, amount: number) {
-  return api.post(`panel/user/charge-balance/${id}`, { json: { amount } }).json<unknown>();
+  return api.post(`crm-admin/user/charge-balance/${id}`, { json: { amount } }).json<unknown>();
 }
 
 export async function listCrmAgencies(filters: CrmAgencyFilters = {}) {
@@ -143,14 +144,14 @@ export async function listCrmAgencies(filters: CrmAgencyFilters = {}) {
 
   return normalizeRows(
     await api
-      .get("panel/agency/list", { searchParams: compactSearchParams(searchParams) })
+      .get("crm-admin/agency/list", { searchParams: compactSearchParams(searchParams) })
       .json<unknown>(),
   );
 }
 
 export function updateCrmAgencyStatus(id: string, status: CrmAgencyReviewStatus) {
   return api
-    .post(`panel/agency/update/${id}`, {
+    .post(`crm-admin/agency/update/${id}`, {
       json: { status },
     })
     .json<unknown>();
@@ -158,7 +159,7 @@ export function updateCrmAgencyStatus(id: string, status: CrmAgencyReviewStatus)
 
 export function setCrmAgencyTrusted(id: string, isTrusted: boolean) {
   return api
-    .post(`panel/agency/trusted/${encodeURIComponent(id)}`, {
+    .post(`crm-admin/agency/trusted/${encodeURIComponent(id)}`, {
       json: { is_trusted: isTrusted },
     })
     .json<unknown>();
@@ -185,6 +186,7 @@ export function createCrmAgency(payload: CreateCrmAgencyPayload) {
     lng: Number(payload.lng),
   };
 
-  return api.post("panel/agency/create", { json: body }).json<unknown>();
+  const { client, prefix } = getCrmAdvertiseClient();
+  return client.post(`${prefix}/agency/create`, { json: body }).json<unknown>();
 }
 

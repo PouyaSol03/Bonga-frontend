@@ -49,7 +49,12 @@ export function SearchMapPage() {
     !showCurrentEmptyState &&
     (geofence.isDrawMode || geofence.drawingState === "preview" || geofence.drawingState === "invalid");
 
-  if (locationState.isOffline || (queries.mapQuery.isError && isNoConnectionError(queries.mapQuery.error))) {
+  const hasConnectionError =
+    locationState.isOffline ||
+    (queries.mapQuery.isError && isNoConnectionError(queries.mapQuery.error)) ||
+    (queries.listQuery.isError && isNoConnectionError(queries.listQuery.error));
+
+  if (hasConnectionError) {
     return (
       <SearchMapOfflineView
         chips={queries.chips}

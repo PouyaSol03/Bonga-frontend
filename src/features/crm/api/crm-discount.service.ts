@@ -1,4 +1,5 @@
-import { api, publicApi } from "../../../shared/api/api";
+import { publicApi } from "../../../shared/api/api";
+import { getCrmFinanceClient } from "./services/crmBase";
 
 export type CrmDiscountServiceType = "advertise" | "package" | "panel";
 
@@ -41,8 +42,9 @@ export type ValidateDiscountCodeResult = {
 
 export async function listCrmDiscountCodes(): Promise<CrmDiscountCode[]> {
   try {
-    const res = await api
-      .get("panel/discount-codes")
+    const { client, prefix } = getCrmFinanceClient();
+    const res = await client
+      .get(`${prefix}/discount-codes`)
       .json<CrmDiscountCode[] | { data?: CrmDiscountCode[]; list?: CrmDiscountCode[] }>();
     if (Array.isArray(res)) return res;
     if (Array.isArray(res?.data)) return res.data;
@@ -53,27 +55,36 @@ export async function listCrmDiscountCodes(): Promise<CrmDiscountCode[]> {
   }
 }
 
+export async function getCrmDiscountCode(id: number): Promise<CrmDiscountCode> {
+  const { client, prefix } = getCrmFinanceClient();
+  return client.get(`${prefix}/discount-codes/${id}`).json<CrmDiscountCode>();
+}
+
 export async function createCrmDiscountCode(
   payload: CrmDiscountCodePayload,
 ): Promise<CrmDiscountCode> {
-  return api.post("panel/discount-codes", { json: payload }).json<CrmDiscountCode>();
+  const { client, prefix } = getCrmFinanceClient();
+  return client.post(`${prefix}/discount-codes`, { json: payload }).json<CrmDiscountCode>();
 }
 
 export async function updateCrmDiscountCode(
   id: number,
   payload: Partial<CrmDiscountCodePayload>,
 ): Promise<CrmDiscountCode> {
-  return api.patch(`panel/discount-codes/${id}`, { json: payload }).json<CrmDiscountCode>();
+  const { client, prefix } = getCrmFinanceClient();
+  return client.patch(`${prefix}/discount-codes/${id}`, { json: payload }).json<CrmDiscountCode>();
 }
 
 export async function toggleCrmDiscountCodeStatus(id: number): Promise<CrmDiscountCode> {
-  return api.patch(`panel/discount-codes/${id}/status`).json<CrmDiscountCode>();
+  const { client, prefix } = getCrmFinanceClient();
+  return client.patch(`${prefix}/discount-codes/${id}/status`).json<CrmDiscountCode>();
 }
 
 export async function deleteCrmDiscountCode(
   id: number,
 ): Promise<{ success: boolean; message: string }> {
-  return api.delete(`panel/discount-codes/${id}`).json<{ success: boolean; message: string }>();
+  const { client, prefix } = getCrmFinanceClient();
+  return client.delete(`${prefix}/discount-codes/${id}`).json<{ success: boolean; message: string }>();
 }
 
 export async function validateDiscountCode(input: {
@@ -81,6 +92,12 @@ export async function validateDiscountCode(input: {
   service: CrmDiscountServiceType;
   price?: number;
 }): Promise<ValidateDiscountCodeResult> {
+  const { client, isFinanceContext } = getCrmFinanceClient();
+  if (isFinanceContext) {
+    return client
+      .post("crm-finance/discount-codes/validate", { json: input })
+      .json<ValidateDiscountCodeResult>();
+  }
   return publicApi
     .post("public/discount-codes/validate", { json: input })
     .json<ValidateDiscountCodeResult>();

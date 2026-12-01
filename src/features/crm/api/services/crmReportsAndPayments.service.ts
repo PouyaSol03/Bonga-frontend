@@ -1,7 +1,9 @@
-import { ApiError, api } from "../../../../shared/api/api";
+import { ApiError } from "../../../../shared/api/api";
 import {
   compactSearchParams,
   findPaginationRecord,
+  getCrmFinanceClient,
+  getCrmSupportClient,
   normalizeRows,
   type CrmRecord,
 } from "./crmBase";
@@ -46,6 +48,7 @@ async function requestCrmReportList(
   endpoint: string,
   filters: Required<Pick<CrmReportFilters, "page" | "perPage">> & Pick<CrmReportFilters, "search">,
 ) {
+  const { client } = getCrmSupportClient();
   const query = compactSearchParams({
     page: filters.page,
     per_page: filters.perPage,
@@ -53,11 +56,11 @@ async function requestCrmReportList(
   });
 
   try {
-    return await api.get(endpoint, { searchParams: query }).json<unknown>();
+    return await client.get(endpoint, { searchParams: query }).json<unknown>();
   } catch (error) {
     if (!(error instanceof ApiError) || error.status !== 405) throw error;
 
-    return api
+    return client
       .post(endpoint, {
         json: {
           page: filters.page,
@@ -75,7 +78,9 @@ export async function listCrmReports(
 ): Promise<CrmReportListResult> {
   const page = filters.page ?? 1;
   const perPage = filters.perPage ?? 20;
-  const endpoint = kind === "advertise" ? "panel/advertise/report/list" : "panel/chat/report/list";
+  const { prefix } = getCrmSupportClient();
+  const endpoint =
+    kind === "advertise" ? `${prefix}/advertise/report/list` : `${prefix}/chat/report/list`;
   const payload = await requestCrmReportList(endpoint, {
     page,
     perPage,
@@ -98,8 +103,9 @@ export async function listCrmReports(
 export async function listCrmPayments(
   filters: CrmPaymentFilters = {},
 ): Promise<CrmPaymentListResult> {
-  const payload = await api
-    .get("panel/payments", {
+  const { client, prefix } = getCrmFinanceClient();
+  const payload = await client
+    .get(`${prefix}/payments`, {
       searchParams: compactSearchParams({
         page: filters.page ?? 1,
         per_page: filters.perPage ?? 20,
@@ -131,4 +137,9 @@ export async function listCrmPayments(
     page: Number.isFinite(pageValue) && pageValue > 0 ? pageValue : requestedPage,
     perPage: Number.isFinite(perPageValue) && perPageValue > 0 ? perPageValue : requestedPerPage,
   };
+}
+
+export async function getCrmPayment(id: string) {
+  const { client, prefix } = getCrmFinanceClient();
+  return client.get(`${prefix}/payments/${encodeURIComponent(id)}`).json<unknown>();
 }

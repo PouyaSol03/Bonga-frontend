@@ -97,15 +97,46 @@ type ErrorStateProps = {
 };
 
 /**
- * Only a device that is actually offline counts as "no connection". Server
- * errors, cancelled or aborted requests, timeouts, unreachable servers and
- * unknown failures all mean the server could not answer, so they show the
- * server error state instead.
+ * Any network failure, request timeout, unreachable server/gateway (0, 408, 502, 503, 504),
+ * or offline device counts as "no connection". Only an actual server error response (e.g. 500)
+ * shows the server error state.
  */
 export function isNoConnectionError(error: unknown) {
-  if (error instanceof ApiError) return false;
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    return true;
+  }
 
-  return typeof navigator !== "undefined" && navigator.onLine === false;
+  if (error instanceof ApiError) {
+    return (
+      error.status === 0 ||
+      error.status === 408 ||
+      error.status === 502 ||
+      error.status === 503 ||
+      error.status === 504
+    );
+  }
+
+  if (error instanceof Error) {
+    const name = error.name;
+    const msg = error.message.toLowerCase();
+    if (
+      name === "TimeoutError" ||
+      name === "AbortError" ||
+      name === "TypeError" ||
+      msg.includes("timeout") ||
+      msg.includes("timed out") ||
+      msg.includes("failed to fetch") ||
+      msg.includes("network") ||
+      msg.includes("load failed") ||
+      msg.includes("err_internet_disconnected") ||
+      msg.includes("err_network") ||
+      msg.includes("err_connection")
+    ) {
+      return true;
+    }
+  }
+
+  return error != null;
 }
 
 export function RequestErrorState({

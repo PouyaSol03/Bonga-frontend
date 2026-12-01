@@ -5,6 +5,7 @@ import { isUserIdentityVerified } from "../api/account.service";
 import { useProfileStore } from "../stores/useProfileStore";
 import { PageFrame } from "../../../shared/layout/PageFrame";
 import { TopBar } from "../../../shared/components/TopBar";
+import { RequestErrorState } from "../../../shared/components/ErrorState";
 import { Button } from "../../../shared/ui/Button";
 import { Typography } from "../../../shared/ui/Typography";
 import LinearUserAccount from "../../../shared/icons/LinearUserAccount";
@@ -71,6 +72,7 @@ type IdentityGateProps = {
 
 export function IdentityGate({ children, loadingFallback, title }: IdentityGateProps) {
   const profile = useProfileStore((state) => state.profile);
+  const error = useProfileStore((state) => state.error);
   const isInitialized = useProfileStore((state) => state.isInitialized);
   const isLoading = useProfileStore((state) => state.isLoading);
   const fetchProfile = useProfileStore((state) => state.fetchProfile);
@@ -83,6 +85,17 @@ export function IdentityGate({ children, loadingFallback, title }: IdentityGateP
 
   if (!isInitialized)
     return loadingFallback ?? <div className="bg-surface-container min-h-0 flex-1" />;
+  if (error && !profile) {
+    return (
+      <PageFrame
+        className="bg-surface text-on-surface relative flex min-h-0 flex-col overflow-hidden [direction:rtl]"
+        variant="flush"
+      >
+        <TopBar backTo="/account" title={title} />
+        <RequestErrorState error={error} onRetry={() => void fetchProfile(true)} />
+      </PageFrame>
+    );
+  }
   if (!isUserIdentityVerified(profile)) return <IdentityRequiredPage title={title} />;
 
   return children;

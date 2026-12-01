@@ -6,7 +6,7 @@ export type AuthRoleSlug =
   | "super-admin"
   | "crm_advertise_manager"
   | "crm_finance_manager"
-  | "support";
+  | "crm_support";
 
 export type AuthRole = {
   id: string;
@@ -22,7 +22,7 @@ export const authRoleSlugs: AuthRoleSlug[] = [
   "super-admin",
   "crm_advertise_manager",
   "crm_finance_manager",
-  "support",
+  "crm_support",
 ];
 
 export function normalizeAuthRoleSlug(value: unknown): AuthRoleSlug {
@@ -53,6 +53,14 @@ export function normalizeAuthRoleSlug(value: unknown): AuthRoleSlug {
 
   if (normalized === "independent-consultant" || normalized === "independent_consultant") {
     return "independent_consultant";
+  }
+
+  if (normalized === "support" || normalized === "crm_support" || normalized === "crm-support") {
+    return "crm_support";
+  }
+
+  if (normalized === "crm_ad_manager" || normalized === "crm-ad-manager") {
+    return "crm_advertise_manager";
   }
 
   const underscored = normalized.replace(/-/g, "_");

@@ -29,6 +29,7 @@ import {
   getTransactionLabel,
 } from "./businessAdFilters";
 import { useBusinessAdManagement } from "./useBusinessAdManagement";
+import { useManageAdsScrollRestoration } from "./useManageAdsScrollRestoration";
 
 export function BusinessAdManagementView() {
   const {
@@ -62,6 +63,14 @@ export function BusinessAdManagementView() {
 
   const navigate = useNavigate();
   const filterLabel = activeFiltersPresent ? "فیلترها" : "فیلتر";
+
+  const activeItemsReady = assignedTab
+    ? !assignmentsQuery.isLoading && assignedAdvertisements.length > 0
+    : !adsQuery.isLoading && activeAdvertisements.length > 0;
+  const scrollRef = useManageAdsScrollRestoration(
+    `manage-ads:business:${activeTab}`,
+    activeItemsReady,
+  );
 
   return (
     <PageFrame
@@ -162,7 +171,7 @@ export function BusinessAdManagementView() {
         </section>
       ) : null}
 
-      <main className={`flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto ${(assignedTab ? !assignmentsQuery.isLoading && !assignmentsQuery.isError && assignedAdvertisements.length === 0 : !adsQuery.isLoading && !adsQuery.isError && activeAdvertisements.length === 0) ? "bg-surface" : "bg-surface-container pb-4"}`}>
+      <main ref={scrollRef} className={`flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto ${(assignedTab ? !assignmentsQuery.isLoading && !assignmentsQuery.isError && assignedAdvertisements.length === 0 : !adsQuery.isLoading && !adsQuery.isError && activeAdvertisements.length === 0) ? "bg-surface" : "bg-surface-container pb-4"}`}>
         <div className={(assignedTab ? !assignmentsQuery.isLoading && !assignmentsQuery.isError && assignedAdvertisements.length === 0 : !adsQuery.isLoading && !adsQuery.isError && activeAdvertisements.length === 0) ? "bg-surface flex min-h-0 flex-1 flex-col" : assignedTab ? "space-y-3 pb-4" : "space-y-2"}>
           {assignedTab ? (
             assignmentsQuery.isLoading ? (

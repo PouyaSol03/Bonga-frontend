@@ -1,4 +1,38 @@
-import type { ApiQueryParams } from "../../../../shared/api/api";
+import { apiV2, type ApiQueryParams } from "../../../../shared/api/api";
+import type { AuthRoleSlug } from "../../../../shared/auth/auth-storage";
+import { crmSessionRoleSlugs } from "../../layout/navigation";
+import {
+  CRM_ADVERTISE_MANAGER,
+  CRM_FINANCE_MANAGER,
+  SUPER_ADMIN,
+  SUPPORT,
+} from "../../../../shared/constants/roles.constants";
+
+export function getCrmRoleClient(targetRole: AuthRoleSlug, contextPrefix: string) {
+  const roles = crmSessionRoleSlugs();
+  const useContext = roles.includes(targetRole) && !roles.includes(SUPER_ADMIN);
+  return {
+    client: apiV2,
+    isRoleContext: useContext,
+    prefix: useContext ? contextPrefix : "crm-admin",
+  };
+}
+
+export function getCrmFinanceClient() {
+  const result = getCrmRoleClient(CRM_FINANCE_MANAGER, "crm-finance");
+  return {
+    ...result,
+    isFinanceContext: result.isRoleContext,
+  };
+}
+
+export function getCrmAdvertiseClient() {
+  return getCrmRoleClient(CRM_ADVERTISE_MANAGER, "crm-advertise");
+}
+
+export function getCrmSupportClient() {
+  return getCrmRoleClient(SUPPORT, "crm-support");
+}
 
 export type CrmRecord = Record<string, unknown>;
 

@@ -1,4 +1,22 @@
-import { api } from "../../../shared/api/api";
+import { apiV2 } from "../../../shared/api/api";
+import { getStoredAuthSession, normalizeAuthRoleSlug } from "../../../shared/auth/auth-storage";
+import { SUPER_ADMIN, SUPPORT } from "../../../shared/constants/roles.constants";
+
+function getSupportClient() {
+  const session = getStoredAuthSession();
+  const roles = session
+    ? [
+        normalizeAuthRoleSlug(session.activeRole ?? session.role),
+        normalizeAuthRoleSlug(session.role),
+        ...session.roles.map((r) => normalizeAuthRoleSlug(r.slug ?? r.name)),
+      ]
+    : [];
+  const useCrmSupport = roles.includes(SUPPORT) && !roles.includes(SUPER_ADMIN);
+  return {
+    client: apiV2,
+    prefix: useCrmSupport ? "crm-support/support" : "crm-admin/support",
+  };
+}
 import type { ChatThread } from "../../chat/api/chat.service";
 import type { SupportRequestItem } from "./support-request.service";
 
@@ -79,8 +97,9 @@ export async function listPanelSupportRequests({
   priority,
   status,
 }: PanelSupportRequestFilters = {}): Promise<PanelSupportRequestsPage> {
-  const payload = await api
-    .get("panel/support/requests", {
+  const { client, prefix } = getSupportClient();
+  const payload = await client
+    .get(`${prefix}/requests`, {
       searchParams: {
         category,
         page,
@@ -102,13 +121,15 @@ export async function listPanelSupportRequests({
 }
 
 export async function listPanelSupportChats() {
-  const payload = await api.get("panel/support/chats").json<unknown>();
+  const { client, prefix } = getSupportClient();
+  const payload = await client.get(`${prefix}/chats`).json<unknown>();
   return readArray<ChatThread>(payload, ["data", "items", "list", "chats", "threads"]);
 }
 
 export function assignPanelSupportRequest(requestId: string, supportUserId: number) {
-  return api
-    .patch(`panel/support/requests/${encodeURIComponent(requestId)}/assign`, {
+  const { client, prefix } = getSupportClient();
+  return client
+    .patch(`${prefix}/requests/${encodeURIComponent(requestId)}/assign`, {
       json: { support_user_id: supportUserId },
     })
     .json<unknown>();
@@ -118,16 +139,18 @@ export function updatePanelSupportRequestStatus(
   requestId: string,
   status: PanelSupportRequestStatus,
 ) {
-  return api
-    .patch(`panel/support/requests/${encodeURIComponent(requestId)}/status`, {
+  const { client, prefix } = getSupportClient();
+  return client
+    .patch(`${prefix}/requests/${encodeURIComponent(requestId)}/status`, {
       json: { status },
     })
     .json<unknown>();
 }
 
 export function sendPanelSupportRequestMessage(requestId: string, body: string) {
-  return api
-    .post(`panel/support/requests/${encodeURIComponent(requestId)}/messages`, {
+  const { client, prefix } = getSupportClient();
+  return client
+    .post(`${prefix}/requests/${encodeURIComponent(requestId)}/messages`, {
       json: { body, type: "text" },
     })
     .json<unknown>();

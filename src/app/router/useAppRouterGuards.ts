@@ -76,6 +76,10 @@ export function useAppRouterGuards(
       return;
     }
 
+    if (!window.navigator.onLine) {
+      return;
+    }
+
     const session = getStoredAuthSession();
 
     if (session && isLoginFlowPath(canonicalPath)) {

@@ -1,5 +1,5 @@
 import { api } from "../../../../shared/api/api";
-import { findPaginationRecord, normalizeRows, unwrapRecord, type CrmRecord } from "./crmBase";
+import { findPaginationRecord, getCrmAdvertiseClient, normalizeRows, unwrapRecord, type CrmRecord } from "./crmBase";
 
 export type AdvertiseStatus =
   | "wait_for_payment"
@@ -61,7 +61,8 @@ export async function listCrmAdvertisesPaginated(
   if (filters.status !== undefined) body.status = filters.status;
   if (filters.trackCode?.trim()) body.track_code = filters.trackCode.trim();
 
-  const payload = await api.post("panel/advertise/list", { json: body }).json<unknown>();
+  const { client, prefix } = getCrmAdvertiseClient();
+  const payload = await client.post(`${prefix}/advertise/list`, { json: body }).json<unknown>();
   const data = normalizeRows(payload);
   const pagination = findPaginationRecord(payload);
   const totalValue = Number(pagination.total ?? pagination.count ?? data.length);
@@ -100,8 +101,9 @@ export async function countCrmAdvertisesByStatus(
   status: AdvertiseStatus | string,
 ): Promise<number> {
   try {
-    const res = await api
-      .post("panel/advertise/list", {
+    const { client, prefix } = getCrmAdvertiseClient();
+    const res = await client
+      .post(`${prefix}/advertise/list`, {
         json: {
           page: 1,
           per_page: 1,
@@ -116,7 +118,8 @@ export async function countCrmAdvertisesByStatus(
 }
 
 export async function getCrmAdvertise(id: string) {
-  return unwrapRecord(await api.get(`panel/advertise/show/${id}`).json<unknown>(), [
+  const { client, prefix } = getCrmAdvertiseClient();
+  return unwrapRecord(await client.get(`${prefix}/advertise/show/${id}`).json<unknown>(), [
     "advertise",
     "data",
     "result",
@@ -161,9 +164,10 @@ export async function saveCrmAdvertise(
 ) {
   const formData = buildCrmAdvertiseFormData(payload, files);
 
+  const { client, prefix } = getCrmAdvertiseClient();
   return unwrapRecord(
-    await api
-      .post(id ? `panel/advertise/update/${id}` : "panel/advertise/create", { body: formData })
+    await client
+      .post(id ? `${prefix}/advertise/update/${id}` : `${prefix}/advertise/create`, { body: formData })
       .json<unknown>(),
     ["advertise", "data", "result"],
   );
@@ -244,9 +248,10 @@ export async function createCrmAgencyAdvertise(
     },
   };
 
+  const { client, prefix } = getCrmAdvertiseClient();
   return unwrapRecord(
-    await api
-      .post(`panel/agency/${encodeURIComponent(agencyId)}/advertise/create`, {
+    await client
+      .post(`${prefix}/agency/${encodeURIComponent(agencyId)}/advertise/create`, {
         json: body,
       })
       .json<unknown>(),
@@ -295,9 +300,10 @@ export async function createCrmUserAdvertise(
     },
   };
 
+  const { client, prefix } = getCrmAdvertiseClient();
   return unwrapRecord(
-    await api
-      .post(`panel/personal/${encodeURIComponent(userId)}/advertise/create`, {
+    await client
+      .post(`${prefix}/personal/${encodeURIComponent(userId)}/advertise/create`, {
         json: body,
       })
       .json<unknown>(),
@@ -312,7 +318,8 @@ export function updateCrmAdvertiseStatus(id: string, status: AdvertiseStatus, re
     payload.reason = reason.trim();
   }
 
-  return api.post(`panel/advertise/status/${id}`, { json: payload }).json<unknown>();
+  const { client, prefix } = getCrmAdvertiseClient();
+  return client.post(`${prefix}/advertise/status/${id}`, { json: payload }).json<unknown>();
 }
 
 export async function listCrmAdvertiseForms() {

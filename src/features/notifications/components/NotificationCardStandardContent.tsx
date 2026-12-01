@@ -104,7 +104,7 @@ export function NotificationCardStandardContent({
           </Button>
         </div>
       ) : actionLabel ? (
-        <div className="mt-auto flex justify-start [direction:rtl]">
+        <div className="mt-4 flex justify-start [direction:rtl]">
           <NotificationActionButton label={actionLabel} onClick={onOpen} />
         </div>
       ) : null}

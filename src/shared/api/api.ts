@@ -390,7 +390,8 @@ function resolveV2Url(inputUrl: string): string {
       endpoint === "public" ||
       endpoint.startsWith("public/") ||
       endpoint === "panel" ||
-      endpoint.startsWith("panel/");
+      endpoint.startsWith("panel/") ||
+      /^crm-[a-z-]+(?:\/|$)/.test(endpoint);
 
     const isShowEndpoint = /(?:^|\/)show(?:\/|$)/.test(endpoint);
     if (!isGlobalEndpoint && !isShowEndpoint && /^superadmin(?:\/|$)/.test(endpoint)) {

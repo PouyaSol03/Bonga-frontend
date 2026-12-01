@@ -95,6 +95,7 @@ export type AdvertisementCardData = {
   agency: string;
   status: string;
   imageCount: string;
+  hasVideo?: boolean;
   priceLabelPrimary: string;
   pricePrimary: string;
   priceLabelSecondary: string;

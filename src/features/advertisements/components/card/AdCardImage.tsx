@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import type { AdCardData } from "./types";
 import LinearImage from "../../../../shared/icons/LinearImage";
 import LinearDelete from "../../../../shared/icons/LinearDelete";
+import LinearVideo from "../../../../shared/icons/LinearVideo";
 import { AdCardAlbumIcon, AdCardOwnerIcon } from "../AdCardIcons";
 import { getStatusBadgeClassName } from "./status";
 
@@ -54,13 +55,16 @@ export function AdCardImage({
       {!isIncomplete && imageMeta}
       {showImageCount && !isIncomplete ? (
         <div
-          className="absolute top-2 right-2 z-2 inline-flex h-7 items-center gap-1.5 rounded-lg bg-black/60 px-2 text-sm leading-5 font-medium text-white"
+          className="absolute top-2 right-2 z-2 inline-flex h-7 items-center gap-1.5 rounded-lg bg-black/60 px-2 text-sm leading-5 font-medium text-white [direction:ltr]"
           aria-label={`${ad.imageCount} تصویر`}
         >
-          <AdCardAlbumIcon className="h-5 w-5 shrink-0" />
-          <Typography as="span" variant="body" size="medium" weight="regular">
-            {ad.imageCount}
-          </Typography>
+          {ad.hasVideo ? <LinearVideo className="h-5 w-5 shrink-0" /> : null}
+          <div className="inline-flex h-7 items-center gap-1.5">
+            <AdCardAlbumIcon className="h-5 w-5 shrink-0" />
+            <Typography as="span" variant="body" size="medium" weight="regular">
+              {ad.imageCount}
+            </Typography>
+          </div>
         </div>
       ) : null}
       {showStatusBadge && ad.status ? (

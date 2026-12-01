@@ -1,7 +1,9 @@
 import React from "react";
 import { Link } from "react-router";
 import LinearImage from "../../../../shared/icons/LinearImage";
+import LinearVideo from "../../../../shared/icons/LinearVideo";
 import { Typography } from "../../../../shared/ui/Typography";
+import { readVideoUrl } from "../../../advertisements/view/details/adMedia";
 import { ManagementAdStatusBadge } from "./ManagementAdStatusBadge";
 import type { ManagementAdCardProps } from "./types";
 
@@ -102,9 +104,26 @@ export const ManagementAdHeader: React.FC<Props> = ({
     </Typography>
   );
 
+  const sourceRecord = sourceAd as { videos?: unknown; has_video?: unknown } | undefined;
+  const hasVideoMedia = Boolean(
+    ad.hasVideo ||
+      (sourceAd &&
+        (Boolean(readVideoUrl(sourceAd)) ||
+          (Array.isArray(sourceRecord?.videos) && sourceRecord.videos.length > 0) ||
+          sourceRecord?.has_video === true ||
+          sourceRecord?.has_video === "true" ||
+          sourceRecord?.has_video === 1 ||
+          sourceRecord?.has_video === "1")),
+  );
+
   return (
     <div className="flex items-center gap-3 [direction:rtl]">
       <div className="bg-surface-container relative h-20 w-[120px] shrink-0 overflow-hidden rounded-[8px]">
+        {hasVideoMedia ? (
+          <div className="absolute top-1.5 right-1.5 z-10 inline-flex h-6 w-6 items-center justify-center rounded-md bg-black/65 text-white shadow-sm">
+            <LinearVideo className="h-3.5 w-3.5" />
+          </div>
+        ) : null}
         {ad.imageUrl ? (
           <img
             alt={ad.title}

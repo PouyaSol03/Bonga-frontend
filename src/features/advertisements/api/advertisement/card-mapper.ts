@@ -77,11 +77,34 @@ export function mapAdvertisementToAdCard(
       ? `${timeAgo} ${locationText}`
       : timeAgo || locationText || (description ? description.slice(0, 40) : "");
 
+  const rawVideoRecord = item as AdvertisementItem & {
+    videos?: unknown;
+    video_url?: unknown;
+    video_path?: unknown;
+    has_video?: unknown;
+  };
+  const hasVideoFlag = readFeatureValue(item, ["has_video"]);
+  const hasVideo = Boolean(
+    toText(rawVideoRecord.video) ||
+      toText(rawVideoRecord.video_url) ||
+      toText(rawVideoRecord.video_path) ||
+      (Array.isArray(rawVideoRecord.videos) && rawVideoRecord.videos.length > 0) ||
+      rawVideoRecord.has_video === true ||
+      rawVideoRecord.has_video === "true" ||
+      rawVideoRecord.has_video === 1 ||
+      rawVideoRecord.has_video === "1" ||
+      hasVideoFlag === true ||
+      hasVideoFlag === "true" ||
+      hasVideoFlag === 1 ||
+      hasVideoFlag === "1",
+  );
+
   return {
     id: item.id ?? item._id ?? index + 1,
     agency: getAdvertisementPublisherName(item),
     area: formatFeatureUnit(area, "متر مربع"),
     badges: resolveAdvertisementBadges(item),
+    hasVideo,
     imageClassName: image ? "" : `ad-card__image--${(index % 4) + 1}`,
     imageCount: String(images.length || (image ? 1 : 0)),
     imageUrl: image || undefined,

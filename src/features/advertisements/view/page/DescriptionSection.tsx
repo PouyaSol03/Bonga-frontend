@@ -121,29 +121,31 @@ function MapPreview({ latitude, longitude }: { latitude: number; longitude: numb
         </div>
       </div>
 
-      <BottomSheet
-        ariaLabel="انتخاب برنامه نقشه"
-        isOpen={isMapSheetOpen}
-        onClose={() => setIsMapSheetOpen(false)}
-        title="انتخاب برنامه نقشه"
-      >
-        <div className="divide-outline divide-y" dir="rtl">
-          {mapApps.map((app) => (
-            <a
-              key={app.id}
-              href={app.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setIsMapSheetOpen(false)}
-              className="hover:bg-surface-container flex items-center justify-between py-3.5 text-right transition-colors"
-            >
-              <Typography as="span" variant="body" size="large" weight="medium" className="text-on-surface">
-                {app.label}
-              </Typography>
-            </a>
-          ))}
-        </div>
-      </BottomSheet>
+      {isMapSheetOpen ? (
+        <BottomSheet
+          ariaLabel="انتخاب برنامه نقشه"
+          isOpen={isMapSheetOpen}
+          onClose={() => setIsMapSheetOpen(false)}
+          title="انتخاب برنامه نقشه"
+        >
+          <div className="divide-outline divide-y" dir="rtl">
+            {mapApps.map((app) => (
+              <a
+                key={app.id}
+                href={app.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsMapSheetOpen(false)}
+                className="hover:bg-surface-container flex items-center justify-between py-3.5 text-right transition-colors"
+              >
+                <Typography as="span" variant="body" size="large" weight="medium" className="text-on-surface">
+                  {app.label}
+                </Typography>
+              </a>
+            ))}
+          </div>
+        </BottomSheet>
+      ) : null}
     </>
   );
 }

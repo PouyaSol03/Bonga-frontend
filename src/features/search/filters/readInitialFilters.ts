@@ -3,6 +3,7 @@ import { getListingFromFormCode } from "./categories";
 import { initialFilters } from "./filterState";
 import { formatPersianGroupedNumberInput } from "./numberValues";
 import { filterFieldParamMap } from "./fieldParams";
+import { fromOwnerTypeParam } from "./commonOptions";
 
 export function readInitialFiltersFromUrl(): FilterState {
   const params = new URLSearchParams(window.location.search);
@@ -83,6 +84,8 @@ export function readInitialFiltersFromUrl(): FilterState {
     nextFilters.neighborhoods = neighborhoods.map((id) => ({ id, name: id }));
   }
 
+  if (params.get("owner_type"))
+    nextFilters.advertiser = fromOwnerTypeParam(params.get("owner_type"));
   if (params.get("published_at"))
     nextFilters.publicationTime = params.get("published_at") ?? undefined;
   nextFilters.featured = params.get("is_special") === "true" || params.get("is_special") === "1";

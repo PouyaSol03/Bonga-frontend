@@ -73,6 +73,7 @@ export type AdvertisementSearchFilters = {
   hasVideo?: boolean | string;
   isSpecial?: boolean | string;
   neighborhoodId?: string;
+  ownerType?: string;
   priceMax?: string | number;
   priceMin?: string | number;
   publishedAt?: string;

@@ -7,6 +7,7 @@ import {
   normalizeRangeNumber,
 } from "./numberValues";
 import { filterFieldParamMap } from "./fieldParams";
+import { toOwnerTypeParam } from "./commonOptions";
 
 export function getRange(filters: FilterState, ids: string[]) {
   for (const id of ids) {
@@ -72,6 +73,7 @@ export function buildSearchUrl(filters: FilterState, applyBasePath = "/search") 
   setOrDelete("loan_amount", "");
   setOrDelete("loan_installment", "");
   setOrDelete("exchange_with", exchangeWith);
+  setOrDelete("owner_type", toOwnerTypeParam(filters.advertiser));
   setOrDelete("published_at", filters.publicationTime ?? "");
   setOrDelete("is_special", filters.featured ? "true" : "");
   setOrDelete("has_image", filters.hasPhoto ? "true" : "");

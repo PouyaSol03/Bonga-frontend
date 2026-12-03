@@ -6,6 +6,7 @@ import { InlineMoreButton } from "./InlineMoreButton";
 
 export function FacilitiesSection({ details }: { details: ViewAdDetails }) {
   const [areFacilitiesExpanded, setAreFacilitiesExpanded] = useState(false);
+  if (details.features.length === 0) return null;
   const FACILITIES_COLLAPSED_MAX_ITEMS = 4;
 
   const hasMoreFacilities = details.features.length > FACILITIES_COLLAPSED_MAX_ITEMS;

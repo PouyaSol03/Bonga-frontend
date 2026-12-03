@@ -10,9 +10,12 @@ export function ProjectUnitDetailsSection({
   details: ViewAdProjectDetailVariant[];
   adId: string;
 }) {
-  if (!details || details.length === 0) return null;
+  const nonEmptyDetails = (details ?? []).filter(
+    (v) => Boolean(v.meterageTitle) || v.floors.length > 0 || Boolean(v.roomLabel) || v.positions.length > 0,
+  );
+  if (nonEmptyDetails.length === 0) return null;
 
-  const displayedVariants = details.slice(0, 1);
+  const displayedVariants = nonEmptyDetails.slice(0, 1);
 
   return (
     <DetailSection icon="apartment" title="جزئیات پروژه">

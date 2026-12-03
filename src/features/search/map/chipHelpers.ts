@@ -1,4 +1,4 @@
-import { toPersianDigits } from "../../../shared/lib/numberUtils";
+import { parseNumericValue, toPersianDigits } from "../../../shared/lib/numberUtils";
 import type { SearchFilterChip } from "../searchMapData";
 import { formCodeLabels } from "./constants";
 import {
@@ -9,17 +9,50 @@ import {
 } from "./searchParamsHelpers";
 import type { SearchFilterChipId } from "./types";
 
+function formatCompactPrice(raw?: string | null): string | null | undefined {
+  if (!raw) return raw;
+  const num = parseNumericValue(raw);
+  if (num === null) return raw;
+
+  const formatPart = (val: number) =>
+    toPersianDigits(
+      new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(val).replace(".", "/"),
+    );
+
+  if (num >= 1_000_000_000) return `${formatPart(num / 1_000_000_000)} میلیارد`;
+  if (num >= 1_000_000) return `${formatPart(num / 1_000_000)} میلیون`;
+  if (num >= 1_000) return `${formatPart(num / 1_000)} هزار`;
+  return toPersianDigits(String(num));
+}
+
 export function formatRangeChipLabel(
   title: string,
   minimum?: string | null,
   maximum?: string | null,
 ) {
+  const isZeroMin = minimum === "0" || minimum === "۰";
+  if (isZeroMin && maximum) {
+    return `${title}: تا ${toPersianDigits(maximum)}`;
+  }
   if (minimum && maximum)
-    return `${title}: ${toPersianDigits(minimum)} تا ${toPersianDigits(maximum)}`;
+    return `${title}: از ${toPersianDigits(minimum)} تا ${toPersianDigits(maximum)}`;
   if (minimum) return `${title}: از ${toPersianDigits(minimum)}`;
   if (maximum) return `${title}: تا ${toPersianDigits(maximum)}`;
 
   return title;
+}
+
+function formatMultiRangeChipLabel(title: string, raw: string) {
+  const items = raw.split("_").filter(Boolean);
+  if (items.length <= 1) {
+    return `${title}: ${toPersianDigits(items[0] ?? "")}`;
+  }
+  const first = items[0];
+  const last = items[items.length - 1];
+  if (first === "0" || first === "۰") {
+    return `${title}: تا ${toPersianDigits(last)}`;
+  }
+  return `${title}: از ${toPersianDigits(first)} تا ${toPersianDigits(last)}`;
 }
 
 export function orderResultHeaderChips(chips: SearchFilterChip[]) {
@@ -77,7 +110,11 @@ export function getDynamicFilterChips(search: string): SearchFilterChip[] {
   if (params.get("price_min") || params.get("price_max")) {
     chips.push({
       id: "price",
-      label: formatRangeChipLabel("قیمت", params.get("price_min"), params.get("price_max")),
+      label: formatRangeChipLabel(
+        "قیمت",
+        formatCompactPrice(params.get("price_min")),
+        formatCompactPrice(params.get("price_max")),
+      ),
       isActive: true,
       removable: true,
     });
@@ -95,7 +132,7 @@ export function getDynamicFilterChips(search: string): SearchFilterChip[] {
   if (params.get("floor")) {
     chips.push({
       id: "floor",
-      label: `طبقه: ${toPersianDigits(params.get("floor")?.replace(/_/g, "، ") ?? "")}`,
+      label: formatMultiRangeChipLabel("طبقه", params.get("floor") ?? ""),
       isActive: true,
       removable: true,
     });
@@ -104,7 +141,7 @@ export function getDynamicFilterChips(search: string): SearchFilterChip[] {
   if (params.get("building_age")) {
     chips.push({
       id: "building_age",
-      label: `سن ساخت: ${toPersianDigits((params.get("building_age") ?? "").split("_").join("، "))}`,
+      label: formatMultiRangeChipLabel("سن ساخت", params.get("building_age") ?? ""),
       isActive: true,
       removable: true,
     });

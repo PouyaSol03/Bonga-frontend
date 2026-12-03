@@ -12,6 +12,7 @@ import {
 import type { BrowserLocation } from "../../../shared/lib/browserLocation";
 import type { NeighborhoodGeoPoint } from "../../locations/api/neighborhood.service";
 import { SearchMapMarker } from "./SearchMapMarker";
+import { saveLastMapViewport } from "../map/coordinateHelpers";
 import { SearchMapClusterLayer } from "../clusters/SearchMapClusterLayer";
 import { SearchMapGeofenceConfirmedLayer } from "../geofence/SearchMapGeofenceConfirmedLayer";
 import { SearchMapGeofenceLayer } from "../geofence/SearchMapGeofenceLayer";
@@ -155,10 +156,14 @@ function SearchMapController({
     },
     moveend: () => {
       isInteractingRef.current = false;
+      const c = map.getCenter();
+      saveLastMapViewport({ latitude: c.lat, longitude: c.lng, zoom: map.getZoom() });
       scheduleBoundsEmit();
     },
     zoomend: () => {
       isInteractingRef.current = false;
+      const c = map.getCenter();
+      saveLastMapViewport({ latitude: c.lat, longitude: c.lng, zoom: map.getZoom() });
       scheduleBoundsEmit();
     },
   });

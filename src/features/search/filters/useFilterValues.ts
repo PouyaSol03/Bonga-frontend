@@ -34,10 +34,44 @@ export function useFilterValues(setFilters: Dispatch<SetStateAction<FilterState>
     });
   };
 
-  const toggleMultiValue = (id: string, value: string) => {
+  const RANGE_MULTI_IDS = new Set(["age", "floor", "unitsPerFloor"]);
+
+  const toggleMultiValue = (id: string, value: string, options?: readonly { id: string }[]) => {
     setFilters((current) => {
       const selected = current.multis[id] ?? [];
       const normalizedValue = normalizeExactFilterValue(value);
+
+      if (RANGE_MULTI_IDS.has(id) && options && options.length > 0) {
+        const targetIndex = options.findIndex(
+          (o) => normalizeExactFilterValue(o.id) === normalizedValue,
+        );
+        let nextSelected: string[];
+        if (selected.length === 1) {
+          const anchorIndex = options.findIndex(
+            (o) => normalizeExactFilterValue(o.id) === normalizeExactFilterValue(selected[0]),
+          );
+          if (anchorIndex === targetIndex) {
+            nextSelected = [];
+          } else if (anchorIndex !== -1 && targetIndex !== -1) {
+            const start = Math.min(anchorIndex, targetIndex);
+            const end = Math.max(anchorIndex, targetIndex);
+            nextSelected = options.slice(start, end + 1).map((o) => o.id);
+          } else {
+            nextSelected = [value];
+          }
+        } else {
+          nextSelected = [value];
+        }
+
+        return {
+          ...current,
+          multis: {
+            ...current.multis,
+            [id]: nextSelected,
+          },
+        };
+      }
+
       const hasValue = selected.some((item) => normalizeExactFilterValue(item) === normalizedValue);
 
       return {

@@ -16,7 +16,7 @@ export function MoreButton({
   return (
     <Button
       unstyled
-      className="text-primary active:bg-primary-container mx-auto mt-3 flex h-10 items-center justify-center gap-1.5 px-3 pt-2.5 pb-0.5 text-sm leading-5 font-medium"
+      className="text-primary mx-auto mt-3 flex h-10 items-center justify-center gap-1.5 px-3 pt-2.5 pb-0.5 text-sm leading-5 font-medium"
       onClick={onClick}
       type="button"
     >

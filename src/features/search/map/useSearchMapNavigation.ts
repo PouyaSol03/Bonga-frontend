@@ -75,9 +75,10 @@ export function useSearchMapNavigation({
 
   const handleRemoveChip = useCallback(
     (chip: SearchFilterChip) => {
+      setSelectedListingId(null);
       removeFilterFromSearch(chip, navigate);
     },
-    [navigate],
+    [navigate, setSelectedListingId],
   );
 
   const handleSearchResult = useCallback(

@@ -19,7 +19,9 @@ import {
 } from "./businessOptions";
 import { approvedExchangeBlock } from "./rentalChoiceBlocks";
 
-export function getApprovedSaleIndustrialFilterBlocks(): FilterBlock[] {
+import { type CategoryKey } from "./categories";
+
+export function getApprovedSaleIndustrialFilterBlocks(category?: CategoryKey): FilterBlock[] {
   return [
     { kind: "neighborhood" },
     createRangeBlock("landArea", "متراژ زمین", "area", "متر مربع", true),
@@ -44,13 +46,17 @@ export function getApprovedSaleIndustrialFilterBlocks(): FilterBlock[] {
       options: approvedSaleFilterDocumentTypeOptions,
       title: "سند",
     },
-    {
-      icon: "bed",
-      id: "rooms",
-      kind: "multi",
-      options: asChipItems(roomOptions),
-      title: "تعداد اتاق",
-    },
+    ...(category === "warehouse"
+      ? []
+      : [
+          {
+            icon: "bed" as const,
+            id: "rooms",
+            kind: "multi" as const,
+            options: asChipItems(roomOptions),
+            title: "تعداد اتاق",
+          },
+        ]),
     createRangeBlock("buildingArea", "متراژ بنا", "area", "متر مربع", true),
     createRangeBlock("ceilingHeight", "ارتفاع سقف", "number", "متر", true),
     {

@@ -109,7 +109,61 @@ export function roundCoordinate(value: number) {
   return Number(value.toFixed(6));
 }
 
+const LAST_MAP_VIEWPORT_KEY = "bonga:search-map-viewport";
+
+export function saveLastMapViewport(center: SearchMapCenter) {
+  try {
+    if (
+      Number.isFinite(center.latitude) &&
+      Number.isFinite(center.longitude) &&
+      Number.isFinite(center.zoom)
+    ) {
+      sessionStorage.setItem(LAST_MAP_VIEWPORT_KEY, JSON.stringify(center));
+    }
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function clearLastMapViewport() {
+  try {
+    sessionStorage.removeItem(LAST_MAP_VIEWPORT_KEY);
+  } catch {
+    // Ignore storage errors
+  }
+}
+
+export function readLastMapViewport(): SearchMapCenter | null {
+  try {
+    const raw = sessionStorage.getItem(LAST_MAP_VIEWPORT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<SearchMapCenter>;
+    if (
+      typeof parsed.latitude === "number" &&
+      typeof parsed.longitude === "number" &&
+      typeof parsed.zoom === "number" &&
+      Number.isFinite(parsed.latitude) &&
+      Number.isFinite(parsed.longitude) &&
+      Number.isFinite(parsed.zoom)
+    ) {
+      return {
+        latitude: parsed.latitude,
+        longitude: parsed.longitude,
+        zoom: parsed.zoom,
+      };
+    }
+  } catch {
+    // Ignore storage/parse errors
+  }
+  return null;
+}
+
 export function getInitialMapCenter(): SearchMapCenter {
+  const lastViewport = readLastMapViewport();
+  if (lastViewport) {
+    return lastViewport;
+  }
+
   const selectedCity = readStoredSelectedCity();
 
   if (selectedCity?.latitude !== undefined && selectedCity.longitude !== undefined) {

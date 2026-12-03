@@ -9,6 +9,7 @@ import { useFilterCountLabel } from "./filters/useFilterCountLabel";
 import { initialFilters } from "./filters/filterState";
 import { useFilterValues } from "./filters/useFilterValues";
 import { buildSearchUrl } from "./filters/buildSearchUrl";
+import { clearLastMapViewport } from "./map/coordinateHelpers";
 import { CategorySelectionScreen } from "./filters/CategorySelectionScreen";
 import { PageFrame } from "../../shared/layout/PageFrame";
 import { FilterPageHeader } from "./filters/FilterPageHeader";
@@ -105,6 +106,7 @@ function AdvertisementFilterPage({
     useFilterValues(setFilters);
 
   const applyFilters = () => {
+    clearLastMapViewport();
     navigate(buildSearchUrl(filters, applyBasePath), {
       replace: true,
       state: window.history.state ?? {},

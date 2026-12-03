@@ -142,8 +142,8 @@ export function AccountRoleSwitcher({
       chips.length > 1 ? "flex-1" : "min-w-[120px] px-6"
     } ${
       isActive
-        ? "border-[1.8px] border-[#0B49B0] bg-[#D6E2F8] text-[#0B49B0] font-bold shadow-xs hover:border-[#0B49B0] hover:bg-[#D6E2F8]"
-        : "border border-[#CCCCCC] bg-white text-[#575757] font-medium hover:border-[#999999] hover:bg-white"
+        ? "border-[1.8px] border-primary bg-primary/8 text-primary font-bold shadow-xs hover:border-primary hover:bg-primary/12"
+        : "border border-outline bg-surface text-on-surface-variant font-medium hover:border-on-surface-variant hover:bg-surface"
     }`;
 
   return (

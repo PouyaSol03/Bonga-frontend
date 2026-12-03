@@ -17,7 +17,7 @@ export function AccountHeaderCard({ avatarUrl, name, mobile }: AccountHeaderCard
   return (
     <div
       aria-label="مشخصات حساب کاربری"
-      className="relative flex h-[88px] min-h-[88px] items-center overflow-hidden rounded-[24px] bg-[#F3F3F3] dark:bg-surface-container-high px-4 select-none"
+      className="bg-surface-container-high relative flex h-[88px] min-h-[88px] items-center overflow-hidden rounded-2xl px-4 select-none"
     >
       {/* RTL Content: First child is Avatar on the RIGHT, second is Text to the LEFT */}
       <div className="relative z-10 flex w-full items-center gap-3.5 [direction:rtl]">
@@ -25,7 +25,7 @@ export function AccountHeaderCard({ avatarUrl, name, mobile }: AccountHeaderCard
         <div className="relative shrink-0">
           <AccountProfileAvatar
             avatarUrl={avatarUrl}
-            className="h-[72px] w-[72px] rounded-full ring-[3.5px] ring-white shadow-xs overflow-hidden"
+            className="h-[72px] w-[72px] rounded-full overflow-hidden"
             iconClassName="h-8 w-8 text-on-surface-variant-low"
             label={name || "کاربر"}
           />

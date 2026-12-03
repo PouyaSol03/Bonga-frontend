@@ -18,7 +18,9 @@ export const ManagementAdStatusBadge: React.FC<Props> = ({
   const statusInfo = source ? getMyAdStatusInfo(source) : undefined;
   const key = (statusKey || statusInfo?.key || "published") as MyAdStatusKey;
   const displayLabel = label || statusInfo?.label || "منتشر شده";
-  const badgeClass = myAdStatusConfig[key]?.badgeClassName || "bg-surface-container text-on-surface-variant-low";
+  const badgeClass =
+    myAdStatusConfig[key]?.badgeClassName ||
+    "bg-on-surface-variant-low/16 text-on-surface-variant-low";
 
   return (
     <Typography
@@ -26,7 +28,7 @@ export const ManagementAdStatusBadge: React.FC<Props> = ({
       variant="label"
       size="small"
       weight="medium"
-      className={`inline-flex h-7 shrink-0 items-center justify-center rounded-[8px] px-3 text-[12px] leading-none font-normal ${badgeClass} ${className}`}
+      className={`inline-flex h-7 shrink-0 items-center justify-center rounded-[8px] px-3 leading-none ${badgeClass} ${className}`}
     >
       {displayLabel}
     </Typography>

@@ -148,7 +148,12 @@ function AppRouterInner() {
     );
   }
 
-  const chromeConfig = getAppChromeConfig(canonicalPath, route.title, <NotificationTopBarIcon />);
+  const chromeConfig = getAppChromeConfig(
+    canonicalPath,
+    route.title,
+    <NotificationTopBarIcon />,
+    location.search,
+  );
 
   const content: ReactNode = renderWithChrome(
     page,

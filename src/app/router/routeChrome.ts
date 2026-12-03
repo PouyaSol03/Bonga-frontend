@@ -47,7 +47,10 @@ function getBottomNavigationKey(path: string) {
   return undefined;
 }
 
-function getAccountFallbackBackTo(path: string) {
+function getAccountFallbackBackTo(path: string, isFromDashboard = false) {
+  if (path === "/account/manage-ads" && isFromDashboard) {
+    return "/account/dashboard";
+  }
   if (path === "/account") return "/home";
   if (path === "/account/support/chat/new") return "/account/support/chat";
   if (path === "/account/support/requests/new") return "/account/support/requests";
@@ -100,7 +103,9 @@ function getRouteTopBar(
   path: string,
   title: string,
   notificationIcon?: ReactNode,
+  search = "",
 ): TopBarProps | undefined {
+  const isFromDashboard = new URLSearchParams(search).get("from") === "dashboard";
   if (path === "/account/business/create/agency/neighborhoods") {
     return undefined;
   }
@@ -117,7 +122,7 @@ function getRouteTopBar(
               icon: notificationIcon,
               id: "notifications",
               label: "اعلان‌ها",
-              to: "/notifications",
+              to: "/notifications?from=dashboard",
             },
           ]
         : undefined,
@@ -135,14 +140,14 @@ function getRouteTopBar(
 
   if (path === "/notifications") {
     return {
-      backTo: "/account",
+      backTo: isFromDashboard ? "/account/dashboard" : "/account",
       title,
     };
   }
 
   if (path === "/account" || path.startsWith("/account/")) {
     return {
-      backTo: getAccountFallbackBackTo(path),
+      backTo: getAccountFallbackBackTo(path, isFromDashboard),
       title,
     };
   }
@@ -154,9 +159,10 @@ export function getAppChromeConfig(
   path: string,
   title: string,
   notificationIcon?: ReactNode,
+  search = "",
 ): AppChromeConfig {
   const bottomNavigationKey = getBottomNavigationKey(path);
-  const topBar = getRouteTopBar(path, title, notificationIcon);
+  const topBar = getRouteTopBar(path, title, notificationIcon, search);
 
   if (!bottomNavigationKey) {
     const isDashboardRoute =

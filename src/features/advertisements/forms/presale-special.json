@@ -330,6 +330,20 @@
       },
       {
         "kind": "range",
+        "id": "projectTotalFloors",
+        "title": "تعداد کل طبقات",
+        "variant": "number",
+        "showUnitInTitle": true
+      },
+      {
+        "kind": "range",
+        "id": "projectTotalUnits",
+        "title": "تعداد کل واحد ها",
+        "variant": "number",
+        "showUnitInTitle": true
+      },
+      {
+        "kind": "range",
         "id": "projectPrice",
         "title": "قیمت متری",
         "variant": "money",

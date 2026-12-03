@@ -117,7 +117,7 @@ export const categoryGroupsByTransaction: Record<
     },
     {
       title: "اداری، تجاری، صنعتی، اقامتی",
-      items: ["office", "commercial-unit", "factory-workshop", "hotel-apartment"],
+      items: ["office", "commercial-unit", "warehouse", "factory-workshop", "hotel-apartment"],
     },
   ],
 
@@ -137,7 +137,7 @@ export const categoryGroupsByTransaction: Record<
     },
     {
       title: "اداری، تجاری، صنعتی، اقامتی",
-      items: ["office", "commercial-unit", "factory-workshop", "hotel-apartment"],
+      items: ["office", "commercial-unit", "warehouse", "factory-workshop", "hotel-apartment"],
     },
   ],
 

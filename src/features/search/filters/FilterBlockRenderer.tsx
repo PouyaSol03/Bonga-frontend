@@ -86,7 +86,7 @@ export function FilterBlockRenderer({
           <ExchangeFilterSection
             icon={getIcon(block.icon)}
             sectionId={getFilterSectionAnchor(block)}
-            onToggle={(value) => toggleMultiValue(block.id, value)}
+            onToggle={(value) => toggleMultiValue(block.id, value, block.options)}
             options={block.options}
             selected={filters.multis[block.id] ?? []}
             title={block.title}
@@ -99,7 +99,7 @@ export function FilterBlockRenderer({
           icon={getIcon(block.icon)}
           sectionId={getFilterSectionAnchor(block)}
           showFeatureIcons={block.id === "heatingCooling" || block.id === "facilities"}
-          onToggle={(value) => toggleMultiValue(block.id, value)}
+          onToggle={(value) => toggleMultiValue(block.id, value, block.options)}
           options={block.options}
           selected={filters.multis[block.id] ?? []}
           title={block.title}

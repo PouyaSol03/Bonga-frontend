@@ -92,7 +92,7 @@ export function getFilterBlocks(
   }
 
   if (transaction === "sale" && (category === "factory-workshop" || category === "warehouse")) {
-    return getApprovedSaleIndustrialFilterBlocks();
+    return getApprovedSaleIndustrialFilterBlocks(category);
   }
 
   if (transaction === "sale" && category === "hotel-apartment") {

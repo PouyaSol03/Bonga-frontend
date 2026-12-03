@@ -13,5 +13,5 @@ export type FilterBlockRendererProps = {
   setRangeValue: (id: string, key: keyof RangeValue, value: string) => void;
   setSingleValue: (id: string, value: string) => void;
   setToggleValue: (id: string, checked: boolean) => void;
-  toggleMultiValue: (id: string, value: string) => void;
+  toggleMultiValue: (id: string, value: string, options?: readonly { id: string }[]) => void;
 };

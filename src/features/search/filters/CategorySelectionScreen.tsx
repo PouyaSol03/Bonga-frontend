@@ -6,13 +6,16 @@ import {
   categoryLabels,
 } from "./categories";
 import { useNavigate } from "react-router";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { PageFrame } from "../../../shared/layout/PageFrame";
 import { TopBar } from "../../../shared/components/TopBar";
 import { getBackToSearchPath } from "./filterNavigation";
 import { FormSegmentedControl, FormChoiceChip } from "../../../shared/form/FormControls";
 import { Typography } from "../../../shared/ui/Typography";
 import { Button } from "../../../shared/ui/Button";
+import { useFilterCountLabel } from "./useFilterCountLabel";
+import { type FilterState } from "./filterTypes";
+import { initialFilters } from "./filterState";
 
 export type CategorySelectionScreenProps = {
   backBasePath?: string;
@@ -31,6 +34,17 @@ export function CategorySelectionScreen({
   const [draftTransaction, setDraftTransaction] = useState<TransactionType>(initialTransaction);
 
   const [draftCategory, setDraftCategory] = useState<CategoryKey | undefined>(initialCategory);
+
+  const draftFilters = useMemo<FilterState>(
+    () => ({
+      ...initialFilters,
+      transaction: draftTransaction,
+      category: draftCategory,
+    }),
+    [draftTransaction, draftCategory],
+  );
+
+  const countLabel = useFilterCountLabel(draftFilters, backBasePath);
 
   return (
     <PageFrame
@@ -102,7 +116,7 @@ export function CategorySelectionScreen({
           }}
           type="button"
         >
-          تایید
+          {draftCategory ? countLabel : "تایید"}
         </Button>
       </footer>
     </PageFrame>

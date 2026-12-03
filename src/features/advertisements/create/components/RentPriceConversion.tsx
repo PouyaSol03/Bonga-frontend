@@ -134,7 +134,7 @@ export function RentPriceConversion({
 }) {
   const sourceMortgage = parseRentPriceValue(mortgagePrice);
   const sourceRent = parseRentPriceValue(rentPrice);
-  const sourceHasPrice = sourceMortgage > 0 && sourceRent > 0;
+  const sourceHasPrice = sourceMortgage > 0;
   const isMortgageMillionMultiple =
     sourceMortgage > 0 && sourceMortgage % RENT_CONVERSION_MORTGAGE_UNIT === 0;
   const canEnable = sourceHasPrice && isMortgageMillionMultiple;

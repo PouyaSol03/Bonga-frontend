@@ -147,7 +147,7 @@ export const filterableParamKeys = [
 
 export const formCodeLabels: Record<string, string> = {
   partnership: "مشارکت",
-  "presale-special": "پروژه",
+  "presale-special": "پیش فروش",
   "daily-apartment-suite": "اجاره روزانه آپارتمان",
   "daily-garden-villa": "اجاره روزانه ویلا، باغ",
   "daily-hotel": "اجاره روزانه هتل",

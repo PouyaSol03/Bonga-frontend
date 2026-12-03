@@ -343,7 +343,8 @@ export function TopBarLayoutProvider({
     setRegisteredTopBar(props ? { props, resetKey } : null);
   }, [resetKey]);
   const contextValue = useMemo<TopBarLayoutContextValue>(() => ({ setTopBar }), [setTopBar]);
-  const topBar = registeredTopBar?.resetKey === resetKey ? registeredTopBar.props : defaultTopBar;
+  const isSamePath = registeredTopBar?.resetKey.split("?")[0] === resetKey.split("?")[0];
+  const topBar = isSamePath && registeredTopBar ? registeredTopBar.props : defaultTopBar;
 
   return (
     <TopBarLayoutContext.Provider value={contextValue}>

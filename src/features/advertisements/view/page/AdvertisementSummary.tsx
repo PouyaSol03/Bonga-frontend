@@ -53,7 +53,7 @@ export function AdvertisementSummary({details,hasTour3d,mediaItems,onOpenAlbum,t
                   variant="body"
                   size="small"
                   weight="medium"
-                  className="border-on-warning-container bg-warning-container text-on-warning-container rounded-lg border px-2 py-1 whitespace-nowrap"
+                  className="bg-error-container text-error rounded-lg px-2.5 py-1 whitespace-nowrap"
                 >
                   ویژه
                 </Typography>

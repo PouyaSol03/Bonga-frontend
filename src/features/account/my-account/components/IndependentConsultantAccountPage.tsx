@@ -93,7 +93,7 @@ export function IndependentConsultantAccountPage({
             />
             <AccountHeaderCard
               avatarUrl={businessHeader.imageSrc}
-              name={businessHeader.name}
+              name={profile?.context?.name || businessHeader.name}
               mobile={profile?.mobile ?? authSession?.mobile ?? ""}
             />
           </section>

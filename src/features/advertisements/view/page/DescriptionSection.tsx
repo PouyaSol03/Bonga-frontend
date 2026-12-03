@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AdLocationMap } from "../../components/AdLocationMap";
+import { BottomSheet } from "../../../../shared/components/BottomSheet";
 import { DetailSection } from ".././viewAdComponents";
 import type { ViewAdDetails } from ".././viewAdTypes";
 import { Typography } from "../../../../shared/ui/Typography";
@@ -71,12 +72,80 @@ return (
 ); }
 
 function MapPreview({ latitude, longitude }: { latitude: number; longitude: number }) {
+  const [isMapSheetOpen, setIsMapSheetOpen] = useState(false);
+
+  const mapApps = [
+    {
+      id: "google",
+      label: "گوگل مپ (Google Maps)",
+      url: `https://www.google.com/maps?q=${latitude},${longitude}`,
+    },
+    {
+      id: "neshan",
+      label: "نشان (Neshan)",
+      url: `https://neshan.org/maps/@${latitude},${longitude},15z`,
+    },
+    {
+      id: "balad",
+      label: "بلد (Balad)",
+      url: `https://balad.ir/location?latitude=${latitude}&longitude=${longitude}&zoom=15`,
+    },
+    {
+      id: "waze",
+      label: "ویز (Waze)",
+      url: `https://waze.com/ul?ll=${latitude},${longitude}&navigate=yes`,
+    },
+  ];
+
   return (
-    <AdLocationMap
-      className="mt-6"
-      latitude={latitude}
-      longitude={longitude}
-      title="موقعیت آگهی روی نقشه"
-    />
+    <>
+      <div
+        className="mt-6 cursor-pointer"
+        onClick={() => setIsMapSheetOpen(true)}
+        role="button"
+        tabIndex={0}
+        aria-label="باز کردن موقعیت در نقشه"
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            setIsMapSheetOpen(true);
+          }
+        }}
+      >
+        <div className="pointer-events-none">
+          <AdLocationMap
+            latitude={latitude}
+            longitude={longitude}
+            title="موقعیت آگهی روی نقشه"
+          />
+        </div>
+      </div>
+
+      {isMapSheetOpen ? (
+        <BottomSheet
+          ariaLabel="انتخاب برنامه نقشه"
+          isOpen={isMapSheetOpen}
+          onClose={() => setIsMapSheetOpen(false)}
+          title="انتخاب برنامه نقشه"
+        >
+          <div className="divide-outline divide-y" dir="rtl">
+            {mapApps.map((app) => (
+              <a
+                key={app.id}
+                href={app.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setIsMapSheetOpen(false)}
+                className="hover:bg-surface-container flex items-center justify-between py-3.5 text-right transition-colors"
+              >
+                <Typography as="span" variant="body" size="large" weight="medium" className="text-on-surface">
+                  {app.label}
+                </Typography>
+              </a>
+            ))}
+          </div>
+        </BottomSheet>
+      ) : null}
+    </>
   );
 }

@@ -84,7 +84,7 @@ export function getDynamicFilterChips(search: string): SearchFilterChip[] {
     id: "category",
     label: formCode ? (formCodeLabels[formCode] ?? formCode) : "دسته‌بندی",
     isActive: Boolean(formCode),
-    removable: Boolean(formCode),
+    removable: false,
   });
 
   if (neighborhoods.length > 0) {
@@ -147,6 +147,68 @@ export function getDynamicFilterChips(search: string): SearchFilterChip[] {
     });
   }
 
+  if (params.get("mortgage_price_min") || params.get("mortgage_price_max")) {
+    chips.push({
+      id: "mortgage_price" as SearchFilterChipId,
+      label: formatRangeChipLabel(
+        "رهن",
+        formatCompactPrice(params.get("mortgage_price_min")),
+        formatCompactPrice(params.get("mortgage_price_max")),
+      ),
+      isActive: true,
+      removable: true,
+    });
+  }
+
+  if (params.get("rent_price_min") || params.get("rent_price_max")) {
+    chips.push({
+      id: "rent_price" as SearchFilterChipId,
+      label: formatRangeChipLabel(
+        "اجاره",
+        formatCompactPrice(params.get("rent_price_min")),
+        formatCompactPrice(params.get("rent_price_max")),
+      ),
+      isActive: true,
+      removable: true,
+    });
+  }
+
+  if (params.get("has_loan") === "true" || params.get("has_loan") === "1") {
+    chips.push({
+      id: "has_loan" as SearchFilterChipId,
+      label: "دارای وام",
+      isActive: true,
+      removable: true,
+    });
+  }
+
+  if (params.get("has_image") === "true" || params.get("has_image") === "1") {
+    chips.push({
+      id: "has_image" as SearchFilterChipId,
+      label: "عکس‌دار",
+      isActive: true,
+      removable: true,
+    });
+  }
+
+  if (params.get("has_video") === "true" || params.get("has_video") === "1") {
+    chips.push({
+      id: "has_video" as SearchFilterChipId,
+      label: "ویدئودار",
+      isActive: true,
+      removable: true,
+    });
+  }
+
+  if (params.get("is_special") === "true" || params.get("is_special") === "1") {
+    chips.push({
+      id: "is_special" as SearchFilterChipId,
+      label: "آگهی ویژه",
+      isActive: true,
+      removable: true,
+    });
+  }
+
   return orderResultHeaderChips(chips);
 }
 
@@ -168,10 +230,20 @@ export function removeFilterFromSearch(
     case "area":
       params.delete("area_min");
       params.delete("area_max");
+      params.delete("land_area_min");
+      params.delete("land_area_max");
+      params.delete("building_area_min");
+      params.delete("building_area_max");
       break;
     case "price":
       params.delete("price_min");
       params.delete("price_max");
+      params.delete("rent_price_min");
+      params.delete("rent_price_max");
+      params.delete("mortgage_price_min");
+      params.delete("mortgage_price_max");
+      params.delete("daily_price_min");
+      params.delete("daily_price_max");
       break;
     case "rooms":
       params.delete("rooms");
@@ -181,6 +253,26 @@ export function removeFilterFromSearch(
       break;
     case "building_age":
       params.delete("building_age");
+      break;
+    case "mortgage_price" as SearchFilterChipId:
+      params.delete("mortgage_price_min");
+      params.delete("mortgage_price_max");
+      break;
+    case "rent_price" as SearchFilterChipId:
+      params.delete("rent_price_min");
+      params.delete("rent_price_max");
+      break;
+    case "has_loan" as SearchFilterChipId:
+      params.delete("has_loan");
+      break;
+    case "has_image" as SearchFilterChipId:
+      params.delete("has_image");
+      break;
+    case "has_video" as SearchFilterChipId:
+      params.delete("has_video");
+      break;
+    case "is_special" as SearchFilterChipId:
+      params.delete("is_special");
       break;
     default:
       break;

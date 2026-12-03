@@ -487,6 +487,17 @@ function SearchMapField({
     };
   }, []);
 
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!isOpen || !inputRef.current) return;
+    const screenEl = inputRef.current.closest("section");
+    const activeEl = document.activeElement;
+    if (activeEl !== inputRef.current && (!activeEl || !screenEl?.contains(activeEl))) {
+      inputRef.current.focus();
+    }
+  });
+
   return (
     <form
       className={`bg-surface focus-within:outline-primary/25 flex h-12 w-full min-w-0 items-center rounded-[12px] border pl-3 text-right transition focus-within:outline-3 focus-within:outline-offset-[-3px] ${
@@ -517,8 +528,10 @@ function SearchMapField({
       </Button>
       <div aria-hidden="true" className="bg-outline me-3 h-6 w-px shrink-0" />
       <input
+        ref={inputRef}
         aria-label="جستجو در آگهی‌های نقشه"
         autoFocus={isOpen}
+        enterKeyHint="search"
         className="home-search-input text-on-surface caret-primary placeholder:text-on-surface-variant-low min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-right text-base leading-6 font-normal outline-none"
         onChange={(event) => handleChange(event.target.value)}
         placeholder="جستجو در آگهی‌ها"

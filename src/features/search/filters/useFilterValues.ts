@@ -4,17 +4,31 @@ import { normalizeExactFilterValue } from "./numberValues";
 
 export function useFilterValues(setFilters: Dispatch<SetStateAction<FilterState>>) {
   const setRangeValue = (id: string, key: keyof RangeValue, value: string) => {
-    setFilters((current) => ({
-      ...current,
-      ranges: {
+    setFilters((current) => {
+      const prevRange = current.ranges[id];
+      const nextRange: RangeValue = {
+        minimum: prevRange?.minimum ?? "",
+        maximum: prevRange?.maximum ?? "",
+        [key]: value,
+      };
+      const nextRanges: FilterState["ranges"] = {
         ...current.ranges,
-        [id]: {
-          minimum: current.ranges[id]?.minimum ?? "",
-          maximum: current.ranges[id]?.maximum ?? "",
-          [key]: value,
-        },
-      },
-    }));
+        [id]: nextRange,
+      };
+
+      if (prevRange) {
+        for (const [otherId, otherRange] of Object.entries(current.ranges)) {
+          if (otherId !== id && otherRange === prevRange) {
+            nextRanges[otherId] = nextRange;
+          }
+        }
+      }
+
+      return {
+        ...current,
+        ranges: nextRanges,
+      };
+    });
   };
 
   const setSingleValue = (id: string, value: string) => {

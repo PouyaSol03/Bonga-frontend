@@ -43,7 +43,7 @@ export function NeighborhoodFilterSection({
   const canSearch = debouncedQuery.length >= minNeighborhoodSearchLength;
   const neighborhoodsQuery = useNeighborhoodListQuery({
     cityId,
-    enabled: isPickerOpen && Boolean(cityId),
+    enabled: Boolean(cityId) && (isPickerOpen || selectedNeighborhoods.length > 0),
     page: 1,
     perPage: 30,
     q: canSearch ? debouncedQuery : "",
@@ -102,15 +102,19 @@ export function NeighborhoodFilterSection({
 
       {selectedNeighborhoods.length > 0 ? (
         <div className="mt-3 flex flex-wrap justify-start gap-2">
-          {selectedNeighborhoods.map((item) => (
-            <FormChoiceChip
-              key={item.id}
-              label={item.name}
-              onClick={() => removeNeighborhood(item.id)}
-              removable
-              selected
-            />
-          ))}
+          {selectedNeighborhoods.map((item) => {
+            const resolvedName =
+              neighborhoods.find((n) => String(n.id) === String(item.id))?.name ?? item.name;
+            return (
+              <FormChoiceChip
+                key={item.id}
+                label={resolvedName}
+                onClick={() => removeNeighborhood(item.id)}
+                removable
+                selected
+              />
+            );
+          })}
         </div>
       ) : null}
 

@@ -107,7 +107,7 @@ export function StandardAccountPage({
               />
               <AccountHeaderCard
                 avatarUrl={accountHeader.avatarUrl}
-                name={accountHeader.label}
+                name={profile?.context?.name || accountHeader.label}
                 mobile={displayMobile}
               />
             </section>

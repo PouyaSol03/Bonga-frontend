@@ -1,4 +1,63 @@
-import type { ApiQueryParams } from "../../../../shared/api/api";
+import { apiV2, type ApiQueryParams } from "../../../../shared/api/api";
+import type { AuthRoleSlug } from "../../../../shared/auth/auth-storage";
+import { crmSessionRoleSlugs } from "../../layout/navigation";
+import {
+  CRM_ADVERTISE_MANAGER,
+  CRM_FINANCE_MANAGER,
+  SUPER_ADMIN,
+  SUPPORT,
+} from "../../../../shared/constants/roles.constants";
+
+export function resolveCrmContextPrefix(preferredRole?: AuthRoleSlug): string {
+  const roles = crmSessionRoleSlugs();
+  if (roles.includes(SUPER_ADMIN)) return "panel/crm-admin";
+  if (preferredRole === CRM_FINANCE_MANAGER && roles.includes(CRM_FINANCE_MANAGER)) {
+    return "panel/crm-finance";
+  }
+  if (preferredRole === CRM_ADVERTISE_MANAGER && roles.includes(CRM_ADVERTISE_MANAGER)) {
+    return "panel/crm-advertise";
+  }
+  if (preferredRole === SUPPORT && roles.includes(SUPPORT)) {
+    return "panel/crm-support";
+  }
+  if (roles.includes(CRM_FINANCE_MANAGER)) return "panel/crm-finance";
+  if (roles.includes(CRM_ADVERTISE_MANAGER)) return "panel/crm-advertise";
+  if (roles.includes(SUPPORT)) return "panel/crm-support";
+  return "panel/crm-admin";
+}
+
+export function getCrmRoleClient(targetRole: AuthRoleSlug, _contextPrefix: string) {
+  const roles = crmSessionRoleSlugs();
+  const useContext = roles.includes(targetRole) && !roles.includes(SUPER_ADMIN);
+  return {
+    client: apiV2,
+    isRoleContext: useContext,
+    prefix: resolveCrmContextPrefix(targetRole),
+  };
+}
+
+export function getCrmAdminClient() {
+  return {
+    client: apiV2,
+    prefix: resolveCrmContextPrefix(),
+  };
+}
+
+export function getCrmFinanceClient() {
+  const result = getCrmRoleClient(CRM_FINANCE_MANAGER, "crm-finance");
+  return {
+    ...result,
+    isFinanceContext: result.isRoleContext,
+  };
+}
+
+export function getCrmAdvertiseClient() {
+  return getCrmRoleClient(CRM_ADVERTISE_MANAGER, "crm-advertise");
+}
+
+export function getCrmSupportClient() {
+  return getCrmRoleClient(SUPPORT, "crm-support");
+}
 
 export type CrmRecord = Record<string, unknown>;
 

@@ -111,9 +111,9 @@ export const navigationItems: Array<{ icon: IconName; section: CrmSection }> = [
 
 export const roleSectionAccess: Record<string, CrmSection[]> = {
   [SUPER_ADMIN]: navigationItems.map((item) => item.section),
-  [CRM_ADVERTISE_MANAGER]: ["advertises"],
-  [CRM_FINANCE_MANAGER]: ["payments", "packages", "costs"],
-  [SUPPORT]: ["support"],
+  [CRM_ADVERTISE_MANAGER]: ["advertises", "propertyRequests"],
+  [CRM_FINANCE_MANAGER]: ["packages", "payments", "discounts", "costs"],
+  [SUPPORT]: ["requests", "reports", "support"],
 };
 
 export const crmRoleLabels: Record<string, { subtitle: string; title: string }> = {

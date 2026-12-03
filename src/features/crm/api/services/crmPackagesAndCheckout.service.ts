@@ -1,5 +1,4 @@
-import { api } from "../../../../shared/api/api";
-import { normalizeRows, unwrapRecord } from "./crmBase";
+import { getCrmFinanceClient, normalizeRows, unwrapRecord } from "./crmBase";
 
 export type CrmPackageKind = "panel_subscription" | "credit_bundle";
 
@@ -31,26 +30,31 @@ export type CrmCheckoutProductPayload = {
 };
 
 export async function listCrmPackages() {
-  return normalizeRows(await api.get("panel/packages").json<unknown>());
+  const { client, prefix } = getCrmFinanceClient();
+  return normalizeRows(await client.get(`${prefix}/packages`).json<unknown>());
 }
 
 export async function getCrmPackage(id: string) {
-  return unwrapRecord(await api.get(`panel/packages/${encodeURIComponent(id)}`).json<unknown>(), [
-    "package",
-    "data",
-    "result",
-  ]);
+  const { client, prefix } = getCrmFinanceClient();
+  return unwrapRecord(
+    await client.get(`${prefix}/packages/${encodeURIComponent(id)}`).json<unknown>(),
+    ["package", "data", "result"],
+  );
 }
 
 export async function updateCrmPackage(id: string, payload: CrmPackagePayload) {
+  const { client, prefix } = getCrmFinanceClient();
   return unwrapRecord(
-    await api.patch(`panel/packages/${encodeURIComponent(id)}`, { json: payload }).json<unknown>(),
+    await client
+      .patch(`${prefix}/packages/${encodeURIComponent(id)}`, { json: payload })
+      .json<unknown>(),
     ["package", "data", "result"],
   );
 }
 
 export async function createCrmPackage(payload: CrmPackagePayload) {
-  return unwrapRecord(await api.post("panel/packages", { json: payload }).json<unknown>(), [
+  const { client, prefix } = getCrmFinanceClient();
+  return unwrapRecord(await client.post(`${prefix}/packages`, { json: payload }).json<unknown>(), [
     "package",
     "data",
     "result",
@@ -58,24 +62,40 @@ export async function createCrmPackage(payload: CrmPackagePayload) {
 }
 
 export function deleteCrmPackage(id: string) {
-  return api.delete(`panel/packages/${encodeURIComponent(id)}`).json<unknown>();
+  const { client, prefix } = getCrmFinanceClient();
+  return client.delete(`${prefix}/packages/${encodeURIComponent(id)}`).json<unknown>();
 }
 
 export async function listCrmCheckoutProducts() {
-  return normalizeRows(await api.get("panel/advertise-checkout-products").json<unknown>());
+  const { client, prefix } = getCrmFinanceClient();
+  return normalizeRows(await client.get(`${prefix}/advertise-checkout-products`).json<unknown>());
+}
+
+export async function getCrmCheckoutProduct(slug: string) {
+  const { client, prefix } = getCrmFinanceClient();
+  return unwrapRecord(
+    await client
+      .get(`${prefix}/advertise-checkout-products/${encodeURIComponent(slug)}`)
+      .json<unknown>(),
+    ["product", "data"],
+  );
 }
 
 export async function updateCrmCheckoutProduct(slug: string, payload: CrmCheckoutProductPayload) {
+  const { client, prefix } = getCrmFinanceClient();
   return unwrapRecord(
-    await api.patch(`panel/advertise-checkout-products/${slug}`, { json: payload }).json<unknown>(),
+    await client
+      .patch(`${prefix}/advertise-checkout-products/${encodeURIComponent(slug)}`, { json: payload })
+      .json<unknown>(),
     ["product", "data"],
   );
 }
 
 export async function updateCrmCheckoutProductStatus(slug: string, isActive: boolean) {
+  const { client, prefix } = getCrmFinanceClient();
   return unwrapRecord(
-    await api
-      .patch(`panel/advertise-checkout-products/${slug}/status`, {
+    await client
+      .patch(`${prefix}/advertise-checkout-products/${encodeURIComponent(slug)}/status`, {
         json: { is_active: isActive },
       })
       .json<unknown>(),

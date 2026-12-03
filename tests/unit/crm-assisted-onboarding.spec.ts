@@ -14,19 +14,21 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("../../src/shared/api/api", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../../src/shared/api/api")>();
+  const mockApi = {
+    post: (endpoint: string, options?: unknown) => {
+      mocks.postCalls.push({ endpoint, options });
+      return {
+        json: async () => ({
+          status: true,
+          data: { id: 99, ...((options as { json?: unknown })?.json as object) },
+        }),
+      };
+    },
+  };
   return {
     ...actual,
-    api: {
-      post: (endpoint: string, options?: unknown) => {
-        mocks.postCalls.push({ endpoint, options });
-        return {
-          json: async () => ({
-            status: true,
-            data: { id: 99, ...((options as { json?: unknown })?.json as object) },
-          }),
-        };
-      },
-    },
+    api: mockApi,
+    apiV2: mockApi,
   };
 });
 
@@ -60,7 +62,7 @@ describe("CRM Assisted Onboarding APIs", () => {
 
       expect(mocks.postCalls).toHaveLength(1);
       const call = mocks.postCalls[0];
-      expect(call.endpoint).toBe("panel/user/create");
+      expect(call.endpoint).toBe("panel/crm-admin/user/create");
       const json = (call.options as { json: Record<string, unknown> }).json;
       expect(json.name).toBe("Ali");
       expect(json.family).toBe("Ahmadi");
@@ -77,7 +79,7 @@ describe("CRM Assisted Onboarding APIs", () => {
       });
 
       expect(mocks.postCalls).toHaveLength(1);
-      expect(mocks.postCalls[0].endpoint).toBe("panel/user/create");
+      expect(mocks.postCalls[0].endpoint).toBe("panel/crm-admin/user/create");
       const json = (mocks.postCalls[0].options as { json: Record<string, unknown> }).json;
       expect(json.name).toBe("Reza");
       expect(json.family).toBe("Rad");
@@ -101,7 +103,7 @@ describe("CRM Assisted Onboarding APIs", () => {
 
       expect(mocks.postCalls).toHaveLength(1);
       const call = mocks.postCalls[0];
-      expect(call.endpoint).toBe("panel/agency/create");
+      expect(call.endpoint).toBe("panel/crm-admin/agency/create");
       const json = (call.options as { json: Record<string, unknown> }).json;
       expect(json.name).toBe("املاک نمونه");
       expect(json.phone1).toBe("02188888888");
@@ -136,7 +138,7 @@ describe("CRM Assisted Onboarding APIs", () => {
 
       expect(mocks.postCalls).toHaveLength(1);
       const call = mocks.postCalls[0];
-      expect(call.endpoint).toBe("panel/agency/55/advertise/create");
+      expect(call.endpoint).toBe("panel/crm-admin/agency/55/advertise/create");
       const json = (call.options as { json: Record<string, unknown> }).json;
       expect(json).toBeDefined();
       expect(json.reason).toBeUndefined();
@@ -171,7 +173,7 @@ describe("CRM Assisted Onboarding APIs", () => {
 
       expect(mocks.postCalls).toHaveLength(1);
       const call = mocks.postCalls[0];
-      expect(call.endpoint).toBe("panel/personal/27/advertise/create");
+      expect(call.endpoint).toBe("panel/crm-admin/personal/27/advertise/create");
       const json = (call.options as { json: Record<string, unknown> }).json;
       expect(json).toBeDefined();
       expect(json.reason).toBeUndefined();

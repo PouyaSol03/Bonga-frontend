@@ -29,10 +29,10 @@ export const userRoleOptions = [
   { label: "مدیر آژانس", value: "real_estate_manager" },
   { label: "مشاور آژانس", value: "real_estate_consultant" },
   { label: "مشاور مستقل", value: "independent_consultant" },
-  { label: "مدیریت آگهی", value: CRM_ADVERTISE_MANAGER },
-  { label: "مدیریت مالی", value: CRM_FINANCE_MANAGER },
-  { label: "پشتیبانی", value: SUPPORT },
-  { label: "مدیر کل", value: "superadmin" },
+  { group: "crm", label: "ادمین مالی", value: CRM_FINANCE_MANAGER },
+  { group: "crm", label: "پشتیبانی", value: SUPPORT },
+  { group: "crm", label: "ادمین آگهی‌ها", value: CRM_ADVERTISE_MANAGER },
+  { group: "crm", label: "مدیر کل", value: "superadmin" },
 ];
 export const inputClassName =
   "h-10 w-full rounded-xl border border-[#cccccc] bg-white px-3 text-sm font-medium text-[#303030] outline-none transition placeholder:text-[#999999] focus:border-[#0048c4] focus:ring-2 focus:ring-[#0048c4]/10";

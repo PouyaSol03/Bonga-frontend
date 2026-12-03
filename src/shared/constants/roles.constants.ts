@@ -5,7 +5,7 @@ export const INDEPENDENT_CONSULTANT = "independent_consultant";
 export const SUPER_ADMIN = "super-admin";
 export const CRM_ADVERTISE_MANAGER = "crm_advertise_manager";
 export const CRM_FINANCE_MANAGER = "crm_finance_manager";
-export const SUPPORT = "support";
+export const SUPPORT = "crm_support";
 
 export const DASHBOARD_ROLES = [
   REAL_ESTATE_MANAGER,

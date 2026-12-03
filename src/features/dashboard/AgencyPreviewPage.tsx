@@ -123,6 +123,10 @@ export function AgencyPreviewPage() {
     }
 
     if (data.isPublicPreview) {
+      if (window.history.state?.idx > 0) {
+        navigate(-1);
+        return;
+      }
       navigate(data.isAgentPreview ? "/consultants?type=consultant" : "/consultants", {
         replace: true,
       });

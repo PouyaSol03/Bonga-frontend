@@ -163,37 +163,6 @@ export function parseDailyHotelRooms(
   return defaultDailyHotelRoomsData;
 }
 
-const defaultProjectDetailsData: ViewAdProjectDetailVariant[] = [
-  {
-    id: "variant-100",
-    meterageTitle: "واحدهای ۱۰۰ متری",
-    floors: ["۳", "۵", "۷", "۸", "۱۵"],
-    roomLabel: "۱ تا ۳ خواب",
-    positions: ["شمالی", "جنوبی", "شرقی"],
-  },
-  {
-    id: "variant-150",
-    meterageTitle: "۱۵۰ متری",
-    floors: ["۲", "۴", "۶", "۹"],
-    roomLabel: "تا ۳ خواب",
-    positions: ["جنوبی"],
-  },
-  {
-    id: "variant-180",
-    meterageTitle: "۱۸۰ متری",
-    floors: ["۱", "۱۰", "۱۲"],
-    roomLabel: "تا ۴ خواب",
-    positions: ["جنوبی"],
-  },
-  {
-    id: "variant-250",
-    meterageTitle: "۲۵۰ متری",
-    floors: ["۱۳", "۱۴"],
-    roomLabel: "تا ۴ خواب",
-    positions: ["شمالی"],
-  },
-];
-
 export function parseProjectDetails(
   ad: AdvertisementItem,
   features: NonNullable<AdvertisementItem["features"]>,
@@ -295,6 +264,6 @@ export function parseProjectDetails(
     }
   }
 
-  return defaultProjectDetailsData;
+  return undefined;
 }
 

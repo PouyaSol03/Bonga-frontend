@@ -29,6 +29,7 @@ export type ProfileAccountItem = {
 export type UserProfile = {
   _id?: string;
   accounts?: ProfileAccountItem[];
+  context?: ProfileContextItem | null;
   contexts?: ProfileContextItem[];
   agency_id?: string | number | null;
   agency_status?: number | string | null;
@@ -61,7 +62,7 @@ export type UserProfileV2Response = {
   status?: boolean;
   user?: UserProfile;
   contexts?: ProfileContextItem[];
-  context?: ProfileContextItem;
+  context?: ProfileContextItem | null;
   accounts?: ProfileAccountItem[];
   data?: UserProfile;
 };

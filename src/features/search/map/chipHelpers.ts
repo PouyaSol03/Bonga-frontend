@@ -168,10 +168,20 @@ export function removeFilterFromSearch(
     case "area":
       params.delete("area_min");
       params.delete("area_max");
+      params.delete("land_area_min");
+      params.delete("land_area_max");
+      params.delete("building_area_min");
+      params.delete("building_area_max");
       break;
     case "price":
       params.delete("price_min");
       params.delete("price_max");
+      params.delete("rent_price_min");
+      params.delete("rent_price_max");
+      params.delete("mortgage_price_min");
+      params.delete("mortgage_price_max");
+      params.delete("daily_price_min");
+      params.delete("daily_price_max");
       break;
     case "rooms":
       params.delete("rooms");

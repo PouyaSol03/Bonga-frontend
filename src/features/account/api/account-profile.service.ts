@@ -255,6 +255,9 @@ export async function getMyProfile(): Promise<UserProfile> {
   if (Array.isArray(record.contexts)) {
     profile.contexts = record.contexts;
   }
+  if (record.context && typeof record.context === "object" && "context" in record.context) {
+    profile.context = record.context as typeof profile.context;
+  }
 
   if (!profile.full_name) {
     const fullName = [profile.name, profile.family].filter(Boolean).join(" ");

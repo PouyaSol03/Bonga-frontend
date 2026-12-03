@@ -102,7 +102,7 @@ export function ViewAdFeedbackPage({
   };
 
   return (
-    <div className="bg-surface text-on-surface absolute inset-0 z-40 flex flex-col [direction:rtl]">
+    <div className="bg-surface text-on-surface absolute inset-0 z-[1100] flex flex-col [direction:rtl]">
       <ViewAdActionPageTopBar onBack={onClose} title="ثبت بازخورد" />
 
       <main className="bg-surface min-h-0 flex-1 overflow-x-hidden overflow-y-auto px-4 pt-2">

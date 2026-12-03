@@ -204,7 +204,7 @@ export function DashboardReportsTeaserCard({
 
         {/* Action Button with Typography */}
         <button
-          className="bg-primary-container flex h-9 cursor-pointer items-center justify-center rounded-[10px] border-none px-4 transition active:scale-95"
+          className="bg-primary/8 flex h-9 cursor-pointer items-center justify-center rounded-[10px] border-none px-4 transition active:scale-95"
           onClick={onViewReports}
           type="button"
         >

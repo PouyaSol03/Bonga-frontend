@@ -1,12 +1,15 @@
 import {
+  CRM_ADVERTISE_MANAGER,
   CRM_ADVERTISE_ROLES,
+  CRM_FINANCE_MANAGER,
   CRM_FINANCE_ROLES,
   CRM_PANEL_ROLES,
   CRM_SUPPORT_ROLES,
   SUPER_ADMIN,
+  SUPPORT,
 } from "../../shared/constants/roles.constants";
-import { normalizeAuthRoleSlug, type AuthSession } from "../../shared/auth/auth-storage";
-import { lazyNamed, type AppRoute, CRM_PATH } from "./types";
+import { type AuthSession } from "../../shared/auth/auth-storage";
+import { getSessionRoleSlugs, lazyNamed, type AppRoute, CRM_PATH } from "./types";
 
 const CrmOverviewPage = lazyNamed(
   () => import("../../features/crm/routes/CrmOverviewPage"),
@@ -88,12 +91,21 @@ const CrmFeedbackPage = lazyNamed(
 export function getDefaultCrmPath(session: AuthSession | null): string {
   if (!session) return CRM_PATH;
 
-  const activeRole = normalizeAuthRoleSlug(session.activeRole ?? session.role);
-  if (activeRole === SUPER_ADMIN) {
+  const sessionRoles = getSessionRoleSlugs(session);
+  if (sessionRoles.includes(SUPER_ADMIN)) {
     return CRM_PATH;
   }
+  if (sessionRoles.includes(CRM_FINANCE_MANAGER)) {
+    return `${CRM_PATH}/packages`;
+  }
+  if (sessionRoles.includes(CRM_ADVERTISE_MANAGER)) {
+    return `${CRM_PATH}/advertises`;
+  }
+  if (sessionRoles.includes(SUPPORT)) {
+    return `${CRM_PATH}/requests`;
+  }
 
-  return `${CRM_PATH}/advertises`;
+  return CRM_PATH;
 }
 
 export const crmRoutes: AppRoute[] = [
@@ -219,7 +231,7 @@ export const crmRoutes: AppRoute[] = [
     title: "گزارش‌های تخلف",
     Component: CrmReportsPage,
     crmSection: "reports",
-    authority: [SUPER_ADMIN],
+    authority: CRM_SUPPORT_ROLES,
     layout: "crm",
     requiresAuth: true,
   },
@@ -228,7 +240,7 @@ export const crmRoutes: AppRoute[] = [
     title: "درخواست‌های پشتیبانی",
     Component: CrmSupportRequestsPage,
     crmSection: "requests",
-    authority: [SUPER_ADMIN],
+    authority: CRM_SUPPORT_ROLES,
     layout: "crm",
     requiresAuth: true,
   },
@@ -237,7 +249,7 @@ export const crmRoutes: AppRoute[] = [
     title: "درخواست‌های یافتن آگهی",
     Component: CrmPropertyRequestsPage,
     crmSection: "propertyRequests",
-    authority: [SUPER_ADMIN],
+    authority: CRM_ADVERTISE_ROLES,
     layout: "crm",
     requiresAuth: true,
   },
@@ -255,7 +267,7 @@ export const crmRoutes: AppRoute[] = [
     title: "مدیریت کدهای تخفیف",
     Component: CrmDiscountsPage,
     crmSection: "discounts",
-    authority: [SUPER_ADMIN],
+    authority: CRM_FINANCE_ROLES,
     layout: "crm",
     requiresAuth: true,
   },

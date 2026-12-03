@@ -15,6 +15,7 @@ import { DeleteAdBottomSheet } from "../components/DeleteAdBottomSheet";
 import { getMyAdStatusInfo } from "../myAdsStatus";
 import { PersonalAdFilterTabs } from "./PersonalAdFilterTabs";
 import { personalAdFilters, usePersonalMyAds } from "./usePersonalMyAds";
+import { useManageAdsScrollRestoration } from "./useManageAdsScrollRestoration";
 
 export function PersonalMyAdsView({ emptyMode = "compact" }: { emptyMode?: "compact" | "full" }) {
   const {
@@ -39,6 +40,10 @@ export function PersonalMyAdsView({ emptyMode = "compact" }: { emptyMode?: "comp
   const navigate = useNavigate();
   const hasAds = ads.length > 0;
   const showEmptyState = !isLoading && !isError && !hasAds;
+  const scrollRef = useManageAdsScrollRestoration(
+    `manage-ads:personal:${activeFilter}`,
+    !isLoading && hasAds,
+  );
 
   return (
     <AccountPageShell
@@ -47,6 +52,7 @@ export function PersonalMyAdsView({ emptyMode = "compact" }: { emptyMode?: "comp
       title="آگهی‌های من"
     >
       <main
+        ref={scrollRef}
         className={`flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto ${
           showEmptyState ? "bg-surface" : "bg-surface-container"
         }`}

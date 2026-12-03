@@ -29,7 +29,7 @@ export async function getDashboardRankingBadge(
     const res = await apiV2.get(`${context}/dashboard/ranking-badge`).json<{ data?: RawRecord }>();
     const d = res.data ?? {};
     return {
-      categoryLabel: toStringValue(d.category_label, role === "agency" ? "سطح آژانس" : "سطح مشاور"),
+      categoryLabel: toStringValue(d.category_label, role === "agency" ? "نشان آژانس" : "سطح مشاور"),
       badgeTitle: toStringValue(d.badge_title, "تازه‌کار"),
       levelSlug: toStringValue(d.level_slug, "newbie"),
       currentScore: toNumber(d.current_score, 0),

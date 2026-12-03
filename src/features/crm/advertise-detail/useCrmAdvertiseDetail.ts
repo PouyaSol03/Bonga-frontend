@@ -1,6 +1,8 @@
 import { useEffect, useMemo } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { getApiAssetUrl, getApiErrorMessage } from "../../../shared/api/api";
+import { SUPER_ADMIN } from "../../../shared/constants/roles.constants";
+import { crmSessionRoleSlugs } from "../layout/navigation";
 import { toNumericValue } from "../../../shared/lib/numberUtils";
 import { getAdvertisementImageUrls } from "../../advertisements/utils/advertisement-images";
 import {
@@ -122,8 +124,9 @@ export function useCrmAdvertiseDetail({
       : "") ||
     String(featureMap.agency_id ?? "");
 
+  const isSuperAdmin = crmSessionRoleSlugs().includes(SUPER_ADMIN);
   const agenciesQuery = useQuery({
-    enabled: Boolean(rawAgencyId && !directAgencyName),
+    enabled: Boolean(isSuperAdmin && rawAgencyId && !directAgencyName),
     queryFn: () => listCrmAgencies(),
     queryKey: ["crm", "agencies", "lookup"],
     staleTime: 60_000,

@@ -86,7 +86,7 @@ type ApiUserType =
   | "independent_consultant"
   | "crm_advertise_manager"
   | "crm_finance_manager"
-  | "support";
+  | "crm_support";
 
 const allowedApiUserTypes = new Set<ApiUserType>([
   "superadmin",
@@ -96,7 +96,7 @@ const allowedApiUserTypes = new Set<ApiUserType>([
   "independent_consultant",
   "crm_advertise_manager",
   "crm_finance_manager",
-  "support",
+  "crm_support",
 ]);
 
 function isCrmOrAdminContext(request?: Request): boolean {
@@ -137,7 +137,7 @@ function getApiUserType(request?: Request): ApiUserType {
     candidate === "superadmin" ||
     candidate === "crm_advertise_manager" ||
     candidate === "crm_finance_manager" ||
-    candidate === "support"
+    candidate === "crm_support"
   ) {
     if (isCrmOrAdminContext(request)) {
       return candidate as ApiUserType;
@@ -390,7 +390,8 @@ function resolveV2Url(inputUrl: string): string {
       endpoint === "public" ||
       endpoint.startsWith("public/") ||
       endpoint === "panel" ||
-      endpoint.startsWith("panel/");
+      endpoint.startsWith("panel/") ||
+      /^crm-[a-z-]+(?:\/|$)/.test(endpoint);
 
     const isShowEndpoint = /(?:^|\/)show(?:\/|$)/.test(endpoint);
     if (!isGlobalEndpoint && !isShowEndpoint && /^superadmin(?:\/|$)/.test(endpoint)) {

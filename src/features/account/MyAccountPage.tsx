@@ -6,6 +6,7 @@ import {
   getStoredAuthSession,
 } from "../../shared/auth/auth-storage";
 import { useProfileStore } from "./stores/useProfileStore";
+import { RequestErrorState } from "../../shared/components/ErrorState";
 import { isBusinessAccount } from "./my-account/accountHeaderHelpers";
 import { clearBusinessSuccessQuery } from "./my-account/navigationHelpers";
 import { AccountBusinessSuccessSheet } from "./my-account/components/AccountBusinessSuccessSheet";
@@ -35,12 +36,24 @@ export function MyAccountPage() {
 
   const sessionUserId = authSession?.userId;
   const sessionActiveRole = authSession?.activeRole;
+  const profile = useProfileStore((state) => state.profile);
+  const profileError = useProfileStore((state) => state.error);
 
   useEffect(() => {
     if (authSession) {
       void useProfileStore.getState().fetchProfile(true);
     }
   }, [sessionUserId, sessionActiveRole]);
+
+  if (authSession && profileError && !profile) {
+    return (
+      <RequestErrorState
+        className="h-full min-h-0 flex-1"
+        error={profileError}
+        onRetry={() => void useProfileStore.getState().fetchProfile(true)}
+      />
+    );
+  }
 
   const businessSuccessSheet = (
     <AccountBusinessSuccessSheet

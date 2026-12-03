@@ -8,6 +8,7 @@ import {
   type ManagerPermissions,
 } from "../../../shared/auth/auth-storage";
 import {
+  DASHBOARD_ROLES,
   INDEPENDENT_CONSULTANT,
   REAL_ESTATE_CONSULTANT,
   REAL_ESTATE_MANAGER,
@@ -176,7 +177,7 @@ export function getCreatedBusinessActions(
   const hasBusiness =
     Boolean(profile?.agency_id) ||
     Boolean(agencyProfile?.id) ||
-    authSession.roles.some((r) => r.slug !== USER) ||
+    authSession.roles.some((r) => (DASHBOARD_ROLES as readonly string[]).includes(r.slug)) ||
     (Array.isArray(profile?.accounts) &&
       profile.accounts.some(
         (acc) =>

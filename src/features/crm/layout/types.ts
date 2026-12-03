@@ -30,7 +30,7 @@ export type CrmRoutePageProps = {
 export type ModalField = {
   label: string;
   name: string;
-  options?: Array<{ label: string; value: string }>;
+  options?: Array<{ group?: string; label: string; value: string }>;
   placeholder?: string;
   type?:
     | "checklist"

@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { crmSessionRoleSlugs } from "../layout/navigation";
+import { SUPER_ADMIN } from "../../../shared/constants/roles.constants";
 import { getApiErrorMessage } from "../../../shared/api/api";
 import {
   listCrmCategories,
@@ -42,18 +44,19 @@ export function useAdvertiseLocations({
   const directCategoryName =
     readHumanText(advertise, ["category_name"]) || readNestedName(advertise, ["category"]);
 
+  const isSuperAdmin = crmSessionRoleSlugs().includes(SUPER_ADMIN);
   const neighborhoodQuery = useQuery({
-    enabled: Boolean(advertise && neighborhoodId && cityId && !directNeighborhoodName),
+    enabled: Boolean(isSuperAdmin && advertise && neighborhoodId && cityId && !directNeighborhoodName),
     queryFn: () => listCrmNeighborhoods({ cityId }),
     queryKey: ["crm", "advertise", advertiseId, "neighborhoods", cityId],
   });
   const cityQuery = useQuery({
-    enabled: Boolean(advertise && cityId && !directCityName),
+    enabled: Boolean(isSuperAdmin && advertise && cityId && !directCityName),
     queryFn: () => listCrmCities(),
     queryKey: ["crm", "advertise", advertiseId, "cities"],
   });
   const categoryQuery = useQuery({
-    enabled: Boolean(advertise && categoryId && !directCategoryName),
+    enabled: Boolean(isSuperAdmin && advertise && categoryId && !directCategoryName),
     queryFn: listCrmCategories,
     queryKey: ["crm", "advertise", advertiseId, "categories"],
   });

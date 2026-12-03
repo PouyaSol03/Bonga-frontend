@@ -14,6 +14,52 @@ export function EditorChecklistField({ field, values, setValues }: Props) {
       .map((item) => item.trim())
       .filter(Boolean);
 
+    const allOptions = field.options ?? [];
+    const defaultOptions = allOptions.filter((option) => option.group !== "crm");
+    const crmOptions = allOptions.filter((option) => option.group === "crm");
+
+    const renderOption = (option: NonNullable<ModalField["options"]>[number]) => {
+      const isChecked = selectedValues.includes(option.value);
+
+      return (
+        <label
+          className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 transition ${
+            isChecked
+              ? "border-[#0048c4] bg-[#f2f6ff] text-[#0048c4]"
+              : "border-[#d9d9d9] bg-white text-[#333333] hover:border-[#b9c7dd]"
+          }`}
+          key={option.value}
+        >
+          <input
+            checked={isChecked}
+            className="h-4 w-4 shrink-0 accent-[#0048c4]"
+            name={field.name}
+            onChange={() => {
+              const nextValues = isChecked
+                ? selectedValues.filter((item) => item !== option.value)
+                : [...selectedValues, option.value];
+
+              setValues((current) => ({
+                ...current,
+                [field.name]: nextValues.join(","),
+              }));
+            }}
+            type="checkbox"
+            value={option.value}
+          />
+          <Typography
+            as="span"
+            variant="label"
+            size="medium"
+            weight="semibold"
+            className="text-sm font-bold"
+          >
+            {option.label}
+          </Typography>
+        </label>
+      );
+    };
+
     return (
       <fieldset className="col-span-2" key={field.name}>
         <legend className="mb-2 block text-sm font-bold text-[#4f5a6c]">{field.label}</legend>
@@ -27,48 +73,24 @@ export function EditorChecklistField({ field, values, setValues }: Props) {
           هر نقش مستقل است و می‌توانید بیش از یک مورد را برای کاربر فعال کنید.
         </Typography>
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-          {(field.options ?? []).map((option) => {
-            const isChecked = selectedValues.includes(option.value);
-
-            return (
-              <label
-                className={`flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-3 py-2.5 transition ${
-                  isChecked
-                    ? "border-[#0048c4] bg-[#f2f6ff] text-[#0048c4]"
-                    : "border-[#d9d9d9] bg-white text-[#333333] hover:border-[#b9c7dd]"
-                }`}
-                key={option.value}
-              >
-                <input
-                  checked={isChecked}
-                  className="h-4 w-4 shrink-0 accent-[#0048c4]"
-                  name={field.name}
-                  onChange={() => {
-                    const nextValues = isChecked
-                      ? selectedValues.filter((item) => item !== option.value)
-                      : [...selectedValues, option.value];
-
-                    setValues((current) => ({
-                      ...current,
-                      [field.name]: nextValues.join(","),
-                    }));
-                  }}
-                  type="checkbox"
-                  value={option.value}
-                />
-                <Typography
-                  as="span"
-                  variant="label"
-                  size="medium"
-                  weight="semibold"
-                  className="text-sm font-bold"
-                >
-                  {option.label}
-                </Typography>
-              </label>
-            );
-          })}
+          {defaultOptions.map(renderOption)}
         </div>
+        {crmOptions.length > 0 ? (
+          <div className="mt-4 border-t border-[#e5e9f0] pt-4">
+            <Typography
+              as="p"
+              variant="label"
+              size="medium"
+              weight="semibold"
+              className="m-0 mb-2.5 text-xs font-bold text-[#4f5a6c]"
+            >
+              نقش‌های پنل CRM
+            </Typography>
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+              {crmOptions.map(renderOption)}
+            </div>
+          </div>
+        ) : null}
       </fieldset>
     );
   }

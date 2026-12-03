@@ -12,7 +12,6 @@ type NewAdValidationResult = {
 
 const MAX_SYSTEM_PRICE = 500_000_000_000_000; // 500 Hemmat (500 trillion Tomans)
 const MAX_MONTHLY_RENT = 5_000_000_000; // 5 Billion Tomans
-const MAX_DAILY_RENT = 200_000_000; // 200 Million Tomans per night
 
 function parseFloorNumber(floorStr: unknown): number | null {
   if (typeof floorStr !== "string") return null;
@@ -252,20 +251,20 @@ function getDetailsValidationErrors(values: NewAdFormValues): NewAdFieldErrors {
 
       if (!hasRequiredText(values.normalDailyPrice)) {
         errors.normalDailyPrice = "لطفا قیمت روزهای عادی را وارد کنید.";
-      } else if (normalPrice === null || normalPrice <= 0 || normalPrice > MAX_DAILY_RENT) {
-        errors.normalDailyPrice = "قیمت روزهای عادی نامعتبر است (حداکثر ۲۰۰ میلیون تومان).";
+      } else if (normalPrice === null || normalPrice <= 0) {
+        errors.normalDailyPrice = "قیمت روزهای عادی باید بزرگتر از صفر باشد.";
       }
 
       if (!hasRequiredText(values.weekendDailyPrice)) {
         errors.weekendDailyPrice = "لطفا قیمت آخر هفته را وارد کنید.";
-      } else if (weekendPrice === null || weekendPrice <= 0 || weekendPrice > MAX_DAILY_RENT) {
-        errors.weekendDailyPrice = "قیمت آخر هفته نامعتبر است (حداکثر ۲۰۰ میلیون تومان).";
+      } else if (weekendPrice === null || weekendPrice <= 0) {
+        errors.weekendDailyPrice = "قیمت آخر هفته باید بزرگتر از صفر باشد.";
       }
 
       if (!hasRequiredText(values.specialDailyPrice)) {
         errors.specialDailyPrice = "لطفا قیمت روزهای خاص را وارد کنید.";
-      } else if (specialPrice === null || specialPrice <= 0 || specialPrice > MAX_DAILY_RENT) {
-        errors.specialDailyPrice = "قیمت روزهای خاص نامعتبر است (حداکثر ۲۰۰ میلیون تومان).";
+      } else if (specialPrice === null || specialPrice <= 0) {
+        errors.specialDailyPrice = "قیمت روزهای خاص باید بزرگتر از صفر باشد.";
       }
     }
   } else if (isRent) {

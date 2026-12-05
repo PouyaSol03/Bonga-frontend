@@ -21,7 +21,7 @@ variables:
 
 verify:
   stage: verify
-  image: node:22-alpine
+  image: node:26-alpine
   tags:
     - exirmain
   script:

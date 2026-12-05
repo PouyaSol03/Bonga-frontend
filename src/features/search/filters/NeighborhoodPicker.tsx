@@ -7,6 +7,7 @@ import { TopBar } from "../../../shared/components/TopBar";
 import { FormChoiceChip } from "../../../shared/form/FormControls";
 import { NeighborhoodResults } from "./NeighborhoodResults";
 import { Button } from "../../../shared/ui/Button";
+import { getStoredNeighborhoodName } from "./neighborhoodValues";
 
 export function NeighborhoodPicker({
   applyButtonLabel,
@@ -70,15 +71,21 @@ export function NeighborhoodPicker({
               className="bg-surface-container flex min-h-12 shrink-0 [scrollbar-width:none] items-center justify-start gap-2 overflow-x-auto px-4 pb-2 [&::-webkit-scrollbar]:hidden"
               dir="rtl"
             >
-              {selectedNeighborhoods.map((item) => (
-                <FormChoiceChip
-                  key={item.id}
-                  label={item.name}
-                  onClick={() => removeNeighborhood(item.id)}
-                  removable
-                  selected
-                />
-              ))}
+              {selectedNeighborhoods.map((item) => {
+                const resolvedName =
+                  neighborhoods.find((n) => String(n.id) === String(item.id))?.name ??
+                  getStoredNeighborhoodName(item.id) ??
+                  item.name;
+                return (
+                  <FormChoiceChip
+                    key={item.id}
+                    label={resolvedName}
+                    onClick={() => removeNeighborhood(item.id)}
+                    removable
+                    selected
+                  />
+                );
+              })}
             </div>
           ) : null}
         </div>

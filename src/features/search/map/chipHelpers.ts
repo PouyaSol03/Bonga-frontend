@@ -1,6 +1,12 @@
 import { parseNumericValue, toPersianDigits } from "../../../shared/lib/numberUtils";
+import { pruneInvalidFiltersForFormCode } from "../filters/formCodeFilterPruning";
 import type { SearchFilterChip } from "../searchMapData";
 import { formCodeLabels } from "./constants";
+import {
+  formatDynamicParamValue,
+  getDynamicParamTitle,
+  isMoneyParamKey,
+} from "./dynamicChipLabels";
 import {
   getActiveFilterCount,
   getSearchParams,
@@ -8,6 +14,42 @@ import {
   writeSearchParams,
 } from "./searchParamsHelpers";
 import type { SearchFilterChipId } from "./types";
+
+const HANDLED_OR_NON_CHIP_PARAMS = new Set([
+  "form_code",
+  "from_code",
+  "category_id",
+  "categoryId",
+  "neighborhood_id",
+  "neighborhoods",
+  "sub_neighborhood_id",
+  "city_id",
+  "query",
+  "q",
+  "qsearch",
+  "view",
+  "page",
+  "per_page",
+  "focus",
+  "returnTo",
+  "area_min",
+  "area_max",
+  "price_min",
+  "price_max",
+  "rooms",
+  "floor",
+  "building_age",
+  "mortgage_price_min",
+  "mortgage_price_max",
+  "rent_price_min",
+  "rent_price_max",
+  "has_loan",
+  "loan_amount",
+  "loan_installment",
+  "has_image",
+  "has_video",
+  "is_special",
+]);
 
 function formatCompactPrice(raw?: string | null): string | null | undefined {
   if (!raw) return raw;
@@ -66,8 +108,9 @@ export function orderResultHeaderChips(chips: SearchFilterChip[]) {
 }
 
 export function getDynamicFilterChips(search: string): SearchFilterChip[] {
-  const params = getSearchParamsFromSnapshot(search);
-  const formCode = params.get("form_code") || params.get("from_code") || "";
+  const rawParams = getSearchParamsFromSnapshot(search);
+  const formCode = rawParams.get("form_code") || rawParams.get("from_code") || "";
+  const params = formCode ? pruneInvalidFiltersForFormCode(rawParams, formCode) : rawParams;
   const neighborhoods = (params.get("neighborhood_id") || params.get("neighborhoods") || "")
     .split(/[_،,]/)
     .filter(Boolean);
@@ -209,6 +252,54 @@ export function getDynamicFilterChips(search: string): SearchFilterChip[] {
     });
   }
 
+  const dynamicParamGroups = new Map<
+    string,
+    { min: string | null; max: string | null; value: string | null }
+  >();
+
+  params.forEach((value, key) => {
+    if (!value || HANDLED_OR_NON_CHIP_PARAMS.has(key)) return;
+
+    const baseKey = key.endsWith("_min")
+      ? key.slice(0, -4)
+      : key.endsWith("_max")
+        ? key.slice(0, -4)
+        : key;
+
+    const entry = dynamicParamGroups.get(baseKey) ?? { min: null, max: null, value: null };
+    if (key.endsWith("_min")) {
+      entry.min = value;
+    } else if (key.endsWith("_max")) {
+      entry.max = value;
+    } else {
+      entry.value = value;
+    }
+    dynamicParamGroups.set(baseKey, entry);
+  });
+
+  dynamicParamGroups.forEach((entry, baseKey) => {
+    const title = getDynamicParamTitle(baseKey, formCode);
+    let label = title;
+
+    if (entry.min || entry.max) {
+      const formatBound = (val: string | null) =>
+        isMoneyParamKey(baseKey) ? formatCompactPrice(val) : val;
+      label = formatRangeChipLabel(title, formatBound(entry.min), formatBound(entry.max));
+    } else if (entry.value) {
+      const isBooleanTrue = entry.value === "true" || entry.value === "دارد";
+      label = isBooleanTrue
+        ? title
+        : `${title}: ${formatDynamicParamValue(baseKey, entry.value)}`;
+    }
+
+    chips.push({
+      id: `param:${baseKey}` as SearchFilterChipId,
+      label,
+      isActive: true,
+      removable: true,
+    });
+  });
+
   return orderResultHeaderChips(chips);
 }
 
@@ -275,6 +366,12 @@ export function removeFilterFromSearch(
       params.delete("is_special");
       break;
     default:
+      if (String(chip.id).startsWith("param:")) {
+        const baseKey = String(chip.id).slice(6);
+        params.delete(baseKey);
+        params.delete(`${baseKey}_min`);
+        params.delete(`${baseKey}_max`);
+      }
       break;
   }
 

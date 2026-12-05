@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { PageFrame } from "../../shared/layout/PageFrame";
 import { TopBar } from "../../shared/components/TopBar";
 import { SEO } from "../../shared/components/SEO";
@@ -16,6 +16,8 @@ import { useConsultantsDirectory } from "./hooks/useConsultantsDirectory";
 
 export function ConsultantsDirectoryPage() {
   const navigate = useNavigate();
+  const location = useLocation();
+  const returnTo = (location.state as { returnTo?: string } | null)?.returnTo;
   const {
     activeQuery,
     agencyDirectoryItems,
@@ -65,13 +67,27 @@ export function ConsultantsDirectoryPage() {
 
   const openNeighborhoodPage = () => {
     navigate("/consultants/neighborhood", {
-      state: { consultantsDirectoryState: { search, selectedSort } },
+      state: { consultantsDirectoryState: { search, selectedSort }, returnTo },
     });
   };
 
   const clearNeighborhood = () => {
     clearConsultantsSelectedNeighborhood();
     setSelectedNeighborhood(null);
+  };
+
+  const handleBack = () => {
+    if (returnTo && returnTo.startsWith("/") && !returnTo.startsWith("//")) {
+      navigate(returnTo, { replace: true });
+      return;
+    }
+
+    if (window.history.length > 1) {
+      navigate(-1);
+      return;
+    }
+
+    navigate("/home", { replace: true });
   };
 
   if (isMapOpen && mode === "agency") {
@@ -119,7 +135,7 @@ export function ConsultantsDirectoryPage() {
       <div className="bg-surface shrink-0">
         <TopBar
           className="bg-surface"
-          onBack={() => navigate("/home", { replace: true })}
+          onBack={handleBack}
           placement="inline"
           title="مشاورین"
         />

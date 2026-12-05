@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { readStoredSelectedCity } from "../../../../shared/lib/selectedCityStorage";
 import { useNeighborhoodListQuery } from "../../../locations/api/neighborhood.hooks";
 import { getListingFromFormCode, type CategoryKey, type TransactionType } from "../../filters/categories";
+import { rememberNeighborhoodNames } from "../../filters/neighborhoodValues";
 import { useAdvertisementListQuery } from "../../../advertisements/api/advertisement.hooks";
 import { readSearchFilters } from "../../searchFilters";
 import { useDebouncedValue } from "../../../../shared/hooks/useDebouncedValue";
@@ -53,6 +54,12 @@ export function useSearchMapQuickFilterDraft({
     perPage: 50,
     q: debouncedNeighborhoodQuery,
   });
+
+  useEffect(() => {
+    if (neighborhoodsQuery.data?.length) {
+      rememberNeighborhoodNames(neighborhoodsQuery.data);
+    }
+  }, [neighborhoodsQuery.data]);
 
   useEffect(() => {
     if (!isOpen || !filterId) return;
@@ -132,7 +139,7 @@ export function useSearchMapQuickFilterDraft({
     return { cityId: resolvedCityId, filters, page: 1, perPage: 1 };
   }, [isOpen, debouncedDraftParams, search, selectedCity?.id]);
 
-  const quickCountQuery = useAdvertisementListQuery(quickCountQueryParams);
+  const quickCountQuery = useAdvertisementListQuery(quickCountQueryParams, { staleTime: 0 });
   const isCalculating = isOpen && (isDraftDebouncing || quickCountQuery.isLoading || quickCountQuery.isFetching);
   const dynamicCount = quickCountQuery.data?.total ?? resultCount;
 

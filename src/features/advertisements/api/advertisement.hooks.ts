@@ -50,7 +50,10 @@ export function useTopViewedAdvertisementsQuery() {
   });
 }
 
-export function useAdvertisementListQuery(params: AdvertisementListParams | null) {
+export function useAdvertisementListQuery(
+  params: AdvertisementListParams | null,
+  options?: { staleTime?: number },
+) {
   return useQuery({
     enabled: Boolean(params),
     queryFn: () => getAdvertisementList(params as AdvertisementListParams),
@@ -59,7 +62,7 @@ export function useAdvertisementListQuery(params: AdvertisementListParams | null
       filters: params?.filters,
       perPage: params?.perPage ?? 20,
     }),
-    staleTime: 1000 * 60 * 2,
+    staleTime: options?.staleTime ?? 1000 * 60 * 2,
     gcTime: 1000 * 60 * 10,
   });
 }

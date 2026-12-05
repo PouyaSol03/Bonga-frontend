@@ -14,6 +14,12 @@ import {
   categoryGroupsByTransaction,
   transactionTabs,
 } from "../../src/features/search/filters/categories";
+import { rememberNeighborhoodNames } from "../../src/features/search/filters/neighborhoodValues";
+import { applyQuickFilterToParams } from "../../src/features/search/components/quick-filter/quickFilterParams";
+import {
+  getDynamicFilterChips,
+  removeFilterFromSearch,
+} from "../../src/features/search/map/chipHelpers";
 
 const visit = (search = "") => window.history.replaceState({}, "", `/search/filters${search}`);
 
@@ -129,4 +135,107 @@ test("restricts return paths and preserves safe destination query precedence", (
       "/fallback?custom=keep&view=map",
     );
   }
+});
+
+test("serializes permit aliases, office toggles, office document type, and featured flag", () => {
+  visit("?form_code=sale-office");
+  const state = readInitialFiltersFromUrl();
+  state.featured = true;
+  state.toggles.constructionPermit = true;
+  state.toggles.commercialPermit = true;
+  state.toggles.managementRoom = true;
+  state.toggles.conferenceRoom = true;
+  state.toggles.receptionHall = true;
+  state.singles.officeDocumentType = "دائم";
+
+  const enabledUrl = new URL(buildSearchUrl(state), window.location.origin);
+  expect(enabledUrl.searchParams.get("is_special")).toBe("true");
+  expect(enabledUrl.searchParams.get("build_permit")).toBe("true");
+  expect(enabledUrl.searchParams.get("commercial_permit")).toBe("true");
+  expect(enabledUrl.searchParams.get("management_room")).toBe("true");
+  expect(enabledUrl.searchParams.get("conference_room")).toBe("true");
+  expect(enabledUrl.searchParams.get("reception_hall")).toBe("true");
+  expect(enabledUrl.searchParams.get("office_document_type")).toBe("دائم");
+
+  state.featured = false;
+  state.toggles.constructionPermit = false;
+  state.toggles.commercialPermit = false;
+  state.toggles.managementRoom = false;
+  state.toggles.conferenceRoom = false;
+  state.toggles.receptionHall = false;
+  state.singles.officeDocumentType = undefined;
+
+  const disabledUrl = new URL(buildSearchUrl(state), window.location.origin);
+  for (const key of [
+    "is_special",
+    "build_permit",
+    "commercial_permit",
+    "management_room",
+    "conference_room",
+    "reception_hall",
+    "office_document_type",
+  ]) {
+    expect(disabledUrl.searchParams.has(key)).toBe(false);
+  }
+});
+
+test("renders removable chips for all active filters and removes them on x click", () => {
+  const search =
+    "?form_code=sale-office&management_room=true&conference_room=true&reception_hall=true&office_document_type=%D8%AF%D8%A7%D8%A6%D9%85&owner_type=agency";
+  window.history.replaceState({}, "", `/search${search}`);
+
+  const chips = getDynamicFilterChips(search);
+  const labels = chips.map((c) => c.label);
+  expect(labels).toContain("اتاق مدیریت");
+  expect(labels).toContain("اتاق کنفرانس");
+  expect(labels).toContain("سالن پذیرش");
+  expect(labels).toContain("سند اداری: دائم");
+  expect(labels).toContain("آگهی دهنده: آژانس املاک");
+
+  const hotelChips = getDynamicFilterChips("?form_code=sale-hotel&hotel_stars=1");
+  expect(hotelChips.map((c) => c.label)).toContain("رتبه اقامتگاه: ۱");
+
+  const mgmtChip = chips.find((c) => c.label === "اتاق مدیریت")!;
+  expect(mgmtChip.removable).toBe(true);
+  expect(mgmtChip.isActive).toBe(true);
+
+  let navigatedTo = "";
+  removeFilterFromSearch(mgmtChip, (to) => {
+    navigatedTo = to;
+  });
+  const nextParams = new URL(navigatedTo, window.location.origin).searchParams;
+  expect(nextParams.has("management_room")).toBe(false);
+  expect(nextParams.has("conference_room")).toBe(true);
+});
+
+test("prunes invalid filters when switching form_code", () => {
+  const params = new URLSearchParams("form_code=sale-apartment&floor=2&rooms=3&area_min=80");
+  applyQuickFilterToParams(params, "category", {
+    areaMaximum: "",
+    areaMinimum: "",
+    category: "land",
+    priceMaximum: "",
+    priceMinimum: "",
+    selectedChoices: [],
+    selectedNeighborhoodIds: [],
+    transaction: "sale",
+  });
+
+  expect(params.get("form_code")).toBe("sale-land");
+  expect(params.has("floor")).toBe(false);
+  expect(params.has("rooms")).toBe(false);
+  expect(params.has("area_min")).toBe(false);
+});
+
+test("resolves searched neighborhood names instead of raw IDs", () => {
+  rememberNeighborhoodNames([
+    { id: 78, name: "تهرانپارس" },
+    { id: 79, name: "نارمک" },
+  ]);
+  visit("?form_code=sale-apartment&neighborhood_id=78_79");
+  const state = readInitialFiltersFromUrl();
+  expect(state.neighborhoods).toEqual([
+    { id: "78", name: "تهرانپارس" },
+    { id: "79", name: "نارمک" },
+  ]);
 });

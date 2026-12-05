@@ -32,6 +32,7 @@ export function buildAdvertiseSearchParams(
     is_special: filters.isSpecial,
     neighborhood_id: filters.neighborhoodId,
     neighborhoods: filters.neighborhoodId,
+    owner_type: filters.ownerType,
     price_max: filters.priceMax,
     price_min: filters.priceMin,
     published_at: filters.publishedAt,

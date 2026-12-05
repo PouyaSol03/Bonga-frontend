@@ -8,6 +8,7 @@ import {
   projectPositionOptions,
 } from "../../advertisements/create/data";
 import { createRangeBlock } from "./fieldBlocks";
+import { approvedExchangeBlock } from "./rentalChoiceBlocks";
 
 export function getProjectPresaleBlocks(): FilterBlock[] {
   return [
@@ -88,5 +89,6 @@ export function getProjectPresaleBlocks(): FilterBlock[] {
     },
     createRangeBlock("saleTermsPercent", "درصد شرایط", "percent", "درصد"),
     createRangeBlock("saleTermsInstallmentMonths", "تعداد اقساط", "number", "ماه"),
+    approvedExchangeBlock(),
   ];
 }

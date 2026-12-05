@@ -59,6 +59,8 @@ export function getApprovedProjectPresaleFilterBlocks(): FilterBlock[] {
   return [
     { kind: "neighborhood" },
     createRangeBlock("meterage", "متراژ", "area", "متر مربع", true),
+    createRangeBlock("projectTotalFloors", "تعداد کل طبقات", "number", undefined, true),
+    createRangeBlock("projectTotalUnits", "تعداد کل واحد ها", "number", undefined, true),
     createRangeBlock("projectPrice", "قیمت متری", "money", "تومان"),
     {
       icon: "projectType",

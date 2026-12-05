@@ -83,7 +83,7 @@ function MapPreview({ latitude, longitude }: { latitude: number; longitude: numb
     {
       id: "neshan",
       label: "نشان (Neshan)",
-      url: `https://neshan.org/maps/@${latitude},${longitude},15z`,
+      url: `https://neshan.org/maps/share/${latitude},${longitude}`,
     },
     {
       id: "balad",
@@ -128,24 +128,48 @@ function MapPreview({ latitude, longitude }: { latitude: number; longitude: numb
           onClose={() => setIsMapSheetOpen(false)}
           title="انتخاب برنامه نقشه"
         >
-          <div className="divide-outline divide-y" dir="rtl">
-            {mapApps.map((app) => (
-              <a
-                key={app.id}
-                href={app.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => setIsMapSheetOpen(false)}
-                className="hover:bg-surface-container flex items-center justify-between py-3.5 text-right transition-colors"
-              >
-                <Typography as="span" variant="body" size="large" weight="medium" className="text-on-surface">
-                  {app.label}
-                </Typography>
-              </a>
-            ))}
-          </div>
+        <div className="grid grid-cols-2 gap-3" dir="rtl">
+          {mapApps.map((app) => (
+            <a
+              key={app.id}
+              href={app.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setIsMapSheetOpen(false)}
+              className="border-outline bg-surface-container hover:bg-surface-container-high flex flex-col items-center justify-center gap-2 rounded-2xl border p-4 text-center transition-colors"
+            >
+              <MapAppLogo appId={app.id} />
+              <Typography as="span" variant="body" size="medium" weight="medium" className="text-on-surface">
+                {app.label}
+              </Typography>
+            </a>
+          ))}
+        </div>
         </BottomSheet>
       ) : null}
     </>
+  );
+}
+
+function MapAppLogo({ appId }: { appId: string }) {
+  const logoSrc =
+    appId === "google"
+      ? "/images/map-apps/google-maps.svg"
+      : appId === "neshan"
+        ? "/images/map-apps/neshan.png"
+        : appId === "balad"
+          ? "/images/map-apps/balad.png"
+          : "/images/map-apps/waze.svg";
+
+  return (
+    <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl bg-white p-1.5 shadow-sm ring-1 ring-black/5">
+      <img
+        src={logoSrc}
+        alt=""
+        aria-hidden="true"
+        className="h-full w-full object-contain"
+        loading="lazy"
+      />
+    </span>
   );
 }

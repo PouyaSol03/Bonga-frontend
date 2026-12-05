@@ -29,6 +29,7 @@ export const filterableParamKeys = [
   "rooms",
   "floor",
   "building_age",
+  "owner_type",
   "published_at",
   "is_special",
   "has_image",

@@ -192,6 +192,9 @@ test("renders removable chips for all active filters and removes them on x click
   expect(labels).toContain("سند اداری: دائم");
   expect(labels).toContain("آگهی دهنده: آژانس املاک");
 
+  const hotelChips = getDynamicFilterChips("?form_code=sale-hotel&hotel_stars=1");
+  expect(hotelChips.map((c) => c.label)).toContain("رتبه اقامتگاه: ۱");
+
   const mgmtChip = chips.find((c) => c.label === "اتاق مدیریت")!;
   expect(mgmtChip.removable).toBe(true);
   expect(mgmtChip.isActive).toBe(true);

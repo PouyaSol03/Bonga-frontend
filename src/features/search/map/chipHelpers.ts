@@ -286,8 +286,7 @@ export function getDynamicFilterChips(search: string): SearchFilterChip[] {
         isMoneyParamKey(baseKey) ? formatCompactPrice(val) : val;
       label = formatRangeChipLabel(title, formatBound(entry.min), formatBound(entry.max));
     } else if (entry.value) {
-      const isBooleanTrue =
-        entry.value === "true" || entry.value === "1" || entry.value === "دارد";
+      const isBooleanTrue = entry.value === "true" || entry.value === "دارد";
       label = isBooleanTrue
         ? title
         : `${title}: ${formatDynamicParamValue(baseKey, entry.value)}`;

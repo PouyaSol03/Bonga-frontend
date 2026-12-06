@@ -9,12 +9,17 @@ import { useFilterCountLabel } from "./filters/useFilterCountLabel";
 import { initialFilters } from "./filters/filterState";
 import { useFilterValues } from "./filters/useFilterValues";
 import { buildSearchUrl } from "./filters/buildSearchUrl";
+import { getRangeValidationError } from "./filters/numberValues";
 import { clearLastMapViewport } from "./map/coordinateHelpers";
 import { CategorySelectionScreen } from "./filters/CategorySelectionScreen";
 import { PageFrame } from "../../shared/layout/PageFrame";
 import { FilterPageHeader } from "./filters/FilterPageHeader";
 import { FilterBlockRenderer } from "./filters/FilterBlockRenderer";
 import { Button } from "../../shared/ui/Button";
+import { Typography } from "../../shared/ui/Typography";
+import LinearArrowLeft1 from "../../shared/icons/LinearArrowLeft1";
+import LinearCategory from "../../shared/icons/LinearCategory";
+import { type FilterBlock } from "./filters/filterTypes";
 
 export {
   categoryGroupsByTransaction,
@@ -49,9 +54,21 @@ function AdvertisementFilterPage({
     filters.category,
   );
   const focusTarget = useMemo(() => new URLSearchParams(window.location.search).get("focus"), []);
+  const [isCategoryPickerOpen, setIsCategoryPickerOpen] = useState(
+    () => focusTarget === "category",
+  );
   const contentRef = useRef<HTMLElement | null>(null);
 
   const filterBlocks = useMemo(() => {
+    if (!filters.category) {
+      const baseBlocks: FilterBlock[] = [
+        { kind: "neighborhood" },
+        { kind: "advertiser" },
+        { kind: "publicationTime" },
+        { kind: "adFlags" },
+      ];
+      return groupFilterBlocks(baseBlocks);
+    }
     const rawBlocks = getFilterBlocks(filters.transaction, filters.category);
     return groupFilterBlocks(rawBlocks);
   }, [filters.transaction, filters.category]);
@@ -87,6 +104,7 @@ function AdvertisementFilterPage({
 
   const changeCategory = (transaction: TransactionType, category: CategoryKey) => {
     setCategoryPickerInitial(category);
+    setIsCategoryPickerOpen(false);
     setFilters({
       ...initialFilters,
       transaction,
@@ -96,16 +114,33 @@ function AdvertisementFilterPage({
 
   const openCategoryPicker = () => {
     setCategoryPickerInitial(filters.category);
-    setFilters((current) => ({
-      ...current,
-      category: undefined,
-    }));
+    setIsCategoryPickerOpen(true);
   };
 
   const { setRangeValue, setSingleValue, toggleMultiValue, setToggleValue } =
     useFilterValues(setFilters);
 
+  const percentRangeIds = new Set<string>();
+  for (const block of filterBlocks) {
+    if (block.kind === "range" && block.variant === "percent") {
+      percentRangeIds.add(block.id);
+    } else if (block.kind === "range-group") {
+      for (const item of block.blocks) {
+        if (item.variant === "percent") percentRangeIds.add(item.id);
+      }
+    }
+  }
+
+  const hasRangeError = Object.entries(filters.ranges).some(([id, range]) =>
+    Boolean(
+      getRangeValidationError(range?.minimum ?? "", range?.maximum ?? "", {
+        maxLimit: percentRangeIds.has(id) ? 100 : undefined,
+      }),
+    ),
+  );
+
   const applyFilters = () => {
+    if (hasRangeError) return;
     clearLastMapViewport();
     navigate(buildSearchUrl(filters, applyBasePath), {
       replace: true,
@@ -113,7 +148,7 @@ function AdvertisementFilterPage({
     });
   };
 
-  if (!filters.category) {
+  if (isCategoryPickerOpen) {
     return (
       <CategorySelectionScreen
         backBasePath={backBasePath}
@@ -141,6 +176,40 @@ function AdvertisementFilterPage({
         ref={contentRef}
         className="bg-surface-container min-h-0 flex-1 overflow-x-hidden overflow-y-auto pb-0"
       >
+        {!filters.category ? (
+          <section
+            className="border-surface-container bg-surface border-b-8 px-4 py-2"
+            data-filter-section="category"
+            dir="rtl"
+          >
+            <Button
+              unstyled
+              className="flex min-h-10 w-full items-center justify-between gap-3 text-right"
+              onClick={openCategoryPicker}
+              type="button"
+            >
+              <div className="text-on-surface flex min-w-0 items-center gap-2 text-base leading-6 font-medium">
+                <LinearCategory className="h-6 w-6" />
+                <Typography as="span" variant="label" size="large" weight="medium">
+                  دسته‌بندی
+                </Typography>
+              </div>
+              <div className="text-primary flex shrink-0 items-center gap-1 text-sm leading-5 font-medium">
+                <Typography
+                  as="span"
+                  variant="label"
+                  size="medium"
+                  weight="medium"
+                  className="text-primary"
+                >
+                  انتخاب
+                </Typography>
+                <LinearArrowLeft1 className="text-primary h-5 w-5" />
+              </div>
+            </Button>
+          </section>
+        ) : null}
+
         {filterBlocks.map((block, index) => (
           <FilterBlockRenderer
             key={"id" in block ? `${block.kind}-${block.id}` : block.kind}
@@ -164,7 +233,12 @@ function AdvertisementFilterPage({
         <div dir="rtl">
           <Button
             unstyled
-            className="bg-primary text-on-primary flex h-10 w-full items-center justify-center rounded-lg text-sm leading-5 font-medium no-underline transition-colors active:opacity-90"
+            className={`flex h-10 w-full items-center justify-center rounded-lg text-sm leading-5 font-medium no-underline transition-colors ${
+              hasRangeError
+                ? "bg-outline/40 text-on-surface-variant cursor-not-allowed"
+                : "bg-primary text-on-primary active:opacity-90"
+            }`}
+            disabled={hasRangeError}
             onClick={applyFilters}
             type="button"
           >

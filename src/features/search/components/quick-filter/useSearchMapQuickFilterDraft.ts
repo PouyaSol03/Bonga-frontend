@@ -8,6 +8,7 @@ import { readSearchFilters } from "../../searchFilters";
 import { useDebouncedValue } from "../../../../shared/hooks/useDebouncedValue";
 import type { AdvertisementListParams } from "../../../advertisements/api/advertisement.service";
 import { neighborhoodSearchDebounceMs, splitParam } from "./quickFilterHelpers";
+import { getRangeValidationError } from "../../filters/numberValues";
 import { applyQuickFilterToParams } from "./quickFilterParams";
 import type { AreaBound, SearchMapQuickFilterId } from "./types";
 
@@ -143,8 +144,15 @@ export function useSearchMapQuickFilterDraft({
   const isCalculating = isOpen && (isDraftDebouncing || quickCountQuery.isLoading || quickCountQuery.isFetching);
   const dynamicCount = quickCountQuery.data?.total ?? resultCount;
 
+  const hasRangeError =
+    filterId === "area"
+      ? Boolean(getRangeValidationError(areaMinimum, areaMaximum))
+      : filterId === "price"
+        ? Boolean(getRangeValidationError(priceMinimum, priceMaximum))
+        : false;
+
   const applyCurrentFilter = () => {
-    if (!filterId) return;
+    if (!filterId || hasRangeError) return;
     const params = new URLSearchParams(search);
     applyQuickFilterToParams(params, filterId, filterState);
     onApply(params);
@@ -154,6 +162,7 @@ export function useSearchMapQuickFilterDraft({
   return {
     activeAreaBound,
     applyCurrentFilter,
+    hasRangeError,
     areaMaximum,
     areaMinimum,
     category,

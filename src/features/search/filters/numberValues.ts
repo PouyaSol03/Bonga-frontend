@@ -67,3 +67,52 @@ export function getMoneySupportingText(value: string | number | undefined) {
 
   return normalized && numericValue > 0 ? `${formatBigNumber(numericValue)} تومان` : "";
 }
+
+export function parseRangeNumber(value: string | undefined): number | null {
+  const normalized = normalizeRangeNumber(value);
+  if (!normalized) return null;
+  const parsed = Number(normalized);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+export function getRangeValidationError(
+  minimum: string,
+  maximum: string,
+  options?: { maxLimit?: number },
+): string | null {
+  const minVal = parseRangeNumber(minimum);
+  const maxVal = parseRangeNumber(maximum);
+
+  if (options?.maxLimit !== undefined) {
+    if (
+      (minVal !== null && minVal > options.maxLimit) ||
+      (maxVal !== null && maxVal > options.maxLimit)
+    ) {
+      return `مقدار نمی‌تواند بیشتر از ${toPersianDigits(options.maxLimit)} باشد.`;
+    }
+  }
+
+  if (minVal !== null && maxVal !== null && minVal > maxVal) {
+    return "حداقل نمی‌تواند از حداکثر بیشتر باشد.";
+  }
+
+  return null;
+}
+
+export function filterRangeOptionsByBound(
+  options: readonly string[],
+  bound: "minimum" | "maximum" | undefined,
+  otherValue: string | undefined,
+  customOptionLabel = "مقدار دلخواه",
+): string[] {
+  if (!bound) return [...options];
+  const otherVal = parseRangeNumber(otherValue);
+  if (otherVal === null) return [...options];
+
+  return options.filter((option) => {
+    if (option === customOptionLabel) return true;
+    const optionVal = parseRangeNumber(option);
+    if (optionVal === null) return true;
+    return bound === "minimum" ? optionVal <= otherVal : optionVal >= otherVal;
+  });
+}

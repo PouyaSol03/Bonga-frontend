@@ -4,10 +4,8 @@ import { createRangeBlock } from "./fieldBlocks";
 import {
   approvedSaleFilterDocumentTypeOptions,
   approvedSaleFilterLandPositionOptions,
-  approvedSaleFilterAgeOptions,
 } from "./saleResidentialOptions";
 import {
-  asChipItems,
   approvedRenovatedBlock,
   approvedFurnishedBlock,
   approvedFloorMaterialBlock,
@@ -49,13 +47,6 @@ export function getApprovedSaleHotelFilterBlocks(): FilterBlock[] {
       kind: "single",
       options: approvedSaleFilterLandPositionOptions,
       title: "موقعیت زمین",
-    },
-    {
-      icon: "year",
-      id: "age",
-      kind: "multi",
-      options: asChipItems(approvedSaleFilterAgeOptions),
-      title: "سن ساخت",
     },
     approvedTotalFloorsBlock("تعداد طبقات"),
     createRangeBlock("singleRoomCount", "اتاق ۱ تخته", "number", "اتاق", true),

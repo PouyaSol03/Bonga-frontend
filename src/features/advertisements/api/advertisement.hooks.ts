@@ -94,6 +94,8 @@ export function useAdvertisementInfiniteListQuery(
       filters: params?.filters,
       perPage,
     }),
+    staleTime: 1000 * 60 * 5,
+    gcTime: 1000 * 60 * 15,
   });
 }
 

@@ -4,7 +4,6 @@ import {
   participationTypeOptions,
   partnershipCurrentStatusOptions,
   projectTypeOptions,
-  projectStatusOptions,
 } from "../../advertisements/create/data";
 import {
   approvedPartnershipLandPositionOptions,
@@ -20,6 +19,7 @@ export function getApprovedProjectPartnershipFilterBlocks(): FilterBlock[] {
   return [
     { kind: "neighborhood" },
     createRangeBlock("landArea", "متراژ زمین", "area", "متر مربع", true),
+    createRangeBlock("builderSharePercent", "درصد مشارکت", "percent", "درصد", true),
     {
       icon: "agreement",
       id: "participationType",
@@ -73,7 +73,7 @@ export function getApprovedProjectPresaleFilterBlocks(): FilterBlock[] {
       icon: "construction",
       id: "projectStatus",
       kind: "single",
-      options: projectStatusOptions,
+      options: ["در حال ساخت", "آماده تحویل"],
       title: "وضعیت پروژه",
     },
     approvedRentBusinessHeatingBlock(),

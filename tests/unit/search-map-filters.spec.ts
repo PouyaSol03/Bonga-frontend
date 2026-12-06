@@ -65,7 +65,7 @@ test("reads aliases, flags, multi selections, ranges and shared range identity",
   const state = readInitialFiltersFromUrl();
   expect(state.transaction).toBe("sale");
   expect(state.category).toBe("land");
-  expect(state.ranges.meterage).toBe(state.ranges.buildingArea);
+  expect(state.ranges.meterage).toBe(state.ranges.projectMeterage);
   expect(state.ranges.price).toBe(state.ranges.projectPrice);
   expect(state.ranges.landArea).toEqual({ minimum: "", maximum: "70" });
   expect(state.ranges.price?.minimum).toBe("۱،۲۰۰");
@@ -238,4 +238,30 @@ test("resolves searched neighborhood names instead of raw IDs", () => {
     { id: "78", name: "تهرانپارس" },
     { id: "79", name: "نارمک" },
   ]);
+});
+
+test("does not leak aliased range params when round-tripping area or price", () => {
+  visit("?form_code=daily-office-booth&price_min=100000&price_max=100000000&area_min=50&area_max=120");
+  const state = readInitialFiltersFromUrl();
+  const url = new URL(buildSearchUrl(state), window.location.origin);
+
+  expect(url.searchParams.get("price_min")).toBe("100000");
+  expect(url.searchParams.get("price_max")).toBe("100000000");
+  expect(url.searchParams.get("area_min")).toBe("50");
+  expect(url.searchParams.get("area_max")).toBe("120");
+
+  for (const leakedKey of [
+    "daily_price_min",
+    "daily_price_max",
+    "rent_price_min",
+    "rent_price_max",
+    "mortgage_price_min",
+    "mortgage_price_max",
+    "land_area_min",
+    "land_area_max",
+    "building_area_min",
+    "building_area_max",
+  ]) {
+    expect(url.searchParams.has(leakedKey)).toBe(false);
+  }
 });

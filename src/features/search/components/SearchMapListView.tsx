@@ -78,6 +78,7 @@ export function SearchMapListView({
   onRequestSubmit,
 }: SearchMapListViewProps) {
   const scrollContainerRef = useRef<HTMLElement | null>(null);
+  const restoredScrollKeyRef = useRef<string | null>(null);
   const prefetchObserverRef = useRef<IntersectionObserver | null>(null);
   const bottomObserverRef = useRef<IntersectionObserver | null>(null);
 
@@ -153,9 +154,10 @@ export function SearchMapListView({
     if (isLoading || listings.length === 0) return;
 
     const storageKey = `bonga_search_list_scroll_${window.location.search}`;
-    const fallbackKey = "bonga_search_list_scroll";
-    const saved =
-      sessionStorage.getItem(storageKey) || sessionStorage.getItem(fallbackKey);
+    if (restoredScrollKeyRef.current === storageKey) return;
+    restoredScrollKeyRef.current = storageKey;
+
+    const saved = sessionStorage.getItem(storageKey);
     if (!saved) return;
 
     const targetY = Number(saved);
@@ -190,7 +192,6 @@ export function SearchMapListView({
       if (containerEl) {
         const top = containerEl.scrollTop;
         sessionStorage.setItem(`bonga_search_list_scroll_${window.location.search}`, String(top));
-        sessionStorage.setItem("bonga_search_list_scroll", String(top));
       }
     };
   }, []);
@@ -199,7 +200,6 @@ export function SearchMapListView({
     (e: UIEvent<HTMLElement>) => {
       const { scrollTop, scrollHeight, clientHeight } = e.currentTarget;
       sessionStorage.setItem(`bonga_search_list_scroll_${window.location.search}`, String(scrollTop));
-      sessionStorage.setItem("bonga_search_list_scroll", String(scrollTop));
 
       if (!hasNextPage || isFetchingNextPage || isFetchNextPageError) return;
       if (scrollHeight - (scrollTop + clientHeight) <= 600) {

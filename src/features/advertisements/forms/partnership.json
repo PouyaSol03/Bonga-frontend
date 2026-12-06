@@ -128,6 +128,14 @@
         "showUnitInTitle": true
       },
       {
+        "kind": "range",
+        "id": "builderSharePercent",
+        "title": "درصد مشارکت",
+        "variant": "percent",
+        "unit": "درصد",
+        "showUnitInTitle": true
+      },
+      {
         "kind": "single",
         "id": "participationType",
         "title": "نوع مشارکت",

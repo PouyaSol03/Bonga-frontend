@@ -55,7 +55,18 @@ export function MediaStep({
   const desktop = useNewAdDesktopLayout();
   const { formState, setValue, watch } = useFormContext<NewAdFormValues>();
   const values = watch();
-  const publisherType = getParams().publisherType?.toLowerCase() ?? "";
+  const routeParams = getParams();
+  const publisherType = routeParams.publisherType?.toLowerCase() ?? "";
+  const transactionLabelMap: Record<string, string> = {
+    sale: "فروش",
+    rent: "اجاره",
+    project: "پروژه",
+  };
+  const transactionPrefix = transactionLabelMap[routeParams.transaction];
+  const titlePrefixLabel =
+    transactionPrefix && label && !label.startsWith(transactionPrefix)
+      ? `${transactionPrefix}، ${label}`
+      : label;
   const session = getStoredAuthSession();
   const activeRole = getActiveAuthRole(session);
   const activeV2Role = getActiveV2Role();
@@ -362,7 +373,7 @@ export function MediaStep({
             isCrmSource={isCrmSource}
             isProfessionalPublisher={isProfessionalPublisher}
             isTargetUserAuthorized={isTargetUserAuthorized}
-            label={label}
+            label={titlePrefixLabel}
             mobile={isCrmUser ? (targetOwnerPhone || values.phoneNumber) : (profileMobile || values.phoneNumber)}
             onChangePublisher={canChangePublisher ? onChangePublisher : undefined}
             onSelectAgency={selectAgency}

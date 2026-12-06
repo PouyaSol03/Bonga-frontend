@@ -356,7 +356,10 @@ function SavedSearchRow({
   const didSwipeRef = useRef(false);
   const [dragOffset, setDragOffset] = useState(0);
 
-  const finishSwipe = () => {
+  const finishSwipe = (event?: React.PointerEvent<HTMLElement>) => {
+    if (event && event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
     if (dragOffset >= SWIPE_DELETE_THRESHOLD && !isDeleting) onDelete();
     const shouldSuppressClick = didSwipeRef.current;
     setDragOffset(0);
@@ -370,19 +373,29 @@ function SavedSearchRow({
 
   return (
     <article
-      className={`border-outline bg-error-container relative min-h-[92px] overflow-hidden border-b last:border-b-0 ${isDeleting ? "opacity-60" : ""}`}
+      className={`border-outline bg-error-container relative min-h-[92px] overflow-hidden border-b select-none last:border-b-0 ${isDeleting ? "opacity-60" : ""}`}
       onPointerCancel={finishSwipe}
       onPointerDown={(event) => {
         if (isDeleting) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        if ((event.target as HTMLElement).closest("[data-delete-action='true']")) return;
         pointerStartXRef.current = event.clientX;
         didSwipeRef.current = false;
-        event.currentTarget.setPointerCapture(event.pointerId);
       }}
       onPointerMove={(event) => {
         if (pointerStartXRef.current === null || isDeleting) return;
         const offset = Math.min(80, Math.max(0, event.clientX - pointerStartXRef.current));
-        if (offset > 5) didSwipeRef.current = true;
-        setDragOffset(offset);
+        if (offset > 5) {
+          if (!didSwipeRef.current) {
+            didSwipeRef.current = true;
+            if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
+              event.currentTarget.setPointerCapture(event.pointerId);
+            }
+          }
+          setDragOffset(offset);
+        } else if (didSwipeRef.current) {
+          setDragOffset(offset);
+        }
       }}
       onPointerUp={finishSwipe}
       style={{ touchAction: "pan-y" }}
@@ -391,6 +404,7 @@ function SavedSearchRow({
         unstyled
         aria-label={`حذف ${item.title}`}
         className="bg-error-container text-error absolute inset-y-0 left-0 flex w-20 items-center justify-center text-sm font-medium"
+        data-delete-action="true"
         disabled={isDeleting}
         onClick={onDelete}
         type="button"

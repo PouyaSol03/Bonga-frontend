@@ -82,6 +82,11 @@ export function buildSearchUrl(filters: FilterState, applyBasePath = "/search") 
   const writtenParamKeys = new Set<string>();
 
   for (const [fieldId, paramKey] of Object.entries(filterFieldParamMap)) {
+    if (fieldId === "dailyPrice") {
+      params.delete("daily_price_min");
+      params.delete("daily_price_max");
+      continue;
+    }
     const range = filters.ranges[fieldId];
     const single = filters.singles[fieldId];
     const multi = filters.multis[fieldId];

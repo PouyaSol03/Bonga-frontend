@@ -36,17 +36,12 @@ export function readInitialFiltersFromUrl(): FilterState {
 
   if (areaRange.minimum || areaRange.maximum) {
     nextFilters.ranges.meterage = areaRange;
-    nextFilters.ranges.landArea = areaRange;
-    nextFilters.ranges.buildingArea = areaRange;
     nextFilters.ranges.projectMeterage = areaRange;
   }
 
   if (priceRange.minimum || priceRange.maximum) {
     nextFilters.ranges.price = priceRange;
     nextFilters.ranges.projectPrice = priceRange;
-    nextFilters.ranges.dailyPrice = priceRange;
-    nextFilters.ranges.rentPrice = priceRange;
-    nextFilters.ranges.mortgagePrice = priceRange;
   }
 
   const dailyPriceMinParam =

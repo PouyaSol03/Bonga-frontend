@@ -14,8 +14,10 @@ export function formatFeatureUnit(
   fallback = "-",
 ) {
   const text = toText(value);
+  if (!text) return fallback;
+  if (text.includes(unit)) return text;
 
-  return text ? `${text} ${unit}` : fallback;
+  return `${text} ${unit}`;
 }
 
 export function formatBuildingAge(value: unknown, fallback = "-") {

@@ -33,8 +33,7 @@ type HomeSearchScreenProps = {
 
 const DEFAULT_MIN_SEARCH_QUERY_LENGTH = 1;
 const REMOVE_TRANSITION_MS = 180;
-const SWIPE_REVEAL_WIDTH = 59;
-const SWIPE_REVEAL_THRESHOLD = 28;
+const SWIPE_DELETE_THRESHOLD = 52;
 
 function useDelayedSearchDelete(onDelete: (id: string | number) => void) {
   const removeTimerRef = useRef<number | null>(null);
@@ -478,11 +477,15 @@ function SearchRecordRow({
         ? [item.subtitle]
         : [];
 
-  const finishSwipe = () => {
+  const finishSwipe = (event?: React.PointerEvent<HTMLElement>) => {
+    if (event && event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
+    }
+    if (dragOffset >= SWIPE_DELETE_THRESHOLD && !isDeleting) {
+      onDelete();
+    }
     const shouldSuppressClick = didSwipeRef.current;
-    setDragOffset((currentOffset) =>
-      currentOffset >= SWIPE_REVEAL_THRESHOLD ? SWIPE_REVEAL_WIDTH : 0,
-    );
+    setDragOffset(0);
     pointerStartXRef.current = null;
     pointerStartOffsetRef.current = 0;
 
@@ -495,24 +498,31 @@ function SearchRecordRow({
 
   return (
     <article
-      className={`bg-surface relative h-[119px] overflow-hidden ${isDeleting ? "opacity-60" : ""}`}
+      className={`bg-surface relative h-[119px] overflow-hidden select-none ${isDeleting ? "opacity-60" : ""}`}
       onPointerCancel={finishSwipe}
       onPointerDown={(event) => {
         if (isDeleting) return;
+        if (event.pointerType === "mouse" && event.button !== 0) return;
+        if ((event.target as HTMLElement).closest("[data-delete-action='true']")) return;
         pointerStartXRef.current = event.clientX;
         pointerStartOffsetRef.current = dragOffset;
         didSwipeRef.current = false;
-        event.currentTarget.setPointerCapture(event.pointerId);
       }}
       onPointerMove={(event) => {
         if (pointerStartXRef.current === null || isDeleting) return;
         const delta = event.clientX - pointerStartXRef.current;
-        const offset = Math.min(
-          SWIPE_REVEAL_WIDTH,
-          Math.max(0, pointerStartOffsetRef.current + delta),
-        );
-        if (Math.abs(delta) > 5) didSwipeRef.current = true;
-        setDragOffset(offset);
+        const offset = Math.min(80, Math.max(0, pointerStartOffsetRef.current + delta));
+        if (offset > 5) {
+          if (!didSwipeRef.current) {
+            didSwipeRef.current = true;
+            if (!event.currentTarget.hasPointerCapture(event.pointerId)) {
+              event.currentTarget.setPointerCapture(event.pointerId);
+            }
+          }
+          setDragOffset(offset);
+        } else if (didSwipeRef.current) {
+          setDragOffset(offset);
+        }
       }}
       onPointerUp={finishSwipe}
       style={{ touchAction: "pan-y" }}
@@ -521,7 +531,8 @@ function SearchRecordRow({
         <Button
           unstyled
           aria-label={`حذف ${item.title}`}
-          className="bg-error-container/30 text-error absolute inset-y-0 left-0 flex w-[59px] flex-col items-center justify-center gap-1"
+          className="bg-error-container/30 text-error absolute inset-y-0 left-0 flex w-20 flex-col items-center justify-center gap-1"
+          data-delete-action="true"
           disabled={isDeleting}
           onClick={onDelete}
           type="button"
@@ -538,10 +549,6 @@ function SearchRecordRow({
           disabled={isDeleting}
           onClick={() => {
             if (didSwipeRef.current) return;
-            if (dragOffset > 0) {
-              setDragOffset(0);
-              return;
-            }
             onSelect();
           }}
           style={{ transform: `translateX(${dragOffset}px)` }}

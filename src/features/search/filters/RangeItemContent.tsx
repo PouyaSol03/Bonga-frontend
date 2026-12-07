@@ -5,6 +5,7 @@ import { FormTextField } from "../../../shared/form/FormControls";
 import {
   normalizeRangeNumber,
   getMoneySupportingText,
+  getRangeValidationError,
   formatMoneyInputValue,
   formatPersianPlainNumber,
 } from "./numberValues";
@@ -28,6 +29,9 @@ export function RangeItemContent({
   const isHouseDimensions = isWidth || block.id === "buildingArea" || block.title.includes("بنا");
   const isArea = block.variant === "area";
   const isMoney = block.variant === "money";
+  const rangeError = getRangeValidationError(minimum, maximum, {
+    maxLimit: block.variant === "percent" ? 100 : undefined,
+  });
   const icon = isMoney ? (
     <MoneyIcon />
   ) : isHouseDimensions ? (
@@ -99,16 +103,20 @@ export function RangeItemContent({
       ) : isWidth ? (
         <div className="flex items-center gap-3" dir="rtl">
           <RangeSelectField
+            bound="minimum"
             label="حداقل"
             onChange={onMinimumChange}
             options={landWidthRangeOptions}
+            otherValue={maximum}
             unit="متر"
             value={minimum}
           />
           <RangeSelectField
+            bound="maximum"
             label="حداکثر"
             onChange={onMaximumChange}
             options={landWidthRangeOptions}
+            otherValue={minimum}
             unit="متر"
             value={maximum}
           />
@@ -116,16 +124,20 @@ export function RangeItemContent({
       ) : isArea ? (
         <div className="flex items-center gap-3" dir="rtl">
           <RangeSelectField
+            bound="minimum"
             label="حداقل"
             onChange={onMinimumChange}
             options={areaRangeOptions}
+            otherValue={maximum}
             unit="متر"
             value={minimum}
           />
           <RangeSelectField
+            bound="maximum"
             label="حداکثر"
             onChange={onMaximumChange}
             options={areaRangeOptions}
+            otherValue={minimum}
             unit="متر"
             value={maximum}
           />
@@ -152,6 +164,11 @@ export function RangeItemContent({
           />
         </div>
       )}
+      {rangeError ? (
+        <Typography as="p" variant="body" size="small" className="text-error mt-2 text-right">
+          {rangeError}
+        </Typography>
+      ) : null}
     </div>
   );
 }

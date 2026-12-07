@@ -3,7 +3,11 @@ import { getApiErrorMessage, isUnauthorizedApiError } from "../../../shared/api/
 import { usePublisherOptions } from "../../advertisements/api/publisher-options.hooks";
 import { useCreatePropertyRequestMutation } from "../../property-requests/api/property-request.hooks";
 import { getPropertyRequestScope } from "../../property-requests/api/property-request.service";
-import { useSavedSearchesQuery, useSaveSearchMutation } from "../api/saved-search.hooks";
+import {
+  useDeleteSavedSearchMutation,
+  useSavedSearchesQuery,
+  useSaveSearchMutation,
+} from "../api/saved-search.hooks";
 import type { SearchFilterChip } from "../searchMapData";
 import { buildSaveSearchInput } from "./queryParams";
 import { getActiveFilterCount, getSearchParams } from "./searchParamsHelpers";
@@ -28,14 +32,13 @@ export function useSearchMapSaveAndRequest({
   currentSearchQuery,
   isAuthenticated,
   navigateToLoginRequired,
-  openSavedSearches,
+  openSavedSearches: _openSavedSearches,
   showNotice,
 }: UseSearchMapSaveAndRequestOptions) {
   const [pendingSearchRequest, setPendingSearchRequest] = useState<PendingSearchRequest | null>(
     null,
   );
   const [isRequestSuccessOpen, setIsRequestSuccessOpen] = useState(false);
-  const [savedSearchUrl, setSavedSearchUrl] = useState<string | null>(null);
 
   const requestSenderOptions = usePublisherOptions(pendingSearchRequest !== null);
   const createPropertyRequestMutation = useCreatePropertyRequestMutation();
@@ -45,17 +48,20 @@ export function useSearchMapSaveAndRequest({
       : "/account/requests?tab=results";
   const savedSearchesQuery = useSavedSearchesQuery(isAuthenticated);
   const saveSearchMutation = useSaveSearchMutation();
+  const deleteSavedSearchMutation = useDeleteSavedSearchMutation();
 
   const saveSearchInput = useMemo(
     () => buildSaveSearchInput(currentSearch, chips),
     [chips, currentSearch],
   );
 
-  const isCurrentSearchSaved = Boolean(
-    saveSearchInput &&
-      (savedSearchUrl === saveSearchInput.url ||
-        savedSearchesQuery.data?.some((item) => item.url === saveSearchInput.url)),
-  );
+  const matchedSavedSearch = useMemo(() => {
+    if (!saveSearchInput) return null;
+    const fromQuery = savedSearchesQuery.data?.find((item) => item.url === saveSearchInput.url);
+    return fromQuery ? { id: String(fromQuery.id), url: fromQuery.url } : null;
+  }, [saveSearchInput, savedSearchesQuery.data]);
+
+  const isCurrentSearchSaved = Boolean(matchedSavedSearch);
 
   const handleEmptyRequestSubmit = useCallback(
     (title: string) => {
@@ -126,8 +132,24 @@ export function useSearchMapSaveAndRequest({
       return;
     }
 
-    if (isCurrentSearchSaved) {
-      openSavedSearches();
+    if (matchedSavedSearch) {
+      if (deleteSavedSearchMutation.isPending) return;
+
+      deleteSavedSearchMutation.mutate(matchedSavedSearch.id, {
+        onError: (error) => {
+          if (isUnauthorizedApiError(error)) {
+            navigateToLoginRequired("حذف جستجوی ذخیره‌شده");
+            return;
+          }
+
+          showNotice(
+            getApiErrorMessage(error, "حذف جستجوی ذخیره‌شده انجام نشد. دوباره تلاش کنید."),
+          );
+        },
+        onSuccess: () => {
+          showNotice("جستجو از لیست ذخیره‌ها حذف شد.");
+        },
+      });
       return;
     }
 
@@ -143,15 +165,14 @@ export function useSearchMapSaveAndRequest({
         showNotice(getApiErrorMessage(error, "ذخیره جستجو انجام نشد. دوباره تلاش کنید."));
       },
       onSuccess: () => {
-        setSavedSearchUrl(saveSearchInput.url);
         showNotice("جستجوی شما ذخیره شد.");
       },
     });
   }, [
+    deleteSavedSearchMutation,
     isAuthenticated,
-    isCurrentSearchSaved,
+    matchedSavedSearch,
     navigateToLoginRequired,
-    openSavedSearches,
     saveSearchInput,
     saveSearchMutation,
     showNotice,
@@ -159,6 +180,7 @@ export function useSearchMapSaveAndRequest({
 
   return {
     createPropertyRequestMutation,
+    deleteSavedSearchMutation,
     handleConfirmSearchRequest,
     handleEmptyRequestSubmit,
     handleSaveSearch,

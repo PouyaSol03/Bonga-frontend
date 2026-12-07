@@ -258,20 +258,6 @@
       },
       {
         "kind": "multi",
-        "id": "suitableFor",
-        "title": "مناسب برای",
-        "icon": "suitable",
-        "options": [
-          "صنایع پلاستیک",
-          "صنایع چوب",
-          "کارگاه",
-          "انبار",
-          "تولیدی",
-          "سایر"
-        ]
-      },
-      {
-        "kind": "multi",
         "id": "facilities",
         "title": "امکانات",
         "icon": "settings",

@@ -44,6 +44,14 @@ const AccountWalletHistoryPage = lazyNamed(
   () => import("../../../features/account/routes/AccountWalletHistoryPage"),
   "AccountWalletHistoryPage",
 );
+const AccountBusinessPendingPage = lazyNamed(
+  () => import("../../../features/account/routes/AccountBusinessPendingPage"),
+  "AccountBusinessPendingPage",
+);
+const AccountPanelRestrictedPage = lazyNamed(
+  () => import("../../../features/account/routes/AccountPanelRestrictedPage"),
+  "AccountPanelRestrictedPage",
+);
 
 export const accountCoreRoutes: AppRoute[] = [
   { path: "/account", title: "حساب کاربری", Component: MyAccountPage },
@@ -64,6 +72,18 @@ export const accountCoreRoutes: AppRoute[] = [
     path: "/account/delete-user",
     title: "حذف حساب کاربری",
     Component: AccountDeleteUserPage,
+    requiresAuth: true,
+  },
+  {
+    path: "/account/business-pending",
+    title: "در انتظار تایید",
+    Component: AccountBusinessPendingPage,
+    requiresAuth: true,
+  },
+  {
+    path: "/account/panel-restricted",
+    title: "دسترسی محدود",
+    Component: AccountPanelRestrictedPage,
     requiresAuth: true,
   },
   {

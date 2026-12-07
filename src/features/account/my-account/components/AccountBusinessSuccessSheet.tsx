@@ -1,13 +1,5 @@
-import { useNavigate } from "react-router";
-import { getActiveAuthRole, getStoredAuthSession } from "../../../../shared/auth/auth-storage";
-import {
-  INDEPENDENT_CONSULTANT,
-  REAL_ESTATE_CONSULTANT,
-} from "../../../../shared/constants/roles.constants";
 import { BottomSheet } from "../../../../shared/components/BottomSheet";
-import { Button } from "../../../../shared/ui/Button";
 import { Typography } from "../../../../shared/ui/Typography";
-import LinearWalletAdd from "../../../../shared/icons/LinearWalletAdd";
 
 export function AccountBusinessSuccessSheet({
   isOpen,
@@ -16,19 +8,13 @@ export function AccountBusinessSuccessSheet({
   isOpen: boolean;
   onClose: () => void;
 }) {
-  const navigate = useNavigate();
-  const session = getStoredAuthSession();
-  const activeRole = getActiveAuthRole(session);
-  const isConsultant =
-    activeRole === REAL_ESTATE_CONSULTANT || activeRole === INDEPENDENT_CONSULTANT;
-  const targetCreditPath = isConsultant ? "/account/credit/packages" : "/account/credit/panel";
 
   return (
     <BottomSheet
       ariaLabel="ثبت موفق حساب"
       className="rounded-t-[20px]"
-      contentClassName="px-3 pb-8"
-      heightClassName="h-[346px]"
+      contentClassName="px-3 pb-6"
+      heightClassName="h-auto"
       isOpen={isOpen}
       onClose={onClose}
       panelPaddingClassName="pt-3"
@@ -43,13 +29,13 @@ export function AccountBusinessSuccessSheet({
         <Typography
           as="h2"
           variant="title"
-          size="small"
+          size="medium"
           weight="semibold"
-          className="text-tertiary m-0 mt-2 text-sm leading-5 font-semibold"
+          className="text-tertiary m-0 mt-6"
         >
           حساب شما با موفقیت ثبت شد
         </Typography>
-        <div className="text-on-surface-variant mt-2 flex flex-col gap-2.5 space-y-1 text-right text-sm leading-5 font-normal">
+        <div className="text-on-surface-variant mt-2 flex flex-col gap-2.5 text-right">
           <Typography
             as="p"
             variant="body"
@@ -65,7 +51,7 @@ export function AccountBusinessSuccessSheet({
               className="bg-tertiary mt-2 h-1.25 w-1.25 shrink-0 rounded-full"
             />
             <Typography as="span" variant="body" size="medium" weight="regular">
-              برای دسترسی کامل به امکانات سامانه ابتدا اعتبار زمانی پنل خود را فعال کنید.
+              پنل آژانس شما به مدت یک ماه رایگان فعال شد و اعتبار رایگان نیز به حساب شما اضافه شد.
             </Typography>
           </Typography>
           <Typography
@@ -83,21 +69,10 @@ export function AccountBusinessSuccessSheet({
               className="bg-tertiary mt-2 h-1.25 w-1.25 shrink-0 rounded-full"
             />
             <Typography as="span" variant="body" size="medium" weight="regular">
-              سپس یکی از بسته‌های اعتباری را خریداری کنید.
+              حالا می‌توانید از پنل آژانس استفاده کنید و آگهی‌های خود را ثبت و منتشر کنید.
             </Typography>
           </Typography>
         </div>
-        <Button
-          unstyled
-          className="bg-primary text-on-primary mt-4 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl px-4 text-sm leading-5 font-semibold"
-          onClick={() => navigate(targetCreditPath)}
-          type="button"
-        >
-          <LinearWalletAdd color="white" className="text-on-primary h-5 w-5" />
-          <Typography as="span" variant="body" size="medium" weight="regular">
-            افزایش اعتبار
-          </Typography>
-        </Button>
       </div>
     </BottomSheet>
   );

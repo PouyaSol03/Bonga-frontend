@@ -11,6 +11,7 @@ import {
   REAL_ESTATE_CONSULTANT,
   REAL_ESTATE_MANAGER,
 } from "../../shared/constants/roles.constants";
+import { useAgencyExpiredPanelGuard } from "./useAgencyExpiredPanelGuard";
 import {
   canAccessRoute,
   CRM_PATH,
@@ -38,6 +39,7 @@ export function useAppRouterGuards(
   navigate: NavigateFunction,
 ) {
   const [isOffline, setIsOffline] = useState(() => !window.navigator.onLine);
+  useAgencyExpiredPanelGuard(authSession, canonicalPath, navigate);
 
   // Redirect legacy dashboard paths
   useEffect(() => {

@@ -166,6 +166,9 @@ export function rewriteBusinessUrlToPersonal(inputUrl: string): string | null {
       const prefix = `${basePath}/${segment}`.replace(/\/+/g, "/");
       if (currentUrl.pathname === prefix || currentUrl.pathname.startsWith(`${prefix}/`)) {
         const suffix = currentUrl.pathname.slice(prefix.length);
+        if (!/^\/me\/show\/?$/.test(suffix)) {
+          return null;
+        }
         const nextPath = `${basePath}/personal${suffix}`.replace(/\/+/g, "/");
         return `${currentUrl.origin}${nextPath}${currentUrl.search}`;
       }

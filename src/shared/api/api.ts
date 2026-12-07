@@ -3,7 +3,6 @@ import ky, { HTTPError, type Options } from "ky";
 import {
   clearStoredAuthSession,
   getStoredAccessToken,
-  setStoredActiveRole,
 } from "../auth/auth-storage";
 import { ApiError, type ErrorPayload, readErrorMessage } from "./apiErrors";
 import {
@@ -134,7 +133,6 @@ const apiOptionsV2: Options = {
         if (response.status === 403) {
           const personalUrl = rewriteBusinessUrlToPersonal(request.url);
           if (personalUrl) {
-            setStoredActiveRole("user");
             const hasBody = !["GET", "HEAD"].includes(request.method);
             const body = hasBody ? (!request.bodyUsed ? await request.clone().arrayBuffer() : options.body) : undefined;
             return fetch(

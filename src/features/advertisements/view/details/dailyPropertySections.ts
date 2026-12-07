@@ -3,7 +3,12 @@ import type { IconName } from "../viewAdTypes";
 import { formatDetailPrice as formatPrice } from "../../../../shared/lib/MoneyHandler";
 import { toText, type DetailInfoItem, type DetailInfoSection } from "./detailCore";
 import { createCheckBadge, createGridItem, filterDetailSections } from "./detailRows";
-import { formatAreaDetailValue, formatRoomDetailValue, formatTomanDetailValue } from "./detailUnits";
+import {
+  formatAreaDetailValue,
+  formatFloorDetailValue,
+  formatRoomDetailValue,
+  formatTomanDetailValue,
+} from "./detailUnits";
 import { getFirstExistingFeatureValue, isFilledValue } from "./featureValues";
 import { parseHotelStarCount } from "./advertiserAndPricing";
 
@@ -122,6 +127,12 @@ export function buildDailyPropertyDetailSections(
   ].filter((item): item is DetailInfoItem => item !== null);
 
   const spaceItems = [
+    createGridItem({
+      features,
+      labels: ["floor", "unit_floor", "apartment_floor"],
+      label: "طبقه",
+      formatter: formatFloorDetailValue,
+    }),
     createGridItem({
       features,
       labels: ["extra_people_capacity"],

@@ -58,8 +58,13 @@ export function IndependentConsultantAccountPage({
       (isManagerRole && profile?.pending_requests?.agency) ||
       (isIndependentRole && profile?.pending_requests?.consultant),
   );
+  const isPanelExpired = !isPendingApproval && isAgencyPanelExpired(profile, effectiveRole);
   const { data: agencyProfile, isLoading: isAgencyProfileLoading } = useMyAgencyProfileQuery({
-    enabled: Boolean(authSession) && (isManagerRole || isConsultantRole) && !isPendingApproval,
+    enabled:
+      Boolean(authSession) &&
+      (isManagerRole || isConsultantRole) &&
+      !isPendingApproval &&
+      !isPanelExpired,
   });
   const {
     closeLogoutConfirm,
@@ -79,7 +84,6 @@ export function IndependentConsultantAccountPage({
     }
   }, [agencyProfile]);
 
-  const isPanelExpired = !isPendingApproval && isAgencyPanelExpired(profile, effectiveRole);
   const consultantActions = getBusinessAccountActions(effectiveRole, agencyProfile);
   const displayedActions = isPendingApproval
     ? consultantActions.map((action) => ({
@@ -102,7 +106,7 @@ export function IndependentConsultantAccountPage({
   const isBusinessAccountLoading =
     Boolean(authSession) &&
     ((!isManagerRole && isProfileLoading) ||
-      (isManagerRole && !isPendingApproval && isAgencyProfileLoading));
+      (isManagerRole && !isPendingApproval && !isPanelExpired && isAgencyProfileLoading));
   const accountOverlay = (
     <>
       {businessSuccessSheet}
@@ -140,7 +144,7 @@ export function IndependentConsultantAccountPage({
               avatarUrl={businessHeader.imageSrc}
               name={
                 isManagerRole
-                  ? agencyProfile?.name || businessHeader.name
+                  ? agencyProfile?.name || profile?.context?.name || businessHeader.name
                   : profile?.context?.name || businessHeader.name
               }
               mobile={profile?.mobile ?? authSession?.mobile ?? ""}

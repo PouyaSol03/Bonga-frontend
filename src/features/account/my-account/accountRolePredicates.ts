@@ -55,6 +55,7 @@ export function isAgencyAllowedWhileExpired(path?: string): boolean {
     pathname === "/account/panel-restricted" ||
     pathname.startsWith("/account/wallet") ||
     pathname.startsWith("/account/credit") ||
+    pathname.startsWith("/account/dashboard/payments") ||
     pathname.startsWith("/dashboard/payments") ||
     pathname.startsWith("/payment") ||
     pathname.startsWith("/checkout")
@@ -62,14 +63,18 @@ export function isAgencyAllowedWhileExpired(path?: string): boolean {
 }
 
 export function isAgencyRestrictedRouteWhenExpired(path: string): boolean {
-  if (isAgencyAllowedWhileExpired(path)) return false;
+  const pathname = path.split("?")[0] ?? path;
+  if (isAgencyAllowedWhileExpired(pathname)) return false;
   return (
-    path.startsWith("/dashboard") ||
-    path.startsWith("/new-ad") ||
-    path.startsWith("/chat") ||
-    path.startsWith("/account/manage-ads") ||
-    path.startsWith("/account/requests") ||
-    path.startsWith("/account/support") ||
-    path.startsWith("/account/delete-user")
+    pathname === "/account/dashboard" ||
+    pathname.startsWith("/account/dashboard/") ||
+    pathname === "/dashboard" ||
+    pathname.startsWith("/dashboard/") ||
+    pathname.startsWith("/new-ad") ||
+    pathname.startsWith("/chat") ||
+    pathname.startsWith("/account/manage-ads") ||
+    pathname.startsWith("/account/requests") ||
+    pathname.startsWith("/account/support") ||
+    pathname.startsWith("/account/delete-user")
   );
 }

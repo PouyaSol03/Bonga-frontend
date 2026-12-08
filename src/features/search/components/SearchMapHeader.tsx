@@ -47,7 +47,7 @@ function SearchMapHeaderComponent({
           isSaving: isSavingSearch,
           isSavedDisabled: isSaveSearchDisabled,
           savedCount,
-          savedLabel: isCurrentSearchSaved ? "نمایش جستجوهای ذخیره شده" : "ذخیره جستجوی فعلی",
+          savedLabel: isCurrentSearchSaved ? "حذف جستجوی ذخیره شده" : "ذخیره جستجوی فعلی",
         }}
       />
 

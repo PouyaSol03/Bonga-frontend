@@ -73,6 +73,8 @@ export function getResolvedAdvertisementFeatures(
     "apartment_floors",
     "is_renovated",
     "is_furnished",
+    "separateEntrance",
+    "is_separate_entrance",
     "facilities",
     "heating_cooling",
     "elevator_count",

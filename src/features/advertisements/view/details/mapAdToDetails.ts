@@ -19,6 +19,7 @@ import {
   buildPropertyInfoItems,
   buildPropertyInfoPreviewItems,
 } from "./propertyInfoItemBuilders";
+import { buildPropertyInfoBadges } from "./detailRows";
 import {
   getResolvedAdvertisementFeatures,
   buildAdvertisementFeatureMap,
@@ -41,6 +42,7 @@ export function mapAdToDetails(ad: AdvertisementItem): ViewAdDetails {
         ),
     );
   const propertyInfoPreview = features.length > 0 ? buildPropertyInfoPreviewItems(features) : [];
+  const propertyInfoBadges = features.length > 0 ? buildPropertyInfoBadges(features) : [];
   const facilities =
     features.length > 0 || ad.facilities !== undefined ? buildFacilityItems(ad, features) : [];
   const age = formatPublishedAge(ad, features);
@@ -130,6 +132,7 @@ export function mapAdToDetails(ad: AdvertisementItem): ViewAdDetails {
     weekendDailyPrice: formatPrice(featureMap.weekend_daily_price ?? ad.weekend_daily_price),
     specialDailyPrice: formatPrice(featureMap.special_daily_price ?? ad.special_daily_price),
     extraPersonPrice: formatPrice(featureMap.extra_person_price ?? ad.extra_person_price),
+    propertyInfoBadges,
     propertyInfoPreview,
     propertyInfoRows,
     rows: [

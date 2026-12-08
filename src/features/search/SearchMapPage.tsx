@@ -6,6 +6,7 @@ import { SearchMapFloatingActions } from "./components/SearchMapFloatingActions"
 import { SearchMapGeofenceControls } from "./components/SearchMapGeofenceControls";
 import { SearchMapHeader } from "./components/SearchMapHeader";
 import { SearchMapListingSlider } from "./components/SearchMapListingSlider";
+import { SearchMapLoadingOverlay } from "./components/SearchMapLoadingOverlay";
 import { SearchMapOfflineView } from "./components/SearchMapOfflineView";
 import { SearchMapOverlays } from "./components/SearchMapOverlays";
 import { SearchMapResultsSummary } from "./components/SearchMapResultsSummary";
@@ -60,7 +61,7 @@ export function SearchMapPage() {
         chips={queries.chips}
         isCurrentSearchSaved={saveAndRequest.isCurrentSearchSaved}
         isSaveSearchDisabled={!saveAndRequest.saveSearchInput}
-        isSavingSearch={saveAndRequest.saveSearchMutation.isPending}
+        isSavingSearch={false}
         onBack={nav.handleBack}
         onChipClick={nav.toggleChip}
         onChipRemove={nav.handleRemoveChip}
@@ -83,14 +84,7 @@ export function SearchMapPage() {
 
   return (
     <div className={containerClass}>
-      {mode === "map" && queries.isInitialMapLoading ? (
-        <div className="pointer-events-none absolute inset-0 z-[450] flex items-center justify-center bg-black/10 backdrop-blur-[1px] transition-opacity">
-          <div className="bg-surface flex items-center gap-2 rounded-xl px-4 py-2.5 shadow-lg [direction:rtl]">
-            <div className="border-primary h-5 w-5 animate-spin rounded-full border-2 border-t-transparent" />
-            <span className="text-on-surface text-sm font-medium">در حال بارگذاری نقشه...</span>
-          </div>
-        </div>
-      ) : null}
+      {mode === "map" && queries.isInitialMapLoading ? <SearchMapLoadingOverlay /> : null}
       <SEO
         title="جستجوی روی نقشه املاک | خرید و اجاره آپارتمان، خانه و زمین"
         description="جستجوی پیشرفته و موقعیت‌محور املاک روی نقشه نشونو. به راحتی آپارتمان، خانه ویلایی، زمین و مغازه مورد نظر خود را در محله دلخواه برای خرید یا اجاره پیدا کنید."
@@ -137,7 +131,7 @@ export function SearchMapPage() {
         <SearchMapHeader
           savedCount={saveAndRequest.savedSearchesQuery.data?.length ?? 0}
           isCurrentSearchSaved={saveAndRequest.isCurrentSearchSaved}
-          isSavingSearch={saveAndRequest.saveSearchMutation.isPending}
+          isSavingSearch={false}
           isSaveSearchDisabled={!saveAndRequest.saveSearchInput}
           chips={queries.chips}
           onChipClick={nav.toggleChip}

@@ -1,4 +1,5 @@
 import { useEffect, type ReactNode } from "react";
+import { useNavigate } from "react-router";
 import { TopBarNavigationLayout } from "../../../../shared/layout/TopBarNavigationLayout";
 import { TopBar } from "../../../../shared/components/TopBar";
 import { ThemeToggleRow } from "../../../../shared/components/ThemeToggle";
@@ -9,10 +10,12 @@ import {
   type AuthSession,
 } from "../../../../shared/auth/auth-storage";
 import {
+  INDEPENDENT_CONSULTANT,
   REAL_ESTATE_CONSULTANT,
   REAL_ESTATE_MANAGER,
 } from "../../../../shared/constants/roles.constants";
 import { getBusinessAccountHeader } from "../accountHeaderHelpers";
+import { isAgencyAllowedWhileExpired, isAgencyPanelExpired } from "../accountRolePredicates";
 import { getBusinessAccountActions } from "../businessAccountActions";
 import { useLogoutAccount } from "../useLogoutAccount";
 import { AccountSection } from "./AccountSection";
@@ -21,22 +24,47 @@ import { AccountLogoutConfirmSheet } from "./AccountLogoutConfirmSheet";
 import { BusinessAccountSkeleton } from "./AccountSkeletons";
 import { AccountRoleSwitcher } from "./AccountRoleSwitcher";
 import { AccountHeaderCard } from "./AccountHeaderCard";
+import { PendingApprovalBanner } from "./PendingApprovalBanner";
+import type { PendingBusinessView } from "../../MyAccountPage";
 
 export function IndependentConsultantAccountPage({
   authSession,
   businessSuccessSheet,
+  pendingView = null,
+  onSelectPendingView,
 }: {
   authSession: AuthSession | null;
   businessSuccessSheet?: ReactNode;
+  pendingView?: PendingBusinessView;
+  onSelectPendingView?: (view: PendingBusinessView) => void;
 }) {
+  const navigate = useNavigate();
   const activeRole = getActiveAuthRole(authSession);
-  const isManagerRole = activeRole === REAL_ESTATE_MANAGER;
+  const effectiveRole =
+    pendingView === "agency"
+      ? REAL_ESTATE_MANAGER
+      : pendingView === "consultant"
+        ? INDEPENDENT_CONSULTANT
+        : activeRole;
+  const isManagerRole = activeRole === REAL_ESTATE_MANAGER || pendingView === "agency";
   const isConsultantRole = activeRole === REAL_ESTATE_CONSULTANT;
+  const isIndependentRole =
+    activeRole === INDEPENDENT_CONSULTANT || pendingView === "consultant";
   const { data: profile, isLoading: isProfileLoading } = useMyProfileQuery({
     enabled: Boolean(authSession),
   });
+  const isPendingApproval = Boolean(
+    pendingView !== null ||
+      (isManagerRole && profile?.pending_requests?.agency) ||
+      (isIndependentRole && profile?.pending_requests?.consultant),
+  );
+  const isPanelExpired = !isPendingApproval && isAgencyPanelExpired(profile, effectiveRole);
   const { data: agencyProfile, isLoading: isAgencyProfileLoading } = useMyAgencyProfileQuery({
-    enabled: Boolean(authSession) && (isManagerRole || isConsultantRole),
+    enabled:
+      Boolean(authSession) &&
+      (isManagerRole || isConsultantRole) &&
+      !isPendingApproval &&
+      !isPanelExpired,
   });
   const {
     closeLogoutConfirm,
@@ -56,11 +84,29 @@ export function IndependentConsultantAccountPage({
     }
   }, [agencyProfile]);
 
-  const consultantActions = getBusinessAccountActions(activeRole, agencyProfile);
-  const businessHeader = getBusinessAccountHeader(activeRole, profile, agencyProfile);
+  const consultantActions = getBusinessAccountActions(effectiveRole, agencyProfile);
+  const displayedActions = isPendingApproval
+    ? consultantActions.map((action) => ({
+        ...action,
+        to: undefined,
+        onClick: () => navigate("/account/business-pending", { state: { title: action.label } }),
+      }))
+    : isPanelExpired
+      ? consultantActions.map((action) =>
+          isAgencyAllowedWhileExpired(action.to)
+            ? action
+            : {
+                ...action,
+                to: undefined,
+                onClick: () => navigate("/account/panel-restricted"),
+              },
+        )
+      : consultantActions;
+  const businessHeader = getBusinessAccountHeader(effectiveRole, profile, agencyProfile);
   const isBusinessAccountLoading =
     Boolean(authSession) &&
-    ((!isManagerRole && isProfileLoading) || (isManagerRole && isAgencyProfileLoading));
+    ((!isManagerRole && isProfileLoading) ||
+      (isManagerRole && !isPendingApproval && !isPanelExpired && isAgencyProfileLoading));
   const accountOverlay = (
     <>
       {businessSuccessSheet}
@@ -90,21 +136,45 @@ export function IndependentConsultantAccountPage({
               authSession={authSession}
               profile={profile}
               agencyProfile={agencyProfile}
+              pendingView={pendingView}
+              onSelectPendingView={onSelectPendingView}
             />
+            {isPendingApproval ? <PendingApprovalBanner /> : null}
             <AccountHeaderCard
               avatarUrl={businessHeader.imageSrc}
-              name={profile?.context?.name || businessHeader.name}
+              name={
+                isManagerRole
+                  ? agencyProfile?.name || profile?.context?.name || businessHeader.name
+                  : profile?.context?.name || businessHeader.name
+              }
               mobile={profile?.mobile ?? authSession?.mobile ?? ""}
             />
           </section>
 
-          <AccountSection actions={consultantActions} className="pt-0.5" spacedDividers />
+          <AccountSection actions={displayedActions} className="pt-0.5" spacedDividers />
           <section className="bg-surface px-4 py-1">
             <ThemeToggleRow />
           </section>
           <AccountSection
             actions={[
-              { icon: "trash", label: "حذف کسب و کار", tone: "danger", to: "/account/delete-user" },
+              isPendingApproval
+                ? {
+                    icon: "trash",
+                    label: "حذف کسب و کار",
+                    tone: "danger",
+                    onClick: () =>
+                      navigate("/account/business-pending", {
+                        state: { title: "حذف کسب و کار" },
+                      }),
+                  }
+                : isPanelExpired
+                  ? {
+                      icon: "trash",
+                      label: "حذف کسب و کار",
+                      tone: "danger",
+                      onClick: () => navigate("/account/panel-restricted"),
+                    }
+                  : { icon: "trash", label: "حذف کسب و کار", tone: "danger", to: "/account/delete-user" },
               {
                 icon: "log_out",
                 label: isLoggingOut ? "در حال خروج..." : "خروج از حساب کاربری",

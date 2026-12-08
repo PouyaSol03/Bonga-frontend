@@ -4,9 +4,12 @@ import { getApiErrorMessage } from "../../../../shared/api/api";
 import {
   createCrmPackage,
   deleteCrmPackage,
+  getCrmAgencyTrial,
   getCrmPackage,
   listCrmPackages,
+  updateCrmAgencyTrial,
   updateCrmPackage,
+  type CrmAgencyTrialPayload,
 } from "../../api/crm.service";
 import { packageRecordId, packageToPayload } from "../package.helpers";
 import type { CrmPackagePayload, CrmRecord, Notify } from "../types";
@@ -52,6 +55,22 @@ export function useCrmPackages(notify: Notify, refreshNonce: number) {
     },
   });
 
+  const trialQuery = useQuery<CrmAgencyTrialPayload>({
+    queryKey: ["crm", "packages", "agency-trial", refreshNonce],
+    queryFn: getCrmAgencyTrial,
+  });
+
+  const updateTrialMutation = useMutation({
+    mutationFn: (payload: CrmAgencyTrialPayload) => updateCrmAgencyTrial(payload),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ["crm", "packages", "agency-trial"] });
+      notify("سهمیه رایگان آژانس با موفقیت ذخیره شد.");
+    },
+    onError: (error) => {
+      notify(getApiErrorMessage(error, "ذخیره سهمیه رایگان آژانس ناموفق بود."), "error");
+    },
+  });
+
   useEffect(() => {
     if (query.error) {
       notify(getApiErrorMessage(query.error, "دریافت بسته‌ها ناموفق بود."), "error");
@@ -94,6 +113,8 @@ export function useCrmPackages(notify: Notify, refreshNonce: number) {
 
   return {
     query,
+    trialQuery,
+    updateTrialMutation,
     detailMutation,
     deleteMutation,
     updateMutation,

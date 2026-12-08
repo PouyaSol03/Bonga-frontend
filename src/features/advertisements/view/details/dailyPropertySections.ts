@@ -2,8 +2,19 @@ import type { AdvertisementItem } from "../../api/advertisement.service";
 import type { IconName } from "../viewAdTypes";
 import { formatDetailPrice as formatPrice } from "../../../../shared/lib/MoneyHandler";
 import { toText, type DetailInfoItem, type DetailInfoSection } from "./detailCore";
-import { createCheckBadge, createGridItem, filterDetailSections } from "./detailRows";
-import { formatAreaDetailValue, formatRoomDetailValue, formatTomanDetailValue } from "./detailUnits";
+import {
+  createCheckBadge,
+  createGridItem,
+  filterDetailSections,
+  FURNISHED_BADGE_LABELS,
+  RENOVATED_BADGE_LABELS,
+} from "./detailRows";
+import {
+  formatAreaDetailValue,
+  formatFloorDetailValue,
+  formatRoomDetailValue,
+  formatTomanDetailValue,
+} from "./detailUnits";
 import { getFirstExistingFeatureValue, isFilledValue } from "./featureValues";
 import { parseHotelStarCount } from "./advertiserAndPricing";
 
@@ -80,12 +91,18 @@ export function buildDailyPropertyDetailSections(
       });
     }
 
-    if (hotelSpaceItems.length) {
+    const hotelBadges = [
+      createCheckBadge(features, FURNISHED_BADGE_LABELS, "مبله با لوازم"),
+      createCheckBadge(features, RENOVATED_BADGE_LABELS, "بازسازی شده"),
+    ].filter((item): item is DetailInfoItem => item !== null);
+
+    if (hotelSpaceItems.length || hotelBadges.length) {
       hotelSections.push({
         title: "شرایط و زمان‌بندی اقامت",
         items: hotelSpaceItems,
         layout: "grid",
         columns: 2,
+        badges: hotelBadges,
       });
     }
 
@@ -124,6 +141,12 @@ export function buildDailyPropertyDetailSections(
   const spaceItems = [
     createGridItem({
       features,
+      labels: ["floor", "unit_floor", "apartment_floor"],
+      label: "طبقه",
+      formatter: formatFloorDetailValue,
+    }),
+    createGridItem({
+      features,
       labels: ["extra_people_capacity"],
       label: "تعدادنفر اضافه",
       formatter: (val) => `${toText(val)} نفر`,
@@ -149,8 +172,8 @@ export function buildDailyPropertyDetailSections(
   ].filter((item): item is DetailInfoItem => item !== null);
 
   const badges = [
-    createCheckBadge(features, ["furnished", "is_furnished"], "مبله با لوازم"),
-    createCheckBadge(features, ["renovated", "is_renovated"], "بازسازی شده"),
+    createCheckBadge(features, FURNISHED_BADGE_LABELS, "مبله با لوازم"),
+    createCheckBadge(features, RENOVATED_BADGE_LABELS, "بازسازی شده"),
   ].filter((item): item is DetailInfoItem => item !== null);
 
   const sections: DetailInfoSection[] = [

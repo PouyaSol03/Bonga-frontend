@@ -1,11 +1,12 @@
 import { Typography } from "../../../../shared/ui/Typography";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import LinearCall from "../../../../shared/icons/LinearCall";
 import LinearCalendar from "../../../../shared/icons/LinearCalendar";
 import LinearClock from "../../../../shared/icons/LinearClock";
 import LinearArrowLeft1 from "../../../../shared/icons/LinearArrowLeft1";
 import { toPersianNumber as toPersianDigits } from "../../../../shared/lib/numberUtils";
 import LinearChat from "../../../../shared/icons/LinearChat";
+import { getLeadStatusBadgeClass, LeadAvatar } from "./viewAdLeadHelpers";
 
 export interface ViewAdLeadItem {
   id: string;
@@ -36,6 +37,7 @@ export function ViewAdLeadCard({
   onDetailsClick,
   className = "",
 }: ViewAdLeadCardProps) {
+  const navigate = useNavigate();
   const detailsHref = adId
     ? `/account/manage-ads/${encodeURIComponent(String(adId))}/lead-details?leadId=${encodeURIComponent(lead.id)}`
     : lead.detailsUrl || `/account/manage-ads/lead-details?leadId=${encodeURIComponent(lead.id)}`;
@@ -47,23 +49,7 @@ export function ViewAdLeadCard({
     >
       <div className="flex items-start gap-2">
         <div className="flex gap-3">
-          {lead.avatarUrl ? (
-            <img
-              src={lead.avatarUrl}
-              alt={lead.name}
-              className="bg-surface-container border-outline h-14 w-14 shrink-0 rounded-full border object-cover"
-              onError={(e) => {
-                (e.target as HTMLElement).style.display = "none";
-              }}
-            />
-          ) : (
-            <div
-              aria-hidden="true"
-              className="bg-primary/10 text-primary border-primary/20 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border text-base font-bold"
-            >
-              {lead.name.slice(0, 1)}
-            </div>
-          )}
+          <LeadAvatar name={lead.name} avatarUrl={lead.avatarUrl} />
 
           <div className="flex min-w-31.5 flex-col">
             <Typography
@@ -117,13 +103,14 @@ export function ViewAdLeadCard({
         </div>
 
         <div className="flex shrink-0 flex-col items-start gap-2">
-          <span className="bg-tertiary/8 text-tertiary inline-flex h-6 items-center justify-center rounded-lg px-2.5">
+          <span
+            className={`inline-flex h-6 items-center justify-center rounded-lg px-2.5 ${getLeadStatusBadgeClass(lead.status)}`}
+          >
             <Typography
               as="span"
               variant="label"
               size="small"
               weight="medium"
-              className="text-tertiary"
             >
               {lead.status}
             </Typography>
@@ -180,7 +167,13 @@ export function ViewAdLeadCard({
 
         <button
           type="button"
-          onClick={() => onChatClick?.(lead)}
+          onClick={() => {
+            if (onChatClick) {
+              onChatClick(lead);
+            } else {
+              navigate("/chat");
+            }
+          }}
           aria-label={`ارسال پیام به ${lead.name}`}
           className="bg-primary/8 flex h-10 w-10 shrink-0 items-center justify-center rounded-full active:scale-95"
         >

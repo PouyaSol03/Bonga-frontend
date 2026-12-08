@@ -46,6 +46,7 @@ export function SearchMapOverlays({
         onBack={nav.handleBack}
         onClose={closeSearch}
         onQueryChange={nav.handleLiveSearchQueryChange}
+        onRequireLogin={nav.navigateToLoginRequired}
         onSavedSelect={(item: SavedSearchItem) => nav.handleSavedSearchSelect(item)}
         onSubmit={(query: string) => nav.handleSearchResult({ title: query })}
         saveInput={saveAndRequest.saveSearchInput}

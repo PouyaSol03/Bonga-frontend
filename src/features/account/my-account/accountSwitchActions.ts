@@ -2,6 +2,13 @@ import { userBusinessActions } from "./actionConfigs";
 import type { AccountAction } from "./types";
 import { getProfileDisplayName, getAgencyDisplayName } from "./accountHeaderHelpers";
 import {
+  isAgencyConsultantAccountItem,
+  isAgencyManagerAccountItem,
+  isBusinessAccountItem,
+  isIndependentConsultantAccountItem,
+  isPersonalAccountItem,
+} from "./accountRolePredicates";
+import {
   getStoredAuthSession,
   setStoredAuthSession,
   type AuthSession,
@@ -15,6 +22,13 @@ import {
   USER,
 } from "../../../shared/constants/roles.constants";
 import type { MyAgencyProfile, UserProfile } from "../api/account.service";
+
+function clearManagerPermissions() {
+  const current = getStoredAuthSession();
+  if (current?.managerPermissions) {
+    setStoredAuthSession({ ...current, managerPermissions: undefined });
+  }
+}
 
 export function getAccountSwitchActions(
   authSession: AuthSession | null,
@@ -30,48 +44,28 @@ export function getAccountSwitchActions(
 
   if (Array.isArray(profile?.accounts) && profile.accounts.length > 0) {
     for (const acc of profile.accounts) {
-      if (acc.context === "personal" || acc.role_slug === "user" || acc.type === "user") {
+      if (isPersonalAccountItem(acc)) {
         actions.push({
           activeRole: USER,
           icon: "user",
           label: acc.name || profileName,
           to: "/account",
-          onClick: () => {
-            const current = getStoredAuthSession();
-            if (current?.managerPermissions) {
-              setStoredAuthSession({ ...current, managerPermissions: undefined });
-            }
-          },
+          onClick: clearManagerPermissions,
         });
-      } else if (
-        acc.context === "agency" ||
-        acc.role_slug === "real_estate_manager" ||
-        acc.type === "agency"
-      ) {
+      } else if (isAgencyManagerAccountItem(acc)) {
         actions.push({
           activeRole: REAL_ESTATE_MANAGER,
           icon: "agency",
           label: acc.name || agencyName,
           to: "/account",
-          onClick: () => {
-            const current = getStoredAuthSession();
-            if (current?.managerPermissions) {
-              setStoredAuthSession({ ...current, managerPermissions: undefined });
-            }
-          },
+          onClick: clearManagerPermissions,
         });
-      } else if (
-        acc.context === "agency-consultant" ||
-        acc.role_slug === "real_estate_consultant" ||
-        (acc.type === "agent" && Boolean(acc.agency_id || acc.agency))
-      ) {
+      } else if (isAgencyConsultantAccountItem(acc)) {
         const agencyTitle = acc.agency?.name?.trim() || agencyProfile?.name?.trim() || agencyName;
-        const consultantLabel = agencyTitle ? `مشاور آژانس ${agencyTitle}` : "مشاور آژانس";
-
         actions.push({
           activeRole: REAL_ESTATE_CONSULTANT,
           icon: "building",
-          label: consultantLabel,
+          label: agencyTitle ? `مشاور آژانس ${agencyTitle}` : "مشاور آژانس",
           to: "/account",
           onClick: () => {
             const current = getStoredAuthSession();
@@ -84,22 +78,13 @@ export function getAccountSwitchActions(
             }
           },
         });
-      } else if (
-        acc.context === "independent-consultant" ||
-        acc.role_slug === "independent_consultant" ||
-        (acc.type === "agent" && !acc.agency_id && !acc.agency)
-      ) {
+      } else if (isIndependentConsultantAccountItem(acc)) {
         actions.push({
           activeRole: INDEPENDENT_CONSULTANT,
           icon: "user",
           label: "مشاور مستقل",
           to: "/account",
-          onClick: () => {
-            const current = getStoredAuthSession();
-            if (current?.managerPermissions) {
-              setStoredAuthSession({ ...current, managerPermissions: undefined });
-            }
-          },
+          onClick: clearManagerPermissions,
         });
       }
     }
@@ -108,23 +93,11 @@ export function getAccountSwitchActions(
   }
 
   if (authSession.roles.some((role) => role.slug === USER)) {
-    actions.push({
-      activeRole: USER,
-      icon: "user",
-      label: profileName,
-      to: "/account",
-    });
+    actions.push({ activeRole: USER, icon: "user", label: profileName, to: "/account" });
   }
-
   if (authSession.roles.some((role) => role.slug === REAL_ESTATE_MANAGER)) {
-    actions.push({
-      activeRole: REAL_ESTATE_MANAGER,
-      icon: "agency",
-      label: agencyName,
-      to: "/account",
-    });
+    actions.push({ activeRole: REAL_ESTATE_MANAGER, icon: "agency", label: agencyName, to: "/account" });
   }
-
   if (authSession.roles.some((role) => role.slug === REAL_ESTATE_CONSULTANT)) {
     actions.push({
       activeRole: REAL_ESTATE_CONSULTANT,
@@ -133,14 +106,8 @@ export function getAccountSwitchActions(
       to: "/account",
     });
   }
-
   if (authSession.roles.some((role) => role.slug === INDEPENDENT_CONSULTANT)) {
-    actions.push({
-      activeRole: INDEPENDENT_CONSULTANT,
-      icon: "user",
-      label: "مشاور مستقل",
-      to: "/account",
-    });
+    actions.push({ activeRole: INDEPENDENT_CONSULTANT, icon: "user", label: "مشاور مستقل", to: "/account" });
   }
 
   return actions.filter((action) => action.activeRole !== activeRole);
@@ -156,10 +123,9 @@ export function getCreatedBusinessActions(
 
   const isAgencyPending = Boolean(
     profile?.agency_id &&
-    (profile?.agency_status === 0 ||
-      profile?.agency_status === "0" ||
-      profile?.agency_status === "wait" ||
-      String(profile?.agency_status).toLowerCase() === "wait"),
+      (profile?.agency_status === 0 ||
+        profile?.agency_status === "0" ||
+        String(profile?.agency_status).toLowerCase() === "wait"),
   );
 
   if (isAgencyPending) {
@@ -174,22 +140,20 @@ export function getCreatedBusinessActions(
     ];
   }
 
+  const agencyStatus = String(profile?.agency_status ?? "").toLowerCase();
+  const isAgencyRejected = agencyStatus === "reject" || agencyStatus === "rejected";
+  const hasAccountsList = Array.isArray(profile?.accounts);
+  const hasPendingRequest = Boolean(
+    profile?.pending_requests?.agency || profile?.pending_requests?.consultant,
+  );
+
   const hasBusiness =
-    Boolean(profile?.agency_id) ||
+    hasPendingRequest ||
+    (!isAgencyRejected && Boolean(profile?.agency_id)) ||
     Boolean(agencyProfile?.id) ||
-    authSession.roles.some((r) => (DASHBOARD_ROLES as readonly string[]).includes(r.slug)) ||
-    (Array.isArray(profile?.accounts) &&
-      profile.accounts.some(
-        (acc) =>
-          acc.context !== "personal" &&
-          acc.role_slug !== "user" &&
-          acc.type !== "user",
-      ));
+    (hasAccountsList
+      ? profile.accounts!.some(isBusinessAccountItem)
+      : authSession.roles.some((r) => (DASHBOARD_ROLES as readonly string[]).includes(r.slug)));
 
-  if (hasBusiness) {
-    return [];
-  }
-
-  return userBusinessActions;
+  return hasBusiness ? [] : userBusinessActions;
 }
-

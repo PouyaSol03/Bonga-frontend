@@ -5,6 +5,7 @@ import LinearChat from "../../../../shared/icons/LinearChat";
 import LinearCalendar from "../../../../shared/icons/LinearCalendar";
 import LinearClock from "../../../../shared/icons/LinearClock";
 import type { ViewAdLeadItem } from "./ViewAdLeadCard";
+import { getLeadStatusBadgeClass, LeadAvatar } from "./viewAdLeadHelpers";
 
 interface ViewAdLeadProfileCardProps {
   lead: ViewAdLeadItem;
@@ -18,23 +19,7 @@ export function ViewAdLeadProfileCard({ lead }: ViewAdLeadProfileCardProps) {
     >
       <div className="flex items-start gap-2">
         <div className="flex gap-3">
-          {lead.avatarUrl ? (
-            <img
-              src={lead.avatarUrl}
-              alt={lead.name}
-              className="bg-surface-container border-outline h-14 w-14 shrink-0 rounded-full border object-cover"
-              onError={(e) => {
-                (e.target as HTMLElement).style.display = "none";
-              }}
-            />
-          ) : (
-            <div
-              aria-hidden="true"
-              className="bg-primary/10 text-primary border-primary/20 flex h-14 w-14 shrink-0 items-center justify-center rounded-full border text-base font-bold"
-            >
-              {lead.name.slice(0, 1)}
-            </div>
-          )}
+          <LeadAvatar name={lead.name} avatarUrl={lead.avatarUrl} />
 
           <div className="flex min-w-31.5 flex-col">
             <Typography
@@ -42,7 +27,7 @@ export function ViewAdLeadProfileCard({ lead }: ViewAdLeadProfileCardProps) {
               variant="label"
               size="large"
               weight="medium"
-              className="text-on-surface"
+              className="text-on-surface-variant"
             >
               {lead.name}
             </Typography>
@@ -51,14 +36,14 @@ export function ViewAdLeadProfileCard({ lead }: ViewAdLeadProfileCardProps) {
               as="span"
               variant="body"
               size="small"
-              weight="medium"
+              weight="regular"
               className="text-on-surface-variant-low mt-2"
             >
               {toPersianDigits(lead.phone)}
             </Typography>
 
             <div className="mt-2 flex items-center gap-2">
-              <span className="border-surface-container inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5">
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5">
                 <LinearCall className="text-on-surface-variant-low h-4 w-4" />
                 <Typography
                   as="span"
@@ -71,7 +56,7 @@ export function ViewAdLeadProfileCard({ lead }: ViewAdLeadProfileCardProps) {
                 </Typography>
               </span>
 
-              <span className="border-surface-container inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5">
+              <span className="inline-flex items-center gap-1 px-1.5 py-0.5">
                 <LinearChat className="text-on-surface-variant-low h-4 w-4" />
                 <Typography
                   as="span"
@@ -89,13 +74,7 @@ export function ViewAdLeadProfileCard({ lead }: ViewAdLeadProfileCardProps) {
 
         <div className="flex flex-1 flex-col items-start">
           <span
-            className={`inline-flex items-center justify-center rounded-lg px-3 py-1 text-xs font-semibold ${
-              lead.status === "بازدید"
-                ? "bg-tertiary/8 text-tertiary"
-                : lead.statusType === "info"
-                  ? "bg-info/10 text-info"
-                  : "bg-warning/10 text-warning"
-            }`}
+            className={`inline-flex items-center justify-center rounded-lg px-3 py-1 text-xs font-semibold ${getLeadStatusBadgeClass(lead.status)}`}
           >
             {lead.status}
           </span>
@@ -108,7 +87,7 @@ export function ViewAdLeadProfileCard({ lead }: ViewAdLeadProfileCardProps) {
                 variant="body"
                 size="small"
                 weight="medium"
-                className="text-on-surface-variant-low"
+                className="text-on-surface-variant"
               >
                 {lead.date}
               </Typography>
@@ -123,7 +102,7 @@ export function ViewAdLeadProfileCard({ lead }: ViewAdLeadProfileCardProps) {
                 variant="body"
                 size="small"
                 weight="medium"
-                className="text-on-surface-variant-low"
+                className="text-on-surface-variant"
               >
                 {toPersianDigits(lead.time)}
               </Typography>

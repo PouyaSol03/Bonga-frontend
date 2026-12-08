@@ -30,13 +30,18 @@ import { LoggedOutAccountHeader } from "./LoggedOutAccountHeader";
 import { StandardAccountSkeleton } from "./AccountSkeletons";
 import { AccountRoleSwitcher } from "./AccountRoleSwitcher";
 import { AccountHeaderCard } from "./AccountHeaderCard";
+import type { PendingBusinessView } from "../../MyAccountPage";
 
 export function StandardAccountPage({
   authSession,
   businessSuccessSheet,
+  pendingView = null,
+  onSelectPendingView,
 }: {
   authSession: AuthSession | null;
   businessSuccessSheet?: ReactNode;
+  pendingView?: PendingBusinessView;
+  onSelectPendingView?: (view: PendingBusinessView) => void;
 }) {
   const isLoggedIn = authSession !== null;
   const hasManagerRole = Boolean(
@@ -104,6 +109,8 @@ export function StandardAccountPage({
                 authSession={authSession}
                 profile={profile}
                 agencyProfile={agencyProfile}
+                pendingView={pendingView}
+                onSelectPendingView={onSelectPendingView}
               />
               <AccountHeaderCard
                 avatarUrl={accountHeader.avatarUrl}

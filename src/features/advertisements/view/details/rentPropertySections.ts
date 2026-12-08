@@ -1,6 +1,14 @@
 import type { AdvertisementItem } from "../../api/advertisement.service";
 import { type DetailInfoItem, type DetailInfoSection, toText } from "./detailCore";
-import { createCheckBadge, createChoiceRow, createGridItem, filterDetailSections } from "./detailRows";
+import {
+  createCheckBadge,
+  createChoiceRow,
+  createGridItem,
+  filterDetailSections,
+  FURNISHED_BADGE_LABELS,
+  RENOVATED_BADGE_LABELS,
+  SEPARATE_ENTRANCE_BADGE_LABELS,
+} from "./detailRows";
 import { formatAgeDetailValue, formatAreaDetailValue, formatFloorDetailValue, formatMeterDetailValue, formatRoomDetailValue, formatTotalFloorsDetailValue, formatUnitsPerFloorDetailValue } from "./detailUnits";
 import { getFirstExistingFeatureValue, isFilledValue } from "./featureValues";
 import { parseHotelStarCount } from "./advertiserAndPricing";
@@ -103,8 +111,8 @@ export function buildRentPropertyDetailSections(
     );
 
     const badges = [
-      createCheckBadge(features, ["furnished", "is_furnished"], "مبله با لوازم"),
-      createCheckBadge(features, ["renovated", "is_renovated"], "بازسازی شده"),
+      createCheckBadge(features, FURNISHED_BADGE_LABELS, "مبله با لوازم"),
+      createCheckBadge(features, RENOVATED_BADGE_LABELS, "بازسازی شده"),
     ].filter((item): item is DetailInfoItem => item !== null);
 
     return filterDetailSections([
@@ -190,8 +198,8 @@ export function buildRentPropertyDetailSections(
     );
 
     const badges = [
-      createCheckBadge(features, ["furnished", "is_furnished"], "مبله با لوازم"),
-      createCheckBadge(features, ["renovated", "is_renovated"], "بازسازی شده"),
+      createCheckBadge(features, FURNISHED_BADGE_LABELS, "مبله با لوازم"),
+      createCheckBadge(features, RENOVATED_BADGE_LABELS, "بازسازی شده"),
     ].filter((item): item is DetailInfoItem => item !== null);
 
     return filterDetailSections([
@@ -267,10 +275,10 @@ export function buildRentPropertyDetailSections(
       createCheckBadge(features, ["conference_room"], "اتاق کنفرانس"),
       createCheckBadge(features, ["reception_hall"], "سالن پذیرش"),
       createCheckBadge(features, ["signboard"], "تابلو خور"),
-      createCheckBadge(features, ["separate_entrance"], "ورودی مجزا"),
+      createCheckBadge(features, SEPARATE_ENTRANCE_BADGE_LABELS, "ورودی مجزا"),
       createCheckBadge(features, ["kitchen"], "آشپزخانه"),
-      createCheckBadge(features, ["furnished", "is_furnished"], "مبله با لوازم"),
-      createCheckBadge(features, ["renovated", "is_renovated"], "بازسازی شده"),
+      createCheckBadge(features, FURNISHED_BADGE_LABELS, "مبله با لوازم"),
+      createCheckBadge(features, RENOVATED_BADGE_LABELS, "بازسازی شده"),
     ].filter((item): item is DetailInfoItem => item !== null);
 
     return filterDetailSections([
@@ -487,8 +495,8 @@ export function buildRentPropertyDetailSections(
     ].filter((item): item is DetailInfoItem => item !== null);
 
     const badges = [
-      createCheckBadge(features, ["furnished", "is_furnished"], "مبله با لوازم"),
-      createCheckBadge(features, ["renovated", "is_renovated"], "بازسازی شده"),
+      createCheckBadge(features, FURNISHED_BADGE_LABELS, "مبله با لوازم"),
+      createCheckBadge(features, RENOVATED_BADGE_LABELS, "بازسازی شده"),
     ].filter((item): item is DetailInfoItem => item !== null);
 
     return filterDetailSections([

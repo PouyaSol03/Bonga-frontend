@@ -26,12 +26,20 @@ export type ProfileAccountItem = {
   permissions?: Record<string, boolean>;
 };
 
+export type AgencyPanelStatus = {
+  agency_id?: number;
+  active?: boolean;
+  panel_expires_at?: string | null;
+  days_remaining?: number;
+};
+
 export type UserProfile = {
   _id?: string;
   accounts?: ProfileAccountItem[];
   context?: ProfileContextItem | null;
   contexts?: ProfileContextItem[];
   agency_id?: string | number | null;
+  agency_panel?: AgencyPanelStatus | null;
   agency_status?: number | string | null;
   authorized?: number | boolean;
   authorize_date?: string | null;
@@ -49,6 +57,10 @@ export type UserProfile = {
   nationalnumber?: string | null;
   neighborhood_id?: string | null;
   neighborhood_ids?: string[] | string | null;
+  pending_requests?: {
+    agency?: boolean;
+    consultant?: boolean;
+  } | null;
   phone?: string;
   role?: string;
   roles?: Array<AuthRole | string | Record<string, unknown>>;
@@ -63,6 +75,11 @@ export type UserProfileV2Response = {
   user?: UserProfile;
   contexts?: ProfileContextItem[];
   context?: ProfileContextItem | null;
+  agency_panel?: AgencyPanelStatus | null;
+  pending_requests?: {
+    agency?: boolean;
+    consultant?: boolean;
+  } | null;
   accounts?: ProfileAccountItem[];
   data?: UserProfile;
 };

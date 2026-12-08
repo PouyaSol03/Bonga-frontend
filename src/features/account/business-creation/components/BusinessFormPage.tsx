@@ -42,9 +42,8 @@ export function BusinessFormPage({
 
     await getMyProfile();
     setStoredActiveRole(USER);
-    navigate("/account?businessSuccess=1", {
+    navigate("/account", {
       replace: true,
-      state: { businessSuccess: true, businessType },
     });
   };
 

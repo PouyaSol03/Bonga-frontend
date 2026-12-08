@@ -54,7 +54,7 @@ export function JalaliDatePickerSheet({
       heightClassName="h-auto max-h-[calc(100dvh-48px)]"
       isOpen={isOpen}
       onClose={onClose}
-      panelPaddingClassName="p-0"
+      panelPaddingClassName="px-4 pt-4 pb-8"
       showBackButton
       showHandle
       handleClassName="h-1 w-10 rounded-full bg-outline"

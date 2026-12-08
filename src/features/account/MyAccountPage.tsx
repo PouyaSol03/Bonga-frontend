@@ -8,17 +8,17 @@ import {
 import { useProfileStore } from "./stores/useProfileStore";
 import { RequestErrorState } from "../../shared/components/ErrorState";
 import { isBusinessAccount } from "./my-account/accountHeaderHelpers";
-import { clearBusinessSuccessQuery } from "./my-account/navigationHelpers";
 import { AccountBusinessSuccessSheet } from "./my-account/components/AccountBusinessSuccessSheet";
 import { StandardAccountPage } from "./my-account/components/StandardAccountPage";
 import { IndependentConsultantAccountPage } from "./my-account/components/IndependentConsultantAccountPage";
 
+export type PendingBusinessView = "agency" | "consultant" | null;
+
 export function MyAccountPage() {
   const [authSession, setAuthSession] = useState(() => getStoredAuthSession());
+  const [pendingView, setPendingView] = useState<PendingBusinessView>(null);
+  const [isAgencyAcceptedSheetOpen, setIsAgencyAcceptedSheetOpen] = useState(false);
   const activeRole = getActiveAuthRole(authSession);
-  const [isBusinessSuccessOpen, setIsBusinessSuccessOpen] = useState(
-    () => new URLSearchParams(window.location.search).get("businessSuccess") === "1",
-  );
 
   useEffect(() => {
     function syncAuthSession() {
@@ -45,6 +45,30 @@ export function MyAccountPage() {
     }
   }, [sessionUserId, sessionActiveRole]);
 
+  useEffect(() => {
+    if (!authSession || !profile) return;
+
+    const hasAcceptedAgency = Boolean(
+      profile.pending_requests?.agency === false &&
+        profile.accounts?.some(
+          (acc) =>
+            acc.context === "agency" ||
+            acc.role_slug === "real_estate_manager" ||
+            acc.type === "agency",
+        ),
+    );
+
+    if (!hasAcceptedAgency) return;
+
+    const userKey = String(profile.id ?? authSession.userId ?? "");
+    if (!userKey) return;
+    const seenStorageKey = `bonga-agency-accepted-sheet-seen-${userKey}`;
+    if (window.localStorage.getItem(seenStorageKey) === "1") return;
+
+    window.localStorage.setItem(seenStorageKey, "1");
+    setIsAgencyAcceptedSheetOpen(true);
+  }, [authSession, profile]);
+
   if (authSession && profileError && !profile) {
     return (
       <RequestErrorState
@@ -55,13 +79,18 @@ export function MyAccountPage() {
     );
   }
 
+  const isViewingPendingAgency =
+    pendingView === "agency" && Boolean(profile?.pending_requests?.agency);
+  const isViewingPendingConsultant =
+    pendingView === "consultant" && Boolean(profile?.pending_requests?.consultant);
+  const isViewingPending = isViewingPendingAgency || isViewingPendingConsultant;
+  const effectivePendingView: PendingBusinessView = isViewingPending ? pendingView : null;
+  const showBusinessPage = Boolean(authSession) && (isBusinessAccount(activeRole) || isViewingPending);
+
   const businessSuccessSheet = (
     <AccountBusinessSuccessSheet
-      isOpen={isBusinessSuccessOpen}
-      onClose={() => {
-        setIsBusinessSuccessOpen(false);
-        clearBusinessSuccessQuery();
-      }}
+      isOpen={isAgencyAcceptedSheetOpen}
+      onClose={() => setIsAgencyAcceptedSheetOpen(false)}
     />
   );
 
@@ -72,18 +101,22 @@ export function MyAccountPage() {
         className="h-full w-full"
         exit={{ opacity: 0, y: 20 }}
         initial={{ opacity: 0, y: 20 }}
-        key={authSession && isBusinessAccount(activeRole) ? activeRole : "standard"}
+        key={showBusinessPage ? (effectivePendingView ?? activeRole) : "standard"}
         transition={{ duration: 0.25, ease: [0.25, 1, 0.5, 1] }}
       >
-        {authSession && isBusinessAccount(activeRole) ? (
+        {showBusinessPage ? (
           <IndependentConsultantAccountPage
             authSession={authSession}
             businessSuccessSheet={businessSuccessSheet}
+            pendingView={effectivePendingView}
+            onSelectPendingView={setPendingView}
           />
         ) : (
           <StandardAccountPage
             authSession={authSession}
             businessSuccessSheet={businessSuccessSheet}
+            pendingView={effectivePendingView}
+            onSelectPendingView={setPendingView}
           />
         )}
       </motion.div>

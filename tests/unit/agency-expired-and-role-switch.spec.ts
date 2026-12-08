@@ -1,6 +1,7 @@
 import React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  type AuthSession,
   getActiveAuthRole,
   getStoredAuthSession,
   setStoredAuthSession,
@@ -17,7 +18,7 @@ import {
 import { AccountRoleSwitcher } from "../../src/features/account/my-account/components/AccountRoleSwitcher";
 import { render } from "../render";
 
-const sampleSession = {
+const sampleSession: AuthSession = {
   accessToken: "token",
   accountType: USER,
   activeRole: USER,

@@ -4,7 +4,15 @@ import { getFeatureIconSrc } from "../../../../shared/lib/handleFeaturesIcons";
 import { toPersianNumber as toPersianDigits } from "../../../../shared/lib/numberUtils";
 import { type DetailInfoItem, type DetailInfoSection, type DetailInfoTone, toText } from "./detailCore";
 import { buildAdvertisementFeatureMap, getResolvedAdvertisementFeatures } from "./adFeatureResolution";
-import { createCheckBadge, createChoiceRow, createGridItem, filterDetailSections } from "./detailRows";
+import {
+  createCheckBadge,
+  createChoiceRow,
+  createGridItem,
+  filterDetailSections,
+  FURNISHED_BADGE_LABELS,
+  RENOVATED_BADGE_LABELS,
+  SEPARATE_ENTRANCE_BADGE_LABELS,
+} from "./detailRows";
 import { createExchangeRow, createLoanRow } from "./detailFinanceRows";
 import { formatAgeDetailValue, formatAreaDetailValue, formatFloorDetailValue, formatMeterDetailValue, formatRoomDetailValue, formatTomanDetailValue, formatTotalFloorsDetailValue, formatUnitsPerFloorDetailValue } from "./detailUnits";
 import { getElevatorCountText, getParkingCountText, getTerraceCountText, getWarehouseCountText, normalizeFacilityDisplayLabel, parseCountNumber, parseFeatureList } from "./facilityItemsBuilder";
@@ -242,14 +250,14 @@ export function buildPropertyDetailSections(ad: AdvertisementItem): DetailInfoSe
   const buildingBadges = [
     createCheckBadge(features, ["has_document"], "دارای سند"),
     createCheckBadge(features, ["build_permit"], "مجوز ساخت"),
-    createCheckBadge(features, ["renovated", "is_renovated"], "بازسازی شده"),
-    createCheckBadge(features, ["furnished", "is_furnished"], "مبله با لوازم"),
+    createCheckBadge(features, RENOVATED_BADGE_LABELS, "بازسازی شده"),
+    createCheckBadge(features, FURNISHED_BADGE_LABELS, "مبله با لوازم"),
     createCheckBadge(features, ["management_room"], "اتاق مدیریت"),
     createCheckBadge(features, ["conference_room"], "اتاق کنفرانس"),
     createCheckBadge(features, ["reception_hall"], "سالن پذیرش"),
     createCheckBadge(features, ["signboard"], "تابلو خور"),
     createCheckBadge(features, ["kitchen"], "آشپزخانه"),
-    createCheckBadge(features, ["separate_entrance"], "ورودی مجزا"),
+    createCheckBadge(features, SEPARATE_ENTRANCE_BADGE_LABELS, "ورودی مجزا"),
   ].filter((item): item is DetailInfoItem => item !== null);
 
   const finishItems = [

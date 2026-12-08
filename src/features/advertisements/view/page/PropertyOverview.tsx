@@ -1,4 +1,10 @@
-import { AccommodationRatingBanner, DetailSection, MoreLink, PropertyGrid } from ".././viewAdComponents";
+import {
+  AccommodationRatingBanner,
+  DetailSection,
+  MoreLink,
+  PropertyGrid,
+  PropertyOverviewBadges,
+} from ".././viewAdComponents";
 import type { ViewAdDetails } from ".././viewAdTypes";
 import { getCurrentViewAdBasePath, getPropertyPreviewTitle } from ".././viewAdDetails";
 import { DailyRentalPriceList } from "./DailyRentalPriceList";
@@ -20,6 +26,7 @@ return (<>
               />
             ) : null}
             <PropertyGrid items={propertyInfoItems} />
+            <PropertyOverviewBadges badges={details.propertyInfoBadges} />
             {details.formCode.startsWith("daily-") && details.formCode !== "daily-hotel" ? (
               <DailyRentalPriceList details={details} />
             ) : null}

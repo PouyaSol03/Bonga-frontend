@@ -61,6 +61,31 @@ export async function createCrmPackage(payload: CrmPackagePayload) {
   ]);
 }
 
+export type CrmAgencyTrialPayload = {
+  ad_credit: number;
+  renew_credit: number;
+  special_credit: number;
+};
+
+export async function getCrmAgencyTrial(): Promise<CrmAgencyTrialPayload> {
+  const { client, prefix } = getCrmFinanceClient();
+  const res = await client
+    .get(`${prefix}/packages/agency-trial`)
+    .json<{ status?: boolean; trial?: Partial<CrmAgencyTrialPayload> }>();
+  return {
+    ad_credit: Number(res?.trial?.ad_credit ?? 0),
+    renew_credit: Number(res?.trial?.renew_credit ?? 0),
+    special_credit: Number(res?.trial?.special_credit ?? 0),
+  };
+}
+
+export async function updateCrmAgencyTrial(payload: CrmAgencyTrialPayload) {
+  const { client, prefix } = getCrmFinanceClient();
+  return client
+    .put(`${prefix}/packages/agency-trial`, { json: payload })
+    .json<{ status?: boolean; trial?: CrmAgencyTrialPayload }>();
+}
+
 export function deleteCrmPackage(id: string) {
   const { client, prefix } = getCrmFinanceClient();
   return client.delete(`${prefix}/packages/${encodeURIComponent(id)}`).json<unknown>();

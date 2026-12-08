@@ -1,4 +1,4 @@
-import { DetailSection, MoreLink, PropertyGrid } from "./viewAdComponents";
+import { DetailSection, MoreLink, PropertyGrid, PropertyOverviewBadges } from "./viewAdComponents";
 import { Typography } from "../../../shared/ui/Typography";
 import type { ViewAdDetails, ViewAdProjectDetailVariant } from "./viewAdTypes";
 import { getCurrentViewAdBasePath } from "./viewAdDetails";
@@ -68,6 +68,7 @@ export function PreSaleViewContent({
           اطلاعات پروژه
         </Typography>
         <PropertyGrid items={info} />
+        <PropertyOverviewBadges badges={details.propertyInfoBadges} />
         <MoreLink to={`${getCurrentViewAdBasePath(adId)}/property-info`}>اطلاعات بیشتر</MoreLink>
       </section>
 

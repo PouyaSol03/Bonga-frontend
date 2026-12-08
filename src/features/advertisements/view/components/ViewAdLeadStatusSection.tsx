@@ -1,4 +1,8 @@
 import { useState } from "react";
+import {
+  formatJalaliYmdDisplay,
+  getTodayJalaliYmd,
+} from "../../../../shared/lib/jalaliDateFormat";
 import { Typography } from "../../../../shared/ui/Typography";
 import { Chip } from "../../../../shared/ui/Chip";
 import { TextField } from "../../../../shared/ui/TextField";
@@ -33,11 +37,14 @@ interface ViewAdLeadStatusSectionProps {
 }
 
 export function ViewAdLeadStatusSection({
-  initialStatus = "بازدید",
+  initialStatus = "",
   onVisitConfirmed,
 }: ViewAdLeadStatusSectionProps) {
-  const [selectedStatus, setSelectedStatus] = useState<string>(initialStatus);
-  const [visitDate, setVisitDate] = useState("۱۴۰۴/۱۲/۱۲");
+  const initialValid = STATUS_OPTIONS.includes(initialStatus as (typeof STATUS_OPTIONS)[number])
+    ? initialStatus
+    : "";
+  const [selectedStatus, setSelectedStatus] = useState<string>(initialValid);
+  const [visitDate, setVisitDate] = useState(getTodayJalaliYmd);
   const [visitTime, setVisitTime] = useState("18:00");
   const [isVisited, setIsVisited] = useState(false);
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
@@ -51,7 +58,7 @@ export function ViewAdLeadStatusSection({
 
   return (
     <section className="bg-surface flex flex-col gap-4 p-4">
-      <Typography as="h3" variant="label" size="large" weight="medium" className="text-on-surface">
+      <Typography as="h3" variant="title" size="medium" weight="medium" className="text-on-surface">
         انتخاب وضعیت سرنخ
       </Typography>
 
@@ -63,7 +70,7 @@ export function ViewAdLeadStatusSection({
               key={status}
               selected={isSelected}
               onClick={() => setSelectedStatus(status)}
-              className="flex-1 shrink justify-center py-2.5"
+              className="h-9 px-4 text-xs"
             >
               {status}
             </Chip>
@@ -71,6 +78,7 @@ export function ViewAdLeadStatusSection({
         })}
       </div>
 
+      {(selectedStatus === "بازدید" || selectedStatus === "پیگیری") && (
       <div className="border-surface-container bg-surface flex flex-col gap-4 rounded-2xl border p-4 shadow-2xs">
         <div className="flex items-center gap-2.5">
           <LinearCalendar className="text-on-surface-variant h-5 w-5" />
@@ -88,8 +96,9 @@ export function ViewAdLeadStatusSection({
         <div className="relative">
           <TextField
             label="تاریخ بازدید *"
-            value={visitDate}
-            onChange={(e) => setVisitDate(e.target.value)}
+            value={formatJalaliYmdDisplay(visitDate)}
+            readOnly
+            onClick={() => setIsDatePickerOpen(true)}
             onClear={() => setVisitDate("")}
             trailingSlot={
               <button
@@ -133,6 +142,7 @@ export function ViewAdLeadStatusSection({
           </Button>
         </div>
       </div>
+      )}
 
       <JalaliDatePickerSheet
         isOpen={isDatePickerOpen}

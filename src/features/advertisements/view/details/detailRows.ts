@@ -72,6 +72,28 @@ export function createChoiceRow(
   };
 }
 
+export const FURNISHED_BADGE_LABELS = [
+  "furnished",
+  "is_furnished",
+  "مبله با لوازم",
+  "با لوازم و مبله شده",
+  "با لوازم و مبله",
+];
+
+export const RENOVATED_BADGE_LABELS = [
+  "renovated",
+  "is_renovated",
+  "بازسازی شده",
+  "بازسازی",
+];
+
+export const SEPARATE_ENTRANCE_BADGE_LABELS = [
+  "separate_entrance",
+  "separateEntrance",
+  "is_separate_entrance",
+  "ورودی مجزا",
+];
+
 export function createCheckBadge(
   features: NonNullable<AdvertisementItem["features"]>,
   labels: string[],
@@ -92,6 +114,20 @@ export function createCheckBadge(
     tone: "neutral",
     value: label,
   };
+}
+
+const PROPERTY_INFO_BADGE_CONFIG = [
+  { labels: FURNISHED_BADGE_LABELS, label: "مبله با لوازم" },
+  { labels: SEPARATE_ENTRANCE_BADGE_LABELS, label: "ورودی مجزا" },
+  { labels: RENOVATED_BADGE_LABELS, label: "بازسازی شده" },
+] as const;
+
+export function buildPropertyInfoBadges(
+  features: NonNullable<AdvertisementItem["features"]>,
+): DetailInfoItem[] {
+  return PROPERTY_INFO_BADGE_CONFIG.map((cfg) =>
+    createCheckBadge(features, [...cfg.labels], cfg.label),
+  ).filter((item): item is DetailInfoItem => item !== null);
 }
 
 export function filterDetailSections(sections: DetailInfoSection[]) {

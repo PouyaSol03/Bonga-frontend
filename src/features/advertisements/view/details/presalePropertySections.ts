@@ -1,6 +1,11 @@
 import type { AdvertisementItem } from "../../api/advertisement.service";
 import { type DetailInfoItem, type DetailInfoSection } from "./detailCore";
-import { createCheckBadge, createGridItem, filterDetailSections } from "./detailRows";
+import {
+  createCheckBadge,
+  createGridItem,
+  filterDetailSections,
+  FURNISHED_BADGE_LABELS,
+} from "./detailRows";
 import { createExchangeRow } from "./detailFinanceRows";
 import { formatPercentDetailValue, appendSuffixIfNeeded } from "./detailUnits";
 
@@ -78,7 +83,7 @@ export function buildPresalePropertyDetailSections(
   ].filter((item): item is DetailInfoItem => item !== null);
 
   const badges = [
-    createCheckBadge(features, ["furnished", "is_furnished"], "مبله با لوازم"),
+    createCheckBadge(features, FURNISHED_BADGE_LABELS, "مبله با لوازم"),
   ].filter((item): item is DetailInfoItem => item !== null);
 
   const exchangeRow = createExchangeRow(features);

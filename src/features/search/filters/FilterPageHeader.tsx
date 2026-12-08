@@ -2,7 +2,6 @@ import { type TransactionType, type CategoryKey } from "./categories";
 import { useNavigate } from "react-router";
 import { TopBar } from "../../../shared/components/TopBar";
 import { getBackToSearchPath } from "./filterNavigation";
-import { Button } from "../../../shared/ui/Button";
 import LinearCategory from "../../../shared/icons/LinearCategory";
 import { Typography } from "../../../shared/ui/Typography";
 import { FormChoiceChip } from "../../../shared/form/FormControls";
@@ -37,27 +36,24 @@ export function FilterPageHeader({
 
       {category ? (
         <div className="border-surface-container bg-surface border-b-8 px-4 py-3">
-        <Button
-          unstyled
-          className="flex w-full items-center justify-between gap-3 text-right"
-          dir="rtl"
-          onClick={openCategoryPicker}
-          type="button"
-        >
-          <div className="text-on-surface flex items-center gap-2 text-sm font-medium">
-            <LinearCategory className="h-6 w-6" />
-            <Typography as="span" variant="label" size="large" weight="medium">
-              انتخاب دسته
-            </Typography>
-          </div>
+          <div
+            className="flex w-full items-center justify-between gap-3 text-right"
+            dir="rtl"
+          >
+            <div className="text-on-surface flex items-center gap-2 text-sm font-medium">
+              <LinearCategory className="h-6 w-6" />
+              <Typography as="span" variant="label" size="large" weight="medium">
+                انتخاب دسته
+              </Typography>
+            </div>
 
-          <FormChoiceChip
-            label={getApprovedSelectedCategoryLabel(transaction, category)}
-            selected
-            onClick={openCategoryPicker}
-          />
-        </Button>
-      </div>
+            <FormChoiceChip
+              label={getApprovedSelectedCategoryLabel(transaction, category)}
+              selected
+              onClick={openCategoryPicker}
+            />
+          </div>
+        </div>
       ) : null}
     </div>
   );

@@ -1,3 +1,5 @@
+import type { DetailInfoItem } from "./details/detailCore";
+
 export type IconName =
   | "add"
   | "addToList"
@@ -136,6 +138,7 @@ export type ViewAdDetails = {
   projectDetails?: ViewAdProjectDetailVariant[];
   features: DetailItem[];
   equipmentSections: EquipmentSection[];
+  propertyInfoBadges?: DetailInfoItem[];
   propertyInfoPreview: DetailItem[];
   propertyInfoRows: PropertyInfoRow[];
   rows: ActionRow[];

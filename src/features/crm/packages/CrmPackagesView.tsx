@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { getApiErrorMessage } from "../../../shared/api/api";
 import { Button } from "../../../shared/ui/Button";
 import { Typography } from "../../../shared/ui/Typography";
+import { AgencyTrialQuotaCard } from "./components/AgencyTrialQuotaCard";
 import { PackageCard } from "./components/PackageCard";
 import { PackageListSkeleton } from "./components/PackageListSkeleton";
 import { PackageModal } from "./components/PackageModal";
@@ -17,6 +18,8 @@ export function CrmPackagesView({ notify, refreshNonce }: ViewProps) {
 
   const {
     query,
+    trialQuery,
+    updateTrialMutation,
     updateMutation,
     createMutation,
     detailMutation,
@@ -77,6 +80,13 @@ export function CrmPackagesView({ notify, refreshNonce }: ViewProps) {
 
   return (
     <>
+      <AgencyTrialQuotaCard
+        initialData={trialQuery.data}
+        isLoading={trialQuery.isLoading}
+        isSaving={updateTrialMutation.isPending}
+        onSave={(payload) => updateTrialMutation.mutate(payload)}
+      />
+
       <section className="rounded-xl bg-white p-6">
         <div className="flex items-start justify-between gap-4 border-b border-[#f0f0f0] pb-5">
           <div>

@@ -3,8 +3,8 @@ import {
   DetailSection,
   MoreLink,
   PropertyGrid,
-  PropertyOverviewBadges,
 } from ".././viewAdComponents";
+import { PropertyOverviewBadges } from "../components/PropertyOverviewBadges";
 import type { ViewAdDetails } from ".././viewAdTypes";
 import { getCurrentViewAdBasePath, getPropertyPreviewTitle } from ".././viewAdDetails";
 import { DailyRentalPriceList } from "./DailyRentalPriceList";

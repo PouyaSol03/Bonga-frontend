@@ -1,6 +1,6 @@
 import { Typography } from "../../../../shared/ui/Typography";
 import LinearStar from "../../../../shared/icons/LinearStar";
-import { FormattedDetailValueView } from "../viewAdComponents";
+import { FormattedDetailValueView } from "./PropertyGrid";
 import { type DetailInfoItem } from "../details/detailCore";
 import { parseHotelStarCount } from "../details/advertiserAndPricing";
 

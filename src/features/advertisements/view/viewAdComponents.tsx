@@ -89,18 +89,6 @@ export function DetailSection({
   );
 }
 
-import { DetailInfoCheckBadges } from "./components/DetailInfoCards";
-import type { DetailInfoItem } from "./details/detailCore";
-
-export function PropertyOverviewBadges({ badges }: { badges?: DetailInfoItem[] }) {
-  if (!badges || badges.length === 0) return null;
-  return (
-    <div className="mt-6">
-      <DetailInfoCheckBadges badges={badges} />
-    </div>
-  );
-}
-
 export function MoreLink({ children, to }: { children: ReactNode; to: string }) {
   return (
     <Link

@@ -1,4 +1,5 @@
-import { DetailSection, MoreLink, PropertyGrid, PropertyOverviewBadges } from "./viewAdComponents";
+import { DetailSection, MoreLink, PropertyGrid } from "./viewAdComponents";
+import { PropertyOverviewBadges } from "./components/PropertyOverviewBadges";
 import { Typography } from "../../../shared/ui/Typography";
 import type { ViewAdDetails, ViewAdProjectDetailVariant } from "./viewAdTypes";
 import { getCurrentViewAdBasePath } from "./viewAdDetails";

@@ -144,7 +144,12 @@ export function SearchMapQuickFilterBottomSheet(props: SearchMapQuickFilterBotto
       >
         <Button
           unstyled
-          className="bg-primary text-on-primary flex h-10 w-full items-center justify-center rounded-[10px] text-sm font-medium transition-colors active:opacity-90"
+          className={`flex h-10 w-full items-center justify-center rounded-[10px] text-sm font-medium transition-colors ${
+            draft.hasRangeError
+              ? "bg-outline/40 text-on-surface-variant cursor-not-allowed"
+              : "bg-primary text-on-primary active:opacity-90"
+          }`}
+          disabled={draft.hasRangeError}
           onClick={draft.applyCurrentFilter}
           type="button"
         >

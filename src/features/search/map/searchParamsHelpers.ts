@@ -1,4 +1,5 @@
 import { filterableParamKeys } from "./constants";
+import { pruneInvalidFiltersForFormCode } from "../filters/formCodeFilterPruning";
 import type { SearchFilterChip } from "../searchMapData";
 import type { SearchMapMode } from "./types";
 
@@ -52,39 +53,49 @@ export function buildFilterPageUrl(chip: SearchFilterChip) {
   return `/search/filter?${params.toString()}`;
 }
 
+const EXTRA_FILTERABLE_PARAM_KEYS = [
+  "mortgage_price_min",
+  "mortgage_price_max",
+  "rent_price_min",
+  "rent_price_max",
+  "daily_price_min",
+  "daily_price_max",
+  "has_loan",
+  "exchange_with",
+];
+
 export function getActiveFilterCount(params: URLSearchParams) {
+  const formCode = params.get("form_code") || params.get("from_code") || "";
+  const effectiveParams = formCode
+    ? pruneInvalidFiltersForFormCode(new URLSearchParams(params), formCode)
+    : params;
   const uniqueFilterKeys = new Set<string>();
 
-  filterableParamKeys.forEach((key) => {
-    if (!params.get(key)) return;
+  for (const key of [...filterableParamKeys, ...EXTRA_FILTERABLE_PARAM_KEYS]) {
+    if (!effectiveParams.get(key)) continue;
 
     if (key === "from_code") {
       uniqueFilterKeys.add("form_code");
-      return;
+      continue;
     }
 
     if (key === "category_id") {
       uniqueFilterKeys.add("category_id");
-      return;
+      continue;
     }
 
     if (key === "neighborhoods") {
       uniqueFilterKeys.add("neighborhood_id");
-      return;
+      continue;
     }
 
-    if (key === "area_min" || key === "area_max") {
-      uniqueFilterKeys.add("area");
-      return;
-    }
-
-    if (key === "price_min" || key === "price_max") {
-      uniqueFilterKeys.add("price");
-      return;
+    if (key.endsWith("_min") || key.endsWith("_max")) {
+      uniqueFilterKeys.add(key.slice(0, -4));
+      continue;
     }
 
     uniqueFilterKeys.add(key);
-  });
+  }
 
   return uniqueFilterKeys.size;
 }

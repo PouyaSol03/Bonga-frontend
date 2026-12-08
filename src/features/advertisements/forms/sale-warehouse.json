@@ -369,16 +369,6 @@
         ]
       },
       {
-        "kind": "single",
-        "id": "commercialLicense",
-        "title": "مجوز تجاری",
-        "icon": "agreement",
-        "options": [
-          "دائم",
-          "موقت"
-        ]
-      },
-      {
         "kind": "loan"
       },
       {

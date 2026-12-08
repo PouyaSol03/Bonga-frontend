@@ -1,5 +1,6 @@
 import { type FilterState } from "./filterTypes";
 import { getListingFromFormCode } from "./categories";
+import { getStoredNeighborhoodName } from "./neighborhoodValues";
 import { initialFilters } from "./filterState";
 import { formatPersianGroupedNumberInput } from "./numberValues";
 import { filterFieldParamMap } from "./fieldParams";
@@ -35,17 +36,12 @@ export function readInitialFiltersFromUrl(): FilterState {
 
   if (areaRange.minimum || areaRange.maximum) {
     nextFilters.ranges.meterage = areaRange;
-    nextFilters.ranges.landArea = areaRange;
-    nextFilters.ranges.buildingArea = areaRange;
     nextFilters.ranges.projectMeterage = areaRange;
   }
 
   if (priceRange.minimum || priceRange.maximum) {
     nextFilters.ranges.price = priceRange;
     nextFilters.ranges.projectPrice = priceRange;
-    nextFilters.ranges.dailyPrice = priceRange;
-    nextFilters.ranges.rentPrice = priceRange;
-    nextFilters.ranges.mortgagePrice = priceRange;
   }
 
   const dailyPriceMinParam =
@@ -81,7 +77,10 @@ export function readInitialFiltersFromUrl(): FilterState {
     .filter(Boolean);
 
   if (neighborhoods.length > 0) {
-    nextFilters.neighborhoods = neighborhoods.map((id) => ({ id, name: id }));
+    nextFilters.neighborhoods = neighborhoods.map((id) => ({
+      id,
+      name: getStoredNeighborhoodName(id) ?? id,
+    }));
   }
 
   if (params.get("owner_type"))

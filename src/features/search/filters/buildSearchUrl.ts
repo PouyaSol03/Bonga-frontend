@@ -79,30 +79,63 @@ export function buildSearchUrl(filters: FilterState, applyBasePath = "/search") 
   setOrDelete("has_image", filters.hasPhoto ? "true" : "");
   setOrDelete("has_video", filters.hasVideo ? "true" : "");
 
+  const writtenParamKeys = new Set<string>();
+
   for (const [fieldId, paramKey] of Object.entries(filterFieldParamMap)) {
+    if (fieldId === "dailyPrice") {
+      params.delete("daily_price_min");
+      params.delete("daily_price_max");
+      continue;
+    }
     const range = filters.ranges[fieldId];
     const single = filters.singles[fieldId];
     const multi = filters.multis[fieldId];
     const toggle = filters.toggles[fieldId];
 
-    setOrDelete(`${paramKey}_min`, normalizeRangeNumber(range?.minimum));
-    setOrDelete(`${paramKey}_max`, normalizeRangeNumber(range?.maximum));
+    const minVal = normalizeRangeNumber(range?.minimum);
+    const maxVal = normalizeRangeNumber(range?.maximum);
+    if (minVal) {
+      params.set(`${paramKey}_min`, minVal);
+      writtenParamKeys.add(`${paramKey}_min`);
+    } else if (!writtenParamKeys.has(`${paramKey}_min`)) {
+      params.delete(`${paramKey}_min`);
+    }
+
+    if (maxVal) {
+      params.set(`${paramKey}_max`, maxVal);
+      writtenParamKeys.add(`${paramKey}_max`);
+    } else if (!writtenParamKeys.has(`${paramKey}_max`)) {
+      params.delete(`${paramKey}_max`);
+    }
 
     if (multi?.length) {
-      setOrDelete(paramKey, multi.join("_"));
+      const multiVal = multi.join("_");
+      if (multiVal) {
+        params.set(paramKey, multiVal);
+        writtenParamKeys.add(paramKey);
+      } else if (!writtenParamKeys.has(paramKey)) {
+        params.delete(paramKey);
+      }
     } else if (single) {
-      setOrDelete(
-        paramKey,
-        ["readyDeliveryDate", "projectDeliveryDate", "checkInTime", "checkOutTime"].includes(
-          fieldId,
-        )
-          ? single
-          : normalizeExactFilterValue(single),
-      );
+      const singleVal = [
+        "readyDeliveryDate",
+        "projectDeliveryDate",
+        "checkInTime",
+        "checkOutTime",
+      ].includes(fieldId)
+        ? single
+        : normalizeExactFilterValue(single);
+      if (singleVal) {
+        params.set(paramKey, singleVal);
+        writtenParamKeys.add(paramKey);
+      } else if (!writtenParamKeys.has(paramKey)) {
+        params.delete(paramKey);
+      }
     } else if (toggle) {
-      setOrDelete(paramKey, "true");
-    } else {
-      setOrDelete(paramKey, "");
+      params.set(paramKey, "true");
+      writtenParamKeys.add(paramKey);
+    } else if (!writtenParamKeys.has(paramKey)) {
+      params.delete(paramKey);
     }
   }
 

@@ -158,6 +158,35 @@ html.dark #root {
   display: none;
 }
 
+.bottom-sheet-scrollbar {
+  scrollbar-width: auto;
+  -ms-overflow-style: auto;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  .bottom-sheet-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--surface-container-high) transparent;
+  }
+}
+
+.bottom-sheet-scrollbar::-webkit-scrollbar {
+  display: block;
+  width: 10px;
+  height: 10px;
+}
+
+.bottom-sheet-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.bottom-sheet-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  border-left: 6px solid transparent;
+  background-clip: padding-box;
+  background-color: var(--surface-container-high);
+}
+
 button,
 input {
   font: inherit;

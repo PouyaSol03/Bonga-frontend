@@ -31,7 +31,7 @@ export function useFilterCountLabel(
     };
   }, [debouncedFilters, applyBasePath]);
 
-  const countQuery = useAdvertisementListQuery(countQueryParams);
+  const countQuery = useAdvertisementListQuery(countQueryParams, { staleTime: 0 });
   const isCalculating = isDebouncing || countQuery.isLoading || countQuery.isFetching;
 
   const resolvedApplyButtonLabel = useMemo<ReactNode>(() => {

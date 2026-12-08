@@ -2,11 +2,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { readStoredSelectedCity } from "../../../../shared/lib/selectedCityStorage";
 import { useNeighborhoodListQuery } from "../../../locations/api/neighborhood.hooks";
 import { getListingFromFormCode, type CategoryKey, type TransactionType } from "../../filters/categories";
+import { rememberNeighborhoodNames } from "../../filters/neighborhoodValues";
 import { useAdvertisementListQuery } from "../../../advertisements/api/advertisement.hooks";
 import { readSearchFilters } from "../../searchFilters";
 import { useDebouncedValue } from "../../../../shared/hooks/useDebouncedValue";
 import type { AdvertisementListParams } from "../../../advertisements/api/advertisement.service";
 import { neighborhoodSearchDebounceMs, splitParam } from "./quickFilterHelpers";
+import { getRangeValidationError } from "../../filters/numberValues";
 import { applyQuickFilterToParams } from "./quickFilterParams";
 import type { AreaBound, SearchMapQuickFilterId } from "./types";
 
@@ -53,6 +55,12 @@ export function useSearchMapQuickFilterDraft({
     perPage: 50,
     q: debouncedNeighborhoodQuery,
   });
+
+  useEffect(() => {
+    if (neighborhoodsQuery.data?.length) {
+      rememberNeighborhoodNames(neighborhoodsQuery.data);
+    }
+  }, [neighborhoodsQuery.data]);
 
   useEffect(() => {
     if (!isOpen || !filterId) return;
@@ -132,12 +140,19 @@ export function useSearchMapQuickFilterDraft({
     return { cityId: resolvedCityId, filters, page: 1, perPage: 1 };
   }, [isOpen, debouncedDraftParams, search, selectedCity?.id]);
 
-  const quickCountQuery = useAdvertisementListQuery(quickCountQueryParams);
+  const quickCountQuery = useAdvertisementListQuery(quickCountQueryParams, { staleTime: 0 });
   const isCalculating = isOpen && (isDraftDebouncing || quickCountQuery.isLoading || quickCountQuery.isFetching);
   const dynamicCount = quickCountQuery.data?.total ?? resultCount;
 
+  const hasRangeError =
+    filterId === "area"
+      ? Boolean(getRangeValidationError(areaMinimum, areaMaximum))
+      : filterId === "price"
+        ? Boolean(getRangeValidationError(priceMinimum, priceMaximum))
+        : false;
+
   const applyCurrentFilter = () => {
-    if (!filterId) return;
+    if (!filterId || hasRangeError) return;
     const params = new URLSearchParams(search);
     applyQuickFilterToParams(params, filterId, filterState);
     onApply(params);
@@ -147,6 +162,7 @@ export function useSearchMapQuickFilterDraft({
   return {
     activeAreaBound,
     applyCurrentFilter,
+    hasRangeError,
     areaMaximum,
     areaMinimum,
     category,

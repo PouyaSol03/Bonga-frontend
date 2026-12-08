@@ -237,7 +237,8 @@ export function BottomSheet({
             ) : null}
 
             <div
-              className={`min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain ${contentClassName}`}
+              className={`bottom-sheet-scrollbar min-h-0 flex-1 touch-pan-y overflow-y-auto overscroll-contain ${contentClassName}`}
+              dir="rtl"
             >
               {children}
             </div>

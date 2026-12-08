@@ -41,7 +41,11 @@ export function createViewAdRowAction({
         clearConsultantsSelectedNeighborhood();
       }
 
-      navigate("/consultants");
+      navigate("/consultants", {
+        state: {
+          returnTo: `${window.location.pathname}${window.location.search}`,
+        },
+      });
       return;
     }
 

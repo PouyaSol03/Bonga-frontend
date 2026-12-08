@@ -9,6 +9,10 @@ import {
   quickAreaCustomOptionLabel,
   quickAreaRangeOptions,
 } from "./quickFilterHelpers";
+import {
+  filterRangeOptionsByBound,
+  getRangeValidationError,
+} from "../../filters/numberValues";
 import type { AreaBound } from "./types";
 
 type AreaFilterSectionProps = {
@@ -37,6 +41,13 @@ export function AreaFilterSection({
   onCustomAreaBoundChange,
 }: AreaFilterSectionProps) {
   const shouldReduceMotion = useReducedMotion();
+  const areaError = getRangeValidationError(areaMinimum, areaMaximum);
+  const filteredOptions = filterRangeOptionsByBound(
+    quickAreaRangeOptions,
+    activeAreaBound ?? undefined,
+    activeAreaBound === "minimum" ? areaMaximum : areaMinimum,
+    quickAreaCustomOptionLabel,
+  );
 
   return (
     <div className="flex h-full min-h-0 flex-col" dir="rtl">
@@ -82,6 +93,11 @@ export function AreaFilterSection({
           value={areaMaximum}
         />
       </div>
+      {areaError ? (
+        <Typography as="p" variant="body" size="small" className="text-error mt-1 text-right">
+          {areaError}
+        </Typography>
+      ) : null}
 
       <AnimatePresence initial={false}>
         {activeAreaBound ? (
@@ -106,8 +122,11 @@ export function AreaFilterSection({
               </Typography>
             </Button>
 
-            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
-              {quickAreaRangeOptions.map((option) => {
+            <div
+              className="bottom-sheet-scrollbar min-h-0 flex-1 overflow-y-auto overscroll-contain"
+              dir="rtl"
+            >
+              {filteredOptions.map((option) => {
                 const normalizedOption = normalizeNumber(option);
 
                 return (

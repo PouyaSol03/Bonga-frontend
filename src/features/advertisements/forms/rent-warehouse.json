@@ -271,17 +271,6 @@
         ]
       },
       {
-        "kind": "single",
-        "id": "commercialLicense",
-        "title": "مجوز تجاری",
-        "icon": "agreement",
-        "options": [
-          "دائم",
-          "موقت",
-          "ندارد"
-        ]
-      },
-      {
         "kind": "multi",
         "id": "facilities",
         "title": "امکانات",

@@ -1,4 +1,5 @@
 import { getAdvertiseFormCode } from "../../filters/categories";
+import { pruneInvalidFiltersForFormCode } from "../../filters/formCodeFilterPruning";
 import type { CategoryKey, TransactionType } from "../../filters/categories";
 import type { SearchMapQuickFilterId } from "./types";
 
@@ -29,6 +30,7 @@ export function applyQuickFilterToParams(
       if (formCode) {
         params.set("form_code", formCode);
         params.set("from_code", formCode);
+        pruneInvalidFiltersForFormCode(params, formCode);
       } else {
         params.delete("form_code");
         params.delete("from_code");

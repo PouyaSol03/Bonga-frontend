@@ -1,10 +1,12 @@
-import { type ReactNode, useState, useMemo } from "react";
+import { type ReactNode, useEffect, useState, useMemo } from "react";
 import { type SelectedNeighborhood } from "./filterTypes";
 import { useOpenOnFilterFocus } from "./useOpenOnFilterFocus";
 import { useDebouncedValue } from "../../../shared/hooks/useDebouncedValue";
 import {
+  getStoredNeighborhoodName,
   neighborhoodSearchDebounceMs,
   minNeighborhoodSearchLength,
+  rememberNeighborhoodNames,
   toSelectedNeighborhood,
 } from "./neighborhoodValues";
 import { readStoredSelectedCity } from "../../../shared/lib/selectedCityStorage";
@@ -49,6 +51,13 @@ export function NeighborhoodFilterSection({
     q: canSearch ? debouncedQuery : "",
   });
   const neighborhoods = neighborhoodsQuery.data ?? [];
+
+  useEffect(() => {
+    if (neighborhoods.length > 0) {
+      rememberNeighborhoodNames(neighborhoods);
+    }
+  }, [neighborhoods]);
+
   const selectedIds = useMemo(
     () => new Set(selectedNeighborhoods.map((item) => item.id)),
     [selectedNeighborhoods],
@@ -56,6 +65,7 @@ export function NeighborhoodFilterSection({
 
   const toggleNeighborhood = (neighborhood: NeighborhoodDto) => {
     const nextNeighborhood = toSelectedNeighborhood(neighborhood);
+    rememberNeighborhoodNames([nextNeighborhood]);
 
     onChange(
       selectedIds.has(nextNeighborhood.id)
@@ -104,7 +114,9 @@ export function NeighborhoodFilterSection({
         <div className="mt-3 flex flex-wrap justify-start gap-2">
           {selectedNeighborhoods.map((item) => {
             const resolvedName =
-              neighborhoods.find((n) => String(n.id) === String(item.id))?.name ?? item.name;
+              neighborhoods.find((n) => String(n.id) === String(item.id))?.name ??
+              getStoredNeighborhoodName(item.id) ??
+              item.name;
             return (
               <FormChoiceChip
                 key={item.id}

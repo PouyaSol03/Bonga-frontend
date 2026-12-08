@@ -1,6 +1,11 @@
 import { areaRangeOptions, customRangeOptionLabel } from "./rangeOptions";
 import { useState } from "react";
-import { formatPersianPlainNumber, normalizeRangeNumber } from "./numberValues";
+import {
+  filterRangeOptionsByBound,
+  formatPersianPlainNumber,
+  getRangeValidationError,
+  normalizeRangeNumber,
+} from "./numberValues";
 import { Button } from "../../../shared/ui/Button";
 import { ChevronDownIcon } from "./filterIcons";
 import { Typography } from "../../../shared/ui/Typography";
@@ -8,15 +13,19 @@ import { BottomSheet } from "../../../shared/components/BottomSheet";
 import { FormTextField } from "../../../shared/form/FormControls";
 
 export function RangeSelectField({
+  bound,
   label,
   onChange,
   options = areaRangeOptions,
+  otherValue,
   unit = "متر",
   value,
 }: {
+  bound?: "minimum" | "maximum";
   label: string;
   onChange: (value: string) => void;
   options?: readonly string[];
+  otherValue?: string;
   unit?: string;
   value: string;
 }) {
@@ -24,6 +33,18 @@ export function RangeSelectField({
   const [isCustomInputVisible, setIsCustomInputVisible] = useState(false);
   const [customValue, setCustomValue] = useState("");
   const displayValue = formatPersianPlainNumber(value);
+  const filteredOptions = filterRangeOptionsByBound(
+    options,
+    bound,
+    otherValue,
+    customRangeOptionLabel,
+  );
+  const customError =
+    bound === "minimum"
+      ? getRangeValidationError(customValue, otherValue ?? "")
+      : bound === "maximum"
+        ? getRangeValidationError(otherValue ?? "", customValue)
+        : null;
 
   const closeSheet = () => {
     setIsOpen(false);
@@ -59,7 +80,9 @@ export function RangeSelectField({
       <BottomSheet
         ariaLabel={isCustomInputVisible ? customRangeOptionLabel : label}
         contentClassName="min-h-0 overflow-y-auto px-4 pb-[max(1rem,env(safe-area-inset-bottom,0px))] pt-2"
+        heightClassName="h-auto max-h-[min(65svh,480px)]"
         isOpen={isOpen}
+        maxHeight="min(65dvh, 480px)"
         onBack={isCustomInputVisible ? () => setIsCustomInputVisible(false) : closeSheet}
         onClose={closeSheet}
         showHeaderDivider
@@ -76,8 +99,13 @@ export function RangeSelectField({
               placeholder="مقدار دلخواه را وارد کنید"
               value={customValue}
             />
+            {customError ? (
+              <Typography as="p" variant="body" size="small" className="text-error text-right">
+                {customError}
+              </Typography>
+            ) : null}
             <Button
-              disabled={!normalizeRangeNumber(customValue)}
+              disabled={!normalizeRangeNumber(customValue) || Boolean(customError)}
               fullWidth
               onClick={() => {
                 const normalizedCustomValue = normalizeRangeNumber(customValue);
@@ -110,7 +138,7 @@ export function RangeSelectField({
               </Button>
             ) : null}
 
-            {options.map((option) => {
+            {filteredOptions.map((option) => {
               const normalizedOption = normalizeRangeNumber(option);
               const selected =
                 Boolean(normalizedOption) && normalizeRangeNumber(value) === normalizedOption;

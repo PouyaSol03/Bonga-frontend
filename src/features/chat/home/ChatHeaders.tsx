@@ -1,5 +1,7 @@
 import { memo } from "react";
+import { useNavigate } from "react-router";
 import { TopBar } from "../../../shared/components/TopBar";
+import { canGoBackInApp } from "../../../shared/navigation/navigation";
 import { MoreVerticalIcon, SearchIcon } from "./listIcons";
 
 export const ChatHeader = memo(function ChatHeader({
@@ -9,6 +11,17 @@ export const ChatHeader = memo(function ChatHeader({
   onOpenMenu: () => void;
   onOpenSearch: () => void;
 }) {
+  const navigate = useNavigate();
+
+  const handleBack = () => {
+    if (window.history.state?.idx > 0 || canGoBackInApp()) {
+      navigate(-1);
+      return;
+    }
+
+    navigate("/home", { replace: true });
+  };
+
   return (
     <TopBar
       actions={[
@@ -25,7 +38,7 @@ export const ChatHeader = memo(function ChatHeader({
           onClick: onOpenSearch,
         },
       ]}
-      backTo="/home"
+      onBack={handleBack}
       title="چت"
     />
   );

@@ -1,4 +1,6 @@
+import { useNavigate } from "react-router";
 import { TopBar } from "../../../shared/components/TopBar";
+import { canGoBackInApp } from "../../../shared/navigation/navigation";
 import { Typography } from "../../../shared/ui/Typography";
 import { MoreVerticalIcon } from "./listIcons";
 
@@ -11,6 +13,17 @@ export function ChatDetailHeader({
   subtitle?: string;
   title: string;
 }) {
+  const navigate = useNavigate();
+
+  const handleBack = () => {
+    if (window.history.state?.idx > 0 || canGoBackInApp()) {
+      navigate(-1);
+      return;
+    }
+
+    navigate("/chat", { replace: true });
+  };
+
   return (
     <TopBar
       actions={[
@@ -22,7 +35,7 @@ export function ChatDetailHeader({
         },
       ]}
       backLabel="بازگشت به چت‌ها"
-      backTo="/chat"
+      onBack={handleBack}
       centerSlot={
         <div className="min-w-0 text-right">
           <Typography

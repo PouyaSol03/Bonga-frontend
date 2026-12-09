@@ -38,19 +38,21 @@ export function SearchMapOverlays({
 
   return (
     <>
-      <SearchMapSearchScreen
-        initialQuery={queries.currentSearchQuery}
-        initialView={searchInitialView}
-        isOpen={isSearchOpen}
-        minSearchQueryLength={searchMapMinQueryLength}
-        onBack={nav.handleBack}
-        onClose={closeSearch}
-        onQueryChange={nav.handleLiveSearchQueryChange}
-        onRequireLogin={nav.navigateToLoginRequired}
-        onSavedSelect={(item: SavedSearchItem) => nav.handleSavedSearchSelect(item)}
-        onSubmit={(query: string) => nav.handleSearchResult({ title: query })}
-        saveInput={saveAndRequest.saveSearchInput}
-      />
+      {isSearchOpen ? (
+        <SearchMapSearchScreen
+          initialQuery={queries.currentSearchQuery}
+          initialView={searchInitialView}
+          isOpen={isSearchOpen}
+          minSearchQueryLength={searchMapMinQueryLength}
+          onBack={nav.handleBack}
+          onClose={closeSearch}
+          onQueryChange={nav.handleLiveSearchQueryChange}
+          onRequireLogin={nav.navigateToLoginRequired}
+          onSavedSelect={(item: SavedSearchItem) => nav.handleSavedSearchSelect(item)}
+          onSubmit={(query: string) => nav.handleSearchResult({ title: query })}
+          saveInput={saveAndRequest.saveSearchInput}
+        />
+      ) : null}
       <SearchMapQuickFilterBottomSheet
         filterId={quickFilterId}
         isOpen={quickFilterId !== null}

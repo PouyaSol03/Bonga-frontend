@@ -134,8 +134,11 @@ export function SearchMapPage() {
           isSavingSearch={false}
           isSaveSearchDisabled={!saveAndRequest.saveSearchInput}
           chips={queries.chips}
+          currentQuery={queries.currentSearchQuery}
           onChipClick={nav.toggleChip}
           onChipRemove={nav.handleRemoveChip}
+          onQueryChange={nav.handleLiveSearchQueryChange}
+          onSearchSubmit={(query) => nav.handleSearchResult({ title: query })}
           queryLabel={queries.queryLabel}
           onSearchClick={openSearch}
           onSavedClick={saveAndRequest.handleSaveSearch}

@@ -62,30 +62,33 @@ export function NeighborhoodPicker({
             }
             className="bg-surface-container"
             contentClassName="pl-4 pr-2"
+            heightClassName="h-auto py-2"
             onBack={onClose}
             placement="inline"
           />
 
           {selectedNeighborhoods.length > 0 ? (
-            <div
-              className="bg-surface-container flex min-h-12 shrink-0 [scrollbar-width:none] items-center justify-start gap-2 overflow-x-auto px-4 pb-2 [&::-webkit-scrollbar]:hidden"
-              dir="rtl"
-            >
-              {selectedNeighborhoods.map((item) => {
-                const resolvedName =
-                  neighborhoods.find((n) => String(n.id) === String(item.id))?.name ??
-                  getStoredNeighborhoodName(item.id) ??
-                  item.name;
-                return (
-                  <FormChoiceChip
-                    key={item.id}
-                    label={resolvedName}
-                    onClick={() => removeNeighborhood(item.id)}
-                    removable
-                    selected
-                  />
-                );
-              })}
+            <div className="border-outline bg-surface shrink-0 border-b">
+              <div
+                className="mr-4 flex [scrollbar-width:none] items-center justify-start gap-2 overflow-x-auto py-2 pl-4 [&::-webkit-scrollbar]:hidden"
+                dir="rtl"
+              >
+                {selectedNeighborhoods.map((item) => {
+                  const resolvedName =
+                    neighborhoods.find((n) => String(n.id) === String(item.id))?.name ??
+                    getStoredNeighborhoodName(item.id) ??
+                    item.name;
+                  return (
+                    <FormChoiceChip
+                      key={item.id}
+                      label={resolvedName}
+                      onClick={() => removeNeighborhood(item.id)}
+                      removable
+                      selected
+                    />
+                  );
+                })}
+              </div>
             </div>
           ) : null}
         </div>

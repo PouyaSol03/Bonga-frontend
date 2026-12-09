@@ -27,6 +27,8 @@ export function toSelectedNeighborhood(
 }
 
 export function buildFilters({
+  leadVisit,
+  leadVisitDate,
   neighborhoods,
   propertyType,
   propertyTypes,
@@ -35,6 +37,8 @@ export function buildFilters({
   transaction,
 }: AdManagementFilters): AdManagementFilters {
   return {
+    leadVisit,
+    leadVisitDate,
     neighborhoods,
     propertyType: propertyTypes?.[0] ?? propertyType,
     propertyTypes,

@@ -367,6 +367,7 @@ export const queryKeys = {
     myAdsRoot: () => [...queryKeys.account.all, "my-ads"] as const,
     myAds: (filters: {
       isMine?: boolean;
+      leadVisit?: boolean;
       neighborhoods?: unknown;
       perPage: number;
       propertyType?: string;
@@ -384,6 +385,7 @@ export const queryKeys = {
         filters.type,
         filters.perPage,
         filters.isMine,
+        filters.leadVisit,
         filters.search ?? filters.query,
         filters.transaction,
         filters.propertyType,

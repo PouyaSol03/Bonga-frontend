@@ -75,6 +75,7 @@ export function useBusinessAdManagement() {
   });
   const adsQuery = useMyAdsInfiniteQuery({
     isMine: showMineOnly ? true : undefined,
+    leadVisit: scopedFilters.leadVisit ? true : undefined,
     neighborhoods: scopedFilters.neighborhoods,
     perPage: assignmentPageSize,
     propertyType: scopedFilters.propertyType,
@@ -157,6 +158,13 @@ export function useBusinessAdManagement() {
         })
         .filter(({ card, sourceAd, statusInfo }) => {
           if (showMineOnly && sourceAd.is_mine === false) return false;
+          if (
+            scopedFilters.leadVisit &&
+            ((sourceAd as Record<string, unknown>).lead_visit === false ||
+              (sourceAd as Record<string, unknown>).has_lead_visit === false)
+          ) {
+            return false;
+          }
           return matchesAdFilters(card, scopedFilters, false, statusInfo.key, sourceAd);
         }),
     [adsQuery.data, scopedFilters, showMineOnly],
@@ -202,7 +210,7 @@ export function useBusinessAdManagement() {
     assignedAdvertisements, assignedTab, assignmentsQuery, canAccessAssignments,
     deletingAdId, filters, handleConfirmDelete, handleOpenDelete, isConsultant, isDeleting,
     isSearching, loadMoreRef, preloadIndex, scopedFilters, searchQuery,
-    setActiveTab, setDeletingAdId, setIsSearching, setSearchQuery, setShowMineOnly,
+    setActiveTab, setDeletingAdId, setFilters, setIsSearching, setSearchQuery, setShowMineOnly,
     showMineOnly, adsQuery,
   };
 }

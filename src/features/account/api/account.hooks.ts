@@ -229,6 +229,7 @@ export function useVerifyPaymentCallbackMutation() {
 export function useMyAdsInfiniteQuery({
   enabled = true,
   isMine,
+  leadVisit,
   neighborhoods,
   perPage = 20,
   propertyType,
@@ -241,6 +242,7 @@ export function useMyAdsInfiniteQuery({
 }: {
   enabled?: boolean;
   isMine?: boolean;
+  leadVisit?: boolean;
   neighborhoods?: Array<{ id?: string | number; name?: string } | string | number> | string;
   perPage?: number;
   propertyType?: string;
@@ -268,6 +270,7 @@ export function useMyAdsInfiniteQuery({
     queryFn: ({ pageParam }) =>
       getMyAds({
         isMine,
+        leadVisit,
         neighborhoods,
         page: pageParam,
         perPage,
@@ -280,6 +283,7 @@ export function useMyAdsInfiniteQuery({
       }),
     queryKey: queryKeys.account.myAds({
       isMine,
+      leadVisit,
       neighborhoods,
       perPage,
       propertyType,

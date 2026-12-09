@@ -65,7 +65,8 @@ export function TransactionSection({
 
       <Button
         unstyled
-        className="mt-4 flex h-10 w-full items-center justify-between active:bg-primary-container/20 [direction:ltr]"
+        className="mt-4 flex h-10 w-full items-center justify-between active:bg-primary-container/20 disabled:cursor-not-allowed disabled:opacity-40 [direction:ltr]"
+        disabled={!transaction}
         onClick={onOpenPropertyTypePicker}
         type="button"
       >
@@ -73,10 +74,10 @@ export function TransactionSection({
           as="span"
           variant="label"
           size="medium"
-          weight="medium"
-          className="flex min-w-0 items-center gap-1 text-sm leading-5 font-medium text-primary"
+          className="border-outline text-on-surface-variant inline-flex h-8 min-w-0 items-center gap-1 rounded-lg border px-2 font-normal"
         >
-          <LinearArrowLeft1 className="text-on-surface-variant h-6 w-6" />
+          <LinearArrowLeft1 className="text-on-surface-variant h-4 w-4" />
+          <span>{propertyTypes.length ? `${propertyTypes.length} انتخاب` : "انتخاب"}</span>
         </Typography>
         <Typography
           as="span"

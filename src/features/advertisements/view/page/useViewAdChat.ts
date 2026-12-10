@@ -12,9 +12,10 @@ import type { ShowViewAdToast } from "./useViewAdToast";
 
 type Props = Pick<
   ReturnType<typeof useViewAdNavigation>,
-  "adId" | "isPreview" | "requireAuthorization" | "navigateToLoginRequiredPage"
+  "adId" | "requireAuthorization" | "navigateToLoginRequiredPage"
 > & {
   ad?: AdvertisementItem;
+  isPreview?: boolean;
   showToast: ShowViewAdToast;
 };
 

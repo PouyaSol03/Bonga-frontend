@@ -30,7 +30,7 @@ export function ViewAdPage() {
   const { toast, showToast, dismissToast } = useViewAdToast();
   const submissions = useViewAdSubmissions({ ...navigation, showToast });
   const bookmark = useViewAdBookmark({ ...navigation, ad, showToast });
-  const chat = useViewAdChat({ ...navigation, showToast });
+  const chat = useViewAdChat({ ...navigation, ad, showToast });
   const contact = useViewAdContact({ ad, adId, isPreview, isLoading, isError });
   const [isAlbumOpen, setIsAlbumOpen] = useState(false);
   const [albumInitialIndex, setAlbumInitialIndex] = useState(0);

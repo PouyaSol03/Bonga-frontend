@@ -26,6 +26,15 @@ export {
 export { baseUrl, getApiAssetUrl, websocketBaseUrl, type ApiQueryParams } from "./apiUrlHelpers";
 export { getActiveV2Role, getV2RoleSegment, type V2RoleSegment } from "./apiV2Helpers";
 
+function isBackgroundPollingRequest(request: Request) {
+  try {
+    const pathname = new URL(request.url).pathname;
+    return /(?:^|\/)(?:chat\/unread-count|notifications\/unread-count)(?:\/|$)/i.test(pathname);
+  } catch {
+    return false;
+  }
+}
+
 function redirectForAuthError(status: number) {
   if (typeof window === "undefined" || status !== 401) return;
 
@@ -67,9 +76,7 @@ const apiOptions: Options = {
           /\bapplication\/[a-z0-9.+-]+\+json\b/.test(contentType);
 
         if (!isJsonResponse) {
-          if (response.status === 401 && !isAuthApiRequest(request) && !isPublicApiRequest(request, options)) {
-            redirectForAuthError(response.status);
-          }
+          if (response.status === 401) return;
 
           const message = contentType.includes("text/html")
             ? "پاسخ HTML غیرمنتظره از سرور دریافت شد. مسیر API یا نشست کاربر را بررسی کنید."
@@ -83,7 +90,8 @@ const apiOptions: Options = {
         if (error instanceof HTTPError) {
           const isAuth = request ? isAuthApiRequest(request) : false;
           const isPublic = request ? isPublicApiRequest(request) : false;
-          if (error.response.status === 401 && !isAuth && !isPublic) {
+          const isBackground = request ? isBackgroundPollingRequest(request) : false;
+          if (error.response.status === 401 && !isAuth && !isPublic && !isBackground) {
             redirectForAuthError(error.response.status);
           }
           const payload =
@@ -116,10 +124,29 @@ const apiOptions: Options = {
         if (accessToken) request.headers.set("Authorization", `Bearer ${accessToken}`);
       },
     ],
+    beforeRetry: [
+      ({ request, options }) => {
+        if (options.context.authenticated === false) return;
+        const token = getStoredAccessToken();
+        if (token) request.headers.set("Authorization", `Bearer ${token}`);
+        else request.headers.delete("Authorization");
+      },
+    ],
   },
   parseJson: (text) => (text ? JSON.parse(text) : null),
   prefix: baseUrl || "/",
-  retry: 0,
+  retry: {
+    limit: 1,
+    methods: ["get", "post", "put", "patch", "delete", "head", "options", "trace"],
+    statusCodes: [401],
+    delay: () => 250,
+    shouldRetry: ({ error, retryCount }) => {
+      if (retryCount > 1) return false;
+      if (!(error instanceof HTTPError) || error.response.status !== 401) return false;
+      if (isAuthApiRequest(error.request)) return false;
+      return Boolean(getStoredAccessToken());
+    },
+  },
 };
 
 const apiOptionsV2: Options = {

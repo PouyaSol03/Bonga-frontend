@@ -307,3 +307,11 @@ export function consumeLoginRedirectPath() {
   window.sessionStorage.removeItem(loginRedirectPathKey);
   return path || "";
 }
+
+if (typeof window !== "undefined") {
+  window.addEventListener("storage", (event) => {
+    if (event.key === authSessionKey || event.key === null) {
+      window.dispatchEvent(new CustomEvent(authSessionChangedEvent));
+    }
+  });
+}

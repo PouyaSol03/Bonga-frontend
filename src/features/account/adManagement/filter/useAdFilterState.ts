@@ -20,6 +20,8 @@ export function useAdFilterState() {
   const previousOnlyMine = routeState.onlyMine ?? false;
 
   const [onlyMine, setOnlyMine] = useState(previousOnlyMine);
+  const [leadVisit, setLeadVisit] = useState(Boolean(initialFilters.leadVisit));
+  const [leadVisitDate, setLeadVisitDate] = useState(initialFilters.leadVisitDate ?? "");
   const [selectedNeighborhoods, setSelectedNeighborhoods] = useState(initialFilters.neighborhoods);
   const [transaction, setTransaction] = useState(initialFilters.transaction);
   const [propertyTypes, setPropertyTypes] = useState<AdManagementPropertyType[]>(
@@ -30,6 +32,8 @@ export function useAdFilterState() {
   const [isPropertyTypePickerOpen, setIsPropertyTypePickerOpen] = useState(false);
 
   const filters = buildFilters({
+    leadVisit: isAssignedTab ? undefined : leadVisit || undefined,
+    leadVisitDate: isAssignedTab || !leadVisit ? undefined : leadVisitDate || undefined,
     neighborhoods: selectedNeighborhoods,
     propertyTypes,
     publisher: isAssignedTab ? undefined : publisher,
@@ -57,6 +61,8 @@ export function useAdFilterState() {
 
   const resetFilters = () => {
     setOnlyMine(false);
+    setLeadVisit(false);
+    setLeadVisitDate("");
     setSelectedNeighborhoods([]);
     setTransaction(undefined);
     setPropertyTypes([]);
@@ -70,7 +76,7 @@ export function useAdFilterState() {
 
   const openPropertyTypePicker = () => {
     if (!transaction) {
-      setTransaction("sale");
+      return;
     }
     setIsPropertyTypePickerOpen(true);
   };
@@ -81,6 +87,8 @@ export function useAdFilterState() {
     initialFilters,
     isAssignedTab,
     isPropertyTypePickerOpen,
+    leadVisit,
+    leadVisitDate,
     onlyMine,
     openPropertyTypePicker,
     previousOnlyMine,
@@ -91,6 +99,8 @@ export function useAdFilterState() {
     selectedNeighborhoods,
     selectTransaction,
     setIsPropertyTypePickerOpen,
+    setLeadVisit,
+    setLeadVisitDate,
     setOnlyMine,
     setPublisher,
     setSelectedNeighborhoods,

@@ -57,7 +57,8 @@ export function hasActiveFilters(filters: AdManagementFilters, tab: AdsTab): boo
     );
   }
   return Boolean(
-    filters.neighborhoods.length ||
+    filters.leadVisit ||
+      filters.neighborhoods.length ||
       filters.propertyType ||
       filters.propertyTypes?.length ||
       filters.publisher ||

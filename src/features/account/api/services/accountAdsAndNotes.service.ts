@@ -15,6 +15,7 @@ import type {
 
 export async function getMyAds({
   isMine,
+  leadVisit,
   neighborhoods,
   page = 1,
   perPage = 20,
@@ -27,6 +28,7 @@ export async function getMyAds({
   type,
 }: {
   isMine?: boolean;
+  leadVisit?: boolean;
   neighborhoods?: Array<{ id?: string | number; name?: string } | string | number> | string;
   page?: number;
   perPage?: number;
@@ -51,6 +53,7 @@ export async function getMyAds({
   const searchParams: Record<string, string | number | boolean> = { page, per_page: perPage };
   if (type && type !== "all") searchParams.type = type;
   if (isMine !== undefined) searchParams.is_mine = isMine;
+  if (leadVisit !== undefined) searchParams.lead_visit = leadVisit;
   const searchTerm = (search ?? query)?.trim();
   if (searchTerm) searchParams.search = searchTerm;
   if (transaction) searchParams.transaction = transaction;

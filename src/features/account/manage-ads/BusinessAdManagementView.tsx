@@ -3,8 +3,8 @@ import { PageFrame } from "../../../shared/layout/PageFrame";
 import { TopBar } from "../../../shared/components/TopBar";
 import { Typography } from "../../../shared/ui/Typography";
 import { Button } from "../../../shared/ui/Button";
-import { SwitchButton } from "../../../shared/components/SwitchButton";
 import LinearCancelCircle from "../../../shared/icons/LinearCancelCircle";
+import LinearCancelSmall from "../../../shared/icons/LinearCancelSmall";
 import LinearFilterHorizontal from "../../../shared/icons/LinearFilterHorizontal";
 import LinearAnalytict from "../../../shared/icons/LinearAnalytics";
 import {
@@ -54,6 +54,7 @@ export function BusinessAdManagementView() {
     searchQuery,
     setActiveTab,
     setDeletingAdId,
+    setFilters,
     setIsSearching,
     setSearchQuery,
     setShowMineOnly,
@@ -62,7 +63,9 @@ export function BusinessAdManagementView() {
   } = useBusinessAdManagement();
 
   const navigate = useNavigate();
-  const filterLabel = activeFiltersPresent ? "فیلترها" : "فیلتر";
+  const hasAnyFilter = activeFiltersPresent || (!assignedTab && !isConsultant && showMineOnly);
+  const filterLabel = "فیلتر";
+  const selectedPropertyTypes = getFilterPropertyTypes(scopedFilters);
 
   const activeItemsReady = assignedTab
     ? !assignmentsQuery.isLoading && assignedAdvertisements.length > 0
@@ -139,37 +142,157 @@ export function BusinessAdManagementView() {
         </section>
       ) : null}
 
-      <section aria-label="فیلترهای مدیریت آگهی" className={`bg-surface flex h-14 shrink-0 items-center px-4 [direction:ltr] ${assignedTab || isConsultant ? "justify-end" : "justify-between"}`}>
-        {!assignedTab && !isConsultant ? (
-          <div className="flex items-center gap-2 [direction:rtl]">
-            <Typography as="span" variant="body" size="medium" weight="regular" className="bg-outline h-6 w-px" aria-hidden="true" />
-            <Typography as="span" variant="label" size="medium" weight="medium" className="text-on-surface-variant text-sm leading-5 font-medium">
-              آگهی من
-            </Typography>
-            <SwitchButton ariaLabel="نمایش آگهی‌های من" checked={showMineOnly} onChange={setShowMineOnly} />
-          </div>
-        ) : null}
-
-        <Link
-          className={`relative inline-flex items-center gap-1 rounded-lg border p-2 text-sm font-normal no-underline ${activeFiltersPresent ? "border-primary bg-primary-container text-primary" : "border-outline bg-surface text-on-surface-variant"}`}
-          state={{ filters: scopedFilters, onlyMine: assignedTab || isConsultant ? false : showMineOnly, tab: activeTab }}
-          to={adManagementPaths.filter}
+      <div className="border-outline bg-surface shrink-0 border-b">
+        <section
+          aria-label="فیلترهای مدیریت آگهی"
+          className="mr-4 flex items-center gap-2 overflow-x-auto py-2 pl-4 [direction:rtl]"
         >
-          <Typography as="span" variant="body" size="medium" weight="regular">{filterLabel}</Typography>
-          <LinearFilterHorizontal className="h-5 w-5" />
-          {activeFiltersPresent ? <span className="bg-primary ring-surface absolute -top-1 -right-1 h-2.5 w-2.5 rounded-full ring-2" /> : null}
-        </Link>
-      </section>
+          <Link
+            className={`relative inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border px-2 no-underline ${
+              hasAnyFilter
+                ? "border-primary bg-primary-container text-primary"
+                : "border-outline bg-surface text-on-surface-variant"
+            }`}
+            state={{
+              filters: scopedFilters,
+              onlyMine: assignedTab || isConsultant ? false : showMineOnly,
+              tab: activeTab,
+            }}
+            to={adManagementPaths.filter}
+          >
+            <LinearFilterHorizontal className="h-4 w-4 shrink-0" />
+            <Typography as="span" variant="label" size="medium" weight="medium">
+              {filterLabel}
+            </Typography>
+          </Link>
 
-      {activeFiltersPresent ? (
-        <section className="bg-surface flex shrink-0 gap-2 overflow-x-auto px-4 pb-3 [direction:rtl]">
-          {scopedFilters.neighborhoods.map((n) => <span key={n.id} className="border-primary bg-primary-container text-primary inline-flex h-8 shrink-0 items-center rounded-lg border px-2 text-xs font-medium">{n.name}</span>)}
-          {scopedFilters.transaction ? <span className="border-primary bg-primary-container text-primary inline-flex h-8 shrink-0 items-center rounded-lg border px-2 text-xs font-medium">{getTransactionLabel(scopedFilters.transaction)}</span> : null}
-          {getFilterPropertyTypes(scopedFilters).map((pt) => <span key={pt} className="border-primary bg-primary-container text-primary inline-flex h-8 shrink-0 items-center rounded-lg border px-2 text-xs font-medium">{adManagementPropertyTypeLabels[pt]}</span>)}
-          {!assignedTab && filters.status ? <span className="border-primary bg-primary-container text-primary inline-flex h-8 shrink-0 items-center rounded-lg border px-2 text-xs font-medium">{filters.status}</span> : null}
-          {!assignedTab && filters.publisher ? <span className="border-primary bg-primary-container text-primary inline-flex h-8 shrink-0 items-center rounded-lg border px-2 text-xs font-medium">{filters.publisher}</span> : null}
+          {!assignedTab && !isConsultant && showMineOnly ? (
+            <Button
+              unstyled
+              aria-label="حذف فیلتر آگهی من"
+              className="border-primary bg-primary-container text-primary inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border px-2"
+              onClick={() => setShowMineOnly(false)}
+              type="button"
+            >
+              <Typography as="span" variant="label" size="medium" weight="medium">
+                آگهی من
+              </Typography>
+              <LinearCancelSmall className="h-5 w-5 shrink-0" />
+            </Button>
+          ) : null}
+
+          {!assignedTab && scopedFilters.leadVisit ? (
+            <Button
+              unstyled
+              aria-label="حذف فیلتر بازدید سرنخ"
+              className="border-primary bg-primary-container text-primary inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border px-2"
+              onClick={() => setFilters({ ...filters, leadVisit: undefined })}
+              type="button"
+            >
+              <Typography as="span" variant="label" size="medium" weight="medium">
+                بازدید سرنخ
+              </Typography>
+              <LinearCancelSmall className="h-5 w-5 shrink-0" />
+            </Button>
+          ) : null}
+
+          {scopedFilters.neighborhoods.map((n) => (
+            <Button
+              unstyled
+              aria-label={`حذف فیلتر ${n.name}`}
+              className="border-primary bg-primary-container text-primary inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border px-2"
+              key={n.id}
+              onClick={() =>
+                setFilters({
+                  ...filters,
+                  neighborhoods: filters.neighborhoods.filter((item) => item.id !== n.id),
+                })
+              }
+              type="button"
+            >
+              <Typography as="span" variant="label" size="medium" weight="medium">
+                {n.name}
+              </Typography>
+              <LinearCancelSmall className="h-5 w-5 shrink-0" />
+            </Button>
+          ))}
+
+          {scopedFilters.transaction ? (
+            <Button
+              unstyled
+              aria-label={`حذف فیلتر ${getTransactionLabel(scopedFilters.transaction)}`}
+              className="border-primary bg-primary-container text-primary inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border px-2"
+              onClick={() =>
+                setFilters({
+                  ...filters,
+                  propertyType: undefined,
+                  propertyTypes: undefined,
+                  transaction: undefined,
+                })
+              }
+              type="button"
+            >
+              <Typography as="span" variant="label" size="medium" weight="medium">
+                {getTransactionLabel(scopedFilters.transaction)}
+              </Typography>
+              <LinearCancelSmall className="h-5 w-5 shrink-0" />
+            </Button>
+          ) : null}
+
+          {selectedPropertyTypes.map((pt) => (
+            <Button
+              unstyled
+              aria-label={`حذف فیلتر ${adManagementPropertyTypeLabels[pt]}`}
+              className="border-primary bg-primary-container text-primary inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border px-2"
+              key={pt}
+              onClick={() => {
+                const nextPropertyTypes = selectedPropertyTypes.filter((item) => item !== pt);
+                setFilters({
+                  ...filters,
+                  propertyType: nextPropertyTypes[0],
+                  propertyTypes: nextPropertyTypes.length ? nextPropertyTypes : undefined,
+                });
+              }}
+              type="button"
+            >
+              <Typography as="span" variant="label" size="medium" weight="medium">
+                {adManagementPropertyTypeLabels[pt]}
+              </Typography>
+              <LinearCancelSmall className="h-5 w-5 shrink-0" />
+            </Button>
+          ))}
+
+          {!assignedTab && filters.status ? (
+            <Button
+              unstyled
+              aria-label={`حذف فیلتر ${filters.status}`}
+              className="border-primary bg-primary-container text-primary inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border px-2"
+              onClick={() => setFilters({ ...filters, status: undefined })}
+              type="button"
+            >
+              <Typography as="span" variant="label" size="medium" weight="medium">
+                {filters.status}
+              </Typography>
+              <LinearCancelSmall className="h-5 w-5 shrink-0" />
+            </Button>
+          ) : null}
+
+          {!assignedTab && filters.publisher ? (
+            <Button
+              unstyled
+              aria-label={`حذف فیلتر ${filters.publisher}`}
+              className="border-primary bg-primary-container text-primary inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border px-2"
+              onClick={() => setFilters({ ...filters, publisher: undefined })}
+              type="button"
+            >
+              <Typography as="span" variant="label" size="medium" weight="medium">
+                {filters.publisher}
+              </Typography>
+              <LinearCancelSmall className="h-5 w-5 shrink-0" />
+            </Button>
+          ) : null}
         </section>
-      ) : null}
+      </div>
 
       <main ref={scrollRef} className={`flex min-h-0 flex-1 flex-col overflow-x-hidden overflow-y-auto ${(assignedTab ? !assignmentsQuery.isLoading && !assignmentsQuery.isError && assignedAdvertisements.length === 0 : !adsQuery.isLoading && !adsQuery.isError && activeAdvertisements.length === 0) ? "bg-surface" : "bg-surface-container pb-4"}`}>
         <div className={(assignedTab ? !assignmentsQuery.isLoading && !assignmentsQuery.isError && assignedAdvertisements.length === 0 : !adsQuery.isLoading && !adsQuery.isError && activeAdvertisements.length === 0) ? "bg-surface flex min-h-0 flex-1 flex-col" : assignedTab ? "space-y-3 pb-4" : "space-y-2"}>
@@ -183,7 +306,7 @@ export function BusinessAdManagementView() {
                 <AssignedConsultantAdCard ad={ad} assignment={assignment} countdown={getAssignmentCountdown(assignment)} key={assignment.id} loadMoreRef={i === preloadIndex ? loadMoreRef : undefined} />
               ))
             ) : (
-              <AccountMyAdsEmptyState filterLabel="همه" mode="compact" />
+              <AccountMyAdsEmptyState filterLabel="همه" mode="compact" showAction={false} />
             )
           ) : adsQuery.isLoading ? (
             <>{Array.from({ length: 3 }).map((_, i) => <AdCardSkeleton key={i} variant="management" />)}</>

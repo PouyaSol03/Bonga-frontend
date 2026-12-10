@@ -32,6 +32,8 @@ export type AdManagementPropertyType =
   | "project-partnership";
 
 export type AdManagementFilters = {
+  leadVisit?: boolean;
+  leadVisitDate?: string;
   propertyType?: AdManagementPropertyType;
   propertyTypes?: AdManagementPropertyType[];
   neighborhoods: AdManagementSelectedNeighborhood[];

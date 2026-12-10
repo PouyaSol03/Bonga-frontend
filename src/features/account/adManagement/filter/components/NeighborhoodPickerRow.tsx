@@ -13,7 +13,7 @@ import {
   toSelectedNeighborhood,
 } from "../filterHelpers";
 import type { NeighborhoodPickerRowProps } from "../types";
-import { NeighborhoodPickerBottomSheet } from "./NeighborhoodPickerBottomSheet";
+import { NeighborhoodPicker } from "../../../../search/filters/NeighborhoodPicker";
 
 export function NeighborhoodPickerRow({
   onChange,
@@ -55,7 +55,7 @@ export function NeighborhoodPickerRow({
   };
 
   return (
-    <section className="bg-surface mt-2 p-4" aria-label="محله">
+    <section className="bg-surface p-4" aria-label="محله">
       <Button
         unstyled
         className="flex w-full items-center justify-between gap-4 text-right [direction:ltr]"
@@ -66,11 +66,10 @@ export function NeighborhoodPickerRow({
           as="span"
           variant="label"
           size="medium"
-          weight="medium"
-          className="text-primary flex items-center gap-1 text-sm font-medium"
+          className="border-outline text-on-surface-variant inline-flex h-8 items-center gap-1 rounded-lg border px-2 font-normal"
         >
           <LinearArrowLeft1 className="h-5 w-5" />
-          <Typography as="span" variant="label" size="medium" weight="medium">
+          <Typography as="span" variant="label" size="medium" className="font-normal">
             {selectionLabel}
           </Typography>
         </Typography>
@@ -102,20 +101,22 @@ export function NeighborhoodPickerRow({
         </div>
       ) : null}
 
-      <NeighborhoodPickerBottomSheet
-        cityId={cityId}
-        cityName={selectedCity?.name}
-        isLoading={neighborhoodsQuery.isLoading}
-        isOpen={isPickerOpen}
-        neighborhoods={neighborhoods}
-        onClose={() => setIsPickerOpen(false)}
-        onRemove={removeNeighborhood}
-        onToggle={toggleNeighborhood}
-        query={query}
-        selectedIds={selectedIds}
-        selectedNeighborhoods={selectedNeighborhoods}
-        setQuery={setQuery}
-      />
+      {isPickerOpen ? (
+        <NeighborhoodPicker
+          applyButtonLabel="تایید"
+          cityId={cityId}
+          neighborhoods={neighborhoods}
+          neighborhoodsQuery={neighborhoodsQuery}
+          onApply={() => setIsPickerOpen(false)}
+          onClose={() => setIsPickerOpen(false)}
+          query={query}
+          removeNeighborhood={removeNeighborhood}
+          selectedIds={selectedIds}
+          selectedNeighborhoods={selectedNeighborhoods}
+          setQuery={setQuery}
+          toggleNeighborhood={toggleNeighborhood}
+        />
+      ) : null}
     </section>
   );
 }

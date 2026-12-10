@@ -102,7 +102,9 @@ export function useSearchMapSaveAndRequest({
           ? "user"
           : senderId === "independent-consultant"
             ? "agent"
-            : "agency";
+            : senderId === "agency-consultant"
+              ? "agency-consultant"
+              : "agency";
 
       createPropertyRequestMutation.mutate(
         {

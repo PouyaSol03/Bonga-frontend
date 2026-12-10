@@ -15,19 +15,32 @@ export function resolvePropertyRequestOwnerType(): PropertyRequestOwnerType {
 }
 
 export function resolvePropertyRequestScope(
-  overrideOwner?: PropertyRequestOwnerType,
+  overrideOwner?: PropertyRequestOwnerType | "agent",
 ): PropertyRequestScope {
   const v2Role = getActiveV2Role();
-  const ownerType = overrideOwner ?? resolvePropertyRequestOwnerType();
+  const ownerType: PropertyRequestOwnerType =
+    overrideOwner === "agent" ? "user" : (overrideOwner ?? resolvePropertyRequestOwnerType());
 
-  const isV2Supported = V2_SUPPORTED_REQUEST_ROLES.has(v2Role);
+  const roleSegment: V2RoleSegment =
+    overrideOwner === "user"
+      ? "personal"
+      : overrideOwner === "agent"
+        ? "independent-consultant"
+        : overrideOwner === "agency-consultant"
+          ? "agency-consultant"
+          : overrideOwner === "agency"
+            ? "agency"
+            : v2Role;
+
+  const isV2Supported =
+    overrideOwner !== undefined || V2_SUPPORTED_REQUEST_ROLES.has(roleSegment);
 
   if (isV2Supported) {
     return {
       apiVersion: "v2",
-      basePath: `${v2Role}/requests`,
+      basePath: `${roleSegment}/requests`,
       ownerType,
-      roleSegment: v2Role,
+      roleSegment,
     };
   }
 
@@ -35,7 +48,7 @@ export function resolvePropertyRequestScope(
     apiVersion: "v1",
     basePath: ownerType === "agency" ? "agency/requests" : "me/requests",
     ownerType,
-    roleSegment: v2Role,
+    roleSegment,
   };
 }
 

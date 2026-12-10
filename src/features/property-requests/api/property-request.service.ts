@@ -42,7 +42,7 @@ function ensureSuccessful(record: Record<string, unknown> | undefined) {
 export async function createPropertyRequest(
   input: PropertyRequestCreateInput,
 ): Promise<PropertyRequestCreateResult> {
-  const scope = resolvePropertyRequestScope();
+  const scope = resolvePropertyRequestScope(input.owner_type);
   const filters = (
     Array.isArray(input.filters) ? input.filters : buildPropertyRequestFilters(input.filters)
   ).filter((f) => !ignoredRequestFilterFields.has(f.field));

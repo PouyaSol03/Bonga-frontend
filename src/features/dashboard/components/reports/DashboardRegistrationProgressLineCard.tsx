@@ -94,6 +94,10 @@ export function DashboardRegistrationProgressLineCard({
   const needsScroll = dataset.length > (effectivePeriod === "month" ? 4 : 6);
   const itemWidth = effectivePeriod === "month" ? 64 : 48;
   const contentWidth = needsScroll ? Math.max(340, dataset.length * itemWidth) : "100%";
+  const maxAds = dataset.reduce((max, item) => Math.max(max, item.ads), 0);
+  const yStep = maxAds <= 5 ? 1 : Math.ceil(maxAds / 5);
+  const yMax = yStep * 5;
+  const yTicks = [0, yStep, yStep * 2, yStep * 3, yStep * 4, yMax];
 
   return (
     <section className="bg-surface w-full p-4 [direction:rtl]">
@@ -265,11 +269,11 @@ export function DashboardRegistrationProgressLineCard({
                 />
                 <YAxis
                   axisLine={false}
-                  domain={[0, 100]}
+                  domain={[0, yMax]}
                   tick={{ fontSize: 9, fill: "var(--on-surface-variant, #808080)" }}
                   tickFormatter={(v) => toPersianNumber(v)}
                   tickLine={false}
-                  ticks={[0, 20, 40, 60, 80, 100]}
+                  ticks={yTicks}
                 />
                 <Tooltip
                   content={({ active, payload }) => {

@@ -64,6 +64,10 @@ export function ViewAdPerformanceProgressCharts({
     };
   });
   const selectedDay = days[selectedIndex] ?? days[5];
+  const maxDayValue = days.reduce((max, day) => Math.max(max, day.value), 0);
+  const yStep = maxDayValue <= 4 ? 1 : Math.ceil(maxDayValue / 4);
+  const yMax = yStep * 4;
+  const yTicks = [0, yStep, yStep * 2, yStep * 3, yMax];
   const tooltipText = selectedDay ? toPersianNumber(selectedDay.value) : "";
   const totalValueText = chartData
     ? toPersianNumber(chartData.total_metric_value)
@@ -181,11 +185,17 @@ export function ViewAdPerformanceProgressCharts({
                 />
                 <YAxis
                   axisLine={false}
-                  domain={[0, 5000]}
+                  domain={[0, yMax]}
                   tick={{ fill: "var(--on-surface-variant-low)", fontSize: 11 }}
-                  tickFormatter={(val) => (val === 0 ? "۰" : `${toPersianNumber(val / 1000)} k`)}
+                  tickFormatter={(val) =>
+                    val === 0
+                      ? "۰"
+                      : val >= 1000
+                        ? `${toPersianNumber(Number((val / 1000).toFixed(1)))} k`
+                        : toPersianNumber(val)
+                  }
                   tickLine={false}
-                  ticks={[0, 1000, 2000, 3000, 4000, 5000]}
+                  ticks={yTicks}
                   width={30}
                 />
                 <Bar

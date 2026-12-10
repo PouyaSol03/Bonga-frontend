@@ -76,14 +76,7 @@ const apiOptions: Options = {
           /\bapplication\/[a-z0-9.+-]+\+json\b/.test(contentType);
 
         if (!isJsonResponse) {
-          if (
-            response.status === 401 &&
-            !isAuthApiRequest(request) &&
-            !isPublicApiRequest(request, options) &&
-            !isBackgroundPollingRequest(request)
-          ) {
-            redirectForAuthError(response.status);
-          }
+          if (response.status === 401) return;
 
           const message = contentType.includes("text/html")
             ? "پاسخ HTML غیرمنتظره از سرور دریافت شد. مسیر API یا نشست کاربر را بررسی کنید."

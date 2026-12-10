@@ -37,22 +37,27 @@ function SearchMapHeaderComponent({
   onChipClick,
   onChipRemove,
   onQueryChange,
+  onSearchSubmit,
   onSavedClick,
   onBack,
 }: SearchMapHeaderProps) {
   const navigate = useNavigate();
   const [inputValue, setInputValue] = useState(currentQuery);
   const prevCurrentQueryRef = useRef(currentQuery);
+  const shouldPublishRef = useRef(false);
   const debouncedQuery = useDebouncedValue(inputValue, 350);
 
   useEffect(() => {
     if (prevCurrentQueryRef.current === currentQuery) return;
     prevCurrentQueryRef.current = currentQuery;
+    shouldPublishRef.current = false;
     setInputValue(currentQuery);
   }, [currentQuery]);
 
   useEffect(() => {
+    if (!shouldPublishRef.current) return;
     if (debouncedQuery.trim() === currentQuery.trim()) return;
+    shouldPublishRef.current = false;
     onQueryChange?.(debouncedQuery);
   }, [debouncedQuery, currentQuery, onQueryChange]);
 
@@ -66,10 +71,12 @@ function SearchMapHeaderComponent({
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault();
-    onQueryChange?.(inputValue);
+    shouldPublishRef.current = false;
+    onSearchSubmit?.(inputValue);
   };
 
   const handleClear = () => {
+    shouldPublishRef.current = false;
     setInputValue("");
     onQueryChange?.("");
   };
@@ -99,7 +106,10 @@ function SearchMapHeaderComponent({
               aria-label="جستجو در آگهی‌های نقشه"
               className="home-search-input text-on-surface caret-primary placeholder:text-on-surface-variant-low min-w-0 flex-1 appearance-none border-0 bg-transparent p-0 text-right text-sm leading-5 font-normal outline-none"
               enterKeyHint="search"
-              onChange={(event) => setInputValue(event.target.value)}
+              onChange={(event) => {
+                shouldPublishRef.current = true;
+                setInputValue(event.target.value);
+              }}
               placeholder="جستجو در آگهی‌ها"
               type="search"
               value={inputValue}

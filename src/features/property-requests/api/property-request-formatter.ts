@@ -84,6 +84,23 @@ export function getPropertyRequestDetails(request: PropertySearchRequest) {
 
   const priceRange = formatRange(filters.price_min, filters.price_max, formatCompactToman, "قیمت");
   if (priceRange) details.push(priceRange);
+
+  const mortgageRange = formatRange(
+    filters.mortgage_price_min ?? filters.deposit_min,
+    filters.mortgage_price_max ?? filters.deposit_max,
+    formatCompactToman,
+    "رهن",
+  );
+  if (mortgageRange) details.push(mortgageRange);
+
+  const rentRange = formatRange(
+    filters.rent_price_min ?? filters.rent_min,
+    filters.rent_price_max ?? filters.rent_max,
+    formatCompactToman,
+    "اجاره",
+  );
+  if (rentRange) details.push(rentRange);
+
   if (filters.rooms)
     details.push(roomLabels[filters.rooms] ?? `${formatPropertyRequestValue(filters.rooms)} خوابه`);
 
@@ -109,12 +126,20 @@ export function getPropertyRequestDetails(request: PropertySearchRequest) {
     "building_age",
     "category_id",
     "city_id",
+    "deposit_max",
+    "deposit_min",
     "form_code",
     "from_code",
+    "mortgage_price_max",
+    "mortgage_price_min",
     "neighborhood_id",
     "neighborhoods",
     "price_max",
     "price_min",
+    "rent_max",
+    "rent_min",
+    "rent_price_max",
+    "rent_price_min",
     "rooms",
     "focus",
     "view",
@@ -127,7 +152,21 @@ export function getPropertyRequestDetails(request: PropertySearchRequest) {
     else if (key === "is_special" && (val === "true" || val === "1")) details.push("آگهی ویژه");
     else if (key === "query" || key === "q" || key === "qsearch")
       details.push(formatPropertyRequestValue(val));
-    else {
+    else if (key.endsWith("_min") || key.endsWith("_max")) {
+      const baseKey = key.slice(0, -4);
+      const minKey = `${baseKey}_min`;
+      const maxKey = `${baseKey}_max`;
+      handled.add(minKey);
+      handled.add(maxKey);
+      const baseLabel = propertyRequestFilterLabels[baseKey] ?? baseKey.replace(/_/g, " ");
+      const rangeText = formatRange(
+        filters[minKey],
+        filters[maxKey],
+        formatPropertyRequestValue,
+        baseLabel,
+      );
+      if (rangeText) details.push(rangeText);
+    } else {
       const label = propertyRequestFilterLabels[key] ?? key.replace(/_/g, " ");
       details.push(`${label} ${formatPropertyRequestValue(val)}`);
     }

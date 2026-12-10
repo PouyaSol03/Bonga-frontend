@@ -150,6 +150,7 @@ export function SearchMapSearchScreen({
           }
           contentClassName="pl-4 pr-1"
           onBack={view === "saved" ? () => setView("search") : () => { onClose(); onBack(); }}
+          placement="inline"
         />
         <div className="flex h-11 items-center justify-between gap-4 px-4">
           <Typography as="p" variant="title" size="medium" weight="semibold" className="text-on-surface">

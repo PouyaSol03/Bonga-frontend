@@ -23,22 +23,22 @@ export function SearchMapFilterChips({
           unstyled
           key={chip.id}
           dir="rtl"
-          className={`focus-visible:outline-primary/25 inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 rounded-[10px] border p-2 text-sm leading-5 font-medium focus-visible:outline-[3px] focus-visible:outline-offset-2 ${
+          className={`focus-visible:outline-primary/25 inline-flex h-8 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg border px-2.5 text-xs leading-4 font-medium focus-visible:outline-[3px] focus-visible:outline-offset-2 ${
             chip.isActive
-              ? "border-primary bg-primary/16 text-primary"
+              ? "border-primary bg-primary-container text-primary"
               : "border-outline bg-surface text-on-surface"
           }`}
           type="button"
           onClick={() => onChipClick?.(chip)}
         >
-          {chip.id === "filters" ? <LinearFilterHorizontal className="h-5 w-5" /> : null}
+          {chip.id === "filters" ? <LinearFilterHorizontal className="h-4 w-4 shrink-0" /> : null}
 
           <Typography
             as="span"
             variant="label"
             size="medium"
             weight="medium"
-            className="text-sm font-medium whitespace-nowrap"
+            className="whitespace-nowrap"
           >
             {chip.label}
           </Typography>

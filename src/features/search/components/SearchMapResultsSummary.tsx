@@ -17,7 +17,7 @@ export function SearchMapResultsSummary({
 }: SearchMapResultsSummaryProps) {
   return (
     <div
-      className="pointer-events-none absolute inset-x-0 top-[64px] z-[520] flex items-center justify-center gap-3 px-4"
+      className="pointer-events-none absolute inset-x-0 top-[56px] z-[520] flex items-center justify-center gap-3 px-4"
       aria-live="polite"
       dir="rtl"
     >

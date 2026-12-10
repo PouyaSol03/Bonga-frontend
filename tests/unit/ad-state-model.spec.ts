@@ -73,7 +73,7 @@ test.each([
 });
 
 test.each([
-  ["published", "preview edit result delete upgrade history"],
+  ["published", "preview edit delete upgrade history"],
   ["wait_for_stop", "preview edit delete history"],
   ["wait_for_deal_confirmation", "preview edit delete history"],
   ["wait_for_payment", "preview edit payment delete history"],

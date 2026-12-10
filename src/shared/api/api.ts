@@ -140,7 +140,7 @@ const apiOptions: Options = {
     statusCodes: [401],
     delay: () => 250,
     shouldRetry: ({ error, retryCount }) => {
-      if (retryCount >= 1) return false;
+      if (retryCount > 1) return false;
       if (!(error instanceof HTTPError) || error.response.status !== 401) return false;
       if (isAuthApiRequest(error.request)) return false;
       return Boolean(getStoredAccessToken());

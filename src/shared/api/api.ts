@@ -131,6 +131,14 @@ const apiOptions: Options = {
         if (accessToken) request.headers.set("Authorization", `Bearer ${accessToken}`);
       },
     ],
+    beforeRetry: [
+      ({ request, options }) => {
+        if (options.context.authenticated === false) return;
+        const token = getStoredAccessToken();
+        if (token) request.headers.set("Authorization", `Bearer ${token}`);
+        else request.headers.delete("Authorization");
+      },
+    ],
   },
   parseJson: (text) => (text ? JSON.parse(text) : null),
   prefix: baseUrl || "/",

@@ -19,18 +19,21 @@ export function getPersonalAdContacts(
     agencyData?.agency && typeof agencyData.agency === "object"
       ? (agencyData.agency as Record<string, unknown>)
       : undefined;
-  const queryPhone = readText(
-    agencyData?.phone1 ??
-      agencyData?.phone ??
-      agencyData?.agency_phone ??
-      agencyData?.mobile ??
-      agencyObj?.phone1 ??
-      agencyObj?.phone ??
-      agencyObj?.agency_phone ??
-      agencyObj?.mobile ??
-      agencyObj?.phone2 ??
+  const queryPhone =
+    [
+      agencyData?.phone1,
+      agencyData?.phone,
+      agencyData?.agency_phone,
+      agencyData?.mobile,
+      agencyObj?.phone1,
+      agencyObj?.phone,
+      agencyObj?.agency_phone,
+      agencyObj?.mobile,
+      agencyObj?.phone2,
       agencyObj?.phone3,
-  );
+    ]
+      .map((value) => readText(value))
+      .find((value) => value.trim() !== "") ?? "";
 
   const agencyPhone = readText(
     sourceAd?.assigned_agency_phone ??

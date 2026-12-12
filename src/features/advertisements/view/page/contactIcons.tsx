@@ -56,7 +56,9 @@ export function ClockIcon({ className = "" }: { className?: string }) {
 }
 
 export function SocialIcon({ type }: { type: "instagram" | "telegram" | "whatsapp" }) {
-  if (type === "instagram") return <TonalInstagram className="h-8 w-8" />;
-  if (type === "telegram") return <TonalTelegram className="h-8 w-8" />;
-  return <TonalWhatsapp className="h-8 w-8" />;
+  if (type === "instagram")
+    return <TonalInstagram className="text-on-surface-variant-low h-6 w-6" />;
+  if (type === "telegram")
+    return <TonalTelegram className="text-on-surface-variant-low h-6 w-6" />;
+  return <TonalWhatsapp className="text-on-surface-variant-low h-6 w-6" />;
 }

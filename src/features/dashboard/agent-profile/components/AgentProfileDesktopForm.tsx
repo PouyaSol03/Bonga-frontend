@@ -100,19 +100,19 @@ export function AgentProfileDesktopForm({
         </Typography>
         <div className="mt-4 grid grid-cols-1 gap-7 lg:grid-cols-3">
           <DesktopField
-            icon={<TonalTelegram className="h-6 w-6" />}
+            icon={<TonalTelegram className="text-on-surface-variant-low h-6 w-6" />}
             onChange={onTelegramChange}
             placeholder="آیدی تلگرام بدون @"
             value={telegram}
           />
           <DesktopField
-            icon={<TonalWhatsapp className="h-6 w-6" />}
+            icon={<TonalWhatsapp className="text-on-surface-variant-low h-6 w-6" />}
             onChange={onWhatsappChange}
             placeholder="شماره واتساپ بدون صفر"
             value={whatsapp}
           />
           <DesktopField
-            icon={<TonalInstagram className="h-6 w-6" />}
+            icon={<TonalInstagram className="text-on-surface-variant-low h-6 w-6" />}
             onChange={onInstagramChange}
             placeholder="آیدی اینستاگرام بدون @"
             value={instagram}

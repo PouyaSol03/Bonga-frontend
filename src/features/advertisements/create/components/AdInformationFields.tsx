@@ -325,7 +325,7 @@ function SocialFields({
           label="آیدی تلگرام"
           onChange={(event) => onSetField("telegram", event.target.value)}
           placeholder="آیدی تلگرام خود را وارد کنید"
-          trailingSlot={<TonalTelegram className="text-on-surface-variant h-6 w-6" />}
+          trailingSlot={<TonalTelegram className="text-on-surface-variant-low h-6 w-6" />}
           value={telegram}
         />
         <TextField
@@ -333,7 +333,7 @@ function SocialFields({
           label="شماره واتساپ"
           onChange={(event) => onSetField("whatsapp", event.target.value)}
           placeholder="شماره واتساپ خود را بدون صفر وارد کنید"
-          trailingSlot={<TonalWhatsapp className="text-on-surface-variant h-6 w-6" />}
+          trailingSlot={<TonalWhatsapp className="text-on-surface-variant-low h-6 w-6" />}
           value={whatsapp}
         />
       </div>

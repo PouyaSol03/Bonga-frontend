@@ -64,6 +64,11 @@ export function useNotificationRealtimeSocket(handlers: NotificationRealtimeHand
     };
 
     const handleConnect = () => {
+      // Restore the stream after a reconnect, then refresh the snapshot.
+      socket.emit("notification:subscribe", {
+        page: "1",
+        per_page: String(notificationsPerPage),
+      });
       void handlersRef.current.refetchNotifications();
       void handlersRef.current.refetchUnreadCount();
     };

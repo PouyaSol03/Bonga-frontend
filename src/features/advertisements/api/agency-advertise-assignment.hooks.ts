@@ -104,6 +104,7 @@ export function useCancelUserAssignmentMutation() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.account.myAdsRoot() });
       void queryClient.invalidateQueries({ queryKey: queryKeys.advertisements.all });
+      void queryClient.invalidateQueries({ queryKey: ["advertisement", "re-register-status"] });
     },
   });
 }
@@ -114,6 +115,7 @@ export function useRestoreArchivedAdMutation() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.account.myAdsRoot() });
       void queryClient.invalidateQueries({ queryKey: queryKeys.advertisements.all });
+      void queryClient.invalidateQueries({ queryKey: ["advertisement", "re-register-status"] });
     },
   });
 }
@@ -124,6 +126,7 @@ export function useCreateStopPublishRequestMutation() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.account.myAdsRoot() });
       void queryClient.invalidateQueries({ queryKey: queryKeys.advertisements.all });
+      void queryClient.invalidateQueries({ queryKey: ["advertisement", "re-register-status"] });
     },
   });
 }
@@ -134,6 +137,7 @@ export function useCancelStopPublishRequestMutation() {
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: queryKeys.account.myAdsRoot() });
       void queryClient.invalidateQueries({ queryKey: queryKeys.advertisements.all });
+      void queryClient.invalidateQueries({ queryKey: ["advertisement", "re-register-status"] });
     },
   });
 }

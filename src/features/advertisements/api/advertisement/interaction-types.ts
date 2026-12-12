@@ -43,4 +43,4 @@ export interface AgencyRemoveAdPayload {
   description?: string;
 }
 
-export type AdvertisementEngagementEventType = "impression" | "call";
+export type AdvertisementEngagementEventType = "impression" | "call" | "chat";

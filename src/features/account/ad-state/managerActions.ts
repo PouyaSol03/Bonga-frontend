@@ -47,7 +47,18 @@ export function getManagerActions(
     return [preview, history];
   }
   if (status === "published") {
-    return [preview, edit, result, remove, upgrade, history];
+    const assignedAgencyId =
+      adSource && typeof adSource === "object"
+        ? (adSource as { assigned_agency_id?: unknown }).assigned_agency_id
+        : undefined;
+    const hasAssignedAgency =
+      assignedAgencyId !== null &&
+      assignedAgencyId !== undefined &&
+      String(assignedAgencyId).trim() !== "";
+
+    return hasAssignedAgency
+      ? [preview, edit, result, remove, upgrade, history]
+      : [preview, edit, remove, upgrade, history];
   }
   if (status === "wait_for_stop" || status === "wait_for_deal_confirmation") {
     return [preview, edit, remove, history];

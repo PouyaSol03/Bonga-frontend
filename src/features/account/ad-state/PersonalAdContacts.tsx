@@ -1,6 +1,8 @@
 import { readText } from "../../../shared/lib/textUtils";
 import type { AdCardData } from "../../advertisements/components/AdCard";
 import "../../advertisements/components/AdCard.css";
+import { createOrGetAdvertiseChat, createOrGetAgencyChat } from "../../chat/api/chat.service";
+import { getChatThreadId } from "../../advertisements/view/page/chatThreadId";
 import { getMyAdStatusInfo } from "../myAdsStatus";
 
 export function getPersonalAdContacts(
@@ -17,14 +19,21 @@ export function getPersonalAdContacts(
     agencyData?.agency && typeof agencyData.agency === "object"
       ? (agencyData.agency as Record<string, unknown>)
       : undefined;
-  const queryPhone = readText(
-    agencyData?.phone ??
-      agencyData?.agency_phone ??
-      agencyData?.mobile ??
-      agencyObj?.phone ??
-      agencyObj?.agency_phone ??
+  const queryPhone =
+    [
+      agencyData?.phone1,
+      agencyData?.phone,
+      agencyData?.agency_phone,
+      agencyData?.mobile,
+      agencyObj?.phone1,
+      agencyObj?.phone,
+      agencyObj?.agency_phone,
       agencyObj?.mobile,
-  );
+      agencyObj?.phone2,
+      agencyObj?.phone3,
+    ]
+      .map((value) => readText(value))
+      .find((value) => value.trim() !== "") ?? "";
 
   const agencyPhone = readText(
     sourceAd?.assigned_agency_phone ??
@@ -65,14 +74,29 @@ export function getPersonalAdContacts(
     }
   };
 
-  const handleSendMessage = () => {
+  const handleSendMessage = async () => {
+    const currentId = adId ?? (card ? String(card.id) : undefined);
+    try {
+      const thread = agencyId
+        ? await createOrGetAgencyChat(agencyId)
+        : currentId
+          ? await createOrGetAdvertiseChat(currentId)
+          : null;
+      const threadId = thread ? getChatThreadId(thread) : "";
+      if (threadId) {
+        window.location.href = `/chat/${encodeURIComponent(threadId)}`;
+        return;
+      }
+    } catch {
+      // Fallback to chat list if thread creation fails
+    }
+
     const chatQuery = new URLSearchParams();
     if (consultantUserId) {
       chatQuery.set("userId", consultantUserId);
     } else if (agencyId) {
       chatQuery.set("agencyId", agencyId);
     }
-    const currentId = adId ?? (card ? String(card.id) : undefined);
     if (currentId) {
       chatQuery.set("adId", currentId);
     }

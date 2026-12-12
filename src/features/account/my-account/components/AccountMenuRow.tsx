@@ -62,7 +62,15 @@ export function AccountMenuRow({
         {action.label}
       </Typography>
       <AccountIcon
-        className={`h-6 w-6 shrink-0 ${isDanger ? "text-error" : isWarning ? "text-amber-600" : "text-on-surface-variant"}`}
+        className={`h-6 w-6 shrink-0 ${
+          isDisabled
+            ? "text-on-surface/40"
+            : isDanger
+              ? "text-error"
+              : isWarning
+                ? "text-amber-600"
+                : "text-on-surface-variant"
+        }`}
         name={action.icon}
       />
     </>

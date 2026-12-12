@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 
 import { SearchEmptyState } from "../../../../shared/components/SearchEmptyState";
 import LinearRefresh from "../../../../shared/icons/LinearRefresh";
@@ -7,7 +7,7 @@ import { Typography } from "../../../../shared/ui/Typography";
 import { PropertyRequestResults } from "../../PropertyRequestResults";
 import type { AdvertisementItem } from "../../../advertisements/api/advertisement.service";
 import type { PropertySearchRequest } from "../../api/property-request.service";
-import { usePropertyRequestMatchesListQuery } from "../../api/property-request.hooks";
+import { usePropertyRequestMatchesListInfiniteQuery } from "../../api/property-request.hooks";
 import type { RequestFilterId } from "../types";
 import {
   CriteriaRequestsSkeleton,
@@ -31,31 +31,54 @@ export function RequestResultsTab({
   isLoading: boolean;
   variant: "account" | "default";
 }) {
-  // One matches call for the whole tab. The card must not call this itself.
-  const matchesQuery = usePropertyRequestMatchesListQuery(1, 20, filteredRequests.length > 0);
-  const groups = matchesQuery.data?.groups;
+  // One paginated matches call for the whole tab. The card must not call this itself.
+  const matchesQuery = usePropertyRequestMatchesListInfiniteQuery(20, filteredRequests.length > 0);
+  const { fetchNextPage, hasNextPage, isFetchingNextPage } = matchesQuery;
+  const groups = useMemo(
+    () => matchesQuery.data?.pages.flatMap((page) => page.groups) ?? [],
+    [matchesQuery.data],
+  );
+
+  // Load every page so requests whose matches sit on later pages still find them.
+  useEffect(() => {
+    if (hasNextPage && !isFetchingNextPage) {
+      void fetchNextPage();
+    }
+  }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
 
   const { allAds, adsByRequest } = useMemo(() => {
     const seen = new Set<string>();
     const all: AdvertisementItem[] = [];
     const byRequest = new Map<string, AdvertisementItem[]>();
 
-    (groups ?? []).forEach((group) => {
+    groups.forEach((group) => {
       group.ads.forEach((ad, index) => {
         const key = String(ad.id ?? ad._id ?? `${group.requestId}-${index}`);
+
+        // An ad can match several requests: add it to each group before the global dedupe.
+        if (group.requestId) {
+          const list = byRequest.get(group.requestId) ?? [];
+          if (!list.some((item) => String(item.id ?? item._id) === key)) {
+            list.push(ad);
+          }
+          byRequest.set(group.requestId, list);
+        }
+
         if (seen.has(key)) return;
         seen.add(key);
         all.push(ad);
-
-        if (!group.requestId) return;
-        const list = byRequest.get(group.requestId) ?? [];
-        list.push(ad);
-        byRequest.set(group.requestId, list);
       });
     });
 
     return { adsByRequest: byRequest, allAds: all };
   }, [groups]);
+
+  const selectedAds =
+    activeFilterId === "all" || adsByRequest.size === 0
+      ? allAds
+      : (adsByRequest.get(activeFilterId) ?? []);
+  const displayRequest =
+    filteredRequests.find((request) => request.id === activeFilterId) ?? filteredRequests[0];
 
   if (isLoading) {
     return <CriteriaRequestsSkeleton />;
@@ -71,7 +94,10 @@ export function RequestResultsTab({
     );
   }
 
-  if (filteredRequests.length > 0 && matchesQuery.isLoading) {
+  if (
+    filteredRequests.length > 0 &&
+    (matchesQuery.isLoading || (isFetchingNextPage && selectedAds.length === 0))
+  ) {
     return <CriteriaRequestsSkeleton />;
   }
 
@@ -97,13 +123,8 @@ export function RequestResultsTab({
   }
 
   // If the API sends no request id, show the one matches list instead of a false empty state.
-  const selectedAds =
-    activeFilterId === "all" || adsByRequest.size === 0
-      ? allAds
-      : (adsByRequest.get(activeFilterId) ?? []);
-  const showResultsEmpty = filteredRequests.length === 0 || selectedAds.length === 0;
-  const displayRequest =
-    filteredRequests.find((request) => request.id === activeFilterId) ?? filteredRequests[0];
+  const showResultsEmpty =
+    filteredRequests.length === 0 || (selectedAds.length === 0 && !isFetchingNextPage);
 
   return (
     <div className={showResultsEmpty ? "bg-surface" : "bg-surface-container space-y-2"}>

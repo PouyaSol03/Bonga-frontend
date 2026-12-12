@@ -44,7 +44,7 @@ export function NewAdFlowHeader({
           : step === "media"
             ? goToDetails
             : step === "details"
-              ? () => navigate(`/new-ad/category${window.location.search}`)
+              ? () => navigate(`/new-ad/category${window.location.search}`, { replace: true })
               : undefined;
 
   return <Header title={headerTitle} onBack={onBack} />;

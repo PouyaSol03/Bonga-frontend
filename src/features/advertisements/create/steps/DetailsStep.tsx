@@ -128,7 +128,10 @@ export function DetailsStep({
 
       <Footer
         disabled={isPending}
-        onBack={onBack ?? (() => navigate(`/new-ad/category${window.location.search}`))}
+        onBack={
+          onBack ??
+          (() => navigate(`/new-ad/category${window.location.search}`, { replace: true }))
+        }
         onPrimary={onNext}
         primary={isPending ? "در حال ذخیره..." : "مرحله بعد"}
       />

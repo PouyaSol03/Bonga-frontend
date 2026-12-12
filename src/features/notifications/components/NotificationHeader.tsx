@@ -1,4 +1,6 @@
+import { useNavigate } from "react-router";
 import { TopBar } from "../../../shared/components/TopBar";
+import { canGoBackInApp } from "../../../shared/navigation/navigation";
 
 function MoreVerticalIcon({ className }: { className?: string }) {
   return (
@@ -36,6 +38,8 @@ export function NotificationHeader({
   onOpenSettings: () => void;
   onRefresh: () => void;
 }) {
+  const navigate = useNavigate();
+
   return (
     <TopBar
       actions={[
@@ -52,8 +56,11 @@ export function NotificationHeader({
           onClick: onRefresh,
         },
       ]}
-      backLabel="بازگشت به خانه"
-      backTo="/home"
+      backLabel="بازگشت"
+      onBack={() => {
+        if (canGoBackInApp()) navigate(-1);
+        else navigate("/home");
+      }}
       heightClassName="h-14"
       title="اعلان‌ها"
       titleClassName="text-sm font-semibold leading-5 text-on-surface"

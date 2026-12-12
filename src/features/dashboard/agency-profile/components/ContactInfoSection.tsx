@@ -65,19 +65,19 @@ export function ContactInfoSection({
           شبکه‌های اجتماعی
         </Typography>
         <Field
-          icon={<TonalTelegram className="h-6 w-6" />}
+          icon={<TonalTelegram className="text-on-surface-variant-low h-6 w-6" />}
           onChange={onTelegramChange}
           placeholder="آیدی تلگرام بدون @"
           value={telegram}
         />
         <Field
-          icon={<TonalWhatsapp className="h-6 w-6" />}
+          icon={<TonalWhatsapp className="text-on-surface-variant-low h-6 w-6" />}
           onChange={onWhatsappChange}
           placeholder="شماره واتساپ بدون صفر"
           value={whatsapp}
         />
         <Field
-          icon={<TonalInstagram className="h-6 w-6" />}
+          icon={<TonalInstagram className="text-on-surface-variant-low h-6 w-6" />}
           onChange={onInstagramChange}
           placeholder="آیدی اینستاگرام بدون @"
           value={instagram}

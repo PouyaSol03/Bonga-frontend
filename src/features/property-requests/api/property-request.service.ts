@@ -3,6 +3,7 @@ import {
   asRecord,
   buildPropertyRequestFilters,
   extractAdvertisementItems,
+  extractRequestMatchGroups,
   ignoredRequestFilterFields,
   normalizePropertyRequest,
   normalizeQuota,
@@ -18,6 +19,7 @@ import {
 import type {
   PropertyRequestCreateInput,
   PropertyRequestCreateResult,
+  PropertyRequestMatchesListPage,
   PropertyRequestMatchesPage,
   PropertyRequestPage,
   PropertyRequestScope,
@@ -141,6 +143,91 @@ export async function renamePropertyRequest(requestId: string, name: string) {
   );
 }
 
+export async function getReceivedPropertyRequests(
+  page = 1,
+  perPage = 20,
+): Promise<PropertyRequestPage> {
+  const scope = resolvePropertyRequestScope();
+  const response = await getClient(scope)
+    .get(`${scope.basePath}/received`, { searchParams: { page, per_page: perPage } })
+    .json<unknown>();
+
+  const record = asRecord(response);
+  const payload = asRecord(record?.data);
+  ensureSuccessful(record);
+
+  const rawItems = Array.isArray(record?.data)
+    ? record.data
+    : Array.isArray(payload?.data)
+      ? payload.data
+      : [];
+  const ownerType =
+    readText(record?.owner_type ?? payload?.owner_type) === "agency" ? "agency" : scope.ownerType;
+  const data = rawItems
+    .map((item, index) => normalizePropertyRequest(item, index, ownerType))
+    .filter((item): item is PropertySearchRequest => item !== null);
+  const pagination = readPaginationRecord(record);
+  const total = readNumber(pagination?.total, data.length);
+  const currentPage = readNumber(pagination?.current_page ?? pagination?.page, page);
+  const resolvedPerPage = readNumber(pagination?.per_page, perPage);
+  const lastPage = readNumber(pagination?.last_page ?? pagination?.total_pages, 0);
+
+  return {
+    data,
+    hasMore:
+      lastPage > 0
+        ? currentPage < lastPage
+        : readBoolean(record?.has_more, currentPage * resolvedPerPage < total),
+    ownerType,
+    page: currentPage,
+    perPage: resolvedPerPage,
+    quota: normalizeQuota(record?.quota ?? payload?.quota, {
+      limit: 0,
+      remaining: 0,
+      used: total,
+    }),
+    registeredCount: total,
+    remaining: 0,
+    requestLimit: 0,
+    total,
+  };
+}
+
+export async function getPropertyRequestMatchesList(
+  page = 1,
+  perPage = 20,
+): Promise<PropertyRequestMatchesListPage> {
+  const scope = resolvePropertyRequestScope();
+  const response = await getClient(scope)
+    .get(
+      scope.apiVersion === "v2" ? `${scope.basePath}/received/matches` : `${scope.basePath}/matches`,
+      { searchParams: { page, per_page: perPage } },
+    )
+    .json<unknown>();
+
+  const record = asRecord(response);
+  ensureSuccessful(record);
+
+  const groups = extractRequestMatchGroups(response);
+  const pagination = readPaginationRecord(record);
+  const matchCount = groups.reduce((sum, group) => sum + group.ads.length, 0);
+  const total = readNumber(pagination?.total, matchCount);
+  const currentPage = readNumber(pagination?.current_page ?? pagination?.page, page);
+  const resolvedPerPage = readNumber(pagination?.per_page, perPage);
+  const lastPage = readNumber(pagination?.last_page ?? pagination?.total_pages, 0);
+
+  return {
+    groups,
+    hasMore:
+      lastPage > 0
+        ? currentPage < lastPage
+        : readBoolean(record?.has_more, currentPage * resolvedPerPage < total),
+    page: currentPage,
+    perPage: resolvedPerPage,
+    total,
+  };
+}
+
 export async function deletePropertyRequest(requestId: string) {
   const scope = resolvePropertyRequestScope();
   const response = await getClient(scope)
@@ -160,9 +247,17 @@ export async function getPropertyRequestMatches(
 ): Promise<PropertyRequestMatchesPage> {
   const scope = resolvePropertyRequestScope();
   const response = await getClient(scope)
-    .get(`${scope.basePath}/matches`, {
-      searchParams: { page, per_page: perPage, request_id: requestId },
-    })
+    .get(
+      scope.apiVersion === "v2"
+        ? `${scope.basePath}/received/matches`
+        : `${scope.basePath}/matches`,
+      {
+        searchParams:
+          scope.apiVersion === "v2"
+            ? { page, per_page: perPage }
+            : { page, per_page: perPage, request_id: requestId },
+      },
+    )
     .json<unknown>();
 
   const record = asRecord(response);

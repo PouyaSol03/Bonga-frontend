@@ -28,9 +28,11 @@ function RefreshIcon({ className }: { className?: string }) {
 }
 
 export function NotificationHeader({
+  isRefreshing = false,
   onOpenSettings,
   onRefresh,
 }: {
+  isRefreshing?: boolean;
   onOpenSettings: () => void;
   onRefresh: () => void;
 }) {
@@ -44,7 +46,7 @@ export function NotificationHeader({
           onClick: onOpenSettings,
         },
         {
-          icon: <RefreshIcon className="h-6 w-6" />,
+          icon: <RefreshIcon className={`h-6 w-6 ${isRefreshing ? "animate-spin" : ""}`} />,
           id: "refresh",
           label: "بروزرسانی اعلان‌ها",
           onClick: onRefresh,

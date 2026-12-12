@@ -25,6 +25,24 @@ export const queryKeys = {
         page,
         perPage,
       ] as const,
+    matchesList: (ownerType: string, page: number, perPage: number) =>
+      [
+        ...queryKeys.propertyRequests.all,
+        "matches-list",
+        ...contextKey(),
+        ownerType,
+        page,
+        perPage,
+      ] as const,
+    matchesListInfinite: (ownerType: string, perPage: number) =>
+      [
+        ...queryKeys.propertyRequests.all,
+        "matches-list",
+        "infinite",
+        ...contextKey(),
+        ownerType,
+        perPage,
+      ] as const,
   },
 
   categories: {

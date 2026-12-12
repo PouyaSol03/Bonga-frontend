@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import type { NotificationItem } from "./api/notification.service";
 import {
   disconnectNotificationSocket,
@@ -9,22 +9,27 @@ import { queryClient } from "../../shared/api/query-client";
 import { queryKeys } from "../../shared/api/query-keys";
 import { notificationsPerPage } from "./types";
 
-export function useNotificationRealtimeSocket({
-  onNotificationRead,
-  onNotificationReceived,
-  refetchNotifications,
-  refetchUnreadCount,
-}: {
+type NotificationRealtimeHandlers = {
   onNotificationRead: (payload: NotificationReadPayload) => void;
   onNotificationReceived: (notification: NotificationItem) => void;
   refetchNotifications: () => Promise<unknown>;
   refetchUnreadCount: () => Promise<unknown>;
-}) {
+};
+
+export function useNotificationRealtimeSocket(handlers: NotificationRealtimeHandlers) {
+  // The controller passes new callback functions on every render. Keep them in a ref so the
+  // socket subscribes once; otherwise every render reconnects and refetches in a loop.
+  const handlersRef = useRef(handlers);
+
+  useEffect(() => {
+    handlersRef.current = handlers;
+  });
+
   useEffect(() => {
     const socket = subscribeToNotifications({
       onSnapshot: (snapshot) => {
         if (typeof snapshot.unread_count === "number") {
-          void refetchUnreadCount();
+          void handlersRef.current.refetchUnreadCount();
         }
       },
       perPage: notificationsPerPage,
@@ -38,29 +43,34 @@ export function useNotificationRealtimeSocket({
       unread_count?: number;
     }) => {
       if (notification) {
-        onNotificationReceived(notification);
+        handlersRef.current.onNotificationReceived(notification);
       }
       if (typeof nextUnreadCount === "number") {
-        void refetchUnreadCount();
+        void handlersRef.current.refetchUnreadCount();
       }
     };
 
     const handleUnreadCount = ({ count }: { count?: number }) => {
       if (typeof count === "number") {
-        void refetchUnreadCount();
+        void handlersRef.current.refetchUnreadCount();
       }
     };
 
     const handleRead = (payload: NotificationReadPayload) => {
-      onNotificationRead(payload);
+      handlersRef.current.onNotificationRead(payload);
       void queryClient.invalidateQueries({
         queryKey: queryKeys.notifications.all,
       });
     };
 
     const handleConnect = () => {
-      void refetchNotifications();
-      void refetchUnreadCount();
+      // Restore the stream after a reconnect, then refresh the snapshot.
+      socket.emit("notification:subscribe", {
+        page: "1",
+        per_page: String(notificationsPerPage),
+      });
+      void handlersRef.current.refetchNotifications();
+      void handlersRef.current.refetchUnreadCount();
     };
 
     const handleSocketError = () => {
@@ -81,5 +91,5 @@ export function useNotificationRealtimeSocket({
       socket.off("notification:error", handleSocketError);
       disconnectNotificationSocket();
     };
-  }, [onNotificationRead, onNotificationReceived, refetchNotifications, refetchUnreadCount]);
+  }, []);
 }

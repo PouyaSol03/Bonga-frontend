@@ -2,7 +2,11 @@ import { useMemo } from "react";
 import { getActiveAuthRole, getStoredAuthSession } from "../../../shared/auth/auth-storage";
 import { REAL_ESTATE_MANAGER } from "../../../shared/constants/roles.constants";
 import { readStoredSelectedCity } from "../../../shared/lib/selectedCityStorage";
-import { useMyAdsInfiniteQuery, useMyAgencyProfileQuery } from "../../account/api/account.hooks";
+import {
+  useMyAdsInfiniteQuery,
+  useMyAgencyProfileQuery,
+  useMyProfileQuery,
+} from "../../account/api/account.hooks";
 import { mapAdvertisementToAdCard } from "../../advertisements/api/advertisement.service";
 import {
   useAgencyConsultantsQuery,
@@ -29,7 +33,8 @@ export function useAgencyPreviewData(activeTab: AgencyPreviewTab) {
   const isAgentPreview = isPublicAgentPreviewPath();
   const previewPath = getCurrentAgencyPreviewPath();
   const publicPreviewId = getPublicPreviewId();
-  const isRealEstateManager = getActiveAuthRole(getStoredAuthSession()) === REAL_ESTATE_MANAGER;
+  const authSession = getStoredAuthSession();
+  const isRealEstateManager = getActiveAuthRole(authSession) === REAL_ESTATE_MANAGER;
 
   const publicAgencyQuery = usePublicAgencyDetailQuery({
     enabled: isPublicPreview && !isAgentPreview,
@@ -40,8 +45,9 @@ export function useAgencyPreviewData(activeTab: AgencyPreviewTab) {
     id: publicPreviewId,
   });
   const agencyProfileQuery = useMyAgencyProfileQuery({
-    enabled: !isPublicPreview && isRealEstateManager,
+    enabled: isRealEstateManager,
   });
+  const myProfileQuery = useMyProfileQuery({ enabled: Boolean(authSession) });
   const agencyDashboardQuery = useAgencyDashboardQuery({
     enabled: !isPublicPreview && isRealEstateManager,
     period: "30d",
@@ -56,7 +62,7 @@ export function useAgencyPreviewData(activeTab: AgencyPreviewTab) {
     perPage: 100,
   });
 
-  const profile = agencyProfileQuery.data;
+  const profile = isPublicPreview ? undefined : agencyProfileQuery.data;
   const publicAgency = publicAgencyQuery.data;
   const publicAgent = publicAgentQuery.data;
   const selectedCity = readStoredSelectedCity();
@@ -139,6 +145,16 @@ export function useAgencyPreviewData(activeTab: AgencyPreviewTab) {
     ? (publicAgency?.consultants ?? [])
     : (agencyConsultantsQuery.data?.data ?? []);
 
+  const myAgencyIds = [
+    myProfileQuery.data?.agency_id,
+    agencyProfileQuery.data?.id ?? agencyProfileQuery.data?._id,
+  ]
+    .map((id) => String(id ?? "").trim())
+    .filter(Boolean);
+  const isOwnAgency =
+    !isPublicPreview ||
+    (Boolean(entityId) && myAgencyIds.includes(String(entityId).trim()));
+
   return {
     activityAreaIds,
     activityAreas,
@@ -153,6 +169,7 @@ export function useAgencyPreviewData(activeTab: AgencyPreviewTab) {
     entityLogo,
     entityName,
     isAgentPreview,
+    isOwnAgency,
     isPublicPreview,
     previewAds,
     previewPath,

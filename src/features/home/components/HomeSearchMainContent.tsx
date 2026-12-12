@@ -61,7 +61,7 @@ export function HomeSearchMainContent({
     }
     if (quickSearchResults.length > 0) {
       return (
-        <div className="bg-surface flex flex-col pt-4">
+        <div className="bg-surface flex flex-col">
           {quickSearchResults.map((item) => (
             <QuickSearchResultRow
               item={item}

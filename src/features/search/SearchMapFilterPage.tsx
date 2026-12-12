@@ -6,7 +6,6 @@ import { type CategoryKey, type TransactionType } from "./filters/categories";
 import { getFilterBlocks } from "./filters/filterBlocks";
 import { groupFilterBlocks } from "./filters/blockGrouping";
 import { useFilterCountLabel } from "./filters/useFilterCountLabel";
-import { initialFilters } from "./filters/filterState";
 import { useFilterValues } from "./filters/useFilterValues";
 import { buildSearchUrl } from "./filters/buildSearchUrl";
 import { getRangeValidationError } from "./filters/numberValues";
@@ -105,11 +104,11 @@ function AdvertisementFilterPage({
   const changeCategory = (transaction: TransactionType, category: CategoryKey) => {
     setCategoryPickerInitial(category);
     setIsCategoryPickerOpen(false);
-    setFilters({
-      ...initialFilters,
+    setFilters((prev) => ({
+      ...prev,
       transaction,
       category,
-    });
+    }));
   };
 
   const openCategoryPicker = () => {

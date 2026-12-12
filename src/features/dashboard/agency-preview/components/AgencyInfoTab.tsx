@@ -28,6 +28,7 @@ interface AgencyInfoTabProps {
   }>;
   entityLabel?: string;
   isAgent?: boolean;
+  isOwnAgency?: boolean;
   onBadgeClick?: (badge: BadgeDetailItem) => void;
   onFeedbackClick?: () => void;
   workingHours?: string;
@@ -42,6 +43,7 @@ export function AgencyInfoTab({
   badges,
   entityLabel: _entityLabel = "آژانس",
   isAgent = false,
+  isOwnAgency = false,
   onBadgeClick,
   onFeedbackClick,
   workingHours = "",
@@ -145,24 +147,28 @@ export function AgencyInfoTab({
         </section>
       ) : null}
 
-      {!isAgent ? (
-        <AgencyActionRow
-          icon={<LinearAdd className="text-on-surface-variant h-6 w-6" />}
-          onClick={() => {
-            const params = new URLSearchParams({
-              registrantType: "personal",
-              context: "personal",
-            });
-            navigate(`/new-ad/category?${params.toString()}`);
-          }}
-          title="ثبت آگهی رایگان"
-        />
+      {!isOwnAgency ? (
+        <>
+          {!isAgent ? (
+            <AgencyActionRow
+              icon={<LinearAdd className="text-on-surface-variant h-6 w-6" />}
+              onClick={() => {
+                const params = new URLSearchParams({
+                  registrantType: "personal",
+                  context: "personal",
+                });
+                navigate(`/new-ad/category?${params.toString()}`);
+              }}
+              title="ثبت آگهی رایگان"
+            />
+          ) : null}
+          <AgencyActionRow
+            icon={<LinearAddToList className="text-on-surface-variant h-6 w-6" />}
+            onClick={onFeedbackClick}
+            title="ثبت بازخورد"
+          />
+        </>
       ) : null}
-      <AgencyActionRow
-        icon={<LinearAddToList className="text-on-surface-variant h-6 w-6" />}
-        onClick={onFeedbackClick}
-        title="ثبت بازخورد"
-      />
     </div>
   );
 }

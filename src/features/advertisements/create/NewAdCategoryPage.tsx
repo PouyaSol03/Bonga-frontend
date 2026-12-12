@@ -4,7 +4,7 @@ import { motion } from "motion/react";
 
 import { PageFrame } from "../../../shared/layout/PageFrame";
 import { getStoredAuthSession, storeLoginRedirectPath } from "../../../shared/auth/auth-storage";
-import { getLoginRequiredPath } from "../../../shared/navigation/navigation";
+import { canGoBackInApp, getLoginRequiredPath } from "../../../shared/navigation/navigation";
 import { TopBar } from "../../../shared/components/TopBar";
 import { clearNewAdDraftStorage } from "./utils";
 import { shouldPreserveNewAdDraft } from "./session";
@@ -155,9 +155,16 @@ function PageHeader({ title }: { title: string }) {
   const handleBack = () => {
     if (isCrmSource) {
       navigate("/crm/advertises");
-    } else {
-      navigate("/home");
+      return;
     }
+
+    // Return to the page that opened the flow, for example an agency page.
+    if (canGoBackInApp()) {
+      navigate(-1);
+      return;
+    }
+
+    navigate("/home");
   };
 
   return <TopBar onBack={handleBack} title={title} />;

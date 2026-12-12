@@ -48,7 +48,7 @@ export function AgencyUserContactBottomSheet({
   const socialLinks = [
     {
       ariaLabel: "اینستاگرام",
-      icon: <TonalInstagram className="h-9 w-9" />,
+      icon: <TonalInstagram className="text-on-surface-variant-low h-6 w-6" />,
       type: "instagram" as const,
       url: contact?.social?.instagram
         ? normalizeSocialUrl("instagram", contact.social.instagram)
@@ -56,13 +56,13 @@ export function AgencyUserContactBottomSheet({
     },
     {
       ariaLabel: "تلگرام",
-      icon: <TonalTelegram className="h-9 w-9" />,
+      icon: <TonalTelegram className="text-on-surface-variant-low h-6 w-6" />,
       type: "telegram" as const,
       url: contact?.social?.telegram ? normalizeSocialUrl("telegram", contact.social.telegram) : "",
     },
     {
       ariaLabel: "واتساپ",
-      icon: <TonalWhatsapp className="h-9 w-9" />,
+      icon: <TonalWhatsapp className="text-on-surface-variant-low h-6 w-6" />,
       type: "whatsapp" as const,
       url: contact?.social?.whatsapp ? normalizeSocialUrl("whatsapp", contact.social.whatsapp) : "",
     },

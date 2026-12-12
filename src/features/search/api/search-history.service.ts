@@ -1,4 +1,5 @@
 import { api } from "../../../shared/api/api";
+import { formCodeLabels } from "../../property-requests/api/property-request-constants";
 
 type SearchHistoryFilterValue = string | number | boolean | Array<string | number>;
 
@@ -97,9 +98,19 @@ function readSearchTags(item: SearchHistoryDto, filters: SearchHistoryFilters) {
   const legacyFilterTags = normalizeTextList(item.filters);
   if (legacyFilterTags.length > 0) return legacyFilterTags;
 
-  const filterTags = Object.values(filters)
-    .flatMap((value) => (Array.isArray(value) ? value : [value]))
-    .map((value) => toText(value))
+  const filterTags = Object.entries(filters)
+    .filter(([key]) => !["city_id", "query", "qsearch", "q", "from_code"].includes(key))
+    .flatMap(([key, value]) => {
+      const values = Array.isArray(value) ? value : [value];
+      return values.map((entry) => {
+        const text = toText(entry);
+        if (!text) return "";
+        if (key === "form_code") {
+          return formCodeLabels[text.toLowerCase()] ?? text;
+        }
+        return text;
+      });
+    })
     .filter(Boolean);
 
   if (filterTags.length > 0) return filterTags;
@@ -146,10 +157,21 @@ function buildSearchUrl(item: SearchHistoryDto, filters: SearchHistoryFilters, q
 }
 
 function mapSearchHistoryItem(item: SearchHistoryDto, index: number): SearchHistoryItem {
-  const rawQuery = toText(item.qsearch ?? item.query ?? item.search ?? item.text);
+  const queryObject =
+    item.query && typeof item.query === "object" && !Array.isArray(item.query)
+      ? (item.query as Record<string, unknown>)
+      : undefined;
+  const rawQuery = toText(
+    item.qsearch ??
+      (queryObject
+        ? (queryObject.query ?? queryObject.qsearch ?? queryObject.q)
+        : item.query) ??
+      item.search ??
+      item.text,
+  );
   const title = toText(item.title, rawQuery || "جستجوی آگهی");
   const subtitle = readNestedName(item.category) || toText(item.category_name);
-  const filters = normalizeFilters(item.filters);
+  const filters = normalizeFilters(item.filters ?? queryObject);
   const tags = readSearchTags(item, filters);
 
   return {

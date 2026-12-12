@@ -9,14 +9,19 @@ import {
   getActiveAuthRole,
   getStoredAuthSession,
 } from "../../../shared/auth/auth-storage";
-import { usePropertyRequestsQuery } from "../api/property-request.hooks";
+import {
+  usePropertyRequestsQuery,
+  useReceivedPropertyRequestsQuery,
+} from "../api/property-request.hooks";
 import type { PropertyRequestResultsStatus } from "../PropertyRequestResults";
 import {
+  getInitialRequestTab,
   getTabs,
   isReceivedRequestNew,
 } from "./requestHelpers";
 import {
   receivedRequestsGuideStorageKey,
+  type RequestManagementTab,
   type RequestToast,
 } from "./types";
 import { useRequestMutations } from "./useRequestMutations";
@@ -45,20 +50,33 @@ export function useRequestManagement(showReceivedTab = false) {
   >({});
   const [isRefreshing, setIsRefreshing] = useState(false);
 
-  const requestsQuery = usePropertyRequestsQuery(1, 20);
+  const [activeTab, setActiveTab] = useState<RequestManagementTab>(() =>
+    getInitialRequestTab(effectiveShowReceivedTab),
+  );
+  const requestsQuery = usePropertyRequestsQuery(1, 20, {
+    enabled: activeTab === "requests" || activeTab === "results",
+  });
+  const receivedRequestsQuery = useReceivedPropertyRequestsQuery(1, 20, {
+    enabled: effectiveShowReceivedTab && activeTab === "received",
+  });
   const requests = useMemo(() => requestsQuery.data?.data ?? [], [requestsQuery.data?.data]);
   const tabs = useMemo(() => getTabs(effectiveShowReceivedTab), [effectiveShowReceivedTab]);
 
   const showToast = useCallback(
     (message: string, title = "موفق", variant: RequestToast["variant"] = "success") => {
-      setToast({ message, title, variant });
+      setToast((current) =>
+        current?.message === message && current?.variant === variant
+          ? current
+          : { message, title, variant },
+      );
     },
     [],
   );
 
   const nav = useRequestNavigationAndFilter({
-    effectiveShowReceivedTab,
+    activeTab,
     requests,
+    setActiveTab,
   });
 
   const mutations = useRequestMutations({
@@ -102,10 +120,10 @@ export function useRequestManagement(showReceivedTab = false) {
     });
   }, []);
 
-  const receivedRequests = useMemo(
-    () => requests.filter((request) => !mutations.dismissedReceivedRequestIds.has(String(request.id))),
-    [mutations.dismissedReceivedRequestIds, requests],
-  );
+  const receivedRequests = useMemo(() => {
+    const source = showReceivedTab ? (receivedRequestsQuery.data?.data ?? requests) : requests;
+    return source.filter((request) => !mutations.dismissedReceivedRequestIds.has(String(request.id)));
+  }, [mutations.dismissedReceivedRequestIds, receivedRequestsQuery.data?.data, requests, showReceivedTab]);
   const hasNewReceivedRequests = receivedRequests.some(isReceivedRequestNew);
 
   useEffect(() => {

@@ -26,17 +26,17 @@ export function AgencyContactBottomSheet({
     {
       label: "واتساپ",
       href: normalizeSocialUrl("whatsapp", contactInfo.whatsapp),
-      icon: <TonalWhatsapp className="h-6 w-6" />,
+      icon: <TonalWhatsapp className="text-on-surface-variant-low h-6 w-6" />,
     },
     {
       label: "تلگرام",
       href: normalizeSocialUrl("telegram", contactInfo.telegram),
-      icon: <TonalTelegram className="h-6 w-6" />,
+      icon: <TonalTelegram className="text-on-surface-variant-low h-6 w-6" />,
     },
     {
       label: "اینستاگرام",
       href: normalizeSocialUrl("instagram", contactInfo.instagram),
-      icon: <TonalInstagram className="h-6 w-6" />,
+      icon: <TonalInstagram className="text-on-surface-variant-low h-6 w-6" />,
     },
   ].filter((item) => item.href);
   const hasMap = contactInfo.lat !== undefined && contactInfo.lng !== undefined;

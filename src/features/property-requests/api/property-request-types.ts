@@ -63,6 +63,19 @@ export type PropertyRequestMatchesPage = {
   total: number;
 };
 
+export type PropertyRequestMatchGroup = {
+  ads: AdvertisementItem[];
+  requestId: string;
+};
+
+export type PropertyRequestMatchesListPage = {
+  groups: PropertyRequestMatchGroup[];
+  hasMore: boolean;
+  page: number;
+  perPage: number;
+  total: number;
+};
+
 export type PropertyRequestScope = {
   apiVersion: "v1" | "v2";
   basePath: string;

@@ -83,6 +83,9 @@ export function AgencyPreviewPage() {
   }, [activeTab, data.isAgentPreview]);
 
   const handleFeedbackClick = () => {
+    // An agency cannot rate itself.
+    if (data.isOwnAgency) return;
+
     const authSession = getStoredAuthSession();
     if (!authSession) {
       const redirectPath = `${window.location.pathname}${window.location.search}`;
@@ -204,6 +207,7 @@ export function AgencyPreviewPage() {
                 agentAgency={data.isAgentPreview ? data.publicAgent?.agency : undefined}
                 entityLabel={entityLabel}
                 isAgent={data.isAgentPreview}
+                isOwnAgency={data.isOwnAgency}
                 onFeedbackClick={handleFeedbackClick}
                 badges={data.isAgentPreview ? data.publicAgent?.badges : data.publicAgency?.badges}
                 onBadgeClick={(badge) => setSelectedBadge(badge)}

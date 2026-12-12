@@ -56,7 +56,9 @@ export function useAgencyAssignedModals({
     try {
       await republishPersonalMutation.mutateAsync(currentAdId);
       setIsRepostChoiceOpen(false);
-      navigate(getAdPaymentPath(currentAdId));
+      navigate(getAdPaymentPath(currentAdId), {
+        state: { returnTo: `${window.location.pathname}${window.location.search}` },
+      });
     } catch (err) {
       alert(getApiErrorMessage(err, "ثبت مجدد آگهی با خطا مواجه شد."));
     }

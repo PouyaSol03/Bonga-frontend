@@ -1,19 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 import type { PropertySearchRequest } from "../api/property-request.service";
-import { getInitialRequestTab } from "./requestHelpers";
 import type { RequestFilterId, RequestManagementTab } from "./types";
 
 export function useRequestNavigationAndFilter({
-  effectiveShowReceivedTab,
+  activeTab,
   requests,
+  setActiveTab,
 }: {
-  effectiveShowReceivedTab: boolean;
+  activeTab: RequestManagementTab;
   requests: PropertySearchRequest[];
+  setActiveTab: React.Dispatch<React.SetStateAction<RequestManagementTab>>;
 }) {
   const [isFilterSheetOpen, setIsFilterSheetOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState<RequestManagementTab>(() =>
-    getInitialRequestTab(effectiveShowReceivedTab),
-  );
   const [filters, setFilters] = useState<Record<RequestManagementTab, RequestFilterId>>({
     received: "all",
     requests: "all",

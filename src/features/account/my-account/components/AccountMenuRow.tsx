@@ -73,7 +73,7 @@ export function AccountMenuRow({
       <>
         <div
           aria-disabled="true"
-          className="text-on-surface flex h-14 w-full cursor-not-allowed items-center gap-2 bg-amber-50/50 px-4 [direction:ltr]"
+          className="bg-surface text-on-surface/40 flex h-14 w-full cursor-not-allowed items-center gap-2 px-4 [direction:ltr]"
         >
           {content}
         </div>

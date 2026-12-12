@@ -30,7 +30,7 @@ export function ChatComposer({
 
   return (
     <footer className="bg shrink-0 bg-transparent px-2 pt-1 pb-4">
-      <div className="flex items-center gap-2 rounded-full border border-transparent bg-gray-100 p-1.5 shadow-sm [direction:ltr]">
+      <div className="bg-surface-container flex items-center gap-2 rounded-full border border-transparent p-1.5 shadow-sm [direction:ltr]">
         <Button
           unstyled
           aria-label="ارسال فایل"
@@ -47,7 +47,7 @@ export function ChatComposer({
           </Typography>
           <input
             ref={inputRef}
-            className="text-on-surface placeholder:text-on-surface-variant-low h-11 w-full rounded-xl border-0 px-2 text-right text-[12px] leading-5 outline-none focus:ring-0"
+            className="text-on-surface placeholder:text-on-surface-variant-low h-11 w-full rounded-xl border-0 bg-transparent px-2 text-right text-[12px] leading-5 outline-none focus:ring-0"
             dir="rtl"
             placeholder="پیام خود را بنویسید"
             type="text"

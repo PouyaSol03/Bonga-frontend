@@ -55,8 +55,28 @@ function isMatchingPersonalStatus(statusKey: string, filterType: MyAdsType): boo
   return true;
 }
 
+const PERSONAL_FILTER_STORAGE_KEY = "bonga:manage-ads:personal-filter";
+
+function readStoredPersonalFilter(): PersonalAdFilter {
+  try {
+    const raw = sessionStorage.getItem(PERSONAL_FILTER_STORAGE_KEY);
+    if (!raw) return personalAdFilters[0];
+    return personalAdFilters.find((item) => item.type === raw) ?? personalAdFilters[0];
+  } catch {
+    return personalAdFilters[0];
+  }
+}
+
 export function usePersonalMyAds() {
-  const [activeFilter, setActiveFilter] = useState<PersonalAdFilter>(personalAdFilters[0]);
+  const [activeFilter, setActiveFilterState] = useState<PersonalAdFilter>(readStoredPersonalFilter);
+  const setActiveFilter = useCallback((filter: PersonalAdFilter) => {
+    setActiveFilterState(filter);
+    try {
+      sessionStorage.setItem(PERSONAL_FILTER_STORAGE_KEY, filter.type);
+    } catch {
+      // ignore storage errors
+    }
+  }, []);
   const [deletingAdId, setDeletingAdId] = useState<string | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const { showToast } = useToast();

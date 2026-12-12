@@ -67,6 +67,8 @@ function normalizePublicAgencyDetail(
     agency_type: Number.isFinite(Number(item.agency_type)) ? Number(item.agency_type) : undefined,
     consultants,
     instagram: readSocialValue(item, "instagram") || undefined,
+    telegram: readSocialValue(item, "telegram") || undefined,
+    whatsapp: readSocialValue(item, "whatsapp") || undefined,
     lat: toOptionalNumber(item.lat),
     lng: toOptionalNumber(item.lng),
     phone1: firstText(item.phone1, item.phone) || undefined,

@@ -41,10 +41,10 @@ export function RequestResultsTab({
 
   // Load every page so requests whose matches sit on later pages still find them.
   useEffect(() => {
-    if (hasNextPage && !isFetchingNextPage) {
+    if (hasNextPage && !isFetchingNextPage && !matchesQuery.isError) {
       void fetchNextPage();
     }
-  }, [fetchNextPage, hasNextPage, isFetchingNextPage]);
+  }, [fetchNextPage, hasNextPage, isFetchingNextPage, matchesQuery.isError]);
 
   const { allAds, adsByRequest } = useMemo(() => {
     const seen = new Set<string>();
@@ -136,7 +136,7 @@ export function RequestResultsTab({
           externalResults={{ ads: selectedAds }}
           hideWhenEmpty
           key={activeFilterId}
-          maxResults={20}
+          maxResults={selectedAds.length}
           request={displayRequest}
           showDismissAction
           showHeading={false}

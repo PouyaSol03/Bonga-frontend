@@ -5,6 +5,8 @@ import LinearArrowLeft1 from "../../../../shared/icons/LinearArrowLeft1";
 import LinearBuilding2 from "../../../../shared/icons/LinearBuilding2";
 import LinearInfoCircle from "../../../../shared/icons/LinearInfoCircle";
 import LinearUserSolid from "../../../../shared/icons/LinearUserSolid";
+import TonalTelegram from "../../../../shared/icons/TonalTelegram";
+import TonalWhatsapp from "../../../../shared/icons/TonalWhatsapp";
 import { Button } from "../../../../shared/ui/Button";
 import { Typography } from "../../../../shared/ui/Typography";
 import { TextField } from "../../../../shared/ui/TextField";
@@ -323,7 +325,7 @@ function SocialFields({
           label="آیدی تلگرام"
           onChange={(event) => onSetField("telegram", event.target.value)}
           placeholder="آیدی تلگرام خود را وارد کنید"
-          trailingSlot={<img src="/icons/socials/telegram.svg" alt="" />}
+          trailingSlot={<TonalTelegram className="text-on-surface-variant h-6 w-6" />}
           value={telegram}
         />
         <TextField
@@ -331,7 +333,7 @@ function SocialFields({
           label="شماره واتساپ"
           onChange={(event) => onSetField("whatsapp", event.target.value)}
           placeholder="شماره واتساپ خود را بدون صفر وارد کنید"
-          trailingSlot={<img src="/icons/socials/whatsApp.svg" alt="" />}
+          trailingSlot={<TonalWhatsapp className="text-on-surface-variant h-6 w-6" />}
           value={whatsapp}
         />
       </div>

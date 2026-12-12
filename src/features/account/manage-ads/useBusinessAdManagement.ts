@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { useLocation, useNavigate, useSearchParams } from "react-router";
 import { getApiErrorMessage, isForbiddenApiError } from "../../../shared/api/api";
 import { useActiveAuthRole } from "../../../shared/auth/use-active-auth-role";
 import {
@@ -54,6 +54,7 @@ function readStoredBusinessState(): StoredBusinessState {
 export function useBusinessAdManagement() {
   const navigate = useNavigate();
   const location = useLocation();
+  const [searchParams, setSearchParams] = useSearchParams();
   const routeState = useMemo(() => getAdManagementRouteState(location.state), [location.state]);
   const activeRole = useActiveAuthRole();
   const canAccessAssignments = activeRole !== INDEPENDENT_CONSULTANT;
@@ -72,14 +73,32 @@ export function useBusinessAdManagement() {
 
   const isConsultant =
     activeRole === REAL_ESTATE_CONSULTANT || activeRole === INDEPENDENT_CONSULTANT;
+  const urlState = useMemo<StoredBusinessState>(() => {
+    try {
+      const rawFilters = searchParams.get("filters");
+      const tabParam = searchParams.get("tab") as AdsTab | null;
+      const onlyMineParam = searchParams.get("onlyMine");
+      return {
+        filters: rawFilters ? (JSON.parse(rawFilters) as AdManagementFilters) : undefined,
+        tab: tabParam ?? undefined,
+        onlyMine: onlyMineParam === "1" ? true : onlyMineParam === "0" ? false : undefined,
+      };
+    } catch {
+      return {};
+    }
+  }, [searchParams]);
+
   const storedState = useMemo(() => readStoredBusinessState(), []);
   const activeTab =
     localTab ??
-    (canAccessAssignments ? (routeState.tab ?? storedState.tab ?? "active") : "active");
+    (canAccessAssignments
+      ? (routeState.tab ?? urlState.tab ?? storedState.tab ?? "active")
+      : "active");
   const showMineOnly = isConsultant
     ? false
-    : (localMineOnly ?? routeState.onlyMine ?? storedState.onlyMine ?? false);
-  const filters = localFilters ?? routeState.filters ?? storedState.filters ?? emptyBusinessFilters;
+    : (localMineOnly ?? routeState.onlyMine ?? urlState.onlyMine ?? storedState.onlyMine ?? false);
+  const filters =
+    localFilters ?? routeState.filters ?? urlState.filters ?? storedState.filters ?? emptyBusinessFilters;
 
   useEffect(() => {
     try {
@@ -90,7 +109,30 @@ export function useBusinessAdManagement() {
     } catch {
       // ignore storage errors
     }
-  }, [activeTab, filters, showMineOnly]);
+
+    const nextParams = new URLSearchParams(searchParams);
+    if (activeTab && activeTab !== "active") nextParams.set("tab", activeTab);
+    else nextParams.delete("tab");
+
+    if (showMineOnly) nextParams.set("onlyMine", "1");
+    else nextParams.delete("onlyMine");
+
+    const hasFilters =
+      Boolean(filters.transaction) ||
+      Boolean(filters.propertyType) ||
+      Boolean(filters.propertyTypes?.length) ||
+      Boolean(filters.neighborhoods?.length) ||
+      Boolean(filters.status) ||
+      Boolean(filters.publisher) ||
+      Boolean(filters.leadVisit);
+
+    if (hasFilters) nextParams.set("filters", JSON.stringify(filters));
+    else nextParams.delete("filters");
+
+    if (nextParams.toString() !== searchParams.toString()) {
+      setSearchParams(nextParams, { replace: true });
+    }
+  }, [activeTab, filters, searchParams, setSearchParams, showMineOnly]);
 
   const [isSearching, setIsSearching] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");

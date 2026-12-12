@@ -601,6 +601,11 @@
         "title": "آشپزخانه"
       },
       {
+        "kind": "toggle",
+        "id": "furnished",
+        "title": "مبله"
+      },
+      {
         "kind": "multi",
         "id": "heatingCooling",
         "title": "سرمایش و گرمایش",

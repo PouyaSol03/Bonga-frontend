@@ -34,6 +34,23 @@ import {
 const assignmentPageSize = 20;
 const loadMoreRemainingCount = 10;
 
+const BUSINESS_FILTERS_STORAGE_KEY = "bonga:manage-ads:business-state";
+
+type StoredBusinessState = {
+  filters?: AdManagementFilters;
+  onlyMine?: boolean;
+  tab?: AdsTab;
+};
+
+function readStoredBusinessState(): StoredBusinessState {
+  try {
+    const raw = sessionStorage.getItem(BUSINESS_FILTERS_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as StoredBusinessState) : {};
+  } catch {
+    return {};
+  }
+}
+
 export function useBusinessAdManagement() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -55,9 +72,25 @@ export function useBusinessAdManagement() {
 
   const isConsultant =
     activeRole === REAL_ESTATE_CONSULTANT || activeRole === INDEPENDENT_CONSULTANT;
-  const activeTab = localTab ?? (canAccessAssignments ? (routeState.tab ?? "active") : "active");
-  const showMineOnly = isConsultant ? false : (localMineOnly ?? routeState.onlyMine ?? false);
-  const filters = localFilters ?? routeState.filters ?? emptyBusinessFilters;
+  const storedState = useMemo(() => readStoredBusinessState(), []);
+  const activeTab =
+    localTab ??
+    (canAccessAssignments ? (routeState.tab ?? storedState.tab ?? "active") : "active");
+  const showMineOnly = isConsultant
+    ? false
+    : (localMineOnly ?? routeState.onlyMine ?? storedState.onlyMine ?? false);
+  const filters = localFilters ?? routeState.filters ?? storedState.filters ?? emptyBusinessFilters;
+
+  useEffect(() => {
+    try {
+      sessionStorage.setItem(
+        BUSINESS_FILTERS_STORAGE_KEY,
+        JSON.stringify({ filters, onlyMine: showMineOnly, tab: activeTab }),
+      );
+    } catch {
+      // ignore storage errors
+    }
+  }, [activeTab, filters, showMineOnly]);
 
   const [isSearching, setIsSearching] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");

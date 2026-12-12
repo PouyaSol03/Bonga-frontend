@@ -6,6 +6,7 @@ import { RadioIndicator } from "../../../../shared/components/RadioIndicator";
 import { SearchEmptyState } from "../../../../shared/components/SearchEmptyState";
 import { SortIcon } from "../components/SortIcon";
 import { useAgencyInfiniteQuery } from "../../../agencies/api/agency.hooks";
+import { useMyAgencyProfileQuery, useMyProfileQuery } from "../../../account/api/account.hooks";
 import { useNeighborhoodListQuery } from "../../../locations/api/neighborhood.hooks";
 import { readStoredSelectedCity } from "../../../../shared/lib/selectedCityStorage";
 import type { AgencySort, PublicAgencyDto } from "../../../agencies/api/agency.service";
@@ -285,15 +286,33 @@ export function AgencySelectionStep({
     search: debouncedSearch,
     sort,
   });
+  const myProfileQuery = useMyProfileQuery();
+  const myAgencyProfileQuery = useMyAgencyProfileQuery();
   const neighborhoodsQuery = useNeighborhoodListQuery({
     cityId: selectedCity?.id ?? "",
     enabled: isNeighborhoodOpen && Boolean(selectedCity?.id),
     perPage: 100,
     q: debouncedNeighborhoodSearch,
   });
+  const ownAgencyIds = useMemo(
+    () =>
+      new Set(
+        [
+          myProfileQuery.data?.agency_id,
+          myAgencyProfileQuery.data?.id,
+          myAgencyProfileQuery.data?._id,
+        ]
+          .map((id) => String(id ?? "").trim())
+          .filter(Boolean),
+      ),
+    [myAgencyProfileQuery.data, myProfileQuery.data?.agency_id],
+  );
   const agencies = useMemo(
-    () => agenciesQuery.data?.pages.flatMap((page) => page.data) ?? [],
-    [agenciesQuery.data],
+    () =>
+      (agenciesQuery.data?.pages.flatMap((page) => page.data) ?? []).filter(
+        (agency) => !ownAgencyIds.has(String(agency.id)),
+      ),
+    [agenciesQuery.data, ownAgencyIds],
   );
   const selectedAgency = useMemo(() => {
     if (selectedAgencyCache?.id === selectedAgencyId) {

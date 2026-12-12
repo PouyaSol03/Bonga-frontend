@@ -6,20 +6,20 @@ export function CriteriaRequestsSkeleton({ count = 3 }: { count?: number }) {
       {Array.from({ length: count }).map((_, index) => (
         <article
           key={index}
-          className="bg-surface min-h-[148px] overflow-hidden p-4 text-right"
+          className="bg-surface overflow-hidden px-4 py-4 text-right"
         >
           <div className="flex min-h-7 items-center justify-between gap-3 [direction:ltr]">
-            <div className="animate-skeleton h-6 w-12 rounded-lg" />
+            <div className="animate-skeleton h-7 w-7 rounded-lg" />
             <div className="flex items-center gap-2">
-              <div className="animate-skeleton h-5 w-32 rounded-md" />
+              <div className="animate-skeleton h-5 w-36 rounded-md" />
               <div className="animate-skeleton h-5 w-5 rounded-md" />
             </div>
           </div>
           <div className="mt-4 flex flex-wrap gap-2 [direction:rtl]">
-            <div className="animate-skeleton h-8 w-20 rounded-[10px]" />
-            <div className="animate-skeleton h-8 w-28 rounded-[10px]" />
-            <div className="animate-skeleton h-8 w-24 rounded-[10px]" />
-            <div className="animate-skeleton h-8 w-32 rounded-[10px]" />
+            <div className="animate-skeleton h-8 w-20 rounded-lg" />
+            <div className="animate-skeleton h-8 w-28 rounded-lg" />
+            <div className="animate-skeleton h-8 w-24 rounded-lg" />
+            <div className="animate-skeleton h-8 w-32 rounded-lg" />
           </div>
         </article>
       ))}
@@ -32,22 +32,22 @@ export function ReceivedRequestsSkeleton() {
     <div aria-label="در حال بارگذاری درخواست‌های دریافتی" aria-live="polite">
       {Array.from({ length: 3 }, (_, index) => (
         <article
-          className="border-surface-container bg-surface border-b-8 px-4 pt-7 pb-6"
+          className="border-surface-container bg-surface border-b-8 px-4 pt-6 pb-5"
           key={index}
         >
           <div className="flex items-start justify-between gap-4 [direction:ltr]">
-            <div className="animate-skeleton h-10 w-10 shrink-0 rounded-lg" />
+            <div className="animate-skeleton h-8 w-8 shrink-0 rounded-lg" />
             <div className="min-w-0 flex-1 [direction:rtl]">
               <div className="flex items-center gap-2">
                 <div className="animate-skeleton h-6 w-6 shrink-0 rounded" />
-                <div className="animate-skeleton h-6 w-36 rounded" />
-                <div className="animate-skeleton h-8 w-16 rounded-[10px]" />
+                <div className="animate-skeleton h-5 w-32 rounded" />
+                <div className="animate-skeleton h-6 w-14 rounded-lg" />
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
-                <div className="animate-skeleton h-8 w-24 rounded-[9px]" />
-                <div className="animate-skeleton h-8 w-32 rounded-[9px]" />
-                <div className="animate-skeleton h-8 w-28 rounded-[9px]" />
-                <div className="animate-skeleton h-8 w-40 rounded-[9px]" />
+                <div className="animate-skeleton h-7 w-24 rounded-lg" />
+                <div className="animate-skeleton h-7 w-32 rounded-lg" />
+                <div className="animate-skeleton h-7 w-28 rounded-lg" />
+                <div className="animate-skeleton h-7 w-36 rounded-lg" />
               </div>
             </div>
           </div>

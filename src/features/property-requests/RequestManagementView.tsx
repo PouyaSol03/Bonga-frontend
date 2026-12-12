@@ -109,8 +109,6 @@ export function RequestManagementView({
             filteredRequests={m.filteredRequests}
             isError={m.requestsQuery.isError}
             isLoading={m.requestsQuery.isLoading}
-            onStatusChange={m.handleResultStatusChange}
-            showResultsEmpty={m.showResultsEmpty}
             variant={variant}
           />
         ) : (

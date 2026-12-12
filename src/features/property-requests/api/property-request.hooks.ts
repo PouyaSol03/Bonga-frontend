@@ -6,7 +6,9 @@ import {
   createPropertyRequest,
   deletePropertyRequest,
   getPropertyRequestMatches,
+  getPropertyRequestMatchesList,
   getPropertyRequests,
+  getReceivedPropertyRequests,
   getPropertyRequestScope,
   renamePropertyRequest,
   type PropertyRequestCreateInput,
@@ -19,6 +21,34 @@ export function usePropertyRequestsQuery(page = 1, perPage = 20, options?: { ena
     enabled: options?.enabled ?? true,
     queryFn: () => getPropertyRequests(page, perPage),
     queryKey: queryKeys.propertyRequests.list(scope.ownerType, page, perPage),
+  });
+}
+
+export function useReceivedPropertyRequestsQuery(
+  page = 1,
+  perPage = 20,
+  options?: { enabled?: boolean },
+) {
+  const scope = getPropertyRequestScope();
+
+  return useQuery({
+    enabled: options?.enabled ?? true,
+    queryFn: () => getReceivedPropertyRequests(page, perPage),
+    queryKey: [...queryKeys.propertyRequests.list(scope.ownerType, page, perPage), "received"],
+  });
+}
+
+export function usePropertyRequestMatchesListQuery(
+  page = 1,
+  perPage = 20,
+  enabled = true,
+) {
+  const scope = getPropertyRequestScope();
+
+  return useQuery({
+    enabled,
+    queryFn: () => getPropertyRequestMatchesList(page, perPage),
+    queryKey: queryKeys.propertyRequests.matchesList(scope.ownerType, page, perPage),
   });
 }
 

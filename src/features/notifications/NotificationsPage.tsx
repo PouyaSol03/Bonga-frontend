@@ -74,6 +74,7 @@ export function NotificationsPage() {
       variant="flush"
     >
       <NotificationHeader
+        isRefreshing={notificationsQuery.isFetching}
         onOpenSettings={() => setIsSettingsSheetOpen(true)}
         onRefresh={() => void refreshNotifications()}
       />

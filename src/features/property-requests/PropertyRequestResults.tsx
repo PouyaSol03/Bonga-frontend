@@ -4,6 +4,7 @@ import LinearAdvertisiment from "../../shared/icons/LinearAdvertisiment";
 import LinearDelete from "../../shared/icons/LinearDelete";
 import LinearRefresh from "../../shared/icons/LinearRefresh";
 import { AdCard } from "../advertisements/components/AdCard";
+import type { AdvertisementItem } from "../advertisements/api/advertisement.service";
 import { useAdvertisementListQuery } from "../advertisements/api/advertisement.hooks";
 import { usePropertyRequestMatchesQuery } from "./api/property-request.hooks";
 import { mapAdvertisementToAdCard } from "../advertisements/api/advertisement.service";
@@ -26,6 +27,8 @@ type PropertyRequestResultsProps = {
   bare?: boolean;
   className?: string;
   compact?: boolean;
+  /** Prefetched matches. When set, the component renders them and runs no query. */
+  externalResults?: { ads: AdvertisementItem[] };
   hideWhenEmpty?: boolean;
   maxResults?: number;
   onStatusChange?: (status: PropertyRequestResultsStatus) => void;
@@ -39,6 +42,7 @@ export function PropertyRequestResults({
   bare = false,
   className = "",
   compact = false,
+  externalResults,
   hideWhenEmpty = false,
   maxResults = 4,
   onStatusChange,
@@ -48,20 +52,29 @@ export function PropertyRequestResults({
   showHeading = true,
 }: PropertyRequestResultsProps) {
   const useMatchesEndpoint = resultSource === "matches";
+  const externalAds = externalResults?.ads;
   const searchParams = useMemo(
     () =>
-      useMatchesEndpoint ? null : createPropertyRequestAdvertisementParams(request, maxResults),
-    [maxResults, request, useMatchesEndpoint],
+      useMatchesEndpoint || externalAds
+        ? null
+        : createPropertyRequestAdvertisementParams(request, maxResults),
+    [externalAds, maxResults, request, useMatchesEndpoint],
   );
   const searchQuery = useAdvertisementListQuery(searchParams);
   const matchesQuery = usePropertyRequestMatchesQuery(
     request.id,
     1,
     maxResults,
-    useMatchesEndpoint,
+    useMatchesEndpoint && !externalAds,
   );
   const query = useMatchesEndpoint ? matchesQuery : searchQuery;
-  const resultItems = useMatchesEndpoint ? matchesQuery.data?.data : searchQuery.data?.data;
+  const isLoading = externalAds ? false : query.isLoading;
+  const isError = externalAds ? false : query.isError;
+  const resultItems = externalAds
+    ? externalAds
+    : useMatchesEndpoint
+      ? matchesQuery.data?.data
+      : searchQuery.data?.data;
   const ads = useMemo(
     () =>
       (resultItems ?? [])
@@ -84,7 +97,7 @@ export function PropertyRequestResults({
     });
   }, [onStatusChange, query.isError, query.isLoading, request.id, visibleAds.length]);
 
-  if (hideWhenEmpty && !query.isLoading && !query.isError && visibleAds.length === 0) {
+  if (hideWhenEmpty && !isLoading && !isError && visibleAds.length === 0) {
     return null;
   }
 
@@ -108,7 +121,7 @@ export function PropertyRequestResults({
             </Typography>
           </div>
 
-          {!query.isLoading && !query.isError ? (
+          {!isLoading && !isError ? (
             <Typography
               as="span"
               variant="label"
@@ -126,14 +139,14 @@ export function PropertyRequestResults({
         </div>
       ) : null}
 
-      {query.isLoading ? (
+      {isLoading ? (
         <div className="mt-3 space-y-2" aria-live="polite">
           <div className="bg-surface-container-high h-4 w-36 animate-pulse rounded" />
           <div className="bg-surface-container-high h-28 animate-pulse rounded-2xl" />
         </div>
       ) : null}
 
-      {query.isError ? (
+      {isError ? (
         <div className="bg-error/10 text-error mt-3 flex flex-wrap items-center justify-between gap-3 rounded-xl px-3 py-3 text-sm">
           <Typography as="span" variant="body" size="medium" weight="regular">
             بررسی نتیجه این درخواست با خطا مواجه شد.
@@ -150,7 +163,7 @@ export function PropertyRequestResults({
         </div>
       ) : null}
 
-      {!query.isLoading && !query.isError && visibleAds.length === 0 ? (
+      {!isLoading && !isError && visibleAds.length === 0 ? (
         <Typography
           as="p"
           variant="body"
@@ -162,7 +175,7 @@ export function PropertyRequestResults({
         </Typography>
       ) : null}
 
-      {!query.isLoading && !query.isError && visibleAds.length > 0 ? (
+      {!isLoading && !isError && visibleAds.length > 0 ? (
         <div
           className={`${showHeading ? "mt-3" : ""} bg-surface-variant grid gap-2 ${
             compact ? "grid-cols-1" : "grid-cols-1 xl:grid-cols-2"

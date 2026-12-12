@@ -1,6 +1,7 @@
 import type { AdvertisementItem } from "../../advertisements/api/advertisement.service";
 import type {
   PropertyRequestApiFilter,
+  PropertyRequestMatchGroup,
   PropertyRequestOwnerType,
   PropertyRequestQuota,
   PropertySearchRequest,
@@ -239,6 +240,54 @@ export function extractAdvertisementItems(val: unknown, depth = 0): Advertisemen
     record.features,
   ].some((v) => v !== undefined && v !== null);
   return hasId && hasData ? [record as AdvertisementItem] : [];
+}
+
+const requestMatchListKeys = [
+  "matches",
+  "items",
+  "list",
+  "results",
+  "ads",
+  "advertises",
+  "advertisements",
+  "data",
+];
+
+function findRequestMatchList(val: unknown, depth = 0): unknown[] {
+  if (depth > 5 || val === null || val === undefined) return [];
+  const record = asRecord(val);
+  if (!record) return [];
+
+  for (const key of requestMatchListKeys) {
+    const candidate = record[key];
+    if (Array.isArray(candidate) && candidate.length > 0) return candidate;
+    const nested = findRequestMatchList(candidate, depth + 1);
+    if (nested.length > 0) return nested;
+  }
+
+  return [];
+}
+
+function readMatchRequestId(record: ApiRecord): string {
+  const direct = readText(record.request_id ?? record.requestId);
+  if (direct) return direct;
+
+  const request = asRecord(record.request ?? record.property_request ?? record.propertyRequest);
+  return readText(request?.id ?? request?.request_id);
+}
+
+/**
+ * Reads the matches list of one call and keeps the request id of every match so the
+ * results screen can group matches by request without one request per card.
+ */
+export function extractRequestMatchGroups(val: unknown): PropertyRequestMatchGroup[] {
+  return findRequestMatchList(val).flatMap((entry) => {
+    const ads = extractAdvertisementItems(entry);
+    if (ads.length === 0) return [];
+
+    const record = asRecord(entry);
+    return [{ ads, requestId: record ? readMatchRequestId(record) : "" }];
+  });
 }
 
 export function readPaginationRecord(record: ApiRecord | undefined): ApiRecord | undefined {

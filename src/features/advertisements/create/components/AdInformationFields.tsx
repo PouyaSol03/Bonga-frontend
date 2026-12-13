@@ -331,7 +331,9 @@ function SocialFields({
         <TextField
           inputMode="numeric"
           label="شماره واتساپ"
-          onChange={(event) => onSetField("whatsapp", event.target.value)}
+          onChange={(event) =>
+            onSetField("whatsapp", event.target.value.replace(/[^\d۰-۹٠-٩]/g, "").slice(0, 10))
+          }
           placeholder="شماره واتساپ خود را بدون صفر وارد کنید"
           trailingSlot={<TonalWhatsapp className="text-on-surface-variant-low h-6 w-6" />}
           value={whatsapp}

@@ -37,17 +37,16 @@ function CategoryPage() {
 }
 
 function DetailsPage() {
-  const navigate = useNavigate();
   return (
     <div>
       <LocationDisplay />
       <NewAdFlowHeader
+        goToDetails={() => {}}
+        handleEditBack={() => {}}
         isCrmEditMode={false}
         isEditMode={false}
-        isLocationOnlyReturn={false}
-        onBack={() => navigate(-1)}
+        leaveCrmEditor={() => {}}
         step="details"
-        title="ثبت آگهی"
       />
     </div>
   );

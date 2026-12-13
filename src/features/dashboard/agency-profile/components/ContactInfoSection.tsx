@@ -66,7 +66,7 @@ export function ContactInfoSection({
         </Typography>
         <Field
           icon={<TonalTelegram className="text-on-surface-variant-low h-6 w-6" />}
-          onChange={onTelegramChange}
+          onChange={(value) => onTelegramChange(value.replace(/[^a-zA-Z0-9_]/g, "").slice(0, 32))}
           placeholder="آیدی تلگرام بدون @"
           value={telegram}
         />
@@ -79,7 +79,9 @@ export function ContactInfoSection({
         />
         <Field
           icon={<TonalInstagram className="text-on-surface-variant-low h-6 w-6" />}
-          onChange={onInstagramChange}
+          onChange={(value) =>
+            onInstagramChange(value.replace(/[^a-zA-Z0-9._]/g, "").slice(0, 30))
+          }
           placeholder="آیدی اینستاگرام بدون @"
           value={instagram}
         />

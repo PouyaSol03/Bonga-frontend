@@ -32,7 +32,7 @@ export function MapAppsBottomSheet({ isOpen, lat, lng, onClose }: MapAppsBottomS
     {
       id: "balad",
       label: "بلد (Balad)",
-      url: `https://balad.ir/location?latitude=${lat},${lng}&zoom=15`,
+      url: `https://balad.ir/location?latitude=${lat}&longitude=${lng}&zoom=15`,
     },
     {
       id: "waze",

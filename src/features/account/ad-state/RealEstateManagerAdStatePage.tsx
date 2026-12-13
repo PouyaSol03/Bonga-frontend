@@ -25,6 +25,7 @@ import { StateAdAction } from "../ad-state/StateAdAction";
 import { getMyAdStatusInfo } from "../myAdsStatus";
 import { ManagerAdStatusSection } from "./ManagerAdStatusSection";
 import { ManagerDeleteSheet } from "./ManagerDeleteSheet";
+import { ManagerPendingAdStateView } from "./ManagerPendingAdStateView";
 import { ManagerPublisherSection } from "./ManagerPublisherSection";
 
 import { useManagerPublisher } from "./useManagerPublisher";
@@ -57,8 +58,13 @@ export function RealEstateManagerAdStatePage({
     navigate("/account/manage-ads", { replace: true });
   };
 
-  const { publisherOptions, setPublisherId, publisher, changeConsultantMutation } =
-    useManagerPublisher(ad, isIndependentConsultant);
+  const {
+    agencyRoleLabel,
+    changeConsultantMutation,
+    publisher,
+    publisherOptions,
+    setPublisherId,
+  } = useManagerPublisher(ad, isIndependentConsultant);
 
   const [businessTab, setBusinessTab] = useState<ViewAdBusinessTabKey>(() => {
     const queryTab =
@@ -86,6 +92,22 @@ export function RealEstateManagerAdStatePage({
     backTo,
     (ad ?? card) as never,
   );
+
+  if (statusInfo.key === "pending") {
+    return (
+      <ManagerPendingAdStateView
+        actions={managerActions}
+        ad={ad}
+        agencyRoleLabel={agencyRoleLabel}
+        backState={backState}
+        backTo={backTo}
+        card={card}
+        isIndependentConsultant={isIndependentConsultant}
+        onBack={handleBack}
+        publisher={publisher}
+      />
+    );
+  }
 
   return (
     <PageFrame

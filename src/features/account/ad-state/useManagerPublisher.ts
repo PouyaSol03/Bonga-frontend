@@ -114,5 +114,18 @@ export function useManagerPublisher(
     publisherOptions,
     consultantsQuery.data?.data,
   ]);
-  return { publisherOptions, publisherId, setPublisherId, publisher, changeConsultantMutation };
+  const membership = agencyQuery.data?.membership;
+  const agencyRoleLabel =
+    membership && (membership.role === "manager" || membership.role_id === 2)
+      ? "مدیر آژانس"
+      : "مالک";
+
+  return {
+    agencyRoleLabel,
+    changeConsultantMutation,
+    publisher,
+    publisherId,
+    publisherOptions,
+    setPublisherId,
+  };
 }

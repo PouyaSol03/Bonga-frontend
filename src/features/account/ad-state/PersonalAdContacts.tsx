@@ -23,6 +23,7 @@ export function getPersonalAdContacts(
   agencyId: string,
   adId: string | undefined,
   card: AdCardData,
+  navigate?: (to: string) => void,
 ) {
   const agencyData = agencyDetailQuery.data as Record<string, unknown> | undefined;
   const agencyObj =
@@ -94,7 +95,12 @@ export function getPersonalAdContacts(
           : null;
       const threadId = thread ? getChatThreadId(thread) : "";
       if (threadId) {
-        window.location.href = `/chat/${encodeURIComponent(threadId)}`;
+        const target = `/chat/${encodeURIComponent(threadId)}`;
+        if (navigate) {
+          navigate(target);
+        } else {
+          window.location.href = target;
+        }
         return;
       }
     } catch {
@@ -110,7 +116,12 @@ export function getPersonalAdContacts(
     if (currentId) {
       chatQuery.set("adId", currentId);
     }
-    window.location.href = `/chat?${chatQuery.toString()}`;
+    const target = `/chat?${chatQuery.toString()}`;
+    if (navigate) {
+      navigate(target);
+    } else {
+      window.location.href = target;
+    }
   };
 
   const agencyContactInfo: AgencyPreviewContactInfo = {

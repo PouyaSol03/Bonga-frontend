@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router";
 import { RequestErrorState } from "../../shared/components/ErrorState";
 import { AgencyContactBottomSheet } from "../dashboard/agency-preview/components/AgencyContactBottomSheet";
 import { TopBar } from "../../shared/components/TopBar";
@@ -20,6 +21,7 @@ import { AgencyAssignedUserAdView } from "./components/AgencyAssignedUserAdView"
 
 export function AccountMyAdStatePage(props?: AccountMyAdStatePageProps) {
   const [isAgencyContactOpen, setIsAgencyContactOpen] = useState(false);
+  const navigate = useNavigate();
   const {
     routeState,
     adId,
@@ -102,6 +104,7 @@ export function AccountMyAdStatePage(props?: AccountMyAdStatePageProps) {
     agencyId,
     adId,
     card,
+    navigate,
   );
   if (isAssigned) {
     return (

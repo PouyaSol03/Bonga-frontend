@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router";
 import { RequestErrorState } from "../../shared/components/ErrorState";
 import { TopBar } from "../../shared/components/TopBar";
 import {
@@ -17,6 +18,7 @@ import { useAdStateData } from "./ad-state/useAdStateData";
 import { AgencyAssignedUserAdView } from "./components/AgencyAssignedUserAdView";
 
 export function AccountMyAdStatePage(props?: AccountMyAdStatePageProps) {
+  const navigate = useNavigate();
   const {
     routeState,
     adId,
@@ -99,6 +101,7 @@ export function AccountMyAdStatePage(props?: AccountMyAdStatePageProps) {
     agencyId,
     adId,
     card,
+    navigate,
   );
   if (isAssigned) {
     return (

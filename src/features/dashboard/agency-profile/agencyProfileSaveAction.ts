@@ -1,4 +1,5 @@
 import { getApiErrorMessage } from "../../../shared/api/api";
+import { toEnglishDigits } from "../../../shared/lib/numberUtils";
 import type { useUpdateMyAgencyProfileMutation } from "../../account/api/account.hooks";
 import type { NeighborhoodDto } from "../../locations/api/neighborhood.service";
 import {
@@ -60,11 +61,38 @@ export async function executeSaveAgencyProfile(params: SaveAgencyProfileParams):
   const trimmedAgencyName = agencyName.trim();
   const selectedActivityAreaIds = selectedActivityAreas.map((area) => area.id).filter(Boolean);
 
+  const trimmedWhatsapp = toEnglishDigits(whatsapp.trim()).replace(/[\s()-]/g, "");
+  const trimmedTelegram = telegram.trim();
+  const trimmedInstagram = instagram.trim();
+
+  const validateSocialError = (): string | null => {
+    if (trimmedWhatsapp && !/^\+?\d{10,15}$/.test(trimmedWhatsapp)) {
+      return "شماره واتساپ معتبر نیست (فقط شماره تلفن وارد کنید).";
+    }
+    if (trimmedTelegram) {
+      if (trimmedTelegram.startsWith("@")) {
+        return "آیدی تلگرام را بدون @ وارد کنید.";
+      }
+      if (!/^[a-zA-Z0-9_]{4,32}$/.test(trimmedTelegram)) {
+        return "آیدی تلگرام معتبر نیست (فقط حروف انگلیسی، اعداد و _ بدون @).";
+      }
+    }
+    if (trimmedInstagram) {
+      if (trimmedInstagram.startsWith("@")) {
+        return "آیدی اینستاگرام را بدون @ وارد کنید.";
+      }
+      if (!/^(?!\.)(?!.*\.$)(?!.*\.\.)[a-zA-Z0-9._]{1,30}$/.test(trimmedInstagram)) {
+        return "آیدی اینستاگرام معتبر نیست (بدون @).";
+      }
+    }
+    return null;
+  };
+
   const validationError = !trimmedAgencyName
     ? "نام آژانس الزامی است."
     : selectedActivityAreaIds.length === 0
       ? "انتخاب محدوده فعالیت الزامی است."
-      : null;
+      : validateSocialError();
 
   if (validationError) {
     showToast(validationError, "خطا", "error");

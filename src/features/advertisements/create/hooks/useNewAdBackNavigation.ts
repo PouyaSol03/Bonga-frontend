@@ -31,8 +31,7 @@ export function useNewAdBackNavigation({ editAdId, editAdState }: UseNewAdBackNa
   };
 
   const handleEditBack = () => {
-    if (canGoBackInApp()) navigate(-1);
-    else navigate(getEditBackTarget());
+    navigate(getEditBackTarget(), { replace: true });
   };
 
   return {

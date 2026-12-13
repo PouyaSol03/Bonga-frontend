@@ -34,22 +34,11 @@ import {
 const assignmentPageSize = 20;
 const loadMoreRemainingCount = 10;
 
-const BUSINESS_FILTERS_STORAGE_KEY = "bonga:manage-ads:business-state";
-
-type StoredBusinessState = {
+type UrlBusinessState = {
   filters?: AdManagementFilters;
   onlyMine?: boolean;
   tab?: AdsTab;
 };
-
-function readStoredBusinessState(): StoredBusinessState {
-  try {
-    const raw = sessionStorage.getItem(BUSINESS_FILTERS_STORAGE_KEY);
-    return raw ? (JSON.parse(raw) as StoredBusinessState) : {};
-  } catch {
-    return {};
-  }
-}
 
 export function useBusinessAdManagement() {
   const navigate = useNavigate();
@@ -73,7 +62,7 @@ export function useBusinessAdManagement() {
 
   const isConsultant =
     activeRole === REAL_ESTATE_CONSULTANT || activeRole === INDEPENDENT_CONSULTANT;
-  const urlState = useMemo<StoredBusinessState>(() => {
+  const urlState = useMemo<UrlBusinessState>(() => {
     try {
       const rawFilters = searchParams.get("filters");
       const tabParam = searchParams.get("tab") as AdsTab | null;
@@ -88,28 +77,14 @@ export function useBusinessAdManagement() {
     }
   }, [searchParams]);
 
-  const storedState = useMemo(() => readStoredBusinessState(), []);
   const activeTab =
-    localTab ??
-    (canAccessAssignments
-      ? (routeState.tab ?? urlState.tab ?? storedState.tab ?? "active")
-      : "active");
+    localTab ?? (canAccessAssignments ? (routeState.tab ?? urlState.tab ?? "active") : "active");
   const showMineOnly = isConsultant
     ? false
-    : (localMineOnly ?? routeState.onlyMine ?? urlState.onlyMine ?? storedState.onlyMine ?? false);
-  const filters =
-    localFilters ?? routeState.filters ?? urlState.filters ?? storedState.filters ?? emptyBusinessFilters;
+    : (localMineOnly ?? routeState.onlyMine ?? urlState.onlyMine ?? false);
+  const filters = localFilters ?? routeState.filters ?? urlState.filters ?? emptyBusinessFilters;
 
   useEffect(() => {
-    try {
-      sessionStorage.setItem(
-        BUSINESS_FILTERS_STORAGE_KEY,
-        JSON.stringify({ filters, onlyMine: showMineOnly, tab: activeTab }),
-      );
-    } catch {
-      // ignore storage errors
-    }
-
     const nextParams = new URLSearchParams(searchParams);
     if (activeTab && activeTab !== "active") nextParams.set("tab", activeTab);
     else nextParams.delete("tab");

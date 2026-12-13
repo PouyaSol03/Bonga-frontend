@@ -66,19 +66,22 @@ export function ContactInfoSection({
         </Typography>
         <Field
           icon={<TonalTelegram className="text-on-surface-variant-low h-6 w-6" />}
-          onChange={onTelegramChange}
+          onChange={(value) => onTelegramChange(value.replace(/[^a-zA-Z0-9_]/g, "").slice(0, 32))}
           placeholder="آیدی تلگرام بدون @"
           value={telegram}
         />
         <Field
           icon={<TonalWhatsapp className="text-on-surface-variant-low h-6 w-6" />}
-          onChange={onWhatsappChange}
+          inputMode="numeric"
+          onChange={(value) => onWhatsappChange(value.replace(/[^\d۰-۹٠-٩]/g, "").slice(0, 10))}
           placeholder="شماره واتساپ بدون صفر"
           value={whatsapp}
         />
         <Field
           icon={<TonalInstagram className="text-on-surface-variant-low h-6 w-6" />}
-          onChange={onInstagramChange}
+          onChange={(value) =>
+            onInstagramChange(value.replace(/[^a-zA-Z0-9._]/g, "").slice(0, 30))
+          }
           placeholder="آیدی اینستاگرام بدون @"
           value={instagram}
         />

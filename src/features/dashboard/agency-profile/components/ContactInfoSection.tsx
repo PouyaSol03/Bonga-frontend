@@ -73,7 +73,7 @@ export function ContactInfoSection({
         <Field
           icon={<TonalWhatsapp className="text-on-surface-variant-low h-6 w-6" />}
           inputMode="numeric"
-          onChange={(value) => onWhatsappChange(value.replace(/[^\d۰-۹٠-٩]/g, ""))}
+          onChange={(value) => onWhatsappChange(value.replace(/[^\d۰-۹٠-٩]/g, "").slice(0, 10))}
           placeholder="شماره واتساپ بدون صفر"
           value={whatsapp}
         />

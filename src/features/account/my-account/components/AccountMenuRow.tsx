@@ -62,7 +62,15 @@ export function AccountMenuRow({
         {action.label}
       </Typography>
       <AccountIcon
-        className={`h-6 w-6 shrink-0 ${isDanger ? "text-error" : isWarning ? "text-amber-600" : "text-on-surface-variant"}`}
+        className={`h-6 w-6 shrink-0 ${
+          isDisabled
+            ? "text-on-surface/40"
+            : isDanger
+              ? "text-error"
+              : isWarning
+                ? "text-amber-600"
+                : "text-on-surface-variant"
+        }`}
         name={action.icon}
       />
     </>
@@ -73,7 +81,7 @@ export function AccountMenuRow({
       <>
         <div
           aria-disabled="true"
-          className="text-on-surface flex h-14 w-full cursor-not-allowed items-center gap-2 bg-amber-50/50 px-4 [direction:ltr]"
+          className="bg-surface text-on-surface/40 flex h-14 w-full cursor-not-allowed items-center gap-2 px-4 [direction:ltr]"
         >
           {content}
         </div>

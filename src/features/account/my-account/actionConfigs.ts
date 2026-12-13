@@ -31,7 +31,7 @@ export const loggedOutPrimaryActions: AccountAction[] = [
 ];
 
 export const secondaryActions: AccountAction[] = [
-  { icon: "setting", label: "تنظیمات", to: "/account/about" },
+  { icon: "setting", label: "تنظیمات", to: "/account/about", disabled: true },
   { icon: "info", label: "درباره ما", to: "/account/about" },
   { icon: "legal", label: "ضوابط و قوانین", to: "/account/about" },
   { icon: "headphone", label: "پشتیبانی", to: "/account/support" },

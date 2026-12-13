@@ -19,6 +19,7 @@ export function getStateActions(
   ad?: Record<string, unknown>,
   onStopPublish?: () => void,
   returnTo?: string,
+  navigate?: (to: string) => void,
 ): StateAction[] {
   const preview: StateAction = { icon: "preview", label: "پیش‌نمایش", to: getAdPreviewPath(adId) };
   const edit: StateAction = {
@@ -103,7 +104,12 @@ export function getStateActions(
         chatQuery.set("agencyId", agencyId);
       }
       chatQuery.set("adId", adId);
-      window.location.href = `/chat?${chatQuery.toString()}`;
+      const target = `/chat?${chatQuery.toString()}`;
+      if (navigate) {
+        navigate(target);
+      } else {
+        window.location.href = target;
+      }
     },
   };
 

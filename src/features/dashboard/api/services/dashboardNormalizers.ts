@@ -99,7 +99,10 @@ export function normalizePublishedAdvertises(value: unknown) {
         type: toText(breakdownItem.type),
       };
     }),
-    total: Math.max(0, toNumber(publishedAdvertises.total)),
+    total: Math.max(
+      0,
+      toNumber(publishedAdvertises.total ?? publishedAdvertises.published_ads_count),
+    ),
   };
 }
 

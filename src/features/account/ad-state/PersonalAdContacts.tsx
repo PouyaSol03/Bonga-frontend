@@ -3,7 +3,17 @@ import type { AdCardData } from "../../advertisements/components/AdCard";
 import "../../advertisements/components/AdCard.css";
 import { createOrGetAdvertiseChat, createOrGetAgencyChat } from "../../chat/api/chat.service";
 import { getChatThreadId } from "../../advertisements/view/page/chatThreadId";
+import type { AgencyPreviewContactInfo } from "../../dashboard/agency-preview/types";
 import { getMyAdStatusInfo } from "../myAdsStatus";
+
+function toFiniteNumber(value: unknown): number | undefined {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string" && value.trim()) {
+    const parsed = Number(value);
+    if (Number.isFinite(parsed)) return parsed;
+  }
+  return undefined;
+}
 
 export function getPersonalAdContacts(
   sourceAd: Record<string, unknown> | undefined,
@@ -102,5 +112,25 @@ export function getPersonalAdContacts(
     }
     window.location.href = `/chat?${chatQuery.toString()}`;
   };
-  return { showAgencyBottomBar, handleCallAgency, handleSendMessage };
+
+  const agencyContactInfo: AgencyPreviewContactInfo = {
+    phone: agencyPhone,
+    secondPhone: readText(agencyObj?.phone2) || readText(agencyData?.phone2),
+    landline:
+      readText(agencyObj?.phone3) ||
+      readText(agencyData?.phone3) ||
+      readText(agencyObj?.landline) ||
+      readText(agencyData?.landline),
+    whatsapp: readText(agencyObj?.whatsapp) || readText(agencyData?.whatsapp),
+    telegram: readText(agencyObj?.telegram) || readText(agencyData?.telegram),
+    instagram: readText(agencyObj?.instagram) || readText(agencyData?.instagram),
+    lat: toFiniteNumber(
+      agencyObj?.lat ?? agencyData?.lat ?? agencyObj?.latitude ?? agencyData?.latitude,
+    ),
+    lng: toFiniteNumber(
+      agencyObj?.lng ?? agencyData?.lng ?? agencyObj?.longitude ?? agencyData?.longitude,
+    ),
+  };
+
+  return { showAgencyBottomBar, handleCallAgency, handleSendMessage, agencyContactInfo };
 }

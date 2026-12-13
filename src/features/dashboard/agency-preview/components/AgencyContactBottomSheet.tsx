@@ -1,4 +1,6 @@
+import { useState } from "react";
 import { BottomSheet } from "../../../../shared/components/BottomSheet";
+import { MapAppsBottomSheet } from "../../../../shared/components/MapAppsBottomSheet";
 import TonalInstagram from "../../../../shared/icons/TonalInstagram";
 import TonalTelegram from "../../../../shared/icons/TonalTelegram";
 import TonalWhatsapp from "../../../../shared/icons/TonalWhatsapp";
@@ -19,6 +21,7 @@ export function AgencyContactBottomSheet({
   isOpen,
   onClose,
 }: AgencyContactBottomSheetProps) {
+  const [isMapSheetOpen, setIsMapSheetOpen] = useState(false);
   const phoneHref = toEnglishDigits(contactInfo.phone).replace(/[^\d+]/g, "");
   const secondPhoneHref = toEnglishDigits(contactInfo.secondPhone).replace(/[^\d+]/g, "");
   const messagePhoneHref = toEnglishDigits(contactInfo.landline).replace(/[^\d+]/g, "");
@@ -81,9 +84,21 @@ export function AgencyContactBottomSheet({
 
       {hasMap ? (
         <div
-          className={`${contactRowCount ? "mt-4" : "mt-2"} bg-surface-variant overflow-hidden rounded-2xl`}
+          aria-label="باز کردن موقعیت در نقشه"
+          className={`${contactRowCount ? "mt-4" : "mt-2"} bg-surface-variant cursor-pointer overflow-hidden rounded-2xl`}
+          onClick={() => setIsMapSheetOpen(true)}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              setIsMapSheetOpen(true);
+            }
+          }}
+          role="button"
+          tabIndex={0}
         >
-          <AgencyMiniMap lat={contactInfo.lat as number} lng={contactInfo.lng as number} />
+          <div className="pointer-events-none">
+            <AgencyMiniMap lat={contactInfo.lat as number} lng={contactInfo.lng as number} />
+          </div>
         </div>
       ) : null}
 
@@ -125,6 +140,15 @@ export function AgencyContactBottomSheet({
         >
           اطلاعات تماسی ثبت نشده است.
         </Typography>
+      ) : null}
+
+      {hasMap ? (
+        <MapAppsBottomSheet
+          isOpen={isMapSheetOpen}
+          lat={contactInfo.lat as number}
+          lng={contactInfo.lng as number}
+          onClose={() => setIsMapSheetOpen(false)}
+        />
       ) : null}
     </BottomSheet>
   );

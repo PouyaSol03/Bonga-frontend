@@ -81,7 +81,7 @@ export async function executeSaveAgencyProfile(params: SaveAgencyProfileParams):
       if (trimmedInstagram.startsWith("@")) {
         return "آیدی اینستاگرام را بدون @ وارد کنید.";
       }
-      if (!/^(?!.*\.\.)[a-zA-Z0-9._]{1,30}$/.test(trimmedInstagram)) {
+      if (!/^(?!\.)(?!.*\.$)(?!.*\.\.)[a-zA-Z0-9._]{1,30}$/.test(trimmedInstagram)) {
         return "آیدی اینستاگرام معتبر نیست (بدون @).";
       }
     }

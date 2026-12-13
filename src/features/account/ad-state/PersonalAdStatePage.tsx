@@ -1,3 +1,4 @@
+import { useNavigate } from "react-router";
 import { TopBar } from "../../../shared/components/TopBar";
 import { PageFrame } from "../../../shared/layout/PageFrame";
 import { Typography } from "../../../shared/ui/Typography";
@@ -74,6 +75,7 @@ export function PersonalAdStatePage({
     sourceAd,
     () => setIsStopPublishModalOpen(true),
     backTo,
+    useNavigate(),
   );
 
   return (

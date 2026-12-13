@@ -15,6 +15,7 @@ import { MyAdStateSkeleton } from "./ad-state/MyAdStateSkeleton";
 import { getPersonalAdContacts } from "./ad-state/PersonalAdContacts";
 import { PersonalAdStatePage } from "./ad-state/PersonalAdStatePage";
 import { RealEstateManagerAdStatePage } from "./ad-state/RealEstateManagerAdStatePage";
+import { IndependentConsultantAdAllocationReviewPage } from "./adManagement/IndependentConsultantAdAllocationReviewPage";
 import type { AccountMyAdStatePageProps } from "./ad-state/types";
 import { useAdStateData } from "./ad-state/useAdStateData";
 import { AgencyAssignedUserAdView } from "./components/AgencyAssignedUserAdView";
@@ -76,6 +77,14 @@ export function AccountMyAdStatePage(props?: AccountMyAdStatePageProps) {
 
   if (statusInfo.key === "incomplete" || statusInfo.key === "incomplete_deleted") {
     return null;
+  }
+
+  if (
+    activeRole === REAL_ESTATE_MANAGER &&
+    statusInfo.key === "wait_for_agency" &&
+    (isAssigned || Boolean(sourceAd?.assigned_agency_id ?? sourceAd?.assignment_id))
+  ) {
+    return <IndependentConsultantAdAllocationReviewPage />;
   }
 
   if (

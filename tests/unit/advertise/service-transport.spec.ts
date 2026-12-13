@@ -73,7 +73,7 @@ test("list aliases, feature precedence, falsy values and pagination", () =>
       per_page: "10",
     });
     expect(path(requests[0])).toMatch(/\/public\/advertise$/);
-    expect(requests[0].headers.has("Authorization")).toBe(false);
+    expect(requests[0].headers.has("Authorization")).toBe(true);
     expect(requests[0].headers.has("user-type")).toBe(false);
     expect(requests[0].credentials).toBe("include");
     reply([{ id: 2 }]);

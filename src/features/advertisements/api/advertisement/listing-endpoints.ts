@@ -1,5 +1,5 @@
 import { type AdvertisementItem } from "./item-types";
-import { publicApi } from "../../../../shared/api/api";
+import { api, publicApi } from "../../../../shared/api/api";
 import {
   type TopViewedAdvertisementsResponse,
   type AdvertisementListParams,
@@ -33,7 +33,7 @@ export async function getAdvertisementList({
   page = 1,
   perPage = defaultPerPage,
 }: AdvertisementListParams) {
-  const response = await publicApi
+  const response = await api
     .get("public/advertise", {
       searchParams: compactSearchParams({
         ...buildAdvertiseSearchParams(filters),
@@ -88,7 +88,7 @@ export async function getAdvertisementMap({
     south,
     west,
   });
-  const response = await publicApi
+  const response = await api
     .get(buildAdvertisementMapRequestPath(searchParams))
     .json<AdvertisementMapResponse>();
 

@@ -7,6 +7,7 @@ import { Button } from "../../../../shared/ui/Button";
 import { Typography } from "../../../../shared/ui/Typography";
 import type { PublicAgentAgencySummary } from "../../../agencies/api/agency.service";
 import type { BadgeDetailItem } from "../../components/BadgeDetailBottomSheet";
+import { AgencyAboutSection } from "./AgencyAboutSection";
 import { AgencyActionRow } from "./AgencyActionRow";
 import { AgencyBadgesSection } from "./AgencyBadgesSection";
 
@@ -35,13 +36,13 @@ interface AgencyInfoTabProps {
 }
 
 export function AgencyInfoTab({
-  aboutUs: _aboutUs = "",
+  aboutUs = "",
   activityAreas,
   agencyId: _agencyId = "",
-  agencyName: _agencyName = "",
+  agencyName = "",
   agentAgency,
   badges,
-  entityLabel: _entityLabel = "آژانس",
+  entityLabel = "آژانس",
   isAgent = false,
   isOwnAgency = false,
   onBadgeClick,
@@ -52,6 +53,7 @@ export function AgencyInfoTab({
   const activityAreaText = activityAreas.length
     ? activityAreas.join("، ")
     : "محدوده فعالیت ثبت نشده است.";
+  const aboutText = aboutUs.trim() || `توضیحی برای این ${entityLabel} ثبت نشده است.`;
 
   return (
     <div className="bg-surface-variant space-y-2">
@@ -169,6 +171,8 @@ export function AgencyInfoTab({
           />
         </>
       ) : null}
+
+      {!isAgent ? <AgencyAboutSection aboutText={aboutText} agencyName={agencyName} /> : null}
     </div>
   );
 }

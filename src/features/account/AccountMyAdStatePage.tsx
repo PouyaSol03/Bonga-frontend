@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { useNavigate } from "react-router";
 import { RequestErrorState } from "../../shared/components/ErrorState";
+import { AgencyContactBottomSheet } from "../dashboard/agency-preview/components/AgencyContactBottomSheet";
 import { TopBar } from "../../shared/components/TopBar";
 import {
   INDEPENDENT_CONSULTANT,
@@ -18,6 +20,7 @@ import { useAdStateData } from "./ad-state/useAdStateData";
 import { AgencyAssignedUserAdView } from "./components/AgencyAssignedUserAdView";
 
 export function AccountMyAdStatePage(props?: AccountMyAdStatePageProps) {
+  const [isAgencyContactOpen, setIsAgencyContactOpen] = useState(false);
   const navigate = useNavigate();
   const {
     routeState,
@@ -93,7 +96,7 @@ export function AccountMyAdStatePage(props?: AccountMyAdStatePageProps) {
       />
     );
   }
-  const { showAgencyBottomBar, handleCallAgency, handleSendMessage } = getPersonalAdContacts(
+  const { showAgencyBottomBar, handleCallAgency, handleSendMessage, agencyContactInfo } = getPersonalAdContacts(
     sourceAd,
     agencyDetailQuery,
     isAssigned,
@@ -134,8 +137,17 @@ export function AccountMyAdStatePage(props?: AccountMyAdStatePageProps) {
         </main>
 
         {showAgencyBottomBar ? (
-          <AgencyActionsFooter onCallAgency={handleCallAgency} onSendMessage={handleSendMessage} />
+          <AgencyActionsFooter
+            onCallAgency={() => setIsAgencyContactOpen(true)}
+            onSendMessage={handleSendMessage}
+          />
         ) : null}
+
+        <AgencyContactBottomSheet
+          contactInfo={agencyContactInfo}
+          isOpen={isAgencyContactOpen}
+          onClose={() => setIsAgencyContactOpen(false)}
+        />
       </PageFrame>
     );
   }

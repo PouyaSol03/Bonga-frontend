@@ -323,8 +323,10 @@ function SocialFields({
       <div className="space-y-3">
         <TextField
           label="آیدی تلگرام"
-          onChange={(event) => onSetField("telegram", event.target.value)}
-          placeholder="آیدی تلگرام خود را وارد کنید"
+          onChange={(event) =>
+            onSetField("telegram", event.target.value.replace(/[^a-zA-Z0-9_]/g, "").slice(0, 32))
+          }
+          placeholder="آیدی تلگرام خود را بدون @ وارد کنید"
           trailingSlot={<TonalTelegram className="text-on-surface-variant-low h-6 w-6" />}
           value={telegram}
         />

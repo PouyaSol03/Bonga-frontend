@@ -56,13 +56,11 @@ export function useCheckoutNavigation(
   }, [checkoutError, stateAdPath, adsHomePath, navigate]);
   const checkoutBackTo =
     context.routeState.returnTo ||
-    (isAgencyAllocationCheckout
-      ? `/account/ad-management/allocation-review/${encodeURIComponent(advertiseId)}`
-      : isConsultantAssignedCheckout
-        ? "/account/ad-management/allocation"
-        : isNewAdCheckout
-          ? adsHomePath
-          : "/new-ad");
+    (isAgencyAllocationCheckout || isConsultantAssignedCheckout
+      ? stateAdPath
+      : isNewAdCheckout
+        ? adsHomePath
+        : "/new-ad");
 
   const leaveNewAdPayment = () => {
     navigate(adsHomePath, { replace: true, state: { tab: "status" } });

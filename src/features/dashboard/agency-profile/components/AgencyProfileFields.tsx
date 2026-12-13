@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import LinearArrowDown1 from "../../../../shared/icons/LinearArrowDown1";
 import { Typography } from "../../../../shared/ui/Typography";
 import { Button } from "../../../../shared/ui/Button";
@@ -25,6 +25,7 @@ export function Section({ children, title }: { children: ReactNode; title?: stri
 export function Field({
   className = "",
   icon,
+  inputMode,
   multiline = false,
   onChange,
   placeholder,
@@ -32,6 +33,7 @@ export function Field({
 }: {
   className?: string;
   icon?: ReactNode;
+  inputMode?: HTMLAttributes<HTMLInputElement>["inputMode"];
   multiline?: boolean;
   onChange?: (value: string) => void;
   placeholder: string;
@@ -56,6 +58,7 @@ export function Field({
         ) : (
           <input
             className="text-on-surface placeholder:text-on-surface-variant-low h-full min-w-0 flex-1 border-0 bg-transparent py-0 text-right text-sm leading-5 font-normal outline-none placeholder:text-sm"
+            inputMode={inputMode}
             onChange={(event) => onChange?.(event.target.value)}
             placeholder={placeholder}
             type="text"

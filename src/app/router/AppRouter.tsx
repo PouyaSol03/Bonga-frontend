@@ -26,6 +26,7 @@ import {
 import { useAppRouterGuards } from "./useAppRouterGuards";
 import { renderWithChrome } from "./renderWithChrome";
 import { NotificationTopBarIcon } from "./NotificationTopBarIcon";
+import { ChunkErrorBoundary } from "./ChunkErrorBoundary";
 
 installHistoryNavigationBridge();
 setRoutePrefetcher(preloadRoute);
@@ -107,9 +108,11 @@ function AppRouterInner() {
 
   const ActivePage = route.Component;
   const activePage = (
-    <Suspense fallback={<div className="bg-surface-container min-h-0 flex-1" />}>
-      <ActivePage />
-    </Suspense>
+    <ChunkErrorBoundary resetKey={canonicalPath}>
+      <Suspense fallback={<div className="bg-surface-container min-h-0 flex-1" />}>
+        <ActivePage />
+      </Suspense>
+    </ChunkErrorBoundary>
   );
 
   const page = requiresIdentity ? (
@@ -120,19 +123,23 @@ function AppRouterInner() {
 
   if (route.layout === "crm") {
     return (
-      <Suspense fallback={<div className="bg-surface-container h-screen w-full" />}>
-        <CrmLayout
-          contentKey={canonicalPath}
-          renderContent={(viewProps: CrmRoutePageProps) => (
-            <Suspense
-              fallback={<div className="bg-surface h-full min-h-80 rounded-xl" />}
-            >
-              <ActivePage {...viewProps} />
-            </Suspense>
-          )}
-          section={route.crmSection ?? "overview"}
-        />
-      </Suspense>
+      <ChunkErrorBoundary resetKey={canonicalPath}>
+        <Suspense fallback={<div className="bg-surface-container h-screen w-full" />}>
+          <CrmLayout
+            contentKey={canonicalPath}
+            renderContent={(viewProps: CrmRoutePageProps) => (
+              <ChunkErrorBoundary resetKey={canonicalPath}>
+                <Suspense
+                  fallback={<div className="bg-surface h-full min-h-80 rounded-xl" />}
+                >
+                  <ActivePage {...viewProps} />
+                </Suspense>
+              </ChunkErrorBoundary>
+            )}
+            section={route.crmSection ?? "overview"}
+          />
+        </Suspense>
+      </ChunkErrorBoundary>
     );
   }
 
@@ -142,9 +149,11 @@ function AppRouterInner() {
 
   if (isCrmAdvertiseFlowRoute) {
     return (
-      <Suspense fallback={<div className="bg-surface-container h-screen w-full" />}>
-        <CrmLayout embeddedContent={page} section="advertises" />
-      </Suspense>
+      <ChunkErrorBoundary resetKey={canonicalPath}>
+        <Suspense fallback={<div className="bg-surface-container h-screen w-full" />}>
+          <CrmLayout embeddedContent={page} section="advertises" />
+        </Suspense>
+      </ChunkErrorBoundary>
     );
   }
 

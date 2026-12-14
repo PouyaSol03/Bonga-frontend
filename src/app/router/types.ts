@@ -22,9 +22,14 @@ export function lazyNamed<TModule extends Record<string, unknown>>(
   let loadPromise: Promise<{ default: ComponentType<Record<string, unknown>> }> | null = null;
   const load = () => {
     if (!loadPromise) {
-      loadPromise = loader().then((module) => ({
-        default: module[exportName] as ComponentType<Record<string, unknown>>,
-      }));
+      loadPromise = loader()
+        .then((module) => ({
+          default: module[exportName] as ComponentType<Record<string, unknown>>,
+        }))
+        .catch((error: unknown) => {
+          loadPromise = null;
+          throw error;
+        });
     }
     return loadPromise;
   };

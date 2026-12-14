@@ -6,8 +6,10 @@ import "./styles/index.css";
 import App from "./app/App";
 import { queryClient } from "./shared/api/query-client";
 import { initTheme } from "./shared/theme/themeStorage";
+import { installVitePreloadErrorHandler } from "./app/router/chunkRecovery";
 
 initTheme();
+installVitePreloadErrorHandler();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

@@ -102,10 +102,10 @@ export function buildNewAdFormData(
   if (cleanValues.ownerPhone && !omitContacts) {
     appendBaseValue("owner_contact_phone", cleanValues.ownerPhone);
   }
-  if (cleanValues.ownerFullName && !omitContacts) {
+  if (cleanValues.ownerFullName) {
     appendBaseValue("owner_contact_name", cleanValues.ownerFullName);
   }
-  if (cleanValues.ownerExactAddress && !omitContacts) {
+  if (cleanValues.ownerExactAddress) {
     appendBaseValue("owner_contact_address", cleanValues.ownerExactAddress);
   }
   appendBaseValue("telegram", cleanValues.telegram);

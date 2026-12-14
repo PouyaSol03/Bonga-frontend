@@ -99,9 +99,9 @@ export function buildPayload(
     owner_phone: omitContacts ? null : values.phoneNumber || null,
     owner_name: omitContacts ? null : values.ownerFullName || null,
     owner_address: omitContacts ? null : values.ownerExactAddress || null,
-    owner_contact_name: omitContacts ? null : values.ownerFullName || null,
+    owner_contact_name: values.ownerFullName || null,
     owner_contact_phone: omitContacts ? null : values.ownerPhone || null,
-    owner_contact_address: omitContacts ? null : values.ownerExactAddress || null,
+    owner_contact_address: values.ownerExactAddress || null,
     social: {
       telegram: values.telegram || null,
       whatsapp: values.whatsapp || null,

@@ -70,7 +70,7 @@ export function getManagerActions(
     return [preview, edit, payment, remove, history];
   }
   if (status === "pending") {
-    return [preview, edit, remove, history];
+    return [preview, edit, history];
   }
   if (status === "expired") {
     return [preview, result, remove, history];

@@ -13,7 +13,7 @@ import LinearVideo from "../../../shared/icons/LinearVideo";
 import { Typography } from "../../../shared/ui/Typography";
 import {
   adManagementPaths,
-  getAllocationReviewPath,
+  getAdStatePath,
   type ConsultantAd,
 } from "../adManagement/adManagementData";
 import {
@@ -143,7 +143,7 @@ export function AssignedConsultantAdCard({
         <Link
           className="border-primary bg-surface text-primary active:bg-primary/10 flex h-11 w-full items-center justify-center gap-2 rounded-lg border text-sm leading-5 font-medium no-underline"
           state={routeState}
-          to={getAllocationReviewPath(ad.id)}
+          to={getAdStatePath(ad.id)}
         >
           <Typography as="span" variant="label" size="medium" weight="medium" className="text-primary text-sm font-medium">
             بررسی و تخصیص

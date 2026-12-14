@@ -79,7 +79,7 @@ test.each([
   ["wait_for_payment", "preview edit payment delete history"],
   ["incomplete", "preview edit payment delete history"],
   ["needs_edit", "preview edit payment delete history"],
-  ["pending", "preview edit delete history"],
+  ["pending", "preview edit history"],
   ["expired", "preview result delete history"],
   ["deleted", "preview history"],
   ["incomplete_deleted", "preview history"],

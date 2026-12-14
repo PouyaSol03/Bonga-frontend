@@ -258,9 +258,9 @@ export function getAdManagementRouteState(rawState?: unknown): AdManagementRoute
 }
 
 function getAdIdFromPath() {
-  const match = window.location.pathname.match(
-    /\/account\/ad-management\/allocation-review\/([^/]+)\/?$/,
-  );
+  const match =
+    window.location.pathname.match(/\/account\/ad-management\/allocation-review\/([^/]+)\/?$/) ??
+    window.location.pathname.match(/\/account\/manage-ads\/([^/]+)\/state-ad\/?$/);
 
   return match?.[1];
 }

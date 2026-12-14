@@ -1,4 +1,4 @@
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import type { AgencyAdvertiseAssignmentDto } from "../../advertisements/api/agency-advertise-assignment.service";
 import { readFeatureValue } from "../../advertisements/api/advertisement.service";
 import { AdCardBody } from "../../advertisements/components/AdCard";
@@ -51,12 +51,13 @@ export function AssignedConsultantAdCard({
   countdown: AssignmentCountdown;
   loadMoreRef?: (node: HTMLElement | null) => void;
 }) {
+  const location = useLocation();
   const countdownBadge = getAllocationCountdownBadge(countdown);
   const routeState = {
     ad,
     assignment,
     assignmentId: assignment.id,
-    returnTo: adManagementPaths.root,
+    returnTo: `${adManagementPaths.root}${location.search}`,
     tab: "status" as const,
   };
   const imageSrc = ad.imageUrl;

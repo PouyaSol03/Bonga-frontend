@@ -69,7 +69,7 @@ export function useAdStateData(props?: AccountMyAdStatePageProps) {
   const activeRole = props?.role ?? getActiveAuthRole(getStoredAuthSession());
 
   const handleBack = () => {
-    navigate("/account/manage-ads", { replace: true });
+    navigate(backTo, { replace: true, state: backState });
   };
 
   const currentAdId = adId ?? (card ? String(card.id) : undefined);

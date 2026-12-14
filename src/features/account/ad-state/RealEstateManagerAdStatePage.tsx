@@ -146,6 +146,7 @@ export function RealEstateManagerAdStatePage({
                 {!isIndependentConsultant ? (
                   <>
                     <ManagerPublisherSection
+                      agencyRoleLabel={agencyRoleLabel}
                       publisher={publisher}
                       onOpen={() => setIsPublisherPickerOpen(true)}
                     />

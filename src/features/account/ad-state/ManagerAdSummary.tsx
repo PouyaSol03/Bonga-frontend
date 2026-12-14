@@ -14,8 +14,13 @@ export function ManagerAdSummary({ ad, card }: { ad?: Record<string, unknown>; c
     ) || "—";
 
   return (
-    <div className="bg-surface mt-4 flex h-[68px] items-center gap-4 rounded-2xl px-3 shadow-[0_2px_8px_rgba(26,26,26,0.04)] [direction:ltr]">
-      <div className="min-w-0 flex-1 text-right [direction:rtl]">
+    <div className="mt-4 flex h-12 items-center gap-4 [direction:rtl]">
+      <div
+        aria-hidden="true"
+        className={`ad-card__image ${card.imageClassName} h-12 w-[72px] shrink-0 rounded-lg bg-cover bg-center`}
+        style={card.imageUrl ? { backgroundImage: `url(${card.imageUrl})` } : undefined}
+      />
+      <div className="min-w-0 flex-1 text-right">
         <Typography
           as="p"
           variant="body"
@@ -35,11 +40,6 @@ export function ManagerAdSummary({ ad, card }: { ad?: Record<string, unknown>; c
           {card.title}
         </Typography>
       </div>
-      <div
-        aria-hidden="true"
-        className={`ad-card__image ${card.imageClassName} h-[52px] w-[78px] shrink-0 rounded-lg bg-cover bg-center`}
-        style={card.imageUrl ? { backgroundImage: `url(${card.imageUrl})` } : undefined}
-      />
     </div>
   );
 }

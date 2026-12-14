@@ -1,15 +1,16 @@
-import LinearUserSolid from "../../../shared/icons/LinearUserSolid";
 import { Button } from "../../../shared/ui/Button";
 import { Typography } from "../../../shared/ui/Typography";
 import "../../advertisements/components/AdCard.css";
-import { PublisherAvatar } from "../ad-state/PublisherAvatar";
+import { ManagerPublisherCard } from "./ManagerPublisherCard";
 import { ChevronLeftIcon } from "../ad-state/StateIcons";
 import type { ManagerPublisher } from "../ad-state/types";
 
 export function ManagerPublisherSection({
+  agencyRoleLabel,
   publisher,
   onOpen,
 }: {
+  agencyRoleLabel?: string;
   publisher?: ManagerPublisher;
   onOpen: () => void;
 }) {
@@ -25,35 +26,7 @@ export function ManagerPublisherSection({
         مسئول آگهی (مشاور مسئول)
       </Typography>
       <div className="mt-3">
-        <div className="bg-surface flex items-center justify-end gap-4 rounded-xl p-3 [direction:rtl]">
-          {publisher ? (
-            <PublisherAvatar publisher={publisher} size="small" />
-          ) : (
-            <div className="bg-surface-container text-on-surface-variant-low grid h-12 w-12 shrink-0 place-items-center rounded-full">
-              <LinearUserSolid className="h-6 w-6" />
-            </div>
-          )}
-          <div className="flex flex-1 flex-col justify-center gap-1 text-right">
-            <Typography
-              as="p"
-              variant="body"
-              size="large"
-              weight="medium"
-              className="text-on-surface-variant m-0"
-            >
-              {publisher?.name ?? "مسئول آگهی مشخص نیست"}
-            </Typography>
-            <Typography
-              as="p"
-              variant="body"
-              size="small"
-              weight="regular"
-              className="text-on-surface-variant-low m-0"
-            >
-              {publisher ? (publisher.type === "agency" ? "مدیریت آژانس" : "مشاور مسئول") : "—"}
-            </Typography>
-          </div>
-        </div>
+        <ManagerPublisherCard agencyRoleLabel={agencyRoleLabel} publisher={publisher} />
 
         <Button
           unstyled

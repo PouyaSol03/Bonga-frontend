@@ -1,4 +1,4 @@
-const CHUNK_RELOAD_STORAGE_KEY = "bonga_chunk_reload_ts";
+const CHUNK_RELOAD_STORAGE_KEY = "bonga_chunk_reload_state";
 const CHUNK_RELOAD_COOLDOWN_MS = 10_000;
 
 const CHUNK_ERROR_PATTERNS = [
@@ -10,6 +10,22 @@ const CHUNK_ERROR_PATTERNS = [
   "Unable to preload CSS",
   "ChunkLoadError",
 ];
+
+type ReloadRecord = {
+  buildId: string;
+  ts: number;
+};
+
+/** Returns a stable identifier for the currently loaded entry build. */
+export function getCurrentBuildId(): string {
+  if (typeof document !== "undefined") {
+    const entrySrc = document
+      .querySelector<HTMLScriptElement>('script[type="module"][src]')
+      ?.getAttribute("src");
+    if (entrySrc) return entrySrc;
+  }
+  return import.meta.url;
+}
 
 /** Returns true when an error looks like a stale or failed dynamic import chunk fetch. */
 export function isChunkLoadError(error: unknown): boolean {
@@ -23,27 +39,51 @@ export function isChunkLoadError(error: unknown): boolean {
   return CHUNK_ERROR_PATTERNS.some((pattern) => message.includes(pattern));
 }
 
+function readReloadRecord(storage: Storage): ReloadRecord | null {
+  const raw = storage.getItem(CHUNK_RELOAD_STORAGE_KEY);
+  if (!raw) return null;
+  try {
+    const parsed = JSON.parse(raw) as Partial<ReloadRecord>;
+    if (typeof parsed.buildId === "string" && Number.isFinite(parsed.ts)) {
+      return { buildId: parsed.buildId, ts: parsed.ts as number };
+    }
+  } catch {
+    // Ignore malformed storage entries.
+  }
+  return null;
+}
+
 /**
- * Reloads the page at most once per cooldown window so stale deployments
- * recover cleanly without entering an infinite reload loop.
+ * Reloads the page at most once per deployed build (and never within the
+ * cooldown window) so persistent slow-network failures fall back to the retry UI
+ * instead of looping infinitely.
  */
-export function tryRecoverFromChunkError(): boolean {
+export function tryRecoverFromChunkError(
+  onReload: () => void = () => window.location.reload(),
+): boolean {
   if (typeof window === "undefined") return false;
 
   const now = Date.now();
+  const buildId = getCurrentBuildId();
+
   try {
-    const rawLastReload = window.sessionStorage.getItem(CHUNK_RELOAD_STORAGE_KEY);
-    const lastReload = rawLastReload ? Number(rawLastReload) : 0;
-    if (Number.isFinite(lastReload) && now - lastReload < CHUNK_RELOAD_COOLDOWN_MS) {
+    const previous = readReloadRecord(window.sessionStorage);
+    if (
+      previous &&
+      (previous.buildId === buildId || now - previous.ts < CHUNK_RELOAD_COOLDOWN_MS)
+    ) {
       return false;
     }
-    window.sessionStorage.setItem(CHUNK_RELOAD_STORAGE_KEY, String(now));
+    window.sessionStorage.setItem(
+      CHUNK_RELOAD_STORAGE_KEY,
+      JSON.stringify({ buildId, ts: now } satisfies ReloadRecord),
+    );
   } catch {
     // If sessionStorage is unavailable, avoid blind reloads to prevent loops.
     return false;
   }
 
-  window.location.reload();
+  onReload();
   return true;
 }
 

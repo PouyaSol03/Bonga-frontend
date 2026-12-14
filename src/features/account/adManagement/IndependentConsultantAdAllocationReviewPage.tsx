@@ -3,13 +3,8 @@ import { PageFrame } from "../../../shared/layout/PageFrame";
 import LinearEdit2 from "../../../shared/icons/LinearEdit2";
 import LinearPreview from "../../../shared/icons/LinearPreview";
 import { TopBar } from "../../../shared/components/TopBar";
-import {
-  adManagementPaths,
-  getAdEditPath,
-  getAdManagementRouteState,
-  getAdPreviewPath,
-  getSelectedConsultantAd,
-} from "./adManagementData";
+import { getStateAdBackPath, readRouteState } from "../ad-state/routeState";
+import { getAdEditPath, getAdManagementRouteState, getAdPreviewPath, getSelectedConsultantAd } from "./adManagementData";
 import { Typography } from "../../../shared/ui/Typography";
 import { Button } from "../../../shared/ui/Button";
 
@@ -29,6 +24,7 @@ export function IndependentConsultantAdAllocationReviewPage(
   props?: IndependentConsultantAdAllocationReviewPageProps,
 ) {
   const routeState = getAdManagementRouteState();
+  const backTo = getStateAdBackPath(readRouteState(), true);
   const assignment = props?.assignment ?? routeState.assignment;
   const ad = props?.ad ?? getSelectedConsultantAd();
 
@@ -41,7 +37,7 @@ export function IndependentConsultantAdAllocationReviewPage(
     >
       <TopBar
         backState={{ tab: "status" }}
-        backTo={adManagementPaths.root}
+        backTo={backTo}
         className="bg-surface-container"
         title="تخصیص و انتشار"
       />

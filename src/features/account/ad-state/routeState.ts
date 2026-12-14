@@ -4,29 +4,26 @@ import "../../advertisements/components/AdCard.css";
 import type { MyAdRouteState } from "./types";
 
 export function getStateAdBackPath(routeState: MyAdRouteState, isAssigned = false) {
+  const returnTo = normalizeLocalPath(routeState.returnTo);
+  const isValidReturnTo =
+    returnTo && !returnTo.includes("/state-ad") && !returnTo.includes("/state-ads");
+
+  if (isValidReturnTo) {
+    if (
+      !isAssigned ||
+      returnTo.startsWith("/account/manage-ads") ||
+      !returnTo.startsWith("/account/ad-management")
+    ) {
+      return returnTo;
+    }
+  }
+
   const currentPath = typeof window !== "undefined" ? window.location.pathname : "";
   if (currentPath.includes("/manage-ads") || currentPath.includes("/ad-management")) {
     return "/account/manage-ads";
   }
 
   const activeRole = getActiveAuthRole(getStoredAuthSession());
-  const returnTo = normalizeLocalPath(routeState.returnTo);
-
-  const isValidReturnTo =
-    returnTo && !returnTo.includes("/state-ad") && !returnTo.includes("/state-ads");
-
-  if (isAssigned) {
-    if (
-      isValidReturnTo &&
-      !returnTo.startsWith("/account/manage-ads") &&
-      !returnTo.startsWith("/account/ad-management")
-    ) {
-      return returnTo;
-    }
-    return "/account/manage-ads";
-  }
-
-  if (isValidReturnTo) return returnTo;
   if (activeRole === USER || !activeRole) return "/account/manage-ads";
 
   return "/account/manage-ads";

@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { PageFrame } from "../../../shared/layout/PageFrame";
 import { TopBar } from "../../../shared/components/TopBar";
 import { Typography } from "../../../shared/ui/Typography";
@@ -63,6 +63,8 @@ export function BusinessAdManagementView() {
   } = useBusinessAdManagement();
 
   const navigate = useNavigate();
+  const location = useLocation();
+  const manageAdsReturnUrl = `${adManagementPaths.root}${location.search}`;
   const hasAnyFilter = activeFiltersPresent || (!assignedTab && !isConsultant && showMineOnly);
   const filterLabel = "فیلتر";
   const selectedPropertyTypes = getFilterPropertyTypes(scopedFilters);
@@ -316,9 +318,18 @@ export function BusinessAdManagementView() {
             activeAdvertisements.map(({ card, sourceAd, statusInfo }, i) => {
               const isIncomplete = statusInfo.key === "incomplete";
               const dest = isIncomplete
-                ? getAdEditPath(card.id, adManagementPaths.root, sourceAd ?? card)
+                ? getAdEditPath(card.id, manageAdsReturnUrl, sourceAd ?? card)
                 : getAdStatePath(card.id);
-              const destState = isIncomplete ? { card, ad: sourceAd, editReturnTo: adManagementPaths.root, isEditMode: true, returnTo: adManagementPaths.root, tab: "active" as const } : { card, ad: sourceAd, returnTo: adManagementPaths.root, tab: "active" as const };
+              const destState = isIncomplete
+                ? {
+                    card,
+                    ad: sourceAd,
+                    editReturnTo: manageAdsReturnUrl,
+                    isEditMode: true,
+                    returnTo: manageAdsReturnUrl,
+                    tab: activeTab,
+                  }
+                : { card, ad: sourceAd, returnTo: manageAdsReturnUrl, tab: activeTab };
               const roleType = activeRole === REAL_ESTATE_MANAGER ? "agency" : activeRole === REAL_ESTATE_CONSULTANT ? "agent_in_agency" : "agent";
               return (
                 <div key={String(sourceAd.id ?? sourceAd._id ?? card.id)} ref={i === preloadIndex ? loadMoreRef : undefined}>

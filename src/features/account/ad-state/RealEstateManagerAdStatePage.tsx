@@ -54,7 +54,7 @@ export function RealEstateManagerAdStatePage({
     currentRole === INDEPENDENT_CONSULTANT || currentRole === "independent-consultant";
 
   const handleBack = () => {
-    navigate("/account/manage-ads", { replace: true });
+    navigate(backTo, { replace: true, state: backState });
   };
 
   const { publisherOptions, setPublisherId, publisher, changeConsultantMutation } =

@@ -35,12 +35,6 @@ export function useNewAdPermissions(
     routeParams.publisherType === "consultant";
   const isIndependentUser = activeRole === INDEPENDENT_CONSULTANT;
 
-  const canChangePublisher =
-    (!isIndependentUser &&
-      !isAgencyConsultantUser &&
-      (isAgencyRole || routeParams.publisherType === "agency")) ||
-    isAgencyConsultantManager;
-
   const isAssigned = Boolean(
     editAdState?.isAssigned ||
     editAdState.ad?.isAssigned ||
@@ -51,6 +45,22 @@ export function useNewAdPermissions(
     editAdData?.assigned_agency_id ||
     editAdState.card?.isAssigned,
   );
+
+  const adStatus = String(editAdData?.status ?? editAdState.ad?.status ?? "")
+    .trim()
+    .toLowerCase();
+  const canChangePublisherInEdit = !editAdState.isEditMode
+    ? true
+    : isAssigned
+      ? !adStatus || adStatus === "wait_for_agency" || adStatus === "draft"
+      : !adStatus || adStatus === "wait_for_payment" || adStatus === "draft";
+
+  const canChangePublisher =
+    canChangePublisherInEdit &&
+    ((!isIndependentUser &&
+      !isAgencyConsultantUser &&
+      (isAgencyRole || routeParams.publisherType === "agency")) ||
+      isAgencyConsultantManager);
 
   return {
     activeRole,

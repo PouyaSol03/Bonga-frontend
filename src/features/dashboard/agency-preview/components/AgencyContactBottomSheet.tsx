@@ -24,7 +24,6 @@ export function AgencyContactBottomSheet({
   const [isMapSheetOpen, setIsMapSheetOpen] = useState(false);
   const phoneHref = toEnglishDigits(contactInfo.phone).replace(/[^\d+]/g, "");
   const secondPhoneHref = toEnglishDigits(contactInfo.secondPhone).replace(/[^\d+]/g, "");
-  const messagePhoneHref = toEnglishDigits(contactInfo.landline).replace(/[^\d+]/g, "");
   const socialLinks = [
     {
       label: "واتساپ",
@@ -43,11 +42,9 @@ export function AgencyContactBottomSheet({
     },
   ].filter((item) => item.href);
   const hasMap = contactInfo.lat !== undefined && contactInfo.lng !== undefined;
-  const contactRowCount = [contactInfo.phone, contactInfo.secondPhone, contactInfo.landline].filter(
-    Boolean,
-  ).length;
+  const contactRowCount = [contactInfo.phone, contactInfo.secondPhone].filter(Boolean).length;
   const hasAnyContactInfo = contactRowCount > 0 || hasMap || socialLinks.length > 0;
-  const hasRichContactInfo = contactRowCount === 3 && hasMap && socialLinks.length > 0;
+  const hasRichContactInfo = contactRowCount === 2 && hasMap && socialLinks.length > 0;
 
   return (
     <BottomSheet
@@ -70,14 +67,6 @@ export function AgencyContactBottomSheet({
             href={`tel:${secondPhoneHref}`}
             label="شماره دوم"
             value={contactInfo.secondPhone}
-          />
-        ) : null}
-        {contactInfo.landline ? (
-          <ContactRow
-            href={`sms:${messagePhoneHref}`}
-            icon="message"
-            label="پیامک"
-            value={contactInfo.landline}
           />
         ) : null}
       </div>

@@ -61,6 +61,8 @@ describe("Search list scroll restoration and OTP resend fixes", () => {
 
       expect(markup).toContain("آپارتمان ۱۰۰ متری");
       expect(markup).toContain("overflow-y-auto");
+      expect(markup).toContain("pt-[49px]");
+      expect(markup).not.toContain("pt-[60px]");
       expect(markup).toContain("نقشه");
     });
 

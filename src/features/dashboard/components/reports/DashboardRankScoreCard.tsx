@@ -53,9 +53,9 @@ export function DashboardRankScoreCard({
           <Typography
             as="h2"
             variant="title"
-            size="small"
+            size="medium"
             weight="semibold"
-            className="text-on-surface font-bold"
+            className="text-on-surface"
           >
             {displayTitle}
           </Typography>
@@ -87,7 +87,7 @@ export function DashboardRankScoreCard({
             variant="label"
             size="small"
             weight="medium"
-            className="text-primary text-xs"
+            className="text-primary"
           >
             صفحه نشان‌ها
           </Typography>
@@ -96,16 +96,16 @@ export function DashboardRankScoreCard({
       </div>
 
       {/* 3 Metric Cards */}
-      <div className="grid grid-cols-3 gap-2 text-center">
+      <div className="grid grid-cols-3 gap-3 text-center">
         {/* Card 1: Rank */}
-        <div className="border-surface-variant bg-surface flex flex-col items-center justify-center rounded-[12px] border p-2">
-          <LinearRanking className="text-primary h-5 w-5" innerColor="currentColor" />
+        <div className="border-surface-container-high bg-surface flex flex-col items-center justify-center gap-1.5 rounded-[16px] border px-3 py-4">
+          <LinearRanking className="text-tertiary h-6 w-6" innerColor="currentColor" />
           <Typography
             as="span"
             variant="title"
             size="large"
             weight="semibold"
-            className="text-tertiary mt-1"
+            className="text-on-surface mt-1"
           >
             {rank !== undefined ? toPersianNumber(rank) : "—"}
           </Typography>
@@ -114,22 +114,26 @@ export function DashboardRankScoreCard({
             variant="body"
             size="medium"
             weight="medium"
-            className="text-on-surface-variant"
+            className="text-on-surface-variant-low"
           >
             رتبه
           </Typography>
         </div>
 
         {/* Card 2: Center Badge Graphic - No border */}
-        <div className="bg-surface flex flex-col items-center justify-between rounded-[12px] p-2">
-          <img src={centerImage} alt="رتبه و سطح" className="my-auto h-10 w-auto object-contain" />
-          <span className="bg-primary-container mt-1 inline-block w-full rounded-full px-1.5 py-0.5 text-center">
+        <div className="bg-surface flex flex-col items-center justify-between py-2">
+          <img
+            src={centerImage}
+            alt="رتبه و سطح"
+            className="my-auto h-18 w-auto object-contain"
+          />
+          <span className="bg-primary/10 mt-2 inline-flex w-full items-center justify-center rounded-full px-2 py-1 text-center">
             <Typography
               as="span"
               variant="label"
               size="small"
-              weight="semibold"
-              className="text-primary line-clamp-1 text-[10px]"
+              weight="medium"
+              className="text-primary"
             >
               {displayBadgeName}
             </Typography>
@@ -137,14 +141,14 @@ export function DashboardRankScoreCard({
         </div>
 
         {/* Card 3: Score */}
-        <div className="border-surface-variant bg-surface flex flex-col items-center justify-center rounded-[12px] border p-2">
-          <LinearStar className="text-warning h-5 w-5" innerColor="currentColor" />
+        <div className="border-surface-container-high bg-surface flex flex-col items-center justify-center gap-1.5 rounded-[16px] border px-3 py-4">
+          <LinearStar className="h-6 w-6 text-[#FFB300]" innerColor="currentColor" />
           <Typography
             as="span"
             variant="title"
             size="large"
             weight="semibold"
-            className="text-tertiary mt-1"
+            className="text-on-surface mt-1"
           >
             {score !== undefined ? toPersianNumber(score) : "—"}
           </Typography>
@@ -153,7 +157,7 @@ export function DashboardRankScoreCard({
             variant="body"
             size="medium"
             weight="medium"
-            className="text-on-surface-variant"
+            className="text-on-surface-variant-low"
           >
             امتیاز
           </Typography>
@@ -161,35 +165,33 @@ export function DashboardRankScoreCard({
       </div>
 
       {/* Delta Stat - Centered */}
-      {deltaRank !== 0 && (
-        <div className="mt-3 flex items-center justify-center gap-1.5">
-          <DeltaIcon
-            className={`h-4 w-4 shrink-0 ${isRankImproved ? "text-tertiary" : "text-error"}`}
-          />
-          <Typography
-            as="span"
-            variant="body"
-            size="medium"
-            weight="medium"
-            className={isRankImproved ? "text-tertiary font-bold" : "text-error font-bold"}
-          >
-            {toPersianNumber(Math.abs(deltaRank))}
-          </Typography>
-          <Typography
-            as="span"
-            variant="body"
-            size="medium"
-            weight="medium"
-            className="text-on-surface-variant"
-          >
-            رتبه نسبت به ماه گذشته
-          </Typography>
-        </div>
-      )}
+      <div className="mt-4 flex items-center justify-center gap-1.5">
+        <DeltaIcon
+          className={`h-4 w-4 shrink-0 ${isRankImproved ? "text-tertiary" : "text-error"}`}
+        />
+        <Typography
+          as="span"
+          variant="label"
+          size="medium"
+          weight="semibold"
+          className={isRankImproved ? "text-tertiary" : "text-error"}
+        >
+          {toPersianNumber(Math.abs(deltaRank))}
+        </Typography>
+        <Typography
+          as="span"
+          variant="body"
+          size="medium"
+          weight="medium"
+          className="text-on-surface"
+        >
+          رتبه نسبت به ماه گذشته
+        </Typography>
+      </div>
 
       {/* Dual Tone Progress Bar */}
-      <div className="bg-surface-container-high mt-2 h-2.5 w-full overflow-hidden rounded-full">
-        <div className="bg-primary h-full w-[65%] rounded-full" />
+      <div className="bg-primary/10 mt-3 h-2.5 w-full overflow-hidden rounded-full">
+        <div className="h-full w-[65%] rounded-full bg-[#337EFF]" />
       </div>
 
       {/* Target points note - Centered, body small medium, flush bottom */}
@@ -199,7 +201,7 @@ export function DashboardRankScoreCard({
           variant="body"
           size="small"
           weight="medium"
-          className="text-primary mt-2 mb-0 text-center"
+          className="text-primary mt-3 mb-0 text-center"
         >
           برای ورود به {toPersianNumber(targetRank)} {entityLabel} برتر به{" "}
           {toPersianNumber(pointsNeeded)} امتیاز نیاز دارید

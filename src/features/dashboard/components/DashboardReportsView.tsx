@@ -39,7 +39,7 @@ export function DashboardReportsView({
   const [viewsPeriod, setViewsPeriod] = useState<"month" | "year">("year");
   const [consultantsPeriod, setConsultantsPeriod] = useState<"month" | "year">("month");
   const [regPeriod, setRegPeriod] = useState<"month" | "year">("month");
-  const [funnelPeriod] = useState<string>("month");
+  const [funnelPeriod, setFunnelPeriod] = useState<"month" | "year">("month");
 
   // Call the official reports & analytics endpoints
   const publishedAdsQuery = useDashboardReportsPublishedAdsQuery(persona, publishedPeriod);
@@ -152,7 +152,12 @@ export function DashboardReportsView({
         />
 
         {/* 5. Conversion Funnel */}
-        <DashboardConversionFunnelCard stages={funnelStages} isLoading={funnelQuery.isLoading} />
+        <DashboardConversionFunnelCard
+          stages={funnelStages}
+          isLoading={funnelQuery.isLoading || funnelQuery.isFetching}
+          period={funnelPeriod}
+          onPeriodChange={setFunnelPeriod}
+        />
 
         {/* 6. Rank & Score */}
         {rankingScoreQuery.isLoading && !dashboard?.ranking ? (

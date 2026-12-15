@@ -65,7 +65,7 @@ export function AgencyBadgesSection({ badges, onBadgeClick }: AgencyBadgesSectio
                 <div className="mt-1 flex h-3 items-center justify-center [direction:ltr]">
                   {[0, 1, 2].map((star) => (
                     <LinearStar
-                      className={`h-2.5 w-2.5 ${(b.level ?? 0) > star ? "text-warning" : "text-on-surface-variant-low"}`}
+                      className={`h-2.5 w-2.5 ${(b.level ?? 0) > star ? "text-[#FFB300]" : "text-on-surface-variant-low"}`}
                       innerColor="currentColor"
                       key={star}
                     />

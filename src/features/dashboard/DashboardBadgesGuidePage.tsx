@@ -273,7 +273,7 @@ function StarRating({ count }: { count: number }) {
 
         return (
           <LinearStar
-            className={`h-3 w-3 ${isActive ? "text-warning" : "text-on-surface-variant-low"}`}
+            className={`h-3 w-3 ${isActive ? "text-[#FFB300]" : "text-on-surface-variant-low"}`}
             innerColor="currentColor"
             key={star}
           />

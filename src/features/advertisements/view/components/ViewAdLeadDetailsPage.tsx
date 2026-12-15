@@ -1,5 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
+import DateObject from "react-date-object";
+import persian from "react-date-object/calendars/persian";
+import gregorian from "react-date-object/calendars/gregorian";
+import gregorianEn from "react-date-object/locales/gregorian_en";
 import {
   formatFaTimeLabel,
   formatJalaliDateLabel,
@@ -15,8 +19,10 @@ import { ViewAdLeadStatusSection } from "./ViewAdLeadStatusSection";
 import { ViewAdLeadNotesSection } from "./ViewAdLeadNotesSection";
 import { ViewAdLeadActivitySection, type ActivityLogItem } from "./ViewAdLeadActivitySection";
 import {
-  useSingleLeadDetailsQuery,
+  useCreateLeadNoteMutation,
   useLeadActivitiesQuery,
+  useLeadCancelReasonsQuery,
+  useSingleLeadDetailsQuery,
   useUpdateLeadStageMutation,
 } from "../api/singleLeadApi";
 
@@ -25,19 +31,6 @@ interface ViewAdLeadDetailsPageProps {
   adId?: string;
   backTo?: string;
 }
-
-const DEFAULT_ACTIVITIES: ActivityLogItem[] = [
-  {
-    id: "act-1",
-    time: "دیروز ۱۲:۲۰",
-    description: "قرار بازدید در ۱۲ اسفند ۱۴۰۴ و در ساعت ۱۸:۰۰ انجام شد.",
-  },
-  {
-    id: "act-2",
-    time: "دیروز ۱۲:۲۰",
-    description: "ساعت قرار بازدید در ۱۲ اسفند ۱۴۰۴ و در ساعت ۱۸:۰۰ تنظیم شد.",
-  },
-];
 
 function readLeadIdFromUrl(): string | undefined {
   if (typeof window === "undefined") return undefined;
@@ -72,7 +65,9 @@ export function ViewAdLeadDetailsPage(props?: ViewAdLeadDetailsPageProps) {
   const activeLeadId = leadIdQuery ?? fallbackLead?.id ?? "";
   const { data: leadDetails } = useSingleLeadDetailsQuery(currentAdId, activeLeadId);
   const { data: liveActivities } = useLeadActivitiesQuery(currentAdId, activeLeadId);
+  const { data: cancelReasons } = useLeadCancelReasonsQuery(currentAdId);
   const updateStageMutation = useUpdateLeadStageMutation(currentAdId, activeLeadId);
+  const createNoteMutation = useCreateLeadNoteMutation(currentAdId, activeLeadId);
 
   const baseLead: ViewAdLeadItem = fallbackLead ?? {
     id: activeLeadId,
@@ -98,6 +93,7 @@ export function ViewAdLeadDetailsPage(props?: ViewAdLeadDetailsPageProps) {
   }) | undefined;
 
   const apiTimestamp =
+    leadDetails?.scheduled_at ??
     leadRaw?.last_engagement_at ??
     leadRaw?.data?.last_engagement_at ??
     leadRaw?.created_at ??
@@ -111,7 +107,10 @@ export function ViewAdLeadDetailsPage(props?: ViewAdLeadDetailsPageProps) {
           id: String(leadDetails.id),
           name: leadDetails.client?.name ?? baseLead.name,
           phone: leadDetails.client?.phone ?? baseLead.phone,
-          status: leadDetails.stage?.title ? String(leadDetails.stage.title) : baseLead.status,
+          status:
+            leadDetails.stage?.key ??
+            (typeof leadDetails.data?.status === "string" ? leadDetails.data.status : undefined) ??
+            (leadDetails.stage?.title ? String(leadDetails.stage.title) : baseLead.status),
           date:
             leadDetails.appointment?.date_jalali ||
             formatJalaliDateLabel(apiTimestamp) ||
@@ -137,26 +136,116 @@ export function ViewAdLeadDetailsPage(props?: ViewAdLeadDetailsPageProps) {
     : "/account/manage-ads";
   const backTo = props?.backTo ?? (routeState?.returnTo as string) ?? defaultBackPath;
 
-  const [note, setNote] = useState(leadDetails?.notes ?? "");
-  const [activities, setActivities] = useState<ActivityLogItem[]>(DEFAULT_ACTIVITIES);
+  const savedNote =
+    leadDetails?.last_note?.content ??
+    leadDetails?.last_note?.body ??
+    leadDetails?.notes ??
+    "";
+
+  const scheduledAt = leadDetails?.scheduled_at ?? leadDetails?.data?.scheduled_at;
+  let initialVisitDate: string | undefined;
+  let initialVisitTime: string | undefined;
+  if (scheduledAt) {
+    try {
+      const d = new Date(scheduledAt);
+      if (Number.isFinite(d.getTime())) {
+        const gObj = new DateObject({ date: d, calendar: gregorian, locale: gregorianEn });
+        initialVisitDate = gObj
+          .convert(persian, gregorianEn)
+          .format("YYYY/MM/DD")
+          .replace(/[۰-۹]/g, (ch) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(ch)));
+        initialVisitTime = new Intl.DateTimeFormat("en-GB", {
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).format(d);
+      }
+    } catch {
+      // ignore invalid scheduled_at
+    }
+  }
+  const [note, setNote] = useState(savedNote);
+
+  useEffect(() => {
+    setNote(savedNote);
+  }, [savedNote]);
+
+  const formatActivityTime = (occurredAt: string): string => {
+    const parsed = Date.parse(occurredAt);
+    if (!Number.isFinite(parsed)) return occurredAt;
+    const date = new Date(parsed);
+    const timeLabel = formatFaTimeLabel(occurredAt);
+
+    const now = new Date();
+    const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const startOfTarget = new Date(date.getFullYear(), date.getMonth(), date.getDate()).getTime();
+    const diffDays = Math.round((startOfToday - startOfTarget) / 86_400_000);
+
+    if (diffDays === 0) return `امروز ${timeLabel}`.trim();
+    if (diffDays === 1) return `دیروز ${timeLabel}`.trim();
+    const jalaliLabel = formatJalaliDateLabel(occurredAt);
+    return `${jalaliLabel} ${timeLabel}`.trim();
+  };
 
   const displayActivities: ActivityLogItem[] =
     liveActivities && liveActivities.length > 0
       ? liveActivities.map((act) => ({
           id: act.id,
-          time: act.occurred_at,
+          time: formatActivityTime(act.occurred_at),
           description: act.title + (act.description ? `: ${act.description}` : ""),
         }))
-      : activities;
+      : [];
 
-  const handleVisitConfirmed = (date: string, time: string) => {
-    updateStageMutation.mutate("visited");
-    const newLog: ActivityLogItem = {
-      id: `act-${Date.now()}`,
-      time: "هم‌اکنون",
-      description: `قرار بازدید در ${date} و در ساعت ${time} به عنوان انجام‌شده ثبت شد.`,
-    };
-    setActivities((prev) => [newLog, ...prev]);
+  const handleVisitConfirmed = (
+    date: string,
+    time: string,
+    status: "visit" | "followup" | "visited",
+  ) => {
+    if (status === "visited") {
+      updateStageMutation.mutate({ status: "visited" });
+      return;
+    }
+
+    const normalizeDigits = (val: string) =>
+      val.replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
+    const normalizedDate = normalizeDigits(date);
+    const normalizedTime = normalizeDigits(time) || "18:00";
+
+    let scheduledAt = "";
+    try {
+      const jalaliObj = new DateObject({
+        date: normalizedDate,
+        format: "YYYY/MM/DD",
+        calendar: persian,
+      });
+      const gregorianDate = jalaliObj.convert(gregorian, gregorianEn).format("YYYY-MM-DD");
+      const [hh = "18", mm = "00"] = normalizedTime.split(":");
+      scheduledAt = `${gregorianDate}T${hh.padStart(2, "0")}:${mm.padStart(2, "0")}:00+03:30`;
+    } catch {
+      const [hh = "18", mm = "00"] = normalizedTime.split(":");
+      const today = new Date().toISOString().slice(0, 10);
+      scheduledAt = `${today}T${hh.padStart(2, "0")}:${mm.padStart(2, "0")}:00+03:30`;
+    }
+
+    updateStageMutation.mutate({
+      status,
+      scheduled_at: scheduledAt,
+    });
+  };
+
+  const handleCancelConfirmed = (cancelReasonId: number) => {
+    updateStageMutation.mutate({
+      status: "cancel",
+      cancel_reason_id: cancelReasonId,
+    });
+  };
+
+  const handleNoteSubmit = () => {
+    const trimmed = note.trim();
+    if (!trimmed) return;
+    createNoteMutation.mutate(trimmed, {
+      onSuccess: () => setNote(""),
+    });
   };
 
   return (
@@ -170,11 +259,22 @@ export function ViewAdLeadDetailsPage(props?: ViewAdLeadDetailsPageProps) {
         <ViewAdLeadProfileCard lead={resolvedLead} />
         <div className="bg-surface-container h-4" />
         <ViewAdLeadStatusSection
+          cancelReasons={cancelReasons}
+          initialDate={initialVisitDate}
           initialStatus={resolvedLead.status || "قرار بازدید"}
+          initialTime={initialVisitTime}
+          isSubmitting={updateStageMutation.isPending}
+          onCancelConfirmed={handleCancelConfirmed}
           onVisitConfirmed={handleVisitConfirmed}
         />
         <div className="bg-surface-container h-4" />
-        <ViewAdLeadNotesSection note={note} onChange={setNote} />
+        <ViewAdLeadNotesSection
+          canSubmit={note.trim() !== savedNote.trim()}
+          isSubmitting={createNoteMutation.isPending}
+          note={note}
+          onChange={setNote}
+          onSubmit={handleNoteSubmit}
+        />
         <div className="bg-surface-container h-4" />
         <ViewAdLeadActivitySection activities={displayActivities} />
       </main>

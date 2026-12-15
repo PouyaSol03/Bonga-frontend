@@ -6,7 +6,7 @@ import LinearClock from "../../../../shared/icons/LinearClock";
 import LinearArrowLeft1 from "../../../../shared/icons/LinearArrowLeft1";
 import { toPersianNumber as toPersianDigits } from "../../../../shared/lib/numberUtils";
 import LinearChat from "../../../../shared/icons/LinearChat";
-import { getLeadStatusBadgeClass, LeadAvatar } from "./viewAdLeadHelpers";
+import { getLeadStatusBadgeClass, getLeadStatusLabel, LeadAvatar } from "./viewAdLeadHelpers";
 
 export interface ViewAdLeadItem {
   id: string;
@@ -112,7 +112,7 @@ export function ViewAdLeadCard({
               size="small"
               weight="medium"
             >
-              {lead.status === "بازدید" ? "قرار بازدید" : lead.status}
+              {getLeadStatusLabel(lead.status)}
             </Typography>
           </span>
 

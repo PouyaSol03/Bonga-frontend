@@ -5,7 +5,7 @@ import LinearChat from "../../../../shared/icons/LinearChat";
 import LinearCalendar from "../../../../shared/icons/LinearCalendar";
 import LinearClock from "../../../../shared/icons/LinearClock";
 import type { ViewAdLeadItem } from "./ViewAdLeadCard";
-import { getLeadStatusBadgeClass, LeadAvatar } from "./viewAdLeadHelpers";
+import { getLeadStatusBadgeClass, getLeadStatusLabel, LeadAvatar } from "./viewAdLeadHelpers";
 
 interface ViewAdLeadProfileCardProps {
   lead: ViewAdLeadItem;
@@ -76,7 +76,7 @@ export function ViewAdLeadProfileCard({ lead }: ViewAdLeadProfileCardProps) {
           <span
             className={`inline-flex items-center justify-center rounded-lg px-3 py-1 text-xs font-semibold ${getLeadStatusBadgeClass(lead.status)}`}
           >
-            {lead.status}
+            {getLeadStatusLabel(lead.status)}
           </span>
 
           {lead.date && (

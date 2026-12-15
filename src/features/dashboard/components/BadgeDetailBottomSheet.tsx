@@ -144,7 +144,7 @@ export function BadgeDetailBottomSheet({
         <div className="mt-2.5 flex h-4 items-center justify-center gap-1.5 [direction:ltr]">
           {[0, 1, 2].map((starIndex) => (
             <LinearStar
-              className={`h-4 w-4 ${level > starIndex ? "fill-amber-500 text-amber-500" : "text-gray-300"}`}
+              className={`h-4 w-4 ${level > starIndex ? "text-[#FFB300]" : "text-gray-300"}`}
               innerColor="currentColor"
               key={starIndex}
             />

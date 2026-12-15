@@ -17,7 +17,7 @@ export function ConsultantRankingsRow({
     <div className="bg-surface w-full px-4 py-3">
       <div className="grid grid-cols-3 gap-2.5">
         <article className="border-outline/40 bg-surface flex h-[119px] flex-col items-center justify-between rounded-2xl border p-3">
-          <LinearRanking className="text-primary h-6 w-6" innerColor="currentColor" />
+          <LinearRanking className="text-tertiary h-6 w-6" innerColor="currentColor" />
           <Typography
             as="span"
             variant="title"
@@ -50,7 +50,7 @@ export function ConsultantRankingsRow({
         </article>
 
         <article className="border-outline/40 bg-surface flex h-[119px] flex-col items-center justify-between rounded-2xl border p-3">
-          <LinearStar className="text-warning h-6 w-6" innerColor="currentColor" />
+          <LinearStar className="h-6 w-6 text-[#FFB300]" innerColor="currentColor" />
           <Typography
             as="span"
             variant="title"

@@ -96,7 +96,9 @@ export function ViewAdPerformanceProgressCharts({
             }}
             className="shrink-0 justify-center"
           >
-            {m.chipLabel}
+            <Typography as="span" variant="label" size="medium" weight="medium">
+              {m.chipLabel}
+            </Typography>
           </Chip>
         ))}
       </div>

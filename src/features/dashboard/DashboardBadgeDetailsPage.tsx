@@ -145,7 +145,7 @@ function DashboardBadgeDetailsPage({ badgeKey }: { badgeKey: BadgeKey }) {
           <div className="mt-2 flex h-6 items-center justify-center [direction:ltr]">
             {[0, 1, 2].map((star) => (
               <LinearStar
-                className={`h-6 w-6 ${star < starCount ? "text-warning" : "text-on-surface-variant-low"}`}
+                className={`h-6 w-6 ${star < starCount ? "text-[#FFB300]" : "text-on-surface-variant-low"}`}
                 innerColor="currentColor"
                 key={star}
               />

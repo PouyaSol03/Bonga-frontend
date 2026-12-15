@@ -1,6 +1,7 @@
 const LEAD_STATUS_BADGE_CLASSES: Record<string, string> = {
   جدید: "bg-error/10 text-error",
   پیگیری: "bg-warning/10 text-warning",
+  "قرار بازدید": "bg-tertiary/10 text-tertiary",
   بازدید: "bg-tertiary/10 text-tertiary",
 };
 

@@ -217,8 +217,15 @@ export function DashboardView({
       ? urgentActionsQuery.data
       : (dashboard?.urgentActions ?? []);
 
-  if (isLoading) {
-    return <DashboardSkeleton />;
+  const isDashboardLoading =
+    isLoading ||
+    (creditsQuery.isLoading && !activeBalances) ||
+    (urgentActionsQuery.isLoading && !dashboard?.urgentActions) ||
+    (rankingBadgeQuery.isLoading && !dashboard?.ranking) ||
+    notificationsQuery.isLoading;
+
+  if (isDashboardLoading) {
+    return <DashboardSkeleton isAgencyConsultant={isAgencyConsultant} />;
   }
 
   return (

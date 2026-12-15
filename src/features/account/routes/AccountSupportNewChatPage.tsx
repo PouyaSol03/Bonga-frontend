@@ -9,8 +9,9 @@ import {
   sendChatTyping,
 } from "../../chat/api/chat-socket";
 import { PageFrame } from "../../../shared/layout/PageFrame";
-import LinearMoreVertical from "../../../shared/icons/LinearMoreVertical";
+import LinearCancelSmall from "../../../shared/icons/LinearCancelSmall";
 import { TopBar } from "../../../shared/components/TopBar";
+import { Button } from "../../../shared/ui/Button";
 import {
   useCreateSupportChatMutation,
   useInfiniteChatMessagesQuery,
@@ -317,19 +318,30 @@ export function AccountSupportNewChatPage() {
       variant="flush"
     >
       <TopBar
-        actions={[
-          {
-            icon: <LinearMoreVertical className="h-6 w-6" />,
-            id: "support-new-chat-menu",
-            label: "گزینه‌های گفتگو",
-          },
-        ]}
         backLabel="بازگشت به گفتگوهای پشتیبانی"
         backTo={SUPPORT_CHAT_PATH}
         className="border-outline border-b"
         contentClassName="px-0"
         heightClassName="h-[52px]"
-        reserveStartSpace
+        startSlot={
+          <Button
+            variant="neutral-text"
+            size="small"
+            leadingIcon={<LinearCancelSmall aria-hidden="true" className="h-5 w-5 shrink-0" />}
+            className="text-on-surface px-2"
+            type="button"
+          >
+            <Typography
+              as="span"
+              variant="label"
+              size="medium"
+              weight="medium"
+              className="text-on-surface whitespace-nowrap"
+            >
+              بستن مکالمه
+            </Typography>
+          </Button>
+        }
         title="پشتیبانی"
         titleClassName="text-center text-base font-semibold leading-6"
       />

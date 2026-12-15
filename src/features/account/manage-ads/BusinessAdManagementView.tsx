@@ -317,6 +317,7 @@ export function BusinessAdManagementView() {
           ) : activeAdvertisements.length > 0 ? (
             activeAdvertisements.map(({ card, sourceAd, statusInfo }, i) => {
               const isIncomplete = statusInfo.key === "incomplete";
+              const isNonNavigable = isIncomplete || statusInfo.key === "incomplete_deleted";
               const dest = isIncomplete
                 ? getAdEditPath(card.id, manageAdsReturnUrl, sourceAd ?? card)
                 : getAdStatePath(card.id);
@@ -335,6 +336,7 @@ export function BusinessAdManagementView() {
                 <div key={String(sourceAd.id ?? sourceAd._id ?? card.id)} ref={i === preloadIndex ? loadMoreRef : undefined}>
                   <ConsultantAdCard
                     ad={card}
+                    editTo={isIncomplete ? dest : undefined}
                     onDeleteIncomplete={isIncomplete ? (e) => handleOpenDelete(String(sourceAd.id ?? sourceAd._id ?? card.id), e) : undefined}
                     roleType={roleType}
                     showStatusBadge
@@ -342,7 +344,7 @@ export function BusinessAdManagementView() {
                     state={destState}
                     statusKey={statusInfo.key}
                     statusLabel={sourceAd.status_label || statusInfo.label}
-                    to={dest}
+                    to={isNonNavigable ? undefined : dest}
                   />
                 </div>
               );

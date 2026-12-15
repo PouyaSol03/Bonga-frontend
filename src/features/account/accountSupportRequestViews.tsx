@@ -1,10 +1,9 @@
 import LinearArrowDown1 from "../../shared/icons/LinearArrowDown1";
-import LinearTick from "../../shared/icons/LinearTick";
 import {
   BottomSheet,
-  BottomSheetActionList,
   type BottomSheetAction,
 } from "../../shared/components/BottomSheet";
+import { RadioIndicator } from "../../shared/components/RadioIndicator";
 import { Link } from "react-router";
 import type { SupportRequestItem } from "../support/api/support-request.service";
 
@@ -334,85 +333,68 @@ export function RequestOptionBottomSheet({
   return (
     <BottomSheet
       ariaLabel={title}
+      className="rounded-t-[20px]"
       contentClassName="max-h-[calc(100dvh-150px)] overflow-y-auto pb-3"
+      headerClassName="!mt-3 !px-3 [&_button]:!h-6 [&_button]:!w-6 [&_button]:!min-h-6 [&_button]:!min-w-6 [&_button]:!p-0"
       isOpen={isOpen}
+      onBack={onClose}
       onClose={onClose}
-      showBackButton={false}
-      showHeaderDivider
+      showBackButton
+      showHandle
+      showHeaderDivider={false}
       title={title}
-      titleAlign="center"
+      titleAlign="right"
       variant="actions"
     >
-      {options.some((option) => option.description) ? (
-        <div>
-          {options.map((option, index) => {
-            const isSelected = option.id === selectedOption?.id;
+      <div dir="rtl">
+        {options.map((option, index) => {
+          const isSelected = option.id === selectedOption?.id;
 
-            return (
-              <div key={option.id}>
-                <Button
-                  unstyled
-                  aria-pressed={isSelected}
-                  className={`bg-surface focus-visible:ring-primary/40 relative flex min-h-12 w-full items-center justify-center px-10 py-2.5 text-center transition-colors outline-none focus-visible:ring-3 focus-visible:ring-inset ${
-                    isSelected ? "text-primary" : "text-on-surface"
-                  }`}
-                  onClick={() => onSelect(option.value)}
-                  tabIndex={isOpen ? 0 : -1}
-                  type="button"
-                >
-                  {isSelected ? (
-                    <LinearTick aria-hidden="true" className="absolute right-4 h-5 w-5" />
-                  ) : null}
-
+          return (
+            <div key={option.id}>
+              <Button
+                unstyled
+                aria-pressed={isSelected}
+                className="bg-surface text-on-surface focus-visible:ring-primary/40 flex w-full items-center justify-between gap-3 px-3 py-[26px] text-right transition-colors outline-none focus-visible:ring-3 focus-visible:ring-inset"
+                onClick={() => onSelect(option.value)}
+                tabIndex={isOpen ? 0 : -1}
+                type="button"
+              >
+                <div className="flex min-w-0 flex-1 flex-col items-start text-right">
                   <Typography
                     as="span"
-                    variant="body"
-                    size="medium"
-                    weight="regular"
-                    className="flex min-w-0 flex-col items-center"
+                    variant="label"
+                    size="large"
+                    weight="medium"
+                    className="text-on-surface"
                   >
+                    {option.title}
+                  </Typography>
+                  {option.description ? (
                     <Typography
                       as="span"
                       variant="body"
-                      size="large"
+                      size="medium"
                       weight="regular"
-                      className="text-base leading-6 font-normal"
+                      className="text-on-surface-variant-low mt-1 text-right"
                     >
-                      {option.title}
+                      {option.description}
                     </Typography>
-                    {option.description ? (
-                      <Typography
-                        as="span"
-                        variant="body"
-                        size="small"
-                        weight="regular"
-                        className="text-on-surface-variant-low mt-1 max-w-[360px] text-xs leading-5 font-normal"
-                      >
-                        {option.description}
-                      </Typography>
-                    ) : null}
-                  </Typography>
-                </Button>
+                  ) : null}
+                </div>
 
-                {index < options.length - 1 ? (
-                  <div className="px-4 py-2">
-                    <div className="bg-outline h-px" />
-                  </div>
-                ) : null}
-              </div>
-            );
-          })}
-        </div>
-      ) : (
-        <BottomSheetActionList
-          align="center"
-          isOpen={isOpen}
-          items={options}
-          onSelect={(option) => onSelect(option.value)}
-          selectedId={selectedOption?.id}
-          showCheckIcon
-        />
-      )}
+                <RadioIndicator checked={isSelected} className="shrink-0" />
+              </Button>
+
+              {index < options.length - 1 ? (
+                <div className="px-3">
+                  <div className="bg-outline h-px" />
+                </div>
+              ) : null}
+            </div>
+          );
+        })}
+      </div>
     </BottomSheet>
   );
 }

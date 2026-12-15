@@ -17,7 +17,7 @@ interface ViewAdLeadsSectionProps {
 const LEAD_FILTERS: { key: LeadFilterKey; label: string; statusMatch?: string }[] = [
   { key: "all", label: "همه" },
   { key: "new", label: "جدید", statusMatch: "جدید" },
-  { key: "visit", label: "بازدید", statusMatch: "بازدید" },
+  { key: "visit", label: "قرار بازدید", statusMatch: "قرار بازدید" },
   { key: "followup", label: "پیگیری", statusMatch: "پیگیری" },
   { key: "cancel", label: "انصراف", statusMatch: "انصراف" },
 ];
@@ -40,7 +40,11 @@ export function ViewAdLeadsSection({
   const filteredLeads = resolvedLeads.filter((lead) => {
     if (activeFilter === "all") return true;
     const filterDef = LEAD_FILTERS.find((f) => f.key === activeFilter);
-    return filterDef?.statusMatch ? lead.status === filterDef.statusMatch : true;
+    if (!filterDef?.statusMatch) return true;
+    if (filterDef.key === "visit") {
+      return lead.status === "قرار بازدید" || lead.status === "بازدید";
+    }
+    return lead.status === filterDef.statusMatch;
   });
 
   return (

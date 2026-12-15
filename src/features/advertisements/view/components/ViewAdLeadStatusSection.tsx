@@ -13,7 +13,7 @@ import { JalaliDatePickerSheet } from "../../../advertisements/create/steps/proj
 import { toPersianNumber as toPersianDigits } from "../../../../shared/lib/numberUtils";
 import LinearCalendar from "../../../../shared/icons/LinearCalendar";
 
-const STATUS_OPTIONS = ["بازدید", "پیگیری", "انصراف"] as const;
+const STATUS_OPTIONS = ["قرار بازدید", "پیگیری", "انصراف"] as const;
 
 const TIME_OPTIONS = [
   "09:00",
@@ -40,8 +40,11 @@ export function ViewAdLeadStatusSection({
   initialStatus = "",
   onVisitConfirmed,
 }: ViewAdLeadStatusSectionProps) {
-  const initialValid = STATUS_OPTIONS.includes(initialStatus as (typeof STATUS_OPTIONS)[number])
-    ? initialStatus
+  const normalizedInitialStatus = initialStatus === "بازدید" ? "قرار بازدید" : initialStatus;
+  const initialValid = STATUS_OPTIONS.includes(
+    normalizedInitialStatus as (typeof STATUS_OPTIONS)[number]
+  )
+    ? normalizedInitialStatus
     : "";
   const [selectedStatus, setSelectedStatus] = useState<string>(initialValid);
   const [visitDate, setVisitDate] = useState(getTodayJalaliYmd);
@@ -78,7 +81,7 @@ export function ViewAdLeadStatusSection({
         })}
       </div>
 
-      {(selectedStatus === "بازدید" || selectedStatus === "پیگیری") && (
+      {(selectedStatus === "قرار بازدید" || selectedStatus === "پیگیری") && (
       <div className="border-surface-container bg-surface flex flex-col gap-4 rounded-2xl border p-4 shadow-2xs">
         <div className="flex items-center gap-2.5">
           <LinearCalendar className="text-on-surface-variant h-5 w-5" />
@@ -89,13 +92,13 @@ export function ViewAdLeadStatusSection({
             weight="semibold"
             className="text-on-surface-variant"
           >
-            تاریخ و ساعت بازدید
+            تاریخ و ساعت قرار بازدید
           </Typography>
         </div>
 
         <div className="relative">
           <TextField
-            label="تاریخ بازدید *"
+            label="تاریخ قرار بازدید *"
             value={formatJalaliYmdDisplay(visitDate)}
             readOnly
             onClick={() => setIsDatePickerOpen(true)}
@@ -114,7 +117,7 @@ export function ViewAdLeadStatusSection({
         </div>
 
         <SelectField
-          placeholder="ساعت بازدید *"
+          placeholder="ساعت قرار بازدید *"
           value={visitTime ? toPersianDigits(visitTime) : undefined}
           onClick={() => setIsTimeSheetOpen(true)}
         />
@@ -127,7 +130,7 @@ export function ViewAdLeadStatusSection({
             weight="regular"
             className="text-on-surface-variant flex-1 text-xs leading-5"
           >
-            درصورتی که بازدید را انجام دادید دکمه «بازدید شد» را بفشارید
+            درصورتی که قرار بازدید را انجام دادید دکمه «بازدید شد» را بفشارید
           </Typography>
 
           <Button
@@ -151,12 +154,12 @@ export function ViewAdLeadStatusSection({
           setVisitDate(toPersianDigits(date));
           setIsDatePickerOpen(false);
         }}
-        title="تاریخ بازدید"
+        title="تاریخ قرار بازدید"
         value={visitDate}
       />
 
       <BottomSheet
-        ariaLabel="ساعت بازدید"
+        ariaLabel="ساعت قرار بازدید"
         className="rounded-t-[14px]"
         contentClassName="pt-0 pb-4"
         handleClassName="h-1 w-[42px] rounded-full bg-outline"
@@ -171,7 +174,7 @@ export function ViewAdLeadStatusSection({
         showHandle
         showHeader
         showHeaderDivider={false}
-        title="ساعت بازدید"
+        title="ساعت قرار بازدید"
         titleAlign="right"
       >
         <div className="px-2" dir="rtl">

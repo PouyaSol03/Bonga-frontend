@@ -56,9 +56,9 @@ export function SupportMessageBubble({ message }: { message: SupportChatMessage 
           <Typography
             as="p"
             variant="body"
-            size="small"
+            size="medium"
             weight="regular"
-            className="text-on-surface text-[12px] leading-[19px] font-normal whitespace-pre-line"
+            className="text-on-surface whitespace-pre-line"
           >
             {message.text}
           </Typography>

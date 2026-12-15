@@ -30,12 +30,12 @@ const DEFAULT_ACTIVITIES: ActivityLogItem[] = [
   {
     id: "act-1",
     time: "دیروز ۱۲:۲۰",
-    description: "بازدید در ۱۲ اسفند ۱۴۰۴ و در ساعت ۱۸:۰۰ انجام شد.",
+    description: "قرار بازدید در ۱۲ اسفند ۱۴۰۴ و در ساعت ۱۸:۰۰ انجام شد.",
   },
   {
     id: "act-2",
     time: "دیروز ۱۲:۲۰",
-    description: "ساعت بازدید در ۱۲ اسفند ۱۴۰۴ و در ساعت ۱۸:۰۰ تنظیم شد.",
+    description: "ساعت قرار بازدید در ۱۲ اسفند ۱۴۰۴ و در ساعت ۱۸:۰۰ تنظیم شد.",
   },
 ];
 
@@ -154,7 +154,7 @@ export function ViewAdLeadDetailsPage(props?: ViewAdLeadDetailsPageProps) {
     const newLog: ActivityLogItem = {
       id: `act-${Date.now()}`,
       time: "هم‌اکنون",
-      description: `بازدید در ${date} و در ساعت ${time} به عنوان انجام‌شده ثبت شد.`,
+      description: `قرار بازدید در ${date} و در ساعت ${time} به عنوان انجام‌شده ثبت شد.`,
     };
     setActivities((prev) => [newLog, ...prev]);
   };
@@ -170,7 +170,7 @@ export function ViewAdLeadDetailsPage(props?: ViewAdLeadDetailsPageProps) {
         <ViewAdLeadProfileCard lead={resolvedLead} />
         <div className="bg-surface-container h-4" />
         <ViewAdLeadStatusSection
-          initialStatus={resolvedLead.status || "بازدید"}
+          initialStatus={resolvedLead.status || "قرار بازدید"}
           onVisitConfirmed={handleVisitConfirmed}
         />
         <div className="bg-surface-container h-4" />

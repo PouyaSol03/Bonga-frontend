@@ -51,6 +51,8 @@ export const ManagementAdActions: React.FC<Props> = ({
 }) => {
   const resolvedStatusKey = statusKey || (sourceAd ? getMyAdStatusInfo(sourceAd)?.key : undefined);
   const isIncomplete = resolvedStatusKey === "incomplete" || ad.status === "نیمه کاره";
+  const isIncompleteDeleted =
+    resolvedStatusKey === "incomplete_deleted" || ad.status === "نیمه کاره حذف شده";
 
   const effectiveDeskPath = deskTo || to || getAdStatePath(ad.id);
   const effectivePreviewPath = previewTo || getAdPreviewPath(ad.id);
@@ -65,6 +67,48 @@ export const ManagementAdActions: React.FC<Props> = ({
 
   const iconBtnClass =
     "flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-transparent text-on-surface transition active:scale-95 no-underline cursor-pointer border-none";
+
+  const editButton = onEditClick ? (
+    <button
+      aria-label="ویرایش آگهی"
+      className={iconBtnClass}
+      onClick={onEditClick}
+      type="button"
+    >
+      <LinearEdit2 className="h-5 w-5" />
+    </button>
+  ) : (
+    <Link
+      aria-label="ویرایش آگهی"
+      className={iconBtnClass}
+      state={{ returnTo: "/account/manage-ads" }}
+      to={effectiveEditPath}
+    >
+      <LinearEdit2 className="h-5 w-5" />
+    </Link>
+  );
+
+  if (isIncompleteDeleted) {
+    return null;
+  }
+
+  if (isIncomplete) {
+    return (
+      <div className="flex items-center justify-end gap-6 pt-4 [direction:rtl]">
+        {editButton}
+        {onDeleteIncomplete ? (
+          <button
+            aria-label="حذف آگهی نیمه کاره"
+            className={iconBtnClass}
+            onClick={onDeleteIncomplete}
+            type="button"
+          >
+            <LinearDelete className="h-5 w-5" />
+          </button>
+        ) : null}
+      </div>
+    );
+  }
 
   return (
     <div className="flex items-center justify-between pt-4 [direction:rtl]">
@@ -129,37 +173,10 @@ export const ManagementAdActions: React.FC<Props> = ({
         )}
 
         {/* Edit ad */}
-        {onEditClick ? (
-          <button
-            aria-label="ویرایش آگهی"
-            className={iconBtnClass}
-            onClick={onEditClick}
-            type="button"
-          >
-            <LinearEdit2 className="h-5 w-5" />
-          </button>
-        ) : (
-          <Link
-            aria-label="ویرایش آگهی"
-            className={iconBtnClass}
-            state={{ returnTo: "/account/manage-ads" }}
-            to={effectiveEditPath}
-          >
-            <LinearEdit2 className="h-5 w-5" />
-          </Link>
-        )}
+        {editButton}
 
-        {/* Ad preview or Delete incomplete */}
-        {isIncomplete ? (
-          <button
-            aria-label="حذف آگهی نیمه کاره"
-            className={iconBtnClass}
-            onClick={onDeleteIncomplete}
-            type="button"
-          >
-            <LinearDelete className="h-5 w-5" />
-          </button>
-        ) : onPreviewClick ? (
+        {/* Ad preview */}
+        {onPreviewClick ? (
           <button
             aria-label="پیش‌نمایش آگهی"
             className={iconBtnClass}

@@ -3,7 +3,6 @@ import { useMemo } from "react";
 import type { ChatMessage } from "../../chat/api/chat.service";
 import { PageFrame } from "../../../shared/layout/PageFrame";
 import { TopBar } from "../../../shared/components/TopBar";
-import LinearMoreVertical from "../../../shared/icons/LinearMoreVertical";
 import { Link } from "react-router";
 import {
   ConversationCard,
@@ -57,16 +56,8 @@ export function AccountSupportChatPage() {
       variant="flush"
     >
       <TopBar
-        actions={[
-          {
-            icon: <LinearMoreVertical className="h-6 w-6" />,
-            id: "support-menu",
-            label: "گزینه‌های گفتگو",
-          },
-        ]}
         backTo="/account/support"
         centerClassName="px-2 text-center"
-
         reserveStartSpace
         title="گفتگو با پشتیبانی"
         titleClassName="text-center text-base font-semibold leading-6"

@@ -28,6 +28,7 @@ export function AdCard({
   showStatusBadge = false,
   state,
   to = `/ads/${ad.id}`,
+  disableLink = false,
   topBadge,
   variant = "standard",
   onDeleteIncomplete,
@@ -73,6 +74,47 @@ export function AdCard({
   const isDashboard = variant === "dashboard";
   const isCarousel = variant === "carousel";
 
+  const articleContent = (
+    <article
+      className={
+        isDashboard
+          ? "flex min-w-0 flex-col gap-4 text-right"
+          : isCarousel
+            ? "flex min-w-0 flex-col text-right [direction:rtl]"
+            : "bg-surface flex flex-col px-4 py-4 text-right [direction:rtl]"
+      }
+    >
+      <AdCardImage
+        ad={ad}
+        className={isDashboard ? "h-[224px] w-auto" : undefined}
+        imageLoading={imageLoading}
+        showAgency={showAgency}
+        showImageCount={showImageCount}
+        showStatusBadge={showStatusBadge}
+        onDeleteIncomplete={onDeleteIncomplete}
+      />
+
+      <AdCardBody
+        ad={ad}
+        className={isDashboard ? "gap-2.5 pt-0" : undefined}
+        hasSecondaryPrice={hasSecondaryPrice}
+        priceTrailingSlot={priceTrailingSlot}
+        showBadges={showBadges}
+      />
+    </article>
+  );
+
+  if (disableLink) {
+    return (
+      <div
+        aria-label={ariaLabel ?? ad.title}
+        className={`block text-inherit ${isDashboard ? "min-w-0" : ""} ${className}`}
+      >
+        {articleContent}
+      </div>
+    );
+  }
+
   return (
     <Link
       aria-label={ariaLabel ?? `مشاهده آگهی ${ad.title}`}
@@ -80,33 +122,7 @@ export function AdCard({
       state={linkState}
       to={to}
     >
-      <article
-        className={
-          isDashboard
-            ? "flex min-w-0 flex-col gap-4 text-right"
-            : isCarousel
-              ? "flex min-w-0 flex-col text-right [direction:rtl]"
-              : "bg-surface flex flex-col px-4 py-4 text-right [direction:rtl]"
-        }
-      >
-        <AdCardImage
-          ad={ad}
-          className={isDashboard ? "h-[224px] w-auto" : undefined}
-          imageLoading={imageLoading}
-          showAgency={showAgency}
-          showImageCount={showImageCount}
-          showStatusBadge={showStatusBadge}
-          onDeleteIncomplete={onDeleteIncomplete}
-        />
-
-        <AdCardBody
-          ad={ad}
-          className={isDashboard ? "gap-2.5 pt-0" : undefined}
-          hasSecondaryPrice={hasSecondaryPrice}
-          priceTrailingSlot={priceTrailingSlot}
-          showBadges={showBadges}
-        />
-      </article>
+      {articleContent}
     </Link>
   );
 }

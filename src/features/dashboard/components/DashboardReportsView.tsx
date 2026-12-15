@@ -16,6 +16,7 @@ import { DashboardConsultantsBarChartCard } from "./reports/DashboardConsultants
 import { DashboardRegistrationProgressLineCard } from "./reports/DashboardRegistrationProgressLineCard";
 import { DashboardConversionFunnelCard } from "./reports/DashboardConversionFunnelCard";
 import { DashboardRankScoreCard } from "./reports/DashboardRankScoreCard";
+import { DashboardReportsSkeleton } from "./DashboardSkeleton";
 
 export interface DashboardReportsViewProps {
   role?: DashboardRole;
@@ -97,6 +98,12 @@ export function DashboardReportsView({
     value: String(st.count),
   }));
 
+  const isReportsLoading =
+    (publishedAdsQuery.isLoading && !publishedBreakdown) ||
+    (viewsQuery.isLoading && !viewsQuery.data) ||
+    (regProgressQuery.isLoading && !registrationItems) ||
+    (funnelQuery.isLoading && !funnelStages);
+
   return (
     <div className="bg-surface-variant min-h-full pb-6 [direction:rtl]">
       {/* TopBar - Registered to App TopBar without notifications */}
@@ -107,6 +114,11 @@ export function DashboardReportsView({
       />
 
       {/* Main Charts & Analytics - 16px (gap-4) between each card */}
+      {isReportsLoading ? (
+        <main className="flex w-full flex-col gap-4">
+          <DashboardReportsSkeleton isManager={isManager} />
+        </main>
+      ) : (
       <main className="flex w-full flex-col gap-4">
         {/* 1. Published Ads Pie Chart */}
         <DashboardPublishedAdsPieCard
@@ -175,6 +187,7 @@ export function DashboardReportsView({
           targetRank={rankingScoreQuery.data?.targetRank}
         />
       </main>
+      )}
     </div>
   );
 }

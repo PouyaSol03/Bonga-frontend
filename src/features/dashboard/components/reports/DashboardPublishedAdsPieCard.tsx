@@ -47,12 +47,35 @@ export function DashboardPublishedAdsPieCard({
         : "month"
       : selectedPeriod;
 
-  const currentData = data && data.length > 0 ? data : [];
+  const rawData = data && data.length > 0 ? data : [];
+
+  const currentData: SliceData[] = (() => {
+    if (rawData.length <= 2) return rawData;
+
+    const sorted = [...rawData].sort((a, b) => (b.value || 0) - (a.value || 0));
+    const topTwo = sorted.slice(0, 2);
+    const rest = sorted.slice(2);
+    const otherValue = rest.reduce((acc, item) => acc + (item.value || 0), 0);
+    const hasAllPercentages = rest.every((item) => item.percentage != null);
+    const otherPercentage = hasAllPercentages
+      ? rest.reduce((acc, item) => acc + (item.percentage ?? 0), 0)
+      : undefined;
+
+    return [
+      ...topTwo,
+      {
+        name: "سایر",
+        value: otherValue,
+        percentage: otherPercentage,
+        color: rest[0]?.color || "#A9B8EA",
+      },
+    ];
+  })();
 
   const currentTotal =
     totalCount !== undefined
       ? totalCount
-      : currentData.reduce((acc, curr) => acc + (curr.value || 0), 0);
+      : rawData.reduce((acc, curr) => acc + (curr.value || 0), 0);
 
   const handleSelectPeriod = (nextPeriod: "month" | "year") => {
     setSelectedPeriod(nextPeriod);

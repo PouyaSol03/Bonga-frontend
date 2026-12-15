@@ -99,6 +99,7 @@ export function PersonalMyAdsView({ emptyMode = "compact" }: { emptyMode?: "comp
                 statusBadgeClassName: statusInfo.badgeClassName,
               };
               const isIncomplete = statusInfo.key === "incomplete";
+              const isNonNavigable = isIncomplete || statusInfo.key === "incomplete_deleted";
               const destination = isIncomplete
                 ? getAdEditPath(adId, adManagementPaths.root, ad ?? cardWithStatus)
                 : `${adManagementPaths.root}/${encodeURIComponent(adId)}/state-ad`;
@@ -117,10 +118,11 @@ export function PersonalMyAdsView({ emptyMode = "compact" }: { emptyMode?: "comp
                 <div key={adId} ref={shouldAttachLoadMore ? loadMoreSentinelRef : undefined}>
                   <AdCard
                     ad={cardWithStatus}
+                    disableLink={isNonNavigable}
                     onDeleteIncomplete={isIncomplete ? (e) => handleOpenDelete(adId, e) : undefined}
                     showStatusBadge
-                    state={destinationState}
-                    to={destination}
+                    state={isNonNavigable ? undefined : destinationState}
+                    to={isNonNavigable ? undefined : destination}
                   />
                 </div>
               );

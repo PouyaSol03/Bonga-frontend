@@ -61,6 +61,7 @@ export type AdCardProps = {
   showStatusBadge?: boolean;
   state?: unknown;
   to?: string;
+  disableLink?: boolean;
   topBadge?: ReactNode;
   variant?: AdCardVariant;
   onDeleteIncomplete?: (event: React.MouseEvent) => void;

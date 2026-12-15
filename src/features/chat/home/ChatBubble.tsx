@@ -33,7 +33,7 @@ export function ChatBubble({
           variant="body"
           size="medium"
           weight="regular"
-          className="text-on-surface text-sm leading-[18px] font-normal [overflow-wrap:anywhere] break-words whitespace-pre-line"
+          className="text-on-surface [overflow-wrap:anywhere] break-words whitespace-pre-line"
         >
           {children}
         </Typography>

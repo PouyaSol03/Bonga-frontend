@@ -112,7 +112,7 @@ export function ViewAdLeadCard({
               size="small"
               weight="medium"
             >
-              {lead.status}
+              {lead.status === "بازدید" ? "قرار بازدید" : lead.status}
             </Typography>
           </span>
 

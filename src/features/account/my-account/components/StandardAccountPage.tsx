@@ -94,7 +94,7 @@ export function StandardAccountPage({
   return (
     <TopBarNavigationLayout
       activeKey="account"
-      contentClassName="bg-surface-container pb-4"
+      contentClassName="bg-surface-container"
       frameClassName="relative bg-surface-container text-on-surface [direction:rtl]"
       overlay={accountOverlay}
       topBar={accountTopBar}

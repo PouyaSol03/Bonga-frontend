@@ -214,7 +214,7 @@ export function SearchMapListView({
       <main
         ref={scrollContainerRef}
         onScroll={handleScroll}
-        className="bg-surface-container absolute inset-0 z-0 flex min-h-0 flex-col overflow-y-auto overscroll-contain pt-[60px] pb-20"
+        className="bg-surface-container absolute inset-0 z-0 flex min-h-0 flex-col overflow-y-auto overscroll-contain pt-[49px] pb-20"
         aria-label="لیست آگهی‌ها"
         dir="rtl"
       >

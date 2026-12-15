@@ -16,7 +16,6 @@ import { DashboardConsultantsBarChartCard } from "./reports/DashboardConsultants
 import { DashboardRegistrationProgressLineCard } from "./reports/DashboardRegistrationProgressLineCard";
 import { DashboardConversionFunnelCard } from "./reports/DashboardConversionFunnelCard";
 import { DashboardRankScoreCard } from "./reports/DashboardRankScoreCard";
-import { DashboardReportsSkeleton } from "./DashboardSkeleton";
 
 export interface DashboardReportsViewProps {
   role?: DashboardRole;
@@ -98,12 +97,6 @@ export function DashboardReportsView({
     value: String(st.count),
   }));
 
-  const isReportsLoading =
-    (publishedAdsQuery.isLoading && !publishedBreakdown) ||
-    (viewsQuery.isLoading && !viewsQuery.data) ||
-    (regProgressQuery.isLoading && !registrationItems) ||
-    (funnelQuery.isLoading && !funnelStages);
-
   return (
     <div className="bg-surface-variant min-h-full pb-6 [direction:rtl]">
       {/* TopBar - Registered to App TopBar without notifications */}
@@ -114,11 +107,6 @@ export function DashboardReportsView({
       />
 
       {/* Main Charts & Analytics - 16px (gap-4) between each card */}
-      {isReportsLoading ? (
-        <main className="flex w-full flex-col gap-4">
-          <DashboardReportsSkeleton isManager={isManager} />
-        </main>
-      ) : (
       <main className="flex w-full flex-col gap-4">
         {/* 1. Published Ads Pie Chart */}
         <DashboardPublishedAdsPieCard
@@ -127,6 +115,7 @@ export function DashboardReportsView({
           data={publishedPieData}
           period={publishedPeriod}
           periodLabel={publishedPeriod === "year" ? "امسال" : "این ماه"}
+          isLoading={publishedAdsQuery.isLoading || publishedAdsQuery.isFetching}
           onPeriodChange={setPublishedPeriod}
         />
 
@@ -136,6 +125,7 @@ export function DashboardReportsView({
           period={viewsPeriod}
           periodLabel={viewsPeriod === "year" ? "امسال" : "این ماه"}
           trendText={viewsQuery.data?.trendLabel}
+          isLoading={viewsQuery.isLoading || viewsQuery.isFetching}
           onPeriodChange={setViewsPeriod}
         />
 
@@ -146,6 +136,7 @@ export function DashboardReportsView({
             totalAds={consultantsQuery.data?.totalAds}
             period={consultantsPeriod}
             periodLabel={consultantsPeriod === "year" ? "امسال" : "این ماه"}
+            isLoading={consultantsQuery.isLoading || consultantsQuery.isFetching}
             onPeriodChange={setConsultantsPeriod}
           />
         )}
@@ -156,6 +147,7 @@ export function DashboardReportsView({
           period={regPeriod}
           periodLabel={regPeriod === "year" ? "امسال" : "این ماه"}
           growthText={regProgressQuery.data?.trendLabel}
+          isLoading={regProgressQuery.isLoading || regProgressQuery.isFetching}
           onPeriodChange={setRegPeriod}
         />
 
@@ -163,6 +155,12 @@ export function DashboardReportsView({
         <DashboardConversionFunnelCard stages={funnelStages} isLoading={funnelQuery.isLoading} />
 
         {/* 6. Rank & Score */}
+        {rankingScoreQuery.isLoading && !dashboard?.ranking ? (
+          <section aria-hidden="true" className="bg-surface w-full p-4">
+            <div className="animate-skeleton mb-4 h-5 w-32 rounded-md" />
+            <div className="animate-skeleton h-28 w-full rounded-xl" />
+          </section>
+        ) : (
         <DashboardRankScoreCard
           role={role}
           rank={
@@ -186,8 +184,8 @@ export function DashboardReportsView({
           pointsNeeded={rankingScoreQuery.data?.pointsNeeded}
           targetRank={rankingScoreQuery.data?.targetRank}
         />
+        )}
       </main>
-      )}
     </div>
   );
 }

@@ -146,7 +146,7 @@ function BadgeCard({ badge }: { badge: AgencyBadge }) {
       <div className="mt-0.5 flex h-3 items-center justify-center [direction:ltr]">
         {[0, 1, 2].map((star) => (
           <LinearStar
-            className={`h-3 w-3 ${star < badge.level ? "text-warning" : "text-on-surface-variant-low"}`}
+            className={`h-3 w-3 ${star < badge.level ? "text-[#FFB300]" : "text-on-surface-variant-low"}`}
             innerColor="currentColor"
             key={star}
           />

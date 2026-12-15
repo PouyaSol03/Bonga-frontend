@@ -2,12 +2,12 @@ import { useState, useRef, useEffect } from "react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from "recharts";
 import { Typography } from "../../../../shared/ui/Typography";
 import { DashboardChartEmptyState } from "./DashboardChartEmptyState";
+import { DashboardPeriodBottomSheet } from "./DashboardPeriodBottomSheet";
 import LinearArrowDown1 from "../../../../shared/icons/LinearArrowDown1";
 import LinearArrowLeft1 from "../../../../shared/icons/LinearArrowLeft1";
 import LinearArrowRight1 from "../../../../shared/icons/LinearArrowRight1";
 import LinearChartDown from "../../../../shared/icons/LinearChartDown";
 import LinearChartUp from "../../../../shared/icons/LinearChartUp";
-import LinearTick from "../../../../shared/icons/LinearTick";
 import { toPersianNumber } from "../../../../shared/lib/numberUtils";
 
 interface MonthViewData {
@@ -20,6 +20,7 @@ export interface DashboardViewsBarChartCardProps {
   period?: "month" | "year";
   periodLabel?: string;
   trendText?: string;
+  isLoading?: boolean;
   onPeriodChange?: (period: "month" | "year") => void;
 }
 
@@ -28,6 +29,7 @@ export function DashboardViewsBarChartCard({
   period,
   periodLabel,
   trendText,
+  isLoading = false,
   onPeriodChange,
 }: DashboardViewsBarChartCardProps) {
   const [selectedPeriod, setSelectedPeriod] = useState<"month" | "year">("year");
@@ -101,56 +103,32 @@ export function DashboardViewsBarChartCard({
           نمودار بازدید آگهی‌ها
         </Typography>
 
-        {/* Period Dropdown - Without border */}
-        <div className="relative">
-          <button
-            className="text-on-surface flex cursor-pointer items-center gap-1 rounded-lg border-none bg-transparent px-2 py-1 transition active:scale-95"
-            onClick={() => setIsDropdownOpen((prev) => !prev)}
-            type="button"
+        {/* Period BottomSheet Trigger */}
+        <button
+          className="text-on-surface flex cursor-pointer items-center gap-1 rounded-lg border-none bg-transparent px-2 py-1 transition active:scale-95"
+          onClick={() => setIsDropdownOpen(true)}
+          type="button"
+        >
+          <Typography
+            as="span"
+            variant="label"
+            size="small"
+            weight="medium"
+            className="text-on-surface text-xs"
           >
-            <Typography
-              as="span"
-              variant="label"
-              size="small"
-              weight="medium"
-              className="text-on-surface text-xs"
-            >
-              {effectivePeriod === "year" ? "در سال" : "در ماه"}
-            </Typography>
-            <LinearArrowDown1 className="text-on-surface h-3.5 w-3.5" />
-          </button>
-
-          {isDropdownOpen && (
-            <div className="border-outline bg-surface absolute top-full left-0 z-30 mt-1 min-w-[110px] rounded-lg border py-1 shadow-md">
-              <button
-                className={`flex w-full cursor-pointer items-center justify-between border-none px-3 py-2 text-right text-xs transition ${
-                  effectivePeriod === "year"
-                    ? "text-primary bg-primary/5 font-bold"
-                    : "text-on-surface-variant bg-transparent"
-                }`}
-                onClick={() => handleSelectPeriod("year")}
-                type="button"
-              >
-                <span>در سال</span>
-                {effectivePeriod === "year" && <LinearTick className="text-primary h-3.5 w-3.5" />}
-              </button>
-              <button
-                className={`flex w-full cursor-pointer items-center justify-between border-none px-3 py-2 text-right text-xs transition ${
-                  effectivePeriod === "month"
-                    ? "text-primary bg-primary/5 font-bold"
-                    : "text-on-surface-variant bg-transparent"
-                }`}
-                onClick={() => handleSelectPeriod("month")}
-                type="button"
-              >
-                <span>در ماه</span>
-                {effectivePeriod === "month" && <LinearTick className="text-primary h-3.5 w-3.5" />}
-              </button>
-            </div>
-          )}
-        </div>
+            {effectivePeriod === "year" ? "در سال" : "در ماه"}
+          </Typography>
+          <LinearArrowDown1 className="text-on-surface h-3.5 w-3.5" />
+        </button>
       </div>
 
+      {isLoading ? (
+        <div aria-hidden="true" className="mt-3 flex flex-col gap-3">
+          <div className="animate-skeleton h-4 w-32 rounded-md" />
+          <div className="animate-skeleton h-44 w-full rounded-xl" />
+        </div>
+      ) : (
+        <>
       {/* Sub-metric: Icon first, then Percent (only if not null), then trend text */}
       {trendText && dataset.length > 0 && (
         <div className="mt-2 flex items-center gap-1.5">
@@ -278,6 +256,15 @@ export function DashboardViewsBarChartCard({
           </div>
         </div>
       )}
+        </>
+      )}
+
+      <DashboardPeriodBottomSheet
+        isOpen={isDropdownOpen}
+        onClose={() => setIsDropdownOpen(false)}
+        onSelect={handleSelectPeriod}
+        selectedPeriod={effectivePeriod}
+      />
     </section>
   );
 }

@@ -2,8 +2,8 @@ import { useState } from "react";
 import { PieChart, Pie, Cell, ResponsiveContainer } from "recharts";
 import { Typography } from "../../../../shared/ui/Typography";
 import { DashboardChartEmptyState } from "./DashboardChartEmptyState";
+import { DashboardPeriodBottomSheet } from "./DashboardPeriodBottomSheet";
 import LinearArrowDown1 from "../../../../shared/icons/LinearArrowDown1";
-import LinearTick from "../../../../shared/icons/LinearTick";
 import { toPersianNumber } from "../../../../shared/lib/numberUtils";
 import type { DashboardRole } from "../DashboardQuickAccessGrid";
 
@@ -21,6 +21,7 @@ export interface DashboardPublishedAdsPieCardProps {
   data?: SliceData[];
   period?: "month" | "year";
   periodLabel?: string;
+  isLoading?: boolean;
   onPeriodChange?: (period: "month" | "year") => void;
 }
 
@@ -31,6 +32,7 @@ export function DashboardPublishedAdsPieCard({
   data,
   period,
   periodLabel,
+  isLoading = false,
   onPeriodChange,
 }: DashboardPublishedAdsPieCardProps) {
   const [selectedPeriod, setSelectedPeriod] = useState<"month" | "year">("month");
@@ -97,152 +99,150 @@ export function DashboardPublishedAdsPieCard({
           {displayTitle}
         </Typography>
 
-        {/* Period Selector Dropdown */}
-        <div className="relative">
-          <button
-            className="text-on-surface flex cursor-pointer items-center gap-1 rounded-lg border-none bg-transparent px-2 py-1 transition active:scale-95"
-            onClick={() => setIsDropdownOpen((prev) => !prev)}
-            type="button"
+        {/* Period Selector BottomSheet Trigger */}
+        <button
+          className="text-on-surface flex cursor-pointer items-center gap-1 rounded-lg border-none bg-transparent px-2 py-1 transition active:scale-95"
+          onClick={() => setIsDropdownOpen(true)}
+          type="button"
+        >
+          <Typography
+            as="span"
+            variant="label"
+            size="small"
+            weight="medium"
+            className="text-on-surface text-xs"
           >
+            {effectivePeriod === "year" ? "در سال" : "در ماه"}
+          </Typography>
+          <LinearArrowDown1 className="text-on-surface h-3.5 w-3.5" />
+        </button>
+      </div>
+
+      {isLoading ? (
+        <div aria-hidden="true">
+          <div className="mt-3 flex items-baseline gap-2">
+            <div className="animate-skeleton h-6 w-12 rounded-md" />
+            <div className="animate-skeleton h-4 w-24 rounded-md" />
+          </div>
+          <div className="mt-4 flex h-44 items-center justify-center">
+            <div className="animate-skeleton h-[148px] w-[148px] rounded-full" />
+          </div>
+          <div className="mt-2 grid grid-cols-3 gap-2 pt-3">
+            {Array.from({ length: 3 }).map((_, idx) => (
+              <div key={idx} className="flex flex-col items-center gap-1.5">
+                <div className="animate-skeleton h-3.5 w-16 rounded-md" />
+                <div className="animate-skeleton h-5 w-10 rounded-md" />
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* Counter */}
+          <div className="mt-3 flex items-baseline gap-2">
+            <Typography
+              as="span"
+              variant="title"
+              size="medium"
+              weight="semibold"
+              className="text-primary"
+            >
+              {toPersianNumber(currentTotal)}
+            </Typography>
             <Typography
               as="span"
               variant="label"
               size="small"
               weight="medium"
-              className="text-on-surface text-xs"
+              className="text-on-surface-variant text-xs"
             >
-              {effectivePeriod === "year" ? "در سال" : "در ماه"}
+              آگهی ثبت شده
             </Typography>
-            <LinearArrowDown1 className="text-on-surface h-3.5 w-3.5" />
-          </button>
-
-          {isDropdownOpen && (
-            <div className="border-outline bg-surface absolute top-full left-0 z-30 mt-1 min-w-[110px] rounded-lg border py-1 shadow-md">
-              <button
-                className={`flex w-full cursor-pointer items-center justify-between border-none px-3 py-2 text-right text-xs transition ${
-                  effectivePeriod === "month"
-                    ? "text-primary bg-primary/5 font-bold"
-                    : "text-on-surface-variant bg-transparent"
-                }`}
-                onClick={() => handleSelectPeriod("month")}
-                type="button"
-              >
-                <span>در ماه</span>
-                {effectivePeriod === "month" && <LinearTick className="text-primary h-3.5 w-3.5" />}
-              </button>
-              <button
-                className={`flex w-full cursor-pointer items-center justify-between border-none px-3 py-2 text-right text-xs transition ${
-                  effectivePeriod === "year"
-                    ? "text-primary bg-primary/5 font-bold"
-                    : "text-on-surface-variant bg-transparent"
-                }`}
-                onClick={() => handleSelectPeriod("year")}
-                type="button"
-              >
-                <span>در سال</span>
-                {effectivePeriod === "year" && <LinearTick className="text-primary h-3.5 w-3.5" />}
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Counter */}
-      <div className="mt-3 flex items-baseline gap-2">
-        <Typography
-          as="span"
-          variant="title"
-          size="medium"
-          weight="semibold"
-          className="text-primary"
-        >
-          {toPersianNumber(currentTotal)}
-        </Typography>
-        <Typography
-          as="span"
-          variant="label"
-          size="small"
-          weight="medium"
-          className="text-on-surface-variant text-xs"
-        >
-          آگهی ثبت شده
-        </Typography>
-      </div>
-
-      {currentData.length === 0 ? (
-        <DashboardChartEmptyState
-          title="داده‌ای برای نمایش توزیع آگهی‌ها وجود ندارد"
-          description="با انتشار آگهی‌ها در دسته‌بندی‌های مختلف، نمودار دایره‌ای فعال می‌شود."
-        />
-      ) : (
-        <>
-          {/* Pie Chart */}
-          <div className="relative mt-2 h-44 w-full min-w-0">
-            <ResponsiveContainer height="100%" width="100%" minWidth={0}>
-              <PieChart>
-                <Pie
-                  cx="50%"
-                  cy="50%"
-                  data={currentData}
-                  dataKey="value"
-                  innerRadius={0}
-                  isAnimationActive={false}
-                  outerRadius={74}
-                  stroke="none"
-                  strokeWidth={0}
-                >
-                  {currentData.map((entry) => (
-                    <Cell key={entry.name} fill={entry.color} />
-                  ))}
-                </Pie>
-              </PieChart>
-            </ResponsiveContainer>
           </div>
 
-          {/* Legend - Exact 3-column RTL layout */}
-          <div className="mt-2 grid grid-cols-3 gap-2 pt-3 text-center">
-            {currentData.map((item) => {
-              const percent =
-                item.percentage != null
-                  ? item.percentage
-                  : currentTotal > 0
-                    ? Math.round((item.value / currentTotal) * 100)
-                    : null;
-
-              return (
-                <div key={item.name} className="flex flex-col items-center">
-                  <div className="flex items-center gap-1.5">
-                    <span
-                      className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: item.color }}
-                    />
-                    <Typography
-                      as="span"
-                      variant="label"
-                      size="small"
-                      weight="medium"
-                      className="text-on-surface-variant text-[11px]"
+          {currentData.length === 0 ? (
+            <DashboardChartEmptyState
+              title="داده‌ای برای نمایش توزیع آگهی‌ها وجود ندارد"
+              description="با انتشار آگهی‌ها در دسته‌بندی‌های مختلف، نمودار دایره‌ای فعال می‌شود."
+            />
+          ) : (
+            <>
+              {/* Pie Chart */}
+              <div className="relative mt-2 h-44 w-full min-w-0">
+                <ResponsiveContainer height="100%" width="100%" minWidth={0}>
+                  <PieChart>
+                    <Pie
+                      cx="50%"
+                      cy="50%"
+                      data={currentData}
+                      dataKey="value"
+                      innerRadius={0}
+                      isAnimationActive={false}
+                      outerRadius={74}
+                      stroke="none"
+                      strokeWidth={0}
                     >
-                      {item.name}
-                    </Typography>
-                  </div>
-                  <Typography
-                    as="span"
-                    variant="title"
-                    size="medium"
-                    weight="semibold"
-                    className="text-on-surface mt-1"
-                  >
-                    {percent !== null
-                      ? `${toPersianNumber(percent)}٪`
-                      : toPersianNumber(item.value)}
-                  </Typography>
-                </div>
-              );
-            })}
-          </div>
+                      {currentData.map((entry) => (
+                        <Cell key={entry.name} fill={entry.color} />
+                      ))}
+                    </Pie>
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+
+              {/* Legend - Exact 3-column RTL layout */}
+              <div className="mt-2 grid grid-cols-3 gap-2 pt-3 text-center">
+                {currentData.map((item) => {
+                  const percent =
+                    item.percentage != null
+                      ? item.percentage
+                      : currentTotal > 0
+                        ? Math.round((item.value / currentTotal) * 100)
+                        : null;
+
+                  return (
+                    <div key={item.name} className="flex flex-col items-center">
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className="h-2 w-2 rounded-full"
+                          style={{ backgroundColor: item.color }}
+                        />
+                        <Typography
+                          as="span"
+                          variant="label"
+                          size="small"
+                          weight="medium"
+                          className="text-on-surface-variant text-[11px]"
+                        >
+                          {item.name}
+                        </Typography>
+                      </div>
+                      <Typography
+                        as="span"
+                        variant="title"
+                        size="medium"
+                        weight="semibold"
+                        className="text-on-surface mt-1"
+                      >
+                        {percent !== null
+                          ? `${toPersianNumber(percent)}٪`
+                          : toPersianNumber(item.value)}
+                      </Typography>
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
         </>
       )}
+
+      <DashboardPeriodBottomSheet
+        isOpen={isDropdownOpen}
+        onClose={() => setIsDropdownOpen(false)}
+        onSelect={handleSelectPeriod}
+        selectedPeriod={effectivePeriod}
+      />
     </section>
   );
 }

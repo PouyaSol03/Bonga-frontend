@@ -47,19 +47,19 @@ describe("lead details & lead cards", () => {
     expect(backControl).not.toBeNull();
   });
 
-  it("starts with no chip selected for status جدید and reveals date/time card on بازدید or پیگیری", async () => {
+  it("starts with no chip selected for status جدید and reveals date/time card on قرار بازدید or پیگیری", async () => {
     const container = await render(<ViewAdLeadStatusSection initialStatus="جدید" />);
-    expect(container.textContent).not.toContain("تاریخ و ساعت بازدید");
+    expect(container.textContent).not.toContain("تاریخ و ساعت قرار بازدید");
 
     const visitChip = Array.from(container.querySelectorAll("button")).find((b) =>
-      b.textContent?.includes("بازدید"),
+      b.textContent?.includes("قرار بازدید"),
     );
     expect(visitChip).toBeDefined();
 
     await act(async () => {
       visitChip!.click();
     });
-    expect(container.textContent).toContain("تاریخ و ساعت بازدید");
+    expect(container.textContent).toContain("تاریخ و ساعت قرار بازدید");
   });
 
   it("calls onChatClick when provided on ViewAdLeadCard", async () => {

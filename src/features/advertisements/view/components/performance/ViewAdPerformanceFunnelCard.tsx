@@ -79,7 +79,8 @@ export function ViewAdPerformanceFunnelCard({
 
   const dealResultValue = finalStage?.value?.trim() || "نامشخص";
   const isDealSuccess =
-    dealResultValue.includes("موفق") || dealResultValue.includes("معامله شد");
+    !dealResultValue.includes("ناموفق") &&
+    (dealResultValue.includes("موفق") || dealResultValue.includes("معامله شد"));
 
   return (
     <DashboardConversionFunnelCard

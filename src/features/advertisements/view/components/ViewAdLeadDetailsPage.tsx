@@ -108,7 +108,9 @@ export function ViewAdLeadDetailsPage(props?: ViewAdLeadDetailsPageProps) {
           name: leadDetails.client?.name ?? baseLead.name,
           phone: leadDetails.client?.phone ?? baseLead.phone,
           status:
+            leadDetails.status_key ??
             leadDetails.stage?.key ??
+            (typeof leadDetails.status === "string" ? leadDetails.status : undefined) ??
             (typeof leadDetails.data?.status === "string" ? leadDetails.data.status : undefined) ??
             (leadDetails.stage?.title ? String(leadDetails.stage.title) : baseLead.status),
           date:
@@ -209,6 +211,7 @@ export function ViewAdLeadDetailsPage(props?: ViewAdLeadDetailsPageProps) {
     const normalizeDigits = (val: string) =>
       val.replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
     const normalizedDate = normalizeDigits(date);
+    if (!normalizedDate.trim()) return;
     const normalizedTime = normalizeDigits(time) || "18:00";
 
     let scheduledAt = "";

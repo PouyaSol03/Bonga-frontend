@@ -24,7 +24,7 @@ function normalizeStatusLabel(status?: string): string {
   if (!status) return "";
   if (status === "بازدید" || status === "visit") return "قرار بازدید";
   if (status === "followup") return "پیگیری";
-  if (status === "cancel") return "انصراف";
+  if (status === "cancel" || status === "لغو شده") return "انصراف";
   return status;
 }
 
@@ -107,6 +107,7 @@ export function ViewAdLeadStatusSection({
       onVisitConfirmed?.(visitDate, toPersianDigits(visitTime), "visited");
       return;
     }
+    if (!visitDate.trim()) return;
     const stageKey: "visit" | "followup" =
       selectedStatus === "پیگیری" ? "followup" : "visit";
     onVisitConfirmed?.(visitDate, toPersianDigits(visitTime), stageKey);
@@ -258,7 +259,7 @@ export function ViewAdLeadStatusSection({
 
           <Button
             type="button"
-            disabled={isSubmitting}
+            disabled={isSubmitting || !visitDate.trim()}
             onClick={handleVisitedOrSaveClick}
             variant={
               selectedStatus === "پیگیری" || hasScheduleChanges || isVisited

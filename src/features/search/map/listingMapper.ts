@@ -103,7 +103,8 @@ export function mapAdvertisementToSearchListing(
     "city",
     "city_name",
   ]);
-  const description = toText(item.short_description ?? item.description);
+  const shortDescription = toText(item.short_description);
+  const description = shortDescription || toText(item.description);
   const id = item.id ?? item._id ?? `map-ad-${index + 1}`;
   const formCode = toText(item.form_code ?? readFeatureRaw(item, ["form_code"]), "");
   const category = toText(
@@ -115,6 +116,7 @@ export function mapAdvertisementToSearchListing(
   );
 
   const pricing = resolveListingPricing(item, formCode, category);
+  const adCard = mapAdvertisementToAdCard(item, index);
 
   return {
     id,
@@ -198,7 +200,9 @@ export function mapAdvertisementToSearchListing(
     priceSecondary: pricing.priceSecondary,
     category,
     formCode,
-    adCard: mapAdvertisementToAdCard(item, index),
+    adCard: shortDescription
+      ? { ...adCard, timeAndLocation: shortDescription }
+      : adCard,
   };
 }
 

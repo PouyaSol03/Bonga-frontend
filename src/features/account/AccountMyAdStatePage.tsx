@@ -3,7 +3,11 @@ import { useNavigate } from "react-router";
 import { RequestErrorState } from "../../shared/components/ErrorState";
 import { AgencyContactBottomSheet } from "../dashboard/agency-preview/components/AgencyContactBottomSheet";
 import { TopBar } from "../../shared/components/TopBar";
-import { REAL_ESTATE_MANAGER } from "../../shared/constants/roles.constants";
+import {
+  INDEPENDENT_CONSULTANT,
+  REAL_ESTATE_CONSULTANT,
+  REAL_ESTATE_MANAGER,
+} from "../../shared/constants/roles.constants";
 import { PageFrame } from "../../shared/layout/PageFrame";
 import "../advertisements/components/AdCard.css";
 import { AgencyActionsFooter } from "./ad-state/AgencyActionsFooter";
@@ -83,7 +87,11 @@ export function AccountMyAdStatePage(props?: AccountMyAdStatePageProps) {
     return <IndependentConsultantAdAllocationReviewPage />;
   }
 
-  if (activeRole === REAL_ESTATE_MANAGER) {
+  if (
+    activeRole === REAL_ESTATE_MANAGER ||
+    activeRole === REAL_ESTATE_CONSULTANT ||
+    activeRole === INDEPENDENT_CONSULTANT
+  ) {
     return (
       <RealEstateManagerAdStatePage
         activeBusinessTab={props?.activeBusinessTab ?? routeState.activeBusinessTab}

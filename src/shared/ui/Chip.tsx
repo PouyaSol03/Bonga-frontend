@@ -8,6 +8,7 @@ import { Button } from "./Button";
 
 type ChipProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   icon?: ReactNode;
+  onRemove?: () => void;
   removable?: boolean;
   removeIcon?: ReactNode;
   selected?: boolean;
@@ -39,6 +40,7 @@ export function Chip({
   children,
   className = "",
   icon,
+  onRemove,
   removable = false,
   removeIcon,
   selected = false,
@@ -115,9 +117,31 @@ export function Chip({
       >
         {children}
       </Typography>
-      {removable && selected
-        ? (removeIcon ?? <LinearCancelSmall aria-hidden="true" className="h-5 w-5" />)
-        : null}
+      {removable && selected ? (
+        onRemove ? (
+          <span
+            aria-label="حذف"
+            className="inline-flex shrink-0 cursor-pointer items-center justify-center"
+            onClick={(event) => {
+              event.stopPropagation();
+              onRemove();
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                event.stopPropagation();
+                onRemove();
+              }
+            }}
+            role="button"
+            tabIndex={0}
+          >
+            {removeIcon ?? <LinearCancelSmall aria-hidden="true" className="h-5 w-5" />}
+          </span>
+        ) : (
+          (removeIcon ?? <LinearCancelSmall aria-hidden="true" className="h-5 w-5" />)
+        )
+      ) : null}
     </Button>
   );
 }

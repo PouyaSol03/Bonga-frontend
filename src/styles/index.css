@@ -128,7 +128,20 @@ body,
   max-height: 100vh;
   margin: 0;
   overflow: hidden;
+  overscroll-behavior-y: contain;
+  -webkit-tap-highlight-color: transparent;
   background: linear-gradient(90deg, rgba(0, 72, 196, 0.05), rgba(17, 163, 102, 0.05)), #eef3fb;
+}
+
+button,
+a,
+nav,
+[role="button"],
+[role="tab"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 html.dark,

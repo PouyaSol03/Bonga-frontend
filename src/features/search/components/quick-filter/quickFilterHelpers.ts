@@ -60,6 +60,16 @@ export function getSheetTitle(filterId: SearchMapQuickFilterId | null) {
       return "طبقه";
     case "building_age":
       return "سن ساخت";
+    case "owner_type":
+      return "آگهی‌دهنده";
+    case "published_at":
+      return "زمان انتشار";
+    case "is_special":
+      return "آگهی ویژه";
+    case "has_image":
+      return "عکس‌دار";
+    case "has_video":
+      return "ویدیودار";
     default:
       return "فیلتر";
   }

@@ -97,5 +97,34 @@ export function applyQuickFilterToParams(
         params.delete("building_age");
       }
       break;
+    case "owner_type": {
+      const value = state.selectedChoices.join("_");
+      if (value) {
+        params.set("owner_type", value);
+      } else {
+        params.delete("owner_type");
+      }
+      break;
+    }
+    case "published_at": {
+      const value = state.selectedChoices[0];
+      if (value) {
+        params.set("published_at", value);
+      } else {
+        params.delete("published_at");
+      }
+      break;
+    }
+    case "is_special":
+    case "has_image":
+    case "has_video": {
+      const value = state.selectedChoices[0];
+      if (value === "1" || value === "true") {
+        params.set(filterId, "1");
+      } else {
+        params.delete(filterId);
+      }
+      break;
+    }
   }
 }

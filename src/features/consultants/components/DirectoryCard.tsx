@@ -74,51 +74,53 @@ export function DirectoryCard({
           </Typography>
         )}
 
-        <div className="mt-auto flex items-center justify-between [direction:ltr]">
-          <div className="flex items-center [direction:rtl]">
-            <RankIcon />
-            <Typography
-              as="span"
-              variant="body"
-              size="small"
-              weight="regular"
-              className="text-on-surface-variant mr-1 text-xs leading-4 font-normal"
-            >
-              رتبه
-            </Typography>
-            <Typography
-              as="span"
-              variant="label"
-              size="medium"
-              weight="semibold"
-              className="text-tertiary mr-2 text-sm leading-4 font-semibold"
-            >
-              {item.rank}
-            </Typography>
-          </div>
+        {false && (
+          <div className="mt-auto flex items-center justify-between [direction:ltr]">
+            <div className="flex items-center [direction:rtl]">
+              <RankIcon />
+              <Typography
+                as="span"
+                variant="body"
+                size="small"
+                weight="regular"
+                className="text-on-surface-variant mr-1 text-xs leading-4 font-normal"
+              >
+                رتبه
+              </Typography>
+              <Typography
+                as="span"
+                variant="label"
+                size="medium"
+                weight="semibold"
+                className="text-tertiary mr-2 text-sm leading-4 font-semibold"
+              >
+                {item.rank}
+              </Typography>
+            </div>
 
-          <div className="flex items-center [direction:rtl]">
-            <StarIcon />
-            <Typography
-              as="span"
-              variant="body"
-              size="small"
-              weight="regular"
-              className="text-on-surface-variant mr-1 text-xs leading-4 font-normal"
-            >
-              امتیاز
-            </Typography>
-            <Typography
-              as="span"
-              variant="label"
-              size="medium"
-              weight="semibold"
-              className="text-tertiary mr-2 text-sm leading-6 font-semibold"
-            >
-              {item.score}
-            </Typography>
+            <div className="flex items-center [direction:rtl]">
+              <StarIcon />
+              <Typography
+                as="span"
+                variant="body"
+                size="small"
+                weight="regular"
+                className="text-on-surface-variant mr-1 text-xs leading-4 font-normal"
+              >
+                امتیاز
+              </Typography>
+              <Typography
+                as="span"
+                variant="label"
+                size="medium"
+                weight="semibold"
+                className="text-tertiary mr-2 text-sm leading-6 font-semibold"
+              >
+                {item.score}
+              </Typography>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </>
   );

@@ -2,7 +2,6 @@ import type { ReactNode } from "react";
 import LinearBuilding2 from "../../../../shared/icons/LinearBuilding2";
 import LinearLocation from "../../../../shared/icons/LinearLocation";
 import { Typography } from "../../../../shared/ui/Typography";
-import { formatRankingLevelTitle } from "../../utils/rankingLevels";
 
 interface AgencyHeroProps {
   agencyLocation: string;
@@ -19,7 +18,6 @@ export function AgencyHero({
   agencyName,
   agencyStats,
   isAgent = false,
-  levelSlug,
 }: AgencyHeroProps) {
   return (
     <section className="bg-surface px-4 pt-3 pb-4 text-center">
@@ -51,17 +49,6 @@ export function AgencyHero({
               {agencyLocation}
             </Typography>
           </div>
-        ) : null}
-        {levelSlug ? (
-          <Typography
-            as="span"
-            variant="label"
-            size="small"
-            weight="semibold"
-            className="bg-primary-container text-primary inline-flex min-h-7 items-center rounded-full px-2.5 py-1 text-xs font-semibold"
-          >
-            {formatRankingLevelTitle({ isAgency: !isAgent, levelSlug })}
-          </Typography>
         ) : null}
       </div>
 

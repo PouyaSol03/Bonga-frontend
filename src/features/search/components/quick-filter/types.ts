@@ -5,7 +5,12 @@ export type SearchMapQuickFilterId =
   | "price"
   | "rooms"
   | "floor"
-  | "building_age";
+  | "building_age"
+  | "owner_type"
+  | "published_at"
+  | "is_special"
+  | "has_image"
+  | "has_video";
 
 export type SearchMapQuickFilterBottomSheetProps = {
   filterId: SearchMapQuickFilterId | null;

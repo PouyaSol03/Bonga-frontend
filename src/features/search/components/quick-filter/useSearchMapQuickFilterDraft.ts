@@ -87,6 +87,17 @@ export function useSearchMapQuickFilterDraft({
       setSelectedChoices(splitParam(params.get("floor")));
     } else if (filterId === "building_age") {
       setSelectedChoices(params.get("building_age") ? [params.get("building_age") as string] : []);
+    } else if (filterId === "owner_type") {
+      setSelectedChoices(splitParam(params.get("owner_type")));
+    } else if (filterId === "published_at") {
+      setSelectedChoices(params.get("published_at") ? [params.get("published_at") as string] : []);
+    } else if (
+      filterId === "is_special" ||
+      filterId === "has_image" ||
+      filterId === "has_video"
+    ) {
+      const raw = params.get(filterId);
+      setSelectedChoices(raw === "1" || raw === "true" ? ["1"] : []);
     } else {
       setSelectedChoices([]);
     }

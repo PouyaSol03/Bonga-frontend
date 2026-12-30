@@ -22,7 +22,11 @@ export interface DashboardRankScoreCardProps {
   title?: string;
 }
 
-export function DashboardRankScoreCard({
+export function DashboardRankScoreCard(_props: DashboardRankScoreCardProps) {
+  return null;
+}
+
+export function _DashboardRankScoreCardImpl({
   role = "REAL_ESTATE_CONSULTANT",
   rank,
   score,

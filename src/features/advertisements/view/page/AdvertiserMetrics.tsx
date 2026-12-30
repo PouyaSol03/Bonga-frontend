@@ -9,6 +9,7 @@ export function AdvertiserMetrics({
   agencyStyle?: boolean;
   preview: AdvertiserPreview;
 }) {
+  return null;
   if (!preview.ratingScore && !preview.rank) return null;
 
   if (agencyStyle) {

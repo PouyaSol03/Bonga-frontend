@@ -1,5 +1,8 @@
 import { BottomSheet } from "../../../shared/components/BottomSheet";
+import { SelectionCheckIndicator } from "../../../shared/components/SelectionCheckIndicator";
 import { Button } from "../../../shared/ui/Button";
+import { ChoiceIndicator } from "../../../shared/ui/Choice";
+import { Typography } from "../../../shared/ui/Typography";
 import LinearMoney from "../../../shared/icons/LinearMoney";
 import { ageOptions, floorOptions, roomOptions } from "../../advertisements/create/data";
 import { toPersianNumber as toPersianDigits } from "../../../shared/lib/numberUtils";
@@ -134,6 +137,112 @@ export function SearchMapQuickFilterBottomSheet(props: SearchMapQuickFilterBotto
             onSelectChoices={draft.setSelectedChoices}
             selectedChoices={draft.selectedChoices}
           />
+        ) : null}
+
+        {filterId === "owner_type" ? (
+          <div className="divide-outline divide-y" dir="rtl">
+            {[
+              { label: "آژانس املاک", value: "agency" },
+              { label: "مشاور", value: "consultant" },
+              { label: "شخصی", value: "personal" },
+            ].map((option) => {
+              const selected = draft.selectedChoices.includes(option.value);
+              return (
+                <Button
+                  unstyled
+                  aria-pressed={selected}
+                  className="bg-surface text-on-surface flex w-full items-center justify-between px-2 py-6 text-right text-sm leading-5 font-medium"
+                  key={option.value}
+                  onClick={() =>
+                    draft.setSelectedChoices((current) =>
+                      selected
+                        ? current.filter((v) => v !== option.value)
+                        : [...current, option.value],
+                    )
+                  }
+                  type="button"
+                >
+                  <Typography as="span" variant="body" size="large" weight="regular">
+                    {option.label}
+                  </Typography>
+                  <SelectionCheckIndicator checked={selected} />
+                </Button>
+              );
+            })}
+          </div>
+        ) : null}
+
+        {filterId === "published_at" ? (
+          <div className="flex flex-col" dir="rtl">
+            {[
+              { label: "یک ساعت پیش", value: "1_hour" },
+              { label: "سه ساعت پیش", value: "3_hours" },
+              { label: "یک روز پیش", value: "1_day" },
+              { label: "۳ روز پیش", value: "3_days" },
+              { label: "یک هفته پیش", value: "7_days" },
+              { label: "دو هفته پیش", value: "14_days" },
+            ].map((option) => {
+              const selected = draft.selectedChoices[0] === option.value;
+              return (
+                <Button
+                  unstyled
+                  aria-pressed={selected}
+                  className={`flex w-full items-center justify-center py-4 text-center text-sm leading-6 ${
+                    selected ? "text-primary font-semibold" : "text-on-surface font-normal"
+                  }`}
+                  key={option.value}
+                  onClick={() =>
+                    draft.setSelectedChoices(() => (selected ? [] : [option.value]))
+                  }
+                  type="button"
+                >
+                  <Typography
+                    as="span"
+                    variant="body"
+                    size="large"
+                    weight="regular"
+                  >
+                    {option.label}
+                  </Typography>
+                </Button>
+              );
+            })}
+          </div>
+        ) : null}
+
+        {filterId === "is_special" || filterId === "has_image" || filterId === "has_video" ? (
+          <div className="divide-outline divide-y" dir="rtl">
+            {[
+              {
+                label:
+                  filterId === "is_special"
+                    ? "فقط آگهی‌های ویژه"
+                    : filterId === "has_image"
+                      ? "فقط عکس‌دار"
+                      : "فقط ویدیودار",
+                value: "1",
+              },
+            ].map((option) => {
+              const selected = draft.selectedChoices[0] === option.value;
+              return (
+                <Button
+                  unstyled
+                  aria-pressed={selected}
+                  className="bg-surface text-on-surface flex h-14 w-full items-center justify-between px-2 py-0 text-right text-sm leading-none font-medium"
+                  key={option.value}
+                  onClick={() =>
+                    draft.setSelectedChoices(() => (selected ? [] : [option.value]))
+                  }
+                  type="button"
+                >
+                  <Typography as="span" variant="body" size="medium" weight="regular">
+                    {option.label}
+                  </Typography>
+                  <ChoiceIndicator checked={selected} />
+                </Button>
+              );
+            })}
+          </div>
         ) : null}
       </div>
 

@@ -14,7 +14,11 @@ export interface DashboardBadgeBannerProps {
   iconTextClass?: string;
 }
 
-export function DashboardBadgeBanner({
+export function DashboardBadgeBanner(_props: DashboardBadgeBannerProps) {
+  return null;
+}
+
+export function _DashboardBadgeBannerImpl({
   badgeName = "مشاور تازه‌کار",
   categoryLabel = "سطح مشاور",
   to = "/account/dashboard/ranking?from=dashboard",

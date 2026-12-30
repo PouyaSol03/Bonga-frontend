@@ -1,5 +1,3 @@
-import LinearRanking from "../../../shared/icons/LinearRanking";
-import LinearStar from "../../../shared/icons/LinearStar";
 import LinearTag from "../../../shared/icons/LinearTag";
 import type { MyAgencyProfile } from "../../account/api/account.service";
 import type {
@@ -30,8 +28,6 @@ export function useAgencyPreviewStats({
   publicActiveAds,
   publicAgency,
   publicAgent,
-  publicRank,
-  publicScore,
 }: UseAgencyPreviewStatsParams) {
   const entityLevel = isAgentPreview ? publicAgent?.level_slug : publicAgency?.level_slug;
   const workingHours = isAgentPreview
@@ -39,24 +35,6 @@ export function useAgencyPreviewStats({
     : (publicAgency?.working_hours ?? profile?.working_hours ?? "");
 
   const entityStats = [
-    {
-      icon: <LinearStar className="h-4 w-4" />,
-      label: "امتیاز",
-      value: isPublicPreview
-        ? toPersianDigits(publicScore ?? null)
-        : dashboard
-          ? toPersianDigits(dashboard.ranking.current.totalScore)
-          : toPersianDigits(getPreviewSearchParam("score") || null),
-    },
-    {
-      icon: <LinearRanking className="h-4 w-4" />,
-      label: "رتبه",
-      value: isPublicPreview
-        ? toPersianDigits(publicRank ?? null)
-        : dashboard
-          ? toPersianDigits(dashboard.ranking.rank)
-          : toPersianDigits(getPreviewSearchParam("rank") || null),
-    },
     {
       icon: <LinearTag className="h-4 w-4" />,
       label: "آگهی فعال",

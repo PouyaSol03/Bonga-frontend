@@ -136,7 +136,9 @@ export function mapAdToDetails(ad: AdvertisementItem): ViewAdDetails {
     propertyInfoPreview,
     propertyInfoRows,
     rows: [
-      { icon: "addToList", label: "ثبت بازخورد" },
+      ...(isAgency || isConsultant
+        ? [{ icon: "addToList" as const, label: "ثبت بازخورد" }]
+        : []),
       { icon: "apartment", label: "آژانس‌های محله" },
       { icon: "informationDiamond", label: "گزارش تخلف آگهی" },
     ],

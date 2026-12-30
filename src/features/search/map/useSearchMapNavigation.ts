@@ -51,9 +51,13 @@ export function useSearchMapNavigation({
 
   const toggleChip = useCallback(
     (chip: SearchFilterChip) => {
-      if (chip.id !== "filters") {
-        if (quickFilterIds.includes(chip.id as (typeof quickFilterIds)[number])) {
-          setQuickFilterId(chip.id as SearchMapQuickFilterId);
+      const normalizedChipId = chip.id.startsWith("param:")
+        ? chip.id.slice(6)
+        : chip.id;
+
+      if (normalizedChipId !== "filters") {
+        if (quickFilterIds.includes(normalizedChipId as (typeof quickFilterIds)[number])) {
+          setQuickFilterId(normalizedChipId as SearchMapQuickFilterId);
           return;
         }
       }

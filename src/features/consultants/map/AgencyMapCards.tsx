@@ -3,8 +3,6 @@ import { RadioIndicator } from "../../../shared/components/RadioIndicator";
 import { Typography } from "../../../shared/ui/Typography";
 import LinearArrowLeft2 from "../../../shared/icons/LinearArrowLeft2";
 import LinearList from "../../../shared/icons/LinearList";
-import LinearRanking from "../../../shared/icons/LinearRanking";
-import LinearStar from "../../../shared/icons/LinearStar";
 import type { AgencyDirectoryMapItem } from "./AgencyMap.types";
 
 function AgencyImage({ item }: { item: AgencyDirectoryMapItem }) {
@@ -34,43 +32,9 @@ function AgencySummary({ item }: { item: AgencyDirectoryMapItem }) {
       variant="body"
       size="medium"
       weight="regular"
-      className="flex h-full flex-1 flex-col gap-y-4"
+      className="flex h-full flex-1 flex-col justify-center gap-y-4"
     >
       <strong className="text-on-surface truncate text-base font-medium">{item.name}</strong>
-      <Typography
-        as="span"
-        variant="label"
-        size="small"
-        weight="medium"
-        className="text-on-surface flex items-center justify-between text-xs leading-5 font-medium"
-      >
-        <Typography
-          as="span"
-          variant="body"
-          size="medium"
-          weight="regular"
-          className="flex items-center gap-1.5"
-        >
-          <LinearStar className="text-on-surface-variant h-4 w-4" />
-          <Typography as="span" variant="body" size="medium" weight="regular">
-            امتیاز
-          </Typography>
-          <b className="text-tertiary px-2 text-sm font-semibold">{item.score}</b>
-        </Typography>
-        <Typography
-          as="span"
-          variant="body"
-          size="medium"
-          weight="regular"
-          className="flex items-center gap-1.5"
-        >
-          <LinearRanking className="text-on-surface-variant h-4 w-4" />
-          <Typography as="span" variant="body" size="medium" weight="regular">
-            رتبه
-          </Typography>
-          <b className="text-tertiary px-2 text-sm font-semibold">{item.rank}</b>
-        </Typography>
-      </Typography>
     </Typography>
   );
 }

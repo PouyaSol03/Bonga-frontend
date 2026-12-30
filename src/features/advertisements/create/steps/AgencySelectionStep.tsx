@@ -21,8 +21,6 @@ import {
 } from "../../../consultants/AgencyDirectoryMapView";
 import LinearArrowLeft2 from "../../../../shared/icons/LinearArrowLeft2";
 import LinearArrowRight2 from "../../../../shared/icons/LinearArrowRight2";
-import LinearStar from "../../../../shared/icons/LinearStar";
-import LinearRanking from "../../../../shared/icons/LinearRanking";
 import LinearMapsLocation from "../../../../shared/icons/LinearMapsLocation";
 import { SearchIcon } from "../../../../shared/icons/SearchIcon";
 import { Typography } from "../../../../shared/ui/Typography";
@@ -38,8 +36,6 @@ const pageSize = 20;
 const loadMoreRemainingCount = 10;
 
 const sortOptions: Array<{ id: AgencySort; title: string }> = [
-  { id: "score", title: "امتیاز" },
-  { id: "rank", title: "رتبه" },
   { id: "newest", title: "جدیدترین" },
   { id: "oldest", title: "با سابقه‌ترین" },
 ];
@@ -120,40 +116,6 @@ function AgencyCard({
           <strong className="text-on-surface-variant truncate text-base font-medium">
             {agency.name}
           </strong>
-          <Typography
-            as="span"
-            variant="body"
-            size="small"
-            weight="regular"
-            className="text-on-surface flex items-center justify-between text-xs"
-          >
-            <Typography
-              as="span"
-              variant="body"
-              size="medium"
-              weight="regular"
-              className="flex items-center gap-1"
-            >
-              <LinearStar className="text-on-surface-variant h-4 w-4" />
-              <Typography as="span" variant="body" size="medium" weight="regular">
-                امتیاز
-              </Typography>
-              <b className="text-tertiary px-2 font-semibold">{agency.score}</b>
-            </Typography>
-            <Typography
-              as="span"
-              variant="body"
-              size="medium"
-              weight="regular"
-              className="flex items-center gap-1"
-            >
-              <LinearRanking className="text-on-surface-variant h-4 w-4" />
-              <Typography as="span" variant="body" size="medium" weight="regular">
-                رتبه
-              </Typography>
-              <b className="text-tertiary px-2 font-semibold">{agency.rank}</b>
-            </Typography>
-          </Typography>
         </Typography>
       </Button>
 

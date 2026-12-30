@@ -4,7 +4,15 @@ import { Typography } from "../../../../../shared/ui/Typography";
 import { toPersianNumber } from "../../../../../shared/lib/numberUtils";
 import type { RankingLevel } from "../../../utils/rankingLevels";
 
-export function ConsultantRankingsRow({
+export function ConsultantRankingsRow(_props: {
+  rankingScore: number;
+  rankingLevel: RankingLevel;
+  rank?: number | null;
+}) {
+  return null;
+}
+
+export function _ConsultantRankingsRowImpl({
   rankingScore,
   rankingLevel,
   rank,

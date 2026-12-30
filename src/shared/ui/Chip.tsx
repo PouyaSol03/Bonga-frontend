@@ -8,6 +8,7 @@ import { Button } from "./Button";
 
 type ChipProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   icon?: ReactNode;
+  onRemove?: () => void;
   removable?: boolean;
   removeIcon?: ReactNode;
   selected?: boolean;
@@ -38,7 +39,9 @@ function SelectedCheckIcon({
 export function Chip({
   children,
   className = "",
+  disabled = false,
   icon,
+  onRemove,
   removable = false,
   removeIcon,
   selected = false,
@@ -55,22 +58,8 @@ export function Chip({
         })
       : icon;
 
-  return (
-    <Button
-      unstyled
-      aria-pressed={selected}
-      className={cn(
-        "inline-flex min-w-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] border p-2 text-sm leading-5 font-medium transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform [direction:rtl] active:scale-[0.97] active:duration-100",
-        selected
-          ? "border-primary bg-primary/16 text-primary"
-          : "border-outline bg-surface text-on-surface",
-        focusRing,
-        "disabled:border-outline/50 disabled:bg-surface-container disabled:text-on-surface-variant-low disabled:pointer-events-none disabled:cursor-not-allowed disabled:active:scale-100",
-        className,
-      )}
-      type={type}
-      {...props}
-    >
+  const chipContent = (
+    <>
       <AnimatePresence initial={false}>
         {selected && showCheck && !removable && !icon && (
           <motion.span
@@ -115,6 +104,70 @@ export function Chip({
       >
         {children}
       </Typography>
+    </>
+  );
+
+  const shellClassName = cn(
+    "inline-flex min-w-9 shrink-0 items-center justify-center gap-1.5 rounded-[10px] border p-2 text-sm leading-5 font-medium transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform [direction:rtl]",
+    selected
+      ? "border-primary bg-primary/16 text-primary"
+      : "border-outline bg-surface text-on-surface",
+    disabled &&
+      "border-outline/50 bg-surface-container text-on-surface-variant-low pointer-events-none cursor-not-allowed",
+    className,
+  );
+
+  if (removable && selected && onRemove) {
+    return (
+      <span className={shellClassName}>
+        <Button
+          unstyled
+          aria-pressed={selected}
+          className={cn(
+            "inline-flex min-w-0 cursor-pointer items-center justify-center gap-1.5 rounded-[6px] active:scale-[0.97] active:duration-100 disabled:pointer-events-none disabled:cursor-not-allowed disabled:active:scale-100",
+            focusRing,
+          )}
+          disabled={disabled}
+          type={type}
+          {...props}
+        >
+          {chipContent}
+        </Button>
+        <Button
+          unstyled
+          aria-label="حذف"
+          className={cn(
+            "inline-flex shrink-0 cursor-pointer items-center justify-center rounded-[4px] active:scale-[0.97] active:duration-100 disabled:pointer-events-none disabled:cursor-not-allowed disabled:active:scale-100",
+            focusRing,
+          )}
+          disabled={disabled}
+          onClick={onRemove}
+          type="button"
+        >
+          {removeIcon ?? <LinearCancelSmall aria-hidden="true" className="h-5 w-5" />}
+        </Button>
+      </span>
+    );
+  }
+
+  return (
+    <Button
+      unstyled
+      aria-pressed={selected}
+      className={cn(
+        "inline-flex min-w-9 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-[10px] border p-2 text-sm leading-5 font-medium transition-all duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] will-change-transform [direction:rtl] active:scale-[0.97] active:duration-100",
+        selected
+          ? "border-primary bg-primary/16 text-primary"
+          : "border-outline bg-surface text-on-surface",
+        focusRing,
+        "disabled:border-outline/50 disabled:bg-surface-container disabled:text-on-surface-variant-low disabled:pointer-events-none disabled:cursor-not-allowed disabled:active:scale-100",
+        className,
+      )}
+      disabled={disabled}
+      type={type}
+      {...props}
+    >
+      {chipContent}
       {removable && selected
         ? (removeIcon ?? <LinearCancelSmall aria-hidden="true" className="h-5 w-5" />)
         : null}

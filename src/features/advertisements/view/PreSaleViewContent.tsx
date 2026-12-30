@@ -73,16 +73,14 @@ export function PreSaleViewContent({
         <MoreLink to={`${getCurrentViewAdBasePath(adId)}/property-info`}>اطلاعات بیشتر</MoreLink>
       </section>
 
-      <DetailSection icon="apartment" title="جزئیات پروژه">
-        {details.projectDetails?.length ? (
+      {details.projectDetails?.length ? (
+        <DetailSection icon="apartment" title="جزئیات پروژه">
           <ProjectDetailsCard details={details.projectDetails} />
-        ) : null}
-        {details.projectDetails?.length ? (
           <MoreLink to={`${getCurrentViewAdBasePath(adId)}/project-details`}>
             اطلاعات بیشتر
           </MoreLink>
-        ) : null}
-      </DetailSection>
+        </DetailSection>
+      ) : null}
 
       <FacilitiesSection details={details} />
 

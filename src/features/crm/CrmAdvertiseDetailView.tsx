@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AdvertiseDescriptionSection } from "./advertise-detail/components/AdvertiseDescriptionSection";
 import { AdvertiseEmptyState } from "./advertise-detail/components/AdvertiseEmptyState";
 import { AdvertiseFeaturesSection } from "./advertise-detail/components/AdvertiseFeaturesSection";
+import { AdvertiseProjectDetailsSection } from "./advertise-detail/components/AdvertiseProjectDetailsSection";
 import { AdvertiseGallerySection } from "./advertise-detail/components/AdvertiseGallerySection";
 import { AdvertiseHeader } from "./advertise-detail/components/AdvertiseHeader";
 import { AdvertiseSidebar } from "./advertise-detail/components/AdvertiseSidebar";
@@ -94,6 +95,7 @@ export function CrmAdvertiseDetailView({
             virtualTourLink={detail.virtualTourLink}
           />
           <AdvertiseFeaturesSection visibleFeatures={detail.visibleFeatures} />
+          <AdvertiseProjectDetailsSection projectDetails={detail.projectDetails} />
           <AdvertiseDescriptionSection
             address={detail.address}
             adminNote={detail.adminNote}

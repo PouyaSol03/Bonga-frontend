@@ -18,6 +18,7 @@ import {
   getFeatureKey,
   getFeatureValue,
   normalizeFeatures,
+  parseProjectDetails,
   readHumanText,
   readNestedName,
   readText,
@@ -258,6 +259,14 @@ export function useCrmAdvertiseDetail({
       ? (advertise.logs as unknown[])
       : [];
 
+  const projectDetails = useMemo(
+    () =>
+      formCode === "presale-special"
+        ? parseProjectDetails(featureMap.project_details ?? advertise?.project_details)
+        : [],
+    [formCode, featureMap.project_details, advertise?.project_details],
+  );
+
   const visibleFeatures = useMemo(() => {
     const order = [
       "area",
@@ -282,6 +291,7 @@ export function useCrmAdvertiseDetail({
         const key = getFeatureKey(feature);
         return (
           key &&
+          key !== "project_details" &&
           !technicalFeatureKeys.has(key) &&
           feature.value !== undefined &&
           feature.value !== null &&
@@ -322,6 +332,7 @@ export function useCrmAdvertiseDetail({
     ownerName,
     ownerPhone,
     pricePresentation,
+    projectDetails,
     rooms,
     statusLogs,
     title,

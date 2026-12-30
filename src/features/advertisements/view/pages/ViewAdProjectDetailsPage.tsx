@@ -61,45 +61,11 @@ export function ViewAdProjectDetailsPage() {
 
   const resolvedAd = ad;
 
-  const fallbackVariants: ViewAdProjectDetailVariant[] = [
-    {
-      id: "variant-100",
-      meterageTitle: "واحدهای ۱۰۰ متری",
-      floors: ["۳", "۵", "۷", "۸", "۱۵"],
-      roomLabel: "۱ تا ۳ خواب",
-      positions: ["شمالی", "جنوبی", "شرقی"],
-    },
-    {
-      id: "variant-150",
-      meterageTitle: "۱۵۰ متری",
-      floors: ["۲", "۴", "۶", "۹"],
-      roomLabel: "تا ۳ خواب",
-      positions: ["جنوبی"],
-    },
-    {
-      id: "variant-180",
-      meterageTitle: "۱۸۰ متری",
-      floors: ["۱", "۱۰", "۱۲"],
-      roomLabel: "تا ۴ خواب",
-      positions: ["جنوبی"],
-    },
-    {
-      id: "variant-250",
-      meterageTitle: "۲۵۰ متری",
-      floors: ["۱۳", "۱۴"],
-      roomLabel: "تا ۴ خواب",
-      positions: ["شمالی"],
-    },
-  ];
-
   const details = resolvedAd ? mapAdToDetails(resolvedAd) : null;
-  const projectVariants: ViewAdProjectDetailVariant[] =
-    details?.projectDetails && details.projectDetails.length > 0
-      ? details.projectDetails
-      : fallbackVariants;
+  const projectVariants: ViewAdProjectDetailVariant[] = details?.projectDetails ?? [];
 
   const [expandedVariantId, setExpandedVariantId] = useState<string | null>(
-    () => projectVariants[0]?.id ?? "variant-100",
+    () => projectVariants[0]?.id ?? null,
   );
 
   if (adId == null) return <NotFoundState />;

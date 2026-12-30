@@ -78,6 +78,7 @@ describe("Bug fixes: Presale display, Owner Phone formatting, and Project Facili
 
     expect(markup).toContain("تجهیزات و امکانات");
     expect(markup).toContain("مشاهده 4 امکانات");
+    expect(markup).not.toContain("جزئیات پروژه");
   });
 
   it("calculates sale terms supporting text correctly including zero percent", () => {

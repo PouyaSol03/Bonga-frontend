@@ -189,11 +189,13 @@ export function AdvertiseSidebar({
           label={pricePresentation.primaryLabel}
           value={pricePresentation.primaryValue}
         />
-        <InformationRow
-          icon={<LinearHouseDimensions className="h-5 w-5" />}
-          label="متراژ"
-          value={formatArea(area)}
-        />
+        {formCode !== "presale-special" ? (
+          <InformationRow
+            icon={<LinearHouseDimensions className="h-5 w-5" />}
+            label="متراژ"
+            value={formatArea(area)}
+          />
+        ) : null}
       </DetailSection>
 
       {/* Registrant / Contact Info */}

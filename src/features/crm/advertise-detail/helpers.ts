@@ -144,3 +144,58 @@ export function getFeatureDisplayLabel(feature: FeatureRecord): string {
 
   return featureLabelMap[key] || label || key || "ویژگی";
 }
+
+export type ProjectDetailItem = {
+  meterage?: number | string;
+  rooms?: string[];
+  floors?: string[];
+  positions?: string[];
+};
+
+function toStringList(value: unknown): string[] {
+  if (Array.isArray(value)) {
+    return value
+      .map((item) =>
+        typeof item === "string" || typeof item === "number" ? String(item).trim() : "",
+      )
+      .filter(Boolean);
+  }
+  if (typeof value === "string" && value.trim()) return [value.trim()];
+  if (typeof value === "number" && Number.isFinite(value)) return [String(value)];
+  return [];
+}
+
+export function parseProjectDetails(raw: unknown): ProjectDetailItem[] {
+  let source = raw;
+  if (typeof source === "string") {
+    try {
+      source = JSON.parse(source);
+    } catch {
+      return [];
+    }
+  }
+
+  if (!Array.isArray(source)) return [];
+
+  return source
+    .filter(
+      (item): item is Record<string, unknown> =>
+        Boolean(item) && typeof item === "object" && !Array.isArray(item),
+    )
+    .map((item) => ({
+      meterage:
+        typeof item.meterage === "number" || typeof item.meterage === "string"
+          ? item.meterage
+          : undefined,
+      rooms: toStringList(item.rooms),
+      floors: toStringList(item.floors),
+      positions: toStringList(item.positions),
+    }))
+    .filter(
+      (item) =>
+        item.meterage !== undefined ||
+        (item.rooms && item.rooms.length > 0) ||
+        (item.floors && item.floors.length > 0) ||
+        (item.positions && item.positions.length > 0),
+    );
+}

@@ -266,7 +266,11 @@ export function AdvertiseGallerySection({
         </Typography>
 
         {/* Key Highlights Grid */}
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div
+          className={`mt-6 grid grid-cols-2 gap-3 ${
+            formCode === "presale-special" ? "sm:grid-cols-3" : "sm:grid-cols-4"
+          }`}
+        >
           {/* Price Card */}
           <div className="rounded-xl border border-[#0048c4]/15 bg-[#eef4ff]/60 p-3.5 sm:col-span-2">
             <Typography
@@ -289,15 +293,17 @@ export function AdvertiseGallerySection({
           </div>
 
           {/* Area Card */}
-          <div className="rounded-xl border border-[#f0f0f0] bg-[#fafafa] p-3.5">
-            <div className="flex items-center gap-1.5 text-xs text-[#808080]">
-              <LinearHouseDimensions className="h-4 w-4 text-[#0048c4]" />
-              <span>متراژ</span>
+          {formCode !== "presale-special" ? (
+            <div className="rounded-xl border border-[#f0f0f0] bg-[#fafafa] p-3.5">
+              <div className="flex items-center gap-1.5 text-xs text-[#808080]">
+                <LinearHouseDimensions className="h-4 w-4 text-[#0048c4]" />
+                <span>متراژ</span>
+              </div>
+              <strong className="mt-1 block text-base font-bold text-[#1a1a1a]">
+                {formatArea(area)}
+              </strong>
             </div>
-            <strong className="mt-1 block text-base font-bold text-[#1a1a1a]">
-              {formatArea(area)}
-            </strong>
-          </div>
+          ) : null}
 
           {/* Rooms Card */}
           <div className="rounded-xl border border-[#f0f0f0] bg-[#fafafa] p-3.5">

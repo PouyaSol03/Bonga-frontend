@@ -43,7 +43,7 @@ export function AdvertiseProjectDetailsSection({
               </div>
             ) : null}
             <div className="grid grid-cols-2 gap-3">
-              {item.meterage !== undefined && item.meterage !== "" ? (
+              {item.meterage !== undefined && String(item.meterage).trim() !== "" ? (
                 <DetailRow label="متراژ" value={formatArea(item.meterage)} />
               ) : null}
               {item.floors && item.floors.length > 0 ? (

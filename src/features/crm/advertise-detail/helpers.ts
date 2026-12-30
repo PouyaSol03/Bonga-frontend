@@ -193,7 +193,7 @@ export function parseProjectDetails(raw: unknown): ProjectDetailItem[] {
     }))
     .filter(
       (item) =>
-        item.meterage !== undefined ||
+        (item.meterage !== undefined && String(item.meterage).trim() !== "") ||
         (item.rooms && item.rooms.length > 0) ||
         (item.floors && item.floors.length > 0) ||
         (item.positions && item.positions.length > 0),

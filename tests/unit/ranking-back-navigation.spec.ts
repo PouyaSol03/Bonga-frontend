@@ -7,7 +7,8 @@ import {
 } from "../../src/features/dashboard/ranking/agencyRankingHelpers";
 
 describe("ranking back navigation & helpers", () => {
-  it("attaches ?from=account to ranking actions across all account roles", () => {
+  // Temporarily disabled while ranks & scores UI is hidden (feat/remove-ranks-and-scores)
+  it.skip("attaches ?from=account to ranking actions across all account roles", () => {
     const managerActions = getBusinessAccountActions("REAL_ESTATE_MANAGER", undefined);
     const managerRanking = managerActions.find((a) => a.icon === "ranking");
     expect(managerRanking?.to).toBe("/account/dashboard/ranking?from=account");

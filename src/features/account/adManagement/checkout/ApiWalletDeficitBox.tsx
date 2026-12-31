@@ -32,10 +32,10 @@ export function ApiWalletDeficitBox({ deficit }: { deficit: number }) {
 
   return (
     <div>
-      <div className="flex h-[56px] items-center justify-between rounded-xl border border-[#FFE8CC] bg-[#FFF8EE] px-4 [direction:ltr]">
+      <div className="border-warning/20 bg-warning-container/20 flex h-[56px] items-center justify-between rounded-xl border px-4 [direction:ltr]">
         <Button
           unstyled
-          className="flex shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#00966D] px-3.5 py-2 text-xs leading-5 font-semibold text-white shadow-xs transition-colors disabled:opacity-60"
+          className="bg-tertiary text-on-tertiary flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-xs leading-5 font-semibold shadow-xs transition-colors disabled:opacity-60"
           disabled={chargeWalletMutation.isPending}
           onClick={chargeWallet}
           type="button"
@@ -46,7 +46,7 @@ export function ApiWalletDeficitBox({ deficit }: { deficit: number }) {
             variant="label"
             size="small"
             weight="semibold"
-            className="text-white"
+            className="text-on-tertiary"
           >
             {chargeWalletMutation.isPending ? "در حال اتصال..." : "افزایش موجودی"}
           </Typography>

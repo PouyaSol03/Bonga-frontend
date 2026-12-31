@@ -347,11 +347,12 @@ function getDetailsValidationErrors(values: NewAdFormValues): NewAdFieldErrors {
 
 function getMediaValidationErrors(
   values: NewAdFormValues,
-  options: { forceFullEditFields?: boolean } = {},
+  options: { forceFullEditFields?: boolean; isProfessionalPublisher?: boolean } = {},
 ): NewAdFieldErrors {
   const errors: NewAdFieldErrors = {};
   const shouldRequirePersonalContactFields =
-    options.forceFullEditFields || values.registrantType === "personal";
+    !options.isProfessionalPublisher &&
+    (options.forceFullEditFields || values.registrantType === "personal");
 
   // 1. Photos
   if (values.photos.length === 0) {
@@ -378,7 +379,7 @@ function getMediaValidationErrors(
   }
 
   // 4. Registrant Type
-  if (!values.registrantType) {
+  if (!options.isProfessionalPublisher && !values.registrantType) {
     errors.registrantType = "لطفا نوع ثبت کننده آگهی را انتخاب کنید.";
   }
 
@@ -444,7 +445,7 @@ export function validateNewAdDetails(rawValues: NewAdFormValues): NewAdValidatio
 
 export function validateNewAd(
   rawValues: NewAdFormValues,
-  options: { forceFullEditFields?: boolean } = {},
+  options: { forceFullEditFields?: boolean; isProfessionalPublisher?: boolean } = {},
 ): NewAdValidationResult | null {
   const values = trimFormValues(rawValues);
   const detailsErrors = getDetailsValidationErrors(values);

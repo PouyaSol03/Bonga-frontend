@@ -87,7 +87,18 @@ export function useNewAdSubmit({
           return;
         }
 
-        const validation = validateNewAd(values, { forceFullEditFields: isEditMode });
+        const publisherType = routeParams.publisherType?.toLowerCase() ?? "";
+        const isProfessionalPublisher =
+          publisherType === "agency" ||
+          publisherType === "agent" ||
+          activeRole === "real_estate_manager" ||
+          activeRole === "independent_consultant" ||
+          activeRole === "real_estate_consultant";
+
+        const validation = validateNewAd(values, {
+          forceFullEditFields: isEditMode,
+          isProfessionalPublisher,
+        });
         if (validation) {
           setFieldErrors(validation.errors);
           setSubmitError("");

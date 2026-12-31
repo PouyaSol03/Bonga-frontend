@@ -118,8 +118,7 @@ export function buildRoleSwitcherChips({
       activeRole === REAL_ESTATE_MANAGER ||
       hasPendingAgency ||
       authSession.roles.some((r) => r.slug === REAL_ESTATE_MANAGER) ||
-      profile?.accounts?.some(isAgencyManagerAccountItem) ||
-      Boolean(agencyProfile?.id);
+      profile?.accounts?.some(isAgencyManagerAccountItem);
 
     chips.push({
       key: "agency",

@@ -151,7 +151,7 @@ export function ConsultantPerformanceChartsView({
         titleClassName="text-center text-sm font-semibold leading-5"
       />
 
-      <main className="bg-surface-variant min-h-0 flex-1 space-y-4 overflow-y-auto">
+      <main className="bg-surface-container min-h-0 flex-1 space-y-4 overflow-y-auto">
         <ConsultantPieCard
           card={adsCard}
           isLoading={adsMetricQuery.isLoading}

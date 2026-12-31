@@ -23,7 +23,7 @@ const QUOTA_CONFIG = [
   },
   {
     icon: LinearStartup,
-    iconBgClass: "bg-on-warning-container/16 text-on-warning-container",
+    iconBgClass: "bg-warning/16 text-warning",
     label: "مانده اعتبار ویژه",
     key: "specialQuota" as const,
     defaultVal: 0,

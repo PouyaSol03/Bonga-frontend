@@ -151,9 +151,17 @@ export function useAgencyPreviewData(activeTab: AgencyPreviewTab) {
   ]
     .map((id) => String(id ?? "").trim())
     .filter(Boolean);
+  const myMobile = String(myProfileQuery.data?.mobile ?? authSession?.mobile ?? "").trim();
+  const agentAgencyId = String(publicAgent?.agencyId ?? publicAgent?.agency?.id ?? "").trim();
+  const agentMobile = String(publicAgent?.mobile ?? "").trim();
+  const isSelfOrSameAgencyAgent =
+    isAgentPreview &&
+    ((Boolean(agentAgencyId) && myAgencyIds.includes(agentAgencyId)) ||
+      (Boolean(myMobile) && Boolean(agentMobile) && myMobile === agentMobile));
   const isOwnAgency =
     !isPublicPreview ||
-    (Boolean(entityId) && myAgencyIds.includes(String(entityId).trim()));
+    isSelfOrSameAgencyAgent ||
+    (!isAgentPreview && Boolean(entityId) && myAgencyIds.includes(String(entityId).trim()));
 
   return {
     activityAreaIds,

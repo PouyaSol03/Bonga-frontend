@@ -149,5 +149,5 @@ export function getNotificationActionLabel(notification: NotificationItem): stri
   if (target === "support") return "مشاهده پشتیبانی";
   if (target === "trade") return "مشاهده معامله";
 
-  return notification.is_read ? "مشاهده" : "خواندن اعلان";
+  return null;
 }

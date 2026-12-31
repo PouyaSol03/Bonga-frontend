@@ -84,6 +84,29 @@ export async function getDashboardCredits(
   }
 }
 
+function mapDashboardNotificationItem(raw: unknown) {
+  const rec = asRecord(raw);
+  const payload = rec.payload && typeof rec.payload === "object" && !Array.isArray(rec.payload)
+    ? (rec.payload as Record<string, unknown>)
+    : undefined;
+  const rawAgentId = rec.agent_id ?? rec.agentId;
+  const agentId =
+    typeof rawAgentId === "string" || typeof rawAgentId === "number" ? rawAgentId : undefined;
+
+  return {
+    id: toStringValue(rec.id),
+    title: toStringValue(rec.title),
+    message: toStringValue(rec.description ?? rec.message),
+    createdAt: toStringValue(rec.created_at),
+    isRead: Boolean(rec.is_read),
+    type: toStringValue(rec.type) || undefined,
+    category: toStringValue(rec.category) || undefined,
+    payload,
+    agentId,
+    agent_id: agentId,
+  };
+}
+
 export async function getDashboardNotifications(
   role: DashboardRolePersona,
 ): Promise<DashboardNotificationWidgetData | null> {
@@ -92,27 +115,9 @@ export async function getDashboardNotifications(
     const res = await apiV2.get(`${context}/dashboard/notifications`).json<{ data?: RawRecord }>();
     const d = res.data ?? {};
     const rawLatest = asRecord(d.latest);
-    const latest =
-      d.latest && rawLatest.id
-        ? {
-            id: toStringValue(rawLatest.id),
-            title: toStringValue(rawLatest.title),
-            message: toStringValue(rawLatest.message),
-            createdAt: toStringValue(rawLatest.created_at),
-            isRead: Boolean(rawLatest.is_read),
-          }
-        : null;
+    const latest = d.latest && rawLatest.id ? mapDashboardNotificationItem(rawLatest) : null;
     const rawItems = Array.isArray(d.items) ? d.items : [];
-    const items = rawItems.map((item) => {
-      const rec = asRecord(item);
-      return {
-        id: toStringValue(rec.id),
-        title: toStringValue(rec.title),
-        message: toStringValue(rec.message),
-        createdAt: toStringValue(rec.created_at),
-        isRead: Boolean(rec.is_read),
-      };
-    });
+    const items = rawItems.map(mapDashboardNotificationItem);
     if (items.length === 0 && latest) {
       items.push(latest);
     }

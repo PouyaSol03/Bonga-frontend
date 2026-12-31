@@ -110,7 +110,11 @@ export function DashboardView({
       description: item.message,
       created_at: item.createdAt,
       is_read: item.isRead,
-      category: "systems" as const,
+      type: item.type,
+      payload: item.payload,
+      agentId: item.agentId,
+      agent_id: item.agent_id,
+      category: (item.category ?? "systems") as "systems",
     }));
   }, [notificationsQuery.data]);
 

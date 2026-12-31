@@ -9,7 +9,6 @@ import type {
 import type { useAgencyConsultantRequestDecisionMutation } from "../agencies/api/agency.hooks";
 import type { AgencyConsultantRequestDecision } from "./types";
 import {
-  getAgencyConsultantDecisionRedirectPath,
   getAgencyConsultantRequestAgentId,
   getNotificationPath,
 } from "./notificationRouting";
@@ -89,11 +88,6 @@ export function useNotificationActions({
           String(item.id) === notificationId ? { ...item, is_read: true } : item,
         ),
       );
-
-      if (decision === "accept") {
-        const destination = getAgencyConsultantDecisionRedirectPath();
-        navigate(destination);
-      }
     } finally {
       setAgencyRequestActionNotificationId(null);
     }

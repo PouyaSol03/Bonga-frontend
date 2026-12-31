@@ -31,22 +31,23 @@ export type DashboardCreditsData = {
   };
 };
 
+export type DashboardNotificationWidgetItem = {
+  id: string;
+  title: string;
+  message: string;
+  createdAt: string;
+  isRead: boolean;
+  type?: string;
+  category?: string;
+  payload?: Record<string, unknown>;
+  agentId?: string | number;
+  agent_id?: string | number;
+};
+
 export type DashboardNotificationWidgetData = {
   unreadCount: number;
-  latest: {
-    id: string;
-    title: string;
-    message: string;
-    createdAt: string;
-    isRead: boolean;
-  } | null;
-  items: Array<{
-    id: string;
-    title: string;
-    message: string;
-    createdAt: string;
-    isRead: boolean;
-  }>;
+  latest: DashboardNotificationWidgetItem | null;
+  items: DashboardNotificationWidgetItem[];
 };
 
 export type DashboardReportsTeaserData = {
